@@ -1,3 +1,12 @@
+https://github.com/GoodProvider/Injury_Engine/releases/tag/0.2.3
+
+Death narration setting release. Requires SkyrimNet 0.25.0 (Beta 25) or later, SKSE, Address Library, PapyrusUtil SE and Magelight UI 1.7.1 or later. Verified in game.
+
+- **"Bowels empty at death (%)".** New dashboard setting `injury_engine.death.soil_chance` (Narration, 0..100, default 10): a humanoid's chance of the `death.soil` line. Native `SetSoilChance`, set by `ApplyPluginConfig`.
+- **`death.soil_scale`.** The injury JSON key `death.soil_chance` is renamed and is now a weight relative to humanoid (1); chance = min(1, setting / 100 × weight). Third-party injury JSON must rename the key.
+- **Shipped weights.** 1 humanoid sources and animals, 0.75 dragons / vampires / insects / constructs, 0.5 fish / mudcrabs / plants / skeletal dragons, 0.25 spirits / elementals, 0 draining and draugr. The humanoid default drops from 40% to 10%.
+- **Docs.** README, papyrus.md, `injuries/guide.md`; KNOWLEDGEBASE notes that essential NPCs get no killing-blow narration.
+
 https://github.com/GoodProvider/Injury_Engine/releases/tag/0.2.2
 
 Race group fix release. Requires SkyrimNet 0.25.0 (Beta 25) or later, SKSE, Address Library, PapyrusUtil SE and Magelight UI 1.7.1 or later. Not yet verified in game.

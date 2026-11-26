@@ -446,6 +446,8 @@ Function ApplyPluginConfig()
     Injury_Engine_Engine.SetIncludeSexualParts(include_sexual_parts)
     Injury_Engine_Engine.SetTortureBleedout(SkyrimNetApi.GetConfigBool(PLUGIN_CONFIG, "injury_engine.body.torture_bleedout", true))
     Injury_Engine_Engine.SetUncausedMinPercent(SkyrimNetApi.GetConfigFloat(PLUGIN_CONFIG, "injury_engine.body.uncaused_min_percent", 5.0))
+    Float soil_chance = SkyrimNetApi.GetConfigFloat(PLUGIN_CONFIG, "injury_engine.death.soil_chance", DefaultNumber("soil_chance", 10.0))
+    Injury_Engine_Engine.SetSoilChance(soil_chance)
     Int range_minor = SkyrimNetApi.GetConfigInt(PLUGIN_CONFIG, "injury_engine.ranges.minor_min", DefaultNumber("range_minor", 25.0) as Int)
     Int range_major = SkyrimNetApi.GetConfigInt(PLUGIN_CONFIG, "injury_engine.ranges.major_min", DefaultNumber("range_major", 75.0) as Int)
     Int range_severe = SkyrimNetApi.GetConfigInt(PLUGIN_CONFIG, "injury_engine.ranges.severe_min", DefaultNumber("range_severe", 90.0) as Int)
@@ -459,7 +461,7 @@ Function ApplyPluginConfig()
     endif
     Trace("ApplyPluginConfig", "require_whip:" + require_whip + " give_gear:" + give_gear + " max_strikes:" + max_strikes + " hours_per_point:" + hours_per_point \
         + " give_healing_hands:" + give_healing_hands + " regen_rate:" + regen_rate \
-        + " narration:" + narration_enabled + " modes injury/heal/death/torture:" + injury_mode + "/" + healing_mode + "/" + death_mode + "/" + torture_mode + " break:" + torture_maximum_break + " gap:" + torture_direct_narration_gap + " reply_timeout:" + reply_timeout + " max_distance:" + narration_max_distance + " event_ttl:" + event_ttl + " sexual_parts:" + include_sexual_parts + " overlay:" + show_overlay + " verbose:" + verbose_logging)
+        + " narration:" + narration_enabled + " modes injury/heal/death/torture:" + injury_mode + "/" + healing_mode + "/" + death_mode + "/" + torture_mode + " break:" + torture_maximum_break + " gap:" + torture_direct_narration_gap + " reply_timeout:" + reply_timeout + " max_distance:" + narration_max_distance + " event_ttl:" + event_ttl + " sexual_parts:" + include_sexual_parts + " soil:" + soil_chance + " overlay:" + show_overlay + " verbose:" + verbose_logging)
 EndFunction
 
 ;----------------------------------------------------------------------------------------------------

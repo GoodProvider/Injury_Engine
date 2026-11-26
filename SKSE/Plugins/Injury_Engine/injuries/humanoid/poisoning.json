@@ -200,6 +200,6 @@
       "As {name}'s body goes slack, the stink of {name}'s shit and piss mixes with the blood.",
       "In death {name}'s bowels and bladder let go, and the stench of shit and piss joins the smell of blood."
     ],
-    "soil_chance": 0.4
+    "soil_scale": 1
   }
 }

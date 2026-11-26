@@ -1,6 +1,6 @@
 plugin:
   name: "Injury_Engine"
-  version: "0.2.2"
+  version: "0.2.3"
   description: "Torture damage for SkyrimNet: whipping, pinching, slapping, pulling, punching and companion fire / frost / shock, with wound narration and a Torture_Target action"
   icon: "🪢"
 
@@ -37,6 +37,15 @@ schema:
         - "Direct Narration"
         - "Event"
         - "Silent"
+      category: "Narration"
+
+    - name: "Bowels empty at death (%)"
+      path: "injury_engine.death.soil_chance"
+      type: "float"
+      description: "Chance that a person's (human, elf, orc, beast race) bowels empty when a killing blow is narrated. Other creatures follow from it: animals and werewolves the same, dragons, vampires, insects and Dwarven machines a bit less, fish, mudcrabs, plants and skeletal dragons half, spirits and elementals a quarter, draugr and other undead never. 0: never for anyone."
+      min: 0
+      max: 100
+      defaultValue: 10.0
       category: "Narration"
 
     - name: "Torture Narration"

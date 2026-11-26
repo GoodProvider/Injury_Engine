@@ -96,7 +96,7 @@
         "As {name}'s body goes slack, the bowels let go in a foul, steaming heap that adds to the stench of blood.",
         "{name}'s belly spasms and voids a reeking mass beneath the tail as the last breath leaves."
       ],
-      "soil_chance": 0.3
+      "soil_scale": 0.75
     }
   },
   "torture": {

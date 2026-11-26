@@ -1,3 +1,10 @@
+## 0.2.3
+
+### Settings
+- New setting "Bowels empty at death (%)": how often a person's bowels empty when killed (default 10).
+- Creatures follow it: animals the same, spirits a quarter, draugr and other undead never.
+- Bowels now empty less often by default (was about 4 in 10 deaths).
+
 ## 0.2.2
 
 ### Wounds

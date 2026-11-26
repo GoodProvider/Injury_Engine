@@ -82,7 +82,7 @@
       "soil": [
         "As {name} fades, a patch of frost or cold dew forms on the ground where {name} was."
       ],
-      "soil_chance": 0.1
+      "soil_scale": 0.25
     }
   },
   "torture": {

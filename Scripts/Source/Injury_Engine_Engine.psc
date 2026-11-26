@@ -166,6 +166,10 @@ Function SetRegenRate(Float percent) global native
 ; did not come back within about 1.5 s reaches this percent of max health. 0: any that sticks counts.
 Function SetUncausedMinPercent(Float percent) global native
 
+; Setting injury_engine.death.soil_chance (0..100): a humanoid's chance of the bowels empty line in the killing-blow
+; narration; other creatures multiply it by their JSON death.soil_scale (humanoid 1, 0 never).
+Function SetSoilChance(Float percent) global native
+
 ; Injury Ranges settings: the percent of a body part's real maximum where a real wound becomes minor / major / severe.
 ; Below minor a wound has no stage and is not narrated. The DLL clamps to 1..100 and keeps minor < major < severe.
 Function SetInjuryRanges(Int minor, Int major, Int severe) global native

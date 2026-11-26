@@ -67,7 +67,7 @@
         "As {name}'s body goes still, a slick of milky fluid leaks from the abdomen and the sour stench of it mixes with the ichor.",
         "{name}'s abdomen spasms and voids a foul, milky slurry that spreads with the ichor."
       ],
-      "soil_chance": 0.3
+      "soil_scale": 0.75
     }
   },
   "torture": {

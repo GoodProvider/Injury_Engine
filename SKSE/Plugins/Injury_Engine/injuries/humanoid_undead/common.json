@@ -78,7 +78,7 @@
         ]
       },
       "soil": [],
-      "soil_chance": 0
+      "soil_scale": 0
     }
   },
   "torture": {

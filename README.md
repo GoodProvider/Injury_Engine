@@ -33,6 +33,7 @@ The whip, its welt decal, and its sounds come from **PAH Diary Of Mine**. This m
 | `injury_engine.narration.injury_mode` | Injury Narration | Direct Narration | Real-damage hits: Direct Narration (when allowed, else an event), Event, or Silent |
 | `injury_engine.narration.healing_mode` | Healing Narration | Direct Narration | Healing by spells, staffs and potions, same choices |
 | `injury_engine.narration.death_mode` | Death Narration | Direct Narration | Killing blows from real damage, same choices |
+| `injury_engine.death.soil_chance` | Bowels empty at death (%) | 10 | Chance that a person's (human, elf, orc, beast race) bowels empty when a killing blow is narrated. Other creatures follow from it by their JSON `death.soil_scale` (animals and werewolves the same, spirits and elementals a quarter, draugr and other undead never). 0: never. Essential NPCs never die, so they get no killing-blow narration. |
 | `injury_engine.narration.torture_mode` | Torture Narration | Direct Narration | Torture, same choices |
 | `injury_engine.ranges.minor_min` | Minimum damage for minor | 25 | Percent of a body part's maximum where a real wound (not torture) becomes minor. Below it the wound counts but is not narrated or described. |
 | `injury_engine.ranges.major_min` | Minimum damage for major | 75 | ... becomes major |

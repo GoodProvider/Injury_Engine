@@ -82,7 +82,7 @@
       "soil": [
         "As {name} goes still, a white-and-green splatter leaks out beneath the tail feathers."
       ],
-      "soil_chance": 0.4
+      "soil_scale": 1
     }
   },
   "torture": {

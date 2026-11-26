@@ -350,6 +350,11 @@ namespace
         InjuryEngine::SetUncausedMinPercent(percent);
     }
 
+    void SetSoilChance(RE::StaticFunctionTag*, float percent)
+    {
+        InjuryEngine::SetSoilChance(percent);
+    }
+
     void SetInjuryRanges(RE::StaticFunctionTag*, std::int32_t minor, std::int32_t major, std::int32_t severe)
     {
         InjuryEngine::SetInjuryRanges(minor, major, severe);
@@ -526,6 +531,7 @@ bool Register_Engine_Functions(RE::BSScript::IVirtualMachine* a_vm)
     a_vm->RegisterFunction("SetHoursPerPoint", s, SetHoursPerPoint);
     a_vm->RegisterFunction("SetRegenRate", s, SetRegenRate);
     a_vm->RegisterFunction("SetUncausedMinPercent", s, SetUncausedMinPercent);
+    a_vm->RegisterFunction("SetSoilChance", s, SetSoilChance);
     a_vm->RegisterFunction("SetInjuryRanges", s, SetInjuryRanges);
     a_vm->RegisterFunction("SetOverlayEnabled", s, SetOverlayEnabled);
     a_vm->RegisterFunction("SetIncludeSexualParts", s, SetIncludeSexualParts);

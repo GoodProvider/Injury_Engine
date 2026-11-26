@@ -96,7 +96,7 @@
         "As {name}'s bones scatter, a puff of grave dust and old grit spills from the hollow belly.",
         "Dust and dry grave dirt pour from {name}'s cracked ribs as the frame settles."
       ],
-      "soil_chance": 0.2
+      "soil_scale": 0.5
     }
   },
   "torture": {

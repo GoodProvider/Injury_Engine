@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.2.3](https://github.com/GoodProvider/Injury_Engine/releases/tag/0.2.3) — since [0.2.2](https://github.com/GoodProvider/Injury_Engine/releases/tag/0.2.2)
+
+Verified in game.
+
+### Install / settings
+- New dashboard setting `injury_engine.death.soil_chance` ("Bowels empty at death (%)", category Narration, float 0..100, default 10): the chance that a humanoid's bowels empty (`death.soil` line) when a killing blow is narrated. 0 = never. Papyrus `ApplyPluginConfig` passes it to the new native `Injury_Engine_Engine.SetSoilChance` (trace `soil:`; debug log `soil chance N%`).
+
+### Wounds / healing
+- Injury JSON key `death.soil_chance` is renamed `death.soil_scale` and is now a weight relative to humanoid (1): chance = min(1, setting / 100 × weight); weight 0 = never. Third-party injury JSON must rename the key; an old `soil_chance` is ignored, so that source never gets the line.
+- Shipped weights (old chance / 0.4, ratios kept): 1 every humanoid source except `draining`, beast_humanoid, bird, humanoid_werewolf, quadruped; 0.75 construct, dragon, dragon_undead, humanoid_vampire, insectoid; 0.5 crustacean, dragon_skeletal, fish, plant, tentacled; 0.25 elemental, spectral_dragon, spirit; 0 humanoid `draining`, humanoid_undead.
+- The default humanoid chance drops from 40% to 10%. Debug log per death: `death soil chance X (humanoid N%, weight W)`.
+
+### Docs
+- README settings row, `docs/developers/papyrus.md`, `injuries/guide.md` (`soil`, `soil_scale`), CLAUDE.md (Killing blows), KNOWLEDGEBASE.md (essential NPCs never die, so they get no killing-blow narration).
+
 ## [0.2.2](https://github.com/GoodProvider/Injury_Engine/releases/tag/0.2.2) — since [0.2.1](https://github.com/GoodProvider/Injury_Engine/releases/tag/0.2.1)
 
 Not yet verified in game (built and packaged only).

@@ -1,4 +1,4 @@
-VERSION=0.2.2
+VERSION=0.2.3
 NAME=Injury Engine
 
 RELEASE_FILE=versions/Injury_Engine ${VERSION}.7z

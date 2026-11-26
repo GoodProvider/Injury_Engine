@@ -184,6 +184,6 @@
       "The current wrenches {name}'s bowels and bladder open, and the stink of shit and piss mixes with the smell of ozone and burned flesh.",
       "As {name}'s body goes slack, the stench of {name}'s shit and piss joins the smell of scorched skin."
     ],
-    "soil_chance": 0.4
+    "soil_scale": 1
   }
 }

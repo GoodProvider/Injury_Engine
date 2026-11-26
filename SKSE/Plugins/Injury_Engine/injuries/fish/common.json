@@ -82,7 +82,7 @@
       "soil": [
         "As {name} goes still, a foul murk leaks from the vent and spreads with the blood."
       ],
-      "soil_chance": 0.2
+      "soil_scale": 0.5
     }
   },
   "torture": {

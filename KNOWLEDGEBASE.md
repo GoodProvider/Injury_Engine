@@ -391,3 +391,8 @@ The MO2 profile `SkyrimNet SexLab` (`C:\Skyrim\dev\profiles\SkyrimNet SexLab\mod
 - Now an unmatched Health damage effect is `generic`, and value-modifier ticks are classified by their own effect (`Classifier::MagicScope`, set in the `ModifyEffectActorValue` hook around the original call, honoured first by `Classify`). Assumes HandleHealthDamage runs nested inside that call, as `BuffScope` does.
 - Absorb Health is an archetype (`EffectArchetypes::ArchetypeID::kAbsorb` = 4), not an MGEF flag. `AbsorbEffect` has its own vtable (it inherits `ModifyActorValue` 0x20 without overriding it), so the plain ValueModifierEffect vtable hook does not see absorb ticks; it is hooked separately. Whether AbsorbEffect's target tick goes through 0x20 is unverified: check for `classify ...: effect tick by ... -> draining` lines.
 - The Vampire Lord race `DLC1VampireBeastRace` has no `ActorTypeNPC`, so its fists matched `mauling` (`npc: false`); `clawing` claims it by race EditorID (`attacker_races`, read with `GetFormEditorID`, which races keep at runtime).
+
+## Essential NPCs get no killing-blow narration (2026-11-26)
+
+- An essential NPC (Lucan Valerius in Riverwood, many named townsfolk) drops into bleedout below 0 health and sends no `TESDeathEvent`, so `DeathSink` never runs and no death line (and no `death.soil` line) is narrated. Health keeps going negative (`damage ... victim already at -30.0 health, ignored`) and the actor is later healed and forgotten.
+- Seen while testing the "Bowels empty at death" setting: at 100% the only actor who went down was Lucan (checkpoints/2026-11-25-empty-bowels/logs/2026-11-26-08-04-33/Injury_Engine.log, lines 715-3701), so the setting looked broken. Test killing-blow text on bandits or other non-essential actors.

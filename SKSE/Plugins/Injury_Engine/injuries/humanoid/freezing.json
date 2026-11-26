@@ -184,6 +184,6 @@
       "As {name}'s body goes slack, {name}'s bowels and bladder let go, and the warm stink of shit and piss steams in the cold.",
       "In death the stench of {name}'s shit and piss spreads, warm and rank against the frozen air."
     ],
-    "soil_chance": 0.4
+    "soil_scale": 1
   }
 }

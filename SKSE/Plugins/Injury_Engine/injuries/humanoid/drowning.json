@@ -164,6 +164,6 @@
       "As {name}'s body goes slack, a cloud of shit and piss spreads into the water around {name}.",
       "In death {name}'s bowels and bladder let go, clouding the water around {name}'s body."
     ],
-    "soil_chance": 0.4
+    "soil_scale": 1
   }
 }

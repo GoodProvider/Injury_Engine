@@ -83,7 +83,7 @@
         "As {name}'s body goes slack, the bowels let go in a reeking mess that mixes with the blood.",
         "{name}'s belly spasms and voids a foul heap as the last breath rattles out."
       ],
-      "soil_chance": 0.4
+      "soil_scale": 1
     }
   },
   "torture": {

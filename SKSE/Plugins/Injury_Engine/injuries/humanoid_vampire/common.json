@@ -96,7 +96,7 @@
       "soil": [
         "As {name} goes still, the bowels let go, and the foul smell mixes with the reek of old blood."
       ],
-      "soil_chance": 0.3
+      "soil_scale": 0.75
     }
   },
   "torture": {

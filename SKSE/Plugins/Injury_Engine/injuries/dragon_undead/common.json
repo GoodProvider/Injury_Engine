@@ -96,7 +96,7 @@
         "As {name}'s body falls apart, a slurry of black rot and grave dirt spills from the belly, and the stench thickens.",
         "{name}'s belly splits and empties a foul, clotted mass of old rot onto the ground."
       ],
-      "soil_chance": 0.3
+      "soil_scale": 0.75
     }
   },
   "torture": {

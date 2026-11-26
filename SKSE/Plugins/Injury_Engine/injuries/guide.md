@@ -198,7 +198,10 @@ death              (health files, and the health half of a "both" file) killing-
                    lead_none     "{name} dies from {form}: " (no attacker)
                    regions       head / body / arm / leg: arrays of lines, one picked at random, appended to the lead;
                                  a sexual part uses head (lips) or body (the rest)
-                   soil, soil_chance   lines (one picked) added after the region line with this chance (0..1)
+                   soil, soil_scale    lines (one picked) added after the region line; chance = the setting
+                                 "Bowels empty at death (%)" (injury_engine.death.soil_chance, a humanoid's chance,
+                                 default 10) x soil_scale, capped at 1. soil_scale is relative to humanoid: humanoid 1,
+                                 0.5 half as often, 0 never (draugr, draining magic)
                    {form} is narration.form (form_unarmed for an unarmed hit when present); {part} is the part hit.
 ```
 

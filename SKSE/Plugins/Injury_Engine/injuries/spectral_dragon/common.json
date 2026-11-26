@@ -95,7 +95,7 @@
       "soil": [
         "As {name} fades, a last thin smoke of cold light drifts low over the ground and is gone."
       ],
-      "soil_chance": 0.1
+      "soil_scale": 0.25
     }
   },
   "torture": {

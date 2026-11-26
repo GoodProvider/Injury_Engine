@@ -82,7 +82,7 @@
       "soil": [
         "As {name} goes still, a gush of dark, rotting sap and mulch spills from the split body."
       ],
-      "soil_chance": 0.2
+      "soil_scale": 0.5
     }
   },
   "torture": {

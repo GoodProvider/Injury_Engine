@@ -199,6 +199,9 @@ namespace InjuryEngine
     void SetRegenRate(float percent);
     // Setting injury_engine.body.uncaused_min_percent (default 5; 0 = any uncaused damage that sticks counts).
     void SetUncausedMinPercent(float percent);
+    // Setting injury_engine.death.soil_chance (0..100, default 10): a humanoid's chance of a death.soil line; other
+    // sources / groups multiply it by their death.soil_scale (humanoid 1, 0 never), capped at 100%.
+    void SetSoilChance(float percent);
     // Settings injury_engine.ranges.*: the percent of a part's real max where a real wound becomes minor / major /
     // severe (below minor: no stage, no narration). Clamped to 1..100 and minor < major < severe.
     void SetInjuryRanges(int minor, int major, int severe);

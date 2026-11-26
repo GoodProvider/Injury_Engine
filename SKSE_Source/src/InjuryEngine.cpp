@@ -266,6 +266,20 @@ namespace InjuryEngine
         };
         std::unordered_map<RE::FormID, Uncaused> g_uncaused;
         float g_uncausedMinPercent = 5.0f;
+        // Setting injury_engine.death.soil_chance (percent, a humanoid's chance); atomic, DeathText runs from the
+        // death sink without g_lock.
+        std::atomic<float> g_soilChance{ 10.0f };
+
+        // Chance of a death.soil line: the setting times the source's death.soil_scale (weight relative to humanoid,
+        // humanoid 1, 0 never), capped at 1.
+        float SoilChance(float weight)
+        {
+            const float percent = g_soilChance.load();
+            if (weight <= 0.0f || percent <= 0.0f) {
+                return 0.0f;
+            }
+            return std::min(1.0f, percent / 100.0f * weight);
+        }
         constexpr double kUncausedHold = 1.5;  // real seconds before a held chunk is checked
         thread_local int g_internal = 0;  // >0 while the engine itself changes health
 
@@ -2844,8 +2858,10 @@ namespace InjuryEngine
         const auto& pick = lines[RandomIndex(static_cast<int>(lines.size()))];
         text += InjuryConfig::Render(pick.is_string() ? pick.get<std::string>() : std::string(), vars);
         const nlohmann::json soil = InjuryConfig::Json(source, "death.soil");
-        const float chance = InjuryConfig::Number(source, "death.soil_chance", 0.0f);
-        if (soil.is_array() && !soil.empty() && RandomFloat(0.0f, 1.0f) < chance) {
+        const float weight = InjuryConfig::Number(source, "death.soil_scale", 0.0f);
+        const float chance = SoilChance(weight);
+        SKSE::log::debug("death soil chance {:.2f} (humanoid {:.0f}%, weight {:.2f})", chance, g_soilChance.load(), weight);
+        if (soil.is_array() && !soil.empty() && chance > 0.0f && RandomFloat(0.0f, 1.0f) < chance) {
             const auto& extra = soil[RandomIndex(static_cast<int>(soil.size()))];
             if (extra.is_string()) {
                 text += " " + InjuryConfig::Render(extra.get<std::string>(), vars);
@@ -3463,6 +3479,12 @@ namespace InjuryEngine
         std::lock_guard lock(g_lock);
         g_uncausedMinPercent = std::clamp(percent, 0.0f, 100.0f);
         SKSE::log::debug("uncaused min percent {:.1f}%", g_uncausedMinPercent);
+    }
+
+    void SetSoilChance(float percent)
+    {
+        g_soilChance = std::clamp(percent, 0.0f, 100.0f);
+        SKSE::log::debug("soil chance {:.1f}%", g_soilChance.load());
     }
 
     void Forget(RE::Actor* actor)

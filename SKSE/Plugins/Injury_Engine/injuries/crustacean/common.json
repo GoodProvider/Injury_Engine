@@ -82,7 +82,7 @@
       "soil": [
         "As {name} goes still, a smear of grey mud and foul slurry leaks from beneath the shell."
       ],
-      "soil_chance": 0.2
+      "soil_scale": 0.5
     }
   },
   "torture": {

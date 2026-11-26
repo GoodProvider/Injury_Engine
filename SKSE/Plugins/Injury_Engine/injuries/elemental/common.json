@@ -82,7 +82,7 @@
       "soil": [
         "As {name} falls apart, a last wisp of smoke, frost or sparks drifts from the remains and is gone."
       ],
-      "soil_chance": 0.1
+      "soil_scale": 0.25
     }
   },
   "torture": {

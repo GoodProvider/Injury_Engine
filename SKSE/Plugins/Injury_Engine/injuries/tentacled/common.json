@@ -68,7 +68,7 @@
       "soil": [
         "As {name} goes still, a thin, foul-smelling slime drains from beneath the body."
       ],
-      "soil_chance": 0.2
+      "soil_scale": 0.5
     }
   },
   "torture": {

@@ -31,6 +31,7 @@ Schema: `SKSE/Plugins/SkyrimNet/config/plugins/Injury_Engine/manifest.yaml`. `Ma
 | `injury_engine.action.require_whip`, `injury_engine.action.give_to_player`, `injury_engine.action.max_strikes` | Action eligibility, setup (`give_to_player` = "Add gear to player": `GiveGear` adds the whip and the Torture Flames / Frostbite / Sparks spells); `max_strikes` needs a reload (re-registers the action) |
 | `injury_engine.healing.hours_per_point`, `injury_engine.healing.regen_rate` | Passed to the DLL (`SetHoursPerPoint`, `SetRegenRate`) |
 | `injury_engine.ranges.minor_min`, `major_min`, `severe_min` | Passed to the DLL (`SetInjuryRanges`; defaults `whipping.json` `defaults.range_minor / range_major / range_severe`): real-wound stage starts in percent of a part's real max |
+| `injury_engine.death.soil_chance` | Passed to the DLL (`SetSoilChance`; default `whipping.json` `defaults.soil_chance`, 10): a humanoid's chance in percent of the `death.soil` line; each source / group multiplies it by its `death.soil_scale` (humanoid 1, 0 never), capped at 100% |
 | `injury_engine.healing.give_healing_hands` | Adds Healing Hands (Skyrim.esm 0x4D3F2) to the player |
 | `injury_engine.narration.enabled`, `.max_distance`, `.event_ttl` | Narration on / off, sight distance, short-lived event lifetime (the old `.cooldown` and `.torture_narration_window_size` were removed: neither gated anything) |
 | `injury_engine.narration.torture_maximum_break` | Seconds without a hit that end the torture session (no line; stops \"again\"), default 3 |

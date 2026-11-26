@@ -83,7 +83,7 @@
         "As {name} goes still, a thick slick of black oil drains from the underside and spreads across the ground.",
         "{name}'s casing gives a last shudder and vents a cloud of foul steam and sludge."
       ],
-      "soil_chance": 0.3
+      "soil_scale": 0.75
     }
   },
   "torture": {

@@ -80,7 +80,7 @@
         "As {name}'s body goes slack, the stink of dung and piss mixes with the blood.",
         "In death {name}'s bowels let go, and the rank stench of a dying animal joins the smell of blood."
       ],
-      "soil_chance": 0.4
+      "soil_scale": 1
     }
   },
   "torture": {
