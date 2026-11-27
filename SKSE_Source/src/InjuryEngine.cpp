@@ -2296,10 +2296,11 @@ namespace InjuryEngine
                 }
             }
         }
-        g_hitVictims.clear();
-        g_hitAttackers.clear();
-        g_hitUnarmed.clear();
-        g_hitCounts.clear();
+        // filled locally: if every released hit is dropped (victim gone) the last batch's arrays stay as they were
+        std::vector<RE::FormID> victims;
+        std::vector<RE::FormID> attackers;
+        std::vector<bool> unarmed;
+        std::vector<int> counts;
         std::vector<HitEntry> held;
         for (std::size_t i = 0; i < g_hits.size(); ++i) {
             const auto& e = g_hits[i];
@@ -2316,12 +2317,18 @@ namespace InjuryEngine
             SKSE::log::debug("take hits: {:08X} {} mask:{} level:{} fresh:{} count:{}", e.victim, SourceId(e.source), e.mask, e.level,
                 e.fresh, e.count);
             codes.push_back(EncodeHit(e.fresh, e.source, e.mask, e.level));
-            g_hitVictims.push_back(e.victim);
-            g_hitAttackers.push_back(IdOf(e.attacker));
-            g_hitUnarmed.push_back(e.unarmed);
-            g_hitCounts.push_back(e.count);
+            victims.push_back(e.victim);
+            attackers.push_back(IdOf(e.attacker));
+            unarmed.push_back(e.unarmed);
+            counts.push_back(e.count);
         }
         g_hits = std::move(held);
+        if (!codes.empty()) {
+            g_hitVictims = std::move(victims);
+            g_hitAttackers = std::move(attackers);
+            g_hitUnarmed = std::move(unarmed);
+            g_hitCounts = std::move(counts);
+        }
         for (auto it = g_hitReleased.begin(); it != g_hitReleased.end();) {
             it = now - it->second > std::chrono::seconds(10) ? g_hitReleased.erase(it) : std::next(it);
         }

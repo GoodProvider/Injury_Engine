@@ -79,7 +79,8 @@ Function TortureTarget(Actor speaker, Actor target, String type, String strikeCo
     int strikes = strikeCount as int
     if strikes < 1
         strikes = 3
-    elseif strikes > whip_main.max_strikes
+    endif
+    if strikes > whip_main.max_strikes ; the cap holds for the default too
         strikes = whip_main.max_strikes
     endif
     Bool whipping = source == whip_main.SOURCE_WHIP
@@ -329,8 +330,8 @@ Function ApplyTruce(Actor speaker, Actor target, Bool accepted, Bool yielded)
     Injury_Engine_Main.ShortEvent(text, speaker, target, "combat", id + speaker.GetFormID() + "_to_" + target.GetFormID(),         "injury_truce", (main.event_ttl * 1000.0) as int)
 EndFunction
 
-; Accepted truce or surrender: one end time for the DLL guard and both actors' saved truce (KEY_TRUCE_WITH /
-; KEY_TRUCE_UNTIL, which RestoreExpiredTruces notes again on load). A refused surrender never gets here, so it leaves
+; Accepted truce or surrender: one end time for the DLL guard and both actors' saved truce (KEY_TRUCE_PARTNERS /
+; KEY_TRUCE_PARTNER_UNTIL and KEY_TRUCE_UNTIL, which RestoreExpiredTruces notes again on load). A refused surrender never gets here, so it leaves
 ; no guard behind.
 Function GuardTruce(Actor speaker, Actor target)
     Float untilTime = Utility.GetCurrentGameTime() + TRUCE_HOURS / 24.0

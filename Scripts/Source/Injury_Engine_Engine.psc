@@ -1,12 +1,13 @@
 Scriptname Injury_Engine_Engine Hidden
 
 ; Natives from Injury_Engine.dll (SKSE_Source/src/Papyrus_Engine.cpp).
-; InjuryEngine: per-actor injury per source (whipping, slashing, ...) for six body parts
-; (0 face, 1 left arm, 2 right arm, 3 back, 4 left leg, 5 right leg), plus with "include sexual parts"
-; 6 nipples, 7 pussy, 8 penis, 9 lips, 10 ass hole (small: fewer points, hit less often). All data and text come from
-; SKSE/Plugins/Injury_Engine/injuries/<source>.json (see injuries/guide.md); sources are named by id.
-; Whip wounds hold health down (90% of max health at full damage); real damage replaces them first;
-; healing above the wounded level converts back into points in SyncHealth.
+; InjuryEngine: per-actor injury per source (whipping, slashing, ...) per body part. Part indices here are the
+; humanoid body's (0 face, 1 left arm, 2 right arm, 3 back, 4 left leg, 5 right leg, with "include sexual parts"
+; 6 nipples, 7 pussy, 8 penis, 9 lips, 10 ass hole; 11 lungs, drowning only); other race groups (races.json) have
+; their own bodies and map these by name or region. All data and text come from
+; SKSE/Plugins/Injury_Engine/injuries/<group>/<source>.json (see injuries/guide.md); sources are named by id.
+; Torture wounds hold health down (90% of max health at full damage, never below 10%); real damage replaces them
+; first; healing above the wounded level converts back into points in SyncHealth.
 
 ; Hit code: fresh * 100000000 + source * 1000000 + part mask * 10 + level
 ;   fresh: the victim had no open wounds before (1/0); source: index (SourceId); part mask: bit per part;
@@ -61,7 +62,8 @@ Int[] Function TakeSyncEvents() global native
 ; actor has no whip wounds, otherwise natural regen at the regen rate). Returns the queued events as
 ; kind * 10000 + source * 1000 + percent:
 ;   kind: 0 heal start, 1 pain gone (damage reached 0), 2 fully healed (actor forgotten), 3 heal stopped
-;   source: 0 none (regen / game time), 1 spell, 2 staff, 3 potion, 4 other magic
+;   source: 0 none (regen / game time), 1 spell, 2 staff, 3 potion, 4 other magic, 5 food / ingredient,
+;           6 werewolf / werebear feeding
 ; SyncActors / SyncCasters are parallel to the last result (caster may be None).
 Int[] Function SyncHealth() global native
 Actor[] Function SyncActors() global native
@@ -174,7 +176,7 @@ Function SetSoilChance(Float percent) global native
 ; Below minor a wound has no stage and is not narrated. The DLL clamps to 1..100 and keeps minor < major < severe.
 Function SetInjuryRanges(Int minor, Int major, Int severe) global native
 
-; "Show whipping overlay": Magelight UI bars for whipped actors.
+; "Show torture overlay": Magelight UI bars for tortured actors.
 Function SetOverlayEnabled(Bool enabled) global native
 
 ; "Include sexual body parts": new hits, prompts and the overlay use parts 6..10 too.

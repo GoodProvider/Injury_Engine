@@ -1,0 +1,781 @@
+[2026-11-27 07:43:03.736] [I] [39948] Magelight v1.9.3 loading (built Nov 17 2026 20:03:09)
+[2026-11-27 07:43:03.737] [I] [39948] Magelight: vectored exception telemetry armed
+[2026-11-27 07:43:03.737] [I] [39948] Magelight: stall watchdog armed (threshold 1500 ms; Magelight.json "stallWatchdog": false disables)
+[2026-11-27 07:43:03.737] [I] [39948] Magelight: Skyrim AE 1.6.1170.0, SKSE 2.2.8
+[2026-11-27 07:43:03.737] [I] [39948] Magelight: Windows 10.0.26200.9974 (25H2)
+[2026-11-27 07:43:03.737] [I] [39948] Magelight: Intel(R) Core(TM) i9-10900K CPU @ 3.70GHz (10 cores, 20 threads), 63.9 GB RAM
+[2026-11-27 07:43:03.737] [I] [39948] Magelight: main thread 39948
+[2026-11-27 07:43:03.740] [I] [39948] Magelight: Ultralight 2.0.0 (WebKit 615.1.18.100.1)
+[2026-11-27 07:43:03.741] [I] [39948] Magelight: GPU backend loaded (MagelightGPU.dll, contract 5, Ultralight 2.0.0)
+[2026-11-27 07:43:03.741] [I] [39948] Magelight: Ultralight runtime preloaded from C:\Skyrim\dev\skyrim\Data\SKSE\Plugins\Magelight
+[2026-11-27 07:43:03.741] [I] [39948] Magelight: loaded; awaiting kDataLoaded to install the Present hook
+[2026-11-27 07:43:24.593] [I] [39948] Magelight: keyboard device poll hooked (muted while UI mode is on)
+[2026-11-27 07:43:24.593] [I] [39948] Magelight: input sink registered (Page Up toggles UI mode)
+[2026-11-27 07:43:25.467] [I] [39948] Magelight: menu 'OStimAlignMenu' depth 0 flags 0x942 [alwaysOpen]
+[2026-11-27 07:43:25.474] [I] [39948] Magelight: menu 'OstimSceneMenu' depth 0 flags 0x942 [alwaysOpen]
+[2026-11-27 07:43:25.479] [I] [39948] Magelight: menu 'OStimSearchMenu' depth 0 flags 0x700957 [pauses,alwaysOpen,usesCursor,modal]
+[2026-11-27 07:43:25.483] [I] [39948] Magelight: menu 'Loading Menu' depth 9 flags 0x20843 [pauses,alwaysOpen,application]
+[2026-11-27 07:43:25.485] [I] [39948] Magelight: menu 'Cursor Menu' depth 13 flags 0x8840 [customRendering]
+[2026-11-27 07:43:25.487] [I] [72808] Magelight[papyrus]: 28 natives registered on script 'Magelight'
+[2026-11-27 07:43:25.494] [I] [39948] Magelight: menu 'Mist Menu' depth 8 flags 0x48C0 [keepsCursor]
+[2026-11-27 07:43:25.497] [I] [39948] Magelight: menu 'Fader Menu' depth 3 flags 0x8842 [alwaysOpen,customRendering]
+[2026-11-27 07:43:25.505] [I] [41020] Magelight: menu 'LoadWaitSpinner' depth 10 flags 0x842 [alwaysOpen]
+[2026-11-27 07:43:27.003] [I] [41020] Magelight: no Magelight.json (looked in %USERPROFILE%\OneDrive\Documents\My Games\Skyrim Special Edition\SKSE\Magelight.json and C:\Skyrim\dev\skyrim\Data\SKSE\Plugins\Magelight\Magelight.json) — defaults in effect
+[2026-11-27 07:43:30.979] [I] [74536] Magelight[v4]: 7 plugin storage jar(s) on record; scripts stay out of them
+[2026-11-27 07:43:30.979] [I] [74536] Magelight[v4]: mod 1 registered — 'Injury_Engine' (Injury Engine) v0, session 'Injury_Engine' (events on the game thread)
+[2026-11-27 07:43:30.979] [I] [74536] Magelight: view 1 registered ('C:\Skyrim\dev\skyrim\Data\Magelight\Injury_Engine\views\overlay\index.html' fullscreen, click-through)
+[2026-11-27 07:43:30.979] [I] [74536] Magelight[v4]: view 1 'overlay' belongs to mod 1 ('Injury_Engine'), layer 0
+[2026-11-27 07:43:30.996] [I] [74536] Magelight: GPU 0 NVIDIA GeForce RTX 3080 [10DE:2206], 10053 MB VRAM, driver 32.0.16.1088 (NVIDIA 610.88) - the game's
+[2026-11-27 07:43:31.002] [I] [74536] Magelight: hooked Present was dxgi.dll+0x84C0 (vtable in dxgi.dll+0xD42A0); game swapchain 3840x2160 format 28 buffers 2 swapEffect 0 flags 0x2 windowed 1 hwnd 0x2d129c
+[2026-11-27 07:43:31.002] [I] [74536] Magelight: Present hook installed (swapchain 0x2acbe4ddae0)
+[2026-11-27 07:43:31.002] [I] [74536] Magelight: window subclassed for input (hwnd 0x2d129c)
+[2026-11-27 07:43:31.002] [I] [74536] Magelight: ANSI shim on top of the input subclass
+[2026-11-27 07:43:31.012] [I] [41020] Magelight: Present on swapchain 0x2acbe4ddae0 (the game's) from SkyrimSE.exe+0xE44816 - 3840x2160 format 28 buffers 2 swapEffect 0 flags 0x2 windowed 1 hwnd 0x2d129c
+[2026-11-27 07:43:31.012] [I] [41020] Magelight: present thread now 41020 (was 0)
+[2026-11-27 07:43:31.198] [I] [74536] Magelight: polled-key filter on - other plugins' GetAsyncKeyState / GetKeyState read keys as up while a page holds UI mode
+[2026-11-27 07:43:31.198] [I] [74536] Magelight: the game's cursor is not drawn while a page holds the mouse (Cursor Menu PostDisplay)
+[2026-11-27 07:43:31.198] [I] [74536] Magelight: the game's Cursor Menu stays open while a page holds UI mode (Cursor Menu ProcessMessage)
+[2026-11-27 07:43:31.198] [I] [74536] Magelight: the game's cursor is hidden in its own menu's update while a page holds the mouse (Cursor Menu AdvanceMovie)
+[2026-11-27 07:43:31.198] [I] [74536] Magelight: presentHook 'auto' - no earlier Present hook, compositing in the vtable hook
+[2026-11-27 07:43:31.198] [I] [74536] Magelight: composite 'auto' - views draw at Present
+[2026-11-27 07:43:31.198] [I] [74536] Magelight: engine menu 'MagelightFocus' registered
+[2026-11-27 07:43:31.200] [I] [74536] Magelight[v4]: mod 2 registered — 'SkyrimNet_DOM' (SkyrimNet DOM) v400 [manifest], session 'SkyrimNet_DOM' (events on the game thread, no event sink)
+[2026-11-27 07:43:31.200] [I] [74536] Magelight: view 2 registered ('C:\Skyrim\dev\skyrim\Data\Magelight\SkyrimNet_DOM\views/wheel/index.html' fullscreen)
+[2026-11-27 07:43:31.200] [I] [74536] Magelight[v4]: view 2 'wheel' belongs to mod 2 ('SkyrimNet_DOM'), layer 2
+[2026-11-27 07:43:31.200] [I] [74536] Magelight: view 2 gamepad on (keys)
+[2026-11-27 07:43:31.200] [I] [74536] Magelight[manifest]: 'SkyrimNet_DOM' (SkyrimNet DOM) v0.4.0 from SkyrimNet_DOM — 1 view(s) created
+[2026-11-27 07:43:31.200] [I] [74536] Magelight[manifest]: 1 manifest mod(s) under C:\Skyrim\dev\skyrim\Data\Magelight
+[2026-11-27 07:43:36.696] [I] [74536] Magelight[v4]: mod 3 registered — 'SkyrimNet' (SkyrimNet) v0, session 'SkyrimNet' (events on the game thread)
+[2026-11-27 07:43:36.696] [I] [74536] Magelight[v4]: mod 3 ('SkyrimNet') network policy ANY — its pages may reach the internet (0 view(s))
+[2026-11-27 07:43:36.696] [I] [74536] Magelight[v4]: mod 4 registered — 'SkyrimNetChat' (SkyrimNet Chat) v0, session 'SkyrimNetChat' (events on the game thread)
+[2026-11-27 07:43:36.696] [I] [74536] Magelight[v4]: mod 5 registered — 'SkyrimNetSubtitles' (SkyrimNet Subtitles) v0, session 'SkyrimNetSubtitles' (events on the game thread)
+[2026-11-27 07:43:36.696] [I] [74536] Magelight[v4]: mod 6 registered — 'SkyrimNetWheel' (SkyrimNet Wheel) v0, session 'SkyrimNetWheel' (events on the game thread)
+[2026-11-27 07:43:36.697] [I] [74536] Magelight: view 3 registered ('C:\Skyrim\dev\skyrim\Data\PrismaUI\views\SkyrimNet\dashboard\index.html' fullscreen)
+[2026-11-27 07:43:36.697] [I] [74536] Magelight[v4]: view 3 'dashboard' belongs to mod 3 ('SkyrimNet'), layer 1
+[2026-11-27 07:43:36.697] [I] [74536] Magelight: view 4 registered ('C:\Skyrim\dev\skyrim\Data\PrismaUI\views\SkyrimNet\chat\index.html' fullscreen)
+[2026-11-27 07:43:36.697] [I] [74536] Magelight[v4]: view 4 'chat' belongs to mod 4 ('SkyrimNetChat'), layer 1
+[2026-11-27 07:43:36.697] [I] [74536] Magelight: view 5 registered ('C:\Skyrim\dev\skyrim\Data\PrismaUI\views\SkyrimNet\subtitles\index.html' fullscreen, click-through)
+[2026-11-27 07:43:36.697] [I] [74536] Magelight[v4]: view 5 'subtitles' belongs to mod 5 ('SkyrimNetSubtitles'), layer 0
+[2026-11-27 07:43:36.698] [I] [74536] Magelight: view 6 registered ('C:\Skyrim\dev\skyrim\Data\PrismaUI\views\SkyrimNet\wheel\index.html' fullscreen)
+[2026-11-27 07:43:36.698] [I] [74536] Magelight[v4]: view 6 'wheel' belongs to mod 6 ('SkyrimNetWheel'), layer 1
+[2026-11-27 07:43:36.698] [I] [74536] Magelight: view 6 gamepad on (navigation)
+[2026-11-27 07:43:40.756] [I] [74536] Magelight[v4]: mod 7 registered — 'SkyrimNet_Leashed' (SkyrimNet Leashed) v0, session 'SkyrimNet_Leashed' (events on the game thread)
+[2026-11-27 07:43:40.756] [I] [74536] Magelight: view 7 registered ('C:\Skyrim\dev\skyrim\Data\Magelight\SkyrimNet_Leashed\views\panel\index.html' fullscreen)
+[2026-11-27 07:43:40.756] [I] [74536] Magelight[v4]: view 7 'panel' belongs to mod 7 ('SkyrimNet_Leashed'), layer 1
+[2026-11-27 07:43:40.787] [I] [74536] Magelight[v4]: mod 8 registered — 'SkyrimNet_SexLab' (SkyrimNet_SexLab) v0, session 'SkyrimNet_SexLab' (events on the game thread, no event sink)
+[2026-11-27 07:43:40.787] [I] [74536] Magelight[v4]: mod 8 ('SkyrimNet_SexLab') network policy loopback — its pages may also reach http(s) servers on this machine (0 view(s))
+[2026-11-27 07:43:40.813] [I] [74536] Magelight: view 8 registered ('C:\Skyrim\dev\skyrim\Data\PrismaUI\views\SkyrimNet_SexLab\index.html' fullscreen)
+[2026-11-27 07:43:40.813] [I] [74536] Magelight[v4]: view 8 'index' belongs to mod 8 ('SkyrimNet_SexLab'), layer 1
+[2026-11-27 07:43:40.813] [I] [74536] Magelight: view 9 registered ('C:\Skyrim\dev\skyrim\Data\PrismaUI\views\SkyrimNet_SexLab\hud.html' fullscreen, click-through)
+[2026-11-27 07:43:40.813] [I] [74536] Magelight[v4]: view 9 'hud' belongs to mod 8 ('SkyrimNet_SexLab'), layer 0
+[2026-11-27 07:43:40.876] [I] [39948] Magelight: menu 'Main Menu' depth 9 flags 0x205C5 [pauses,usesCursor,application]
+[2026-11-27 07:43:40.911] [I] [39948] Magelight: menu 'Console' depth 12 flags 0x847 [pauses,alwaysOpen,usesCursor]
+[2026-11-27 07:43:40.918] [I] [39948] Magelight: menu 'TrueHUD' depth 0 flags 0x942 [alwaysOpen]
+[2026-11-27 07:43:41.013] [I] [39948] Magelight: present thread now 39948 (was 41020)
+[2026-11-27 07:43:49.014] [I] [41020] Magelight: present thread now 41020 (was 39948)
+[2026-11-27 07:43:49.072] [I] [41020] Magelight: menu 'HUD Menu' depth 2 flags 0x18942 [alwaysOpen,customRendering,cursorToRenderer]
+[2026-11-27 07:43:55.061] [I] [39948] Magelight: world ready — Ultralight and the pages start on the next in-game frame, if not already
+[2026-11-27 07:43:55.287] [I] [39948] Magelight: present thread now 39948 (was 41020)
+[2026-11-27 07:43:55.287] [I] [39948] Magelight: device from the swapchain
+[2026-11-27 07:43:55.294] [I] [39948] Magelight: pages run on a thread of their own (61740, 8 MB stack); it records their GPU work and the game thread replays it (pageGpu async; a frame starts no further operation once 1.50 ms or 8.0 MB are spent, 0 = no limit)
+[2026-11-27 07:43:55.294] [I] [39948] Magelight: video-memory guard reads DXGI's budget once a second
+[2026-11-27 07:43:55.299] [I] [61740] Magelight: font hinting 'normal', gamma from the font profile
+[2026-11-27 07:43:55.299] [I] [61740] Magelight: pages animate and repaint at most 60 times a second (Ultralight edition cap)
+[2026-11-27 07:43:55.299] [I] [61740] Magelight: memory - profile balanced, idle GC after 2.0 s without input, recycler every 0.50 s, resource cache 256 MB, compositor on, 4 painting threads, hidden pages' timers throttled; PurgeMemory only when a memory guard rises
+[2026-11-27 07:43:55.301] [I] [61740] Magelight: fonts: last-resort font 'Arial'
+[2026-11-27 07:43:55.301] [I] [61740] Magelight: MSAA 4x for the page targets Ultralight asks to antialias
+[2026-11-27 07:43:55.302] [I] [61740] [UL] [render] Initializing Ultralight v2.0.0 (WebKit 615.1.18.100.1) with the following configuration
+    cache_path: %USERPROFILE%\OneDrive\Documents\My Games\Skyrim Special Edition\SKSE\Magelight-cache
+    resource_path_prefix: resources/
+    face_winding: CounterClockwise
+    font_hinting: Normal
+    font_profile: Default
+    font_blend_mode: Profile (profile default)
+    font_gamma: 0 (profile default)
+    font_contrast: -1 (profile default)
+    font_stem_darkening: -1 (profile default)
+    font_embolden: -1 (profile default)
+    pixel_font_rendering: Pixelated
+    snap_pixel_font_size: enabled
+    force_repaint: disabled
+    recycle_delay: 500.0 ms
+    memory_cache_size: 256.00 MB
+    page_cache_size: 0 pages
+    memory_profile: Balanced
+    override_ram_size: disabled
+    min_large_heap_size: auto
+    min_small_heap_size: 1.00 MB
+    num_renderer_threads: 4
+    max_update_time: 5.0 ms
+    bitmap_row_alignment: 16
+    effect_quality: Medium
+
+[2026-11-27 07:43:55.312] [I] [61740] [UL] [net] Creating Session with the following configuration:
+    id: 2
+    is_persistent: 1
+    name: default
+    is_default: 1
+    disk_path: %USERPROFILE%\OneDrive\Documents\My Games\Skyrim Special Edition\SKSE\Magelight-cache\default (you can adjust this location in Config::cache_path)
+[2026-11-27 07:43:55.312] [I] [61740] Magelight: renderer created (GPU path)
+[2026-11-27 07:43:55.312] [I] [61740] Magelight: render-thread init complete (the page thread 61740 owns Ultralight)
+[2026-11-27 07:43:55.312] [I] [61740] [UL] [net] Creating Session with the following configuration:
+    id: 3
+    is_persistent: 1
+    name: SkyrimNetSubtitles
+    is_default: 0
+    disk_path: %USERPROFILE%\OneDrive\Documents\My Games\Skyrim Special Edition\SKSE\Magelight-cache\SkyrimNetSubtitles (you can adjust this location in Config::cache_path)
+[2026-11-27 07:43:55.312] [I] [61740] Magelight: session 'SkyrimNetSubtitles' created (persistent, isolated storage)
+[2026-11-27 07:43:55.318] [I] [61740] [UL] [render] Creating View with the following configuration:
+    width: 3840
+    height: 2160
+    device scale: 1
+    session id: 3
+    is_accelerated: 1
+[2026-11-27 07:43:55.322] [I] [61740] Magelight: view 5 loading from disk (C:\Skyrim\dev\skyrim\Data\PrismaUI\views\SkyrimNet\subtitles\index.html)
+[2026-11-27 07:43:55.324] [I] [61740] Magelight: WebKit's VM is up (0x2aeee000000); the page thread holds its lock between frames
+[2026-11-27 07:43:55.496] [I] [73532] Magelight: menu 'MessageBoxMenu' depth 4 flags 0x455 [pauses,usesCursor,modal]
+[2026-11-27 07:43:55.507] [I] [61740] [UL] [net] Creating Session with the following configuration:
+    id: 4
+    is_persistent: 1
+    name: Injury_Engine
+    is_default: 0
+    disk_path: %USERPROFILE%\OneDrive\Documents\My Games\Skyrim Special Edition\SKSE\Magelight-cache\Injury_Engine (you can adjust this location in Config::cache_path)
+[2026-11-27 07:43:55.507] [I] [61740] Magelight: session 'Injury_Engine' created (persistent, isolated storage)
+[2026-11-27 07:43:55.507] [I] [61740] [UL] [render] Creating View with the following configuration:
+    width: 3840
+    height: 2160
+    device scale: 1
+    session id: 4
+    is_accelerated: 1
+[2026-11-27 07:43:55.507] [I] [61740] Magelight: view 1 loading from disk (C:\Skyrim\dev\skyrim\Data\Magelight\Injury_Engine\views\overlay\index.html)
+[2026-11-27 07:43:55.516] [I] [61740] Magelight: bridge installed on view 5 (0 JS listeners)
+[2026-11-27 07:43:55.553] [I] [61740] Magelight: DOM ready (view 5)
+[2026-11-27 07:43:55.559] [I] [61740] Magelight: bridge installed on view 1 (0 JS listeners)
+[2026-11-27 07:43:55.559] [I] [61740] Magelight: DOM ready (view 1)
+[2026-11-27 07:43:55.564] [I] [61740] [UL] [net] Creating Session with the following configuration:
+    id: 5
+    is_persistent: 1
+    name: SkyrimNet_DOM
+    is_default: 0
+    disk_path: %USERPROFILE%\OneDrive\Documents\My Games\Skyrim Special Edition\SKSE\Magelight-cache\SkyrimNet_DOM (you can adjust this location in Config::cache_path)
+[2026-11-27 07:43:55.564] [I] [61740] Magelight: session 'SkyrimNet_DOM' created (persistent, isolated storage)
+[2026-11-27 07:43:55.564] [I] [61740] [UL] [render] Creating View with the following configuration:
+    width: 3840
+    height: 2160
+    device scale: 1
+    session id: 5
+    is_accelerated: 1
+[2026-11-27 07:43:55.565] [I] [61740] Magelight: view 2 loading from disk (C:\Skyrim\dev\skyrim\Data\Magelight\SkyrimNet_DOM\views/wheel/index.html)
+[2026-11-27 07:43:55.570] [I] [61740] Magelight: bridge installed on view 2 (0 JS listeners)
+[2026-11-27 07:43:55.571] [I] [61740] Magelight: DOM ready (view 2)
+[2026-11-27 07:43:55.588] [I] [61740] [UL] [net] Creating Session with the following configuration:
+    id: 6
+    is_persistent: 1
+    name: SkyrimNet
+    is_default: 0
+    disk_path: %USERPROFILE%\OneDrive\Documents\My Games\Skyrim Special Edition\SKSE\Magelight-cache\SkyrimNet (you can adjust this location in Config::cache_path)
+[2026-11-27 07:43:55.588] [I] [61740] Magelight: session 'SkyrimNet' created (persistent, isolated storage)
+[2026-11-27 07:43:55.588] [I] [61740] [UL] [render] Creating View with the following configuration:
+    width: 3840
+    height: 2160
+    device scale: 1
+    session id: 6
+    is_accelerated: 1
+[2026-11-27 07:43:55.588] [I] [61740] Magelight: view 3 loading from disk (C:\Skyrim\dev\skyrim\Data\PrismaUI\views\SkyrimNet\dashboard\index.html)
+[2026-11-27 07:43:55.590] [I] [61740] Magelight: bridge installed on view 3 (7 JS listeners)
+[2026-11-27 07:43:55.590] [I] [61740] Magelight: 7 JS listener shim(s) refreshed on view 3
+[2026-11-27 07:43:55.593] [I] [61740] Magelight: bridge installed on view 3 (7 JS listeners)
+[2026-11-27 07:43:55.596] [I] [61740] Magelight: DOM ready (view 3)
+[2026-11-27 07:43:55.604] [I] [61740] [UL] [net] Creating Session with the following configuration:
+    id: 7
+    is_persistent: 1
+    name: SkyrimNetChat
+    is_default: 0
+    disk_path: %USERPROFILE%\OneDrive\Documents\My Games\Skyrim Special Edition\SKSE\Magelight-cache\SkyrimNetChat (you can adjust this location in Config::cache_path)
+[2026-11-27 07:43:55.604] [I] [61740] Magelight: session 'SkyrimNetChat' created (persistent, isolated storage)
+[2026-11-27 07:43:55.604] [I] [61740] [UL] [render] Creating View with the following configuration:
+    width: 3840
+    height: 2160
+    device scale: 1
+    session id: 7
+    is_accelerated: 1
+[2026-11-27 07:43:55.605] [I] [61740] Magelight: view 4 loading from disk (C:\Skyrim\dev\skyrim\Data\PrismaUI\views\SkyrimNet\chat\index.html)
+[2026-11-27 07:43:55.607] [I] [61740] Magelight: bridge installed on view 4 (13 JS listeners)
+[2026-11-27 07:43:55.607] [I] [61740] Magelight: 13 JS listener shim(s) refreshed on view 4
+[2026-11-27 07:43:55.611] [I] [61740] Magelight: bridge installed on view 4 (13 JS listeners)
+[2026-11-27 07:43:55.649] [I] [61740] Magelight: DOM ready (view 4)
+[2026-11-27 07:43:55.664] [I] [61740] [UL] [net] Creating Session with the following configuration:
+    id: 8
+    is_persistent: 1
+    name: SkyrimNetWheel
+    is_default: 0
+    disk_path: %USERPROFILE%\OneDrive\Documents\My Games\Skyrim Special Edition\SKSE\Magelight-cache\SkyrimNetWheel (you can adjust this location in Config::cache_path)
+[2026-11-27 07:43:55.664] [I] [61740] Magelight: session 'SkyrimNetWheel' created (persistent, isolated storage)
+[2026-11-27 07:43:55.664] [I] [61740] [UL] [render] Creating View with the following configuration:
+    width: 3840
+    height: 2160
+    device scale: 1
+    session id: 8
+    is_accelerated: 1
+[2026-11-27 07:43:55.665] [I] [61740] Magelight: view 6 loading from disk (C:\Skyrim\dev\skyrim\Data\PrismaUI\views\SkyrimNet\wheel\index.html)
+[2026-11-27 07:43:55.669] [I] [61740] Magelight: bridge installed on view 6 (3 JS listeners)
+[2026-11-27 07:43:55.669] [I] [61740] Magelight: 3 JS listener shim(s) refreshed on view 6
+[2026-11-27 07:43:55.684] [I] [61740] Magelight: bridge installed on view 6 (3 JS listeners)
+[2026-11-27 07:43:55.696] [I] [61740] Magelight: DOM ready (view 6)
+[2026-11-27 07:43:55.740] [I] [61740] Magelight: view 5 page settled
+[2026-11-27 07:43:55.764] [I] [61740] [UL] [net] Creating Session with the following configuration:
+    id: 9
+    is_persistent: 1
+    name: SkyrimNet_Leashed
+    is_default: 0
+    disk_path: %USERPROFILE%\OneDrive\Documents\My Games\Skyrim Special Edition\SKSE\Magelight-cache\SkyrimNet_Leashed (you can adjust this location in Config::cache_path)
+[2026-11-27 07:43:55.764] [I] [61740] Magelight: session 'SkyrimNet_Leashed' created (persistent, isolated storage)
+[2026-11-27 07:43:55.764] [I] [61740] [UL] [render] Creating View with the following configuration:
+    width: 3840
+    height: 2160
+    device scale: 1
+    session id: 9
+    is_accelerated: 1
+[2026-11-27 07:43:55.765] [I] [61740] Magelight: view 7 loading from disk (C:\Skyrim\dev\skyrim\Data\Magelight\SkyrimNet_Leashed\views\panel\index.html)
+[2026-11-27 07:43:55.768] [I] [61740] Magelight: bridge installed on view 7 (2 JS listeners)
+[2026-11-27 07:43:55.768] [I] [61740] Magelight: 2 JS listener shim(s) refreshed on view 7
+[2026-11-27 07:43:55.769] [I] [61740] Magelight: bridge installed on view 7 (2 JS listeners)
+[2026-11-27 07:43:55.771] [I] [61740] Magelight: DOM ready (view 7)
+[2026-11-27 07:43:55.781] [I] [61740] [UL] [net] Creating Session with the following configuration:
+    id: 10
+    is_persistent: 1
+    name: SkyrimNet_SexLab
+    is_default: 0
+    disk_path: %USERPROFILE%\OneDrive\Documents\My Games\Skyrim Special Edition\SKSE\Magelight-cache\SkyrimNet_SexLab (you can adjust this location in Config::cache_path)
+[2026-11-27 07:43:55.781] [I] [61740] Magelight: session 'SkyrimNet_SexLab' created (persistent, isolated storage)
+[2026-11-27 07:43:55.781] [I] [61740] [UL] [render] Creating View with the following configuration:
+    width: 3840
+    height: 2160
+    device scale: 1
+    session id: 10
+    is_accelerated: 1
+[2026-11-27 07:43:55.782] [I] [61740] Magelight: view 8 loading from disk (C:\Skyrim\dev\skyrim\Data\PrismaUI\views\SkyrimNet_SexLab\index.html)
+[2026-11-27 07:43:55.785] [I] [61740] Magelight: bridge installed on view 8 (50 JS listeners)
+[2026-11-27 07:43:55.786] [I] [61740] Magelight: 50 JS listener shim(s) refreshed on view 8
+[2026-11-27 07:43:55.820] [I] [61740] Magelight: bridge installed on view 8 (50 JS listeners)
+[2026-11-27 07:43:55.844] [I] [61740] Magelight: DOM ready (view 8)
+[2026-11-27 07:43:55.848] [I] [61740] [UL] [render] Creating View with the following configuration:
+    width: 3840
+    height: 2160
+    device scale: 1
+    session id: 10
+    is_accelerated: 1
+[2026-11-27 07:43:55.849] [I] [61740] Magelight: view 9 loading from disk (C:\Skyrim\dev\skyrim\Data\PrismaUI\views\SkyrimNet_SexLab\hud.html)
+[2026-11-27 07:43:55.849] [I] [61740] Magelight: staggered load - 9 views over 16 frames in 536 ms (1 at once for a show or UI mode, 0 together at the 1000 ms cap; worst Update 58.1 ms)
+[2026-11-27 07:43:55.858] [I] [61740] Magelight: bridge installed on view 9 (0 JS listeners)
+[2026-11-27 07:43:55.859] [I] [61740] Magelight: DOM ready (view 9)
+[2026-11-27 07:43:56.035] [I] [61740] Magelight: view 3 hostTheme (page): keyboard {"panel":"#242427","panelBorder":"#4b4b4e","key":"#2d2d30","keyBorder":"#38383c","keyHover":"#343437","text":"#e8e6e1","muted":"#9f9e9b","accent":"#c9a84c","action":"#e8941a","danger":"#f26060","pressed":"#4c4636","pressedText":"#e8e6e1","barHover":"#29292c"}
+[2026-11-27 07:43:57.298] [I] [39948] Magelight: present cost over 102 frames - prelude 0.01ms, execute 0.05ms, composite 0.04ms, total avg 0.10ms, WORST 1.95ms (uiMode=false, views=1, page thread: 94 frames, 16 presents without a new one; async: 0 recorded frames waiting, 9 run in all)
+[2026-11-27 07:43:57.331] [I] [61740] Magelight: page thread over 96 frames - page work 0.41ms, ul.update 6.44ms, ul.render 0.02ms, total avg 6.87ms, WORST 77.66ms, 48 frames/s
+[2026-11-27 07:43:57.466] [I] [61740] Magelight: view 3 prepaint on - painted while hidden after it loads, and once more when its page settles
+[2026-11-27 07:43:57.637] [I] [61740] Magelight: view 3 prepainted while hidden (this frame's render 170.8 ms)
+[2026-11-27 07:43:57.748] [I] [61740] Magelight: view 3 page settled - its prepaint is painted once more while hidden
+[2026-11-27 07:43:57.762] [I] [61740] Magelight: view 3 prepainted while hidden again, its page settled (this frame's render 14.6 ms)
+[2026-11-27 07:43:57.898] [I] [39948] Magelight[v4]: mod 2 ('SkyrimNet_DOM') adopted by a script — 1 manifest view(s) from C:\Skyrim\dev\skyrim\Data\Magelight\SkyrimNet_DOM, events on the game thread
+[2026-11-27 07:43:57.932] [I] [39948] Magelight: view 10 registered ('C:\Skyrim\dev\skyrim\Data\Magelight\SkyrimNet_DOM\views/wheel/index.html' fullscreen)
+[2026-11-27 07:43:57.932] [I] [39948] Magelight[v4]: view 10 'Wheel' belongs to mod 2 ('SkyrimNet_DOM'), layer 2
+[2026-11-27 07:43:57.948] [I] [61740] [UL] [render] Creating View with the following configuration:
+    width: 3840
+    height: 2160
+    device scale: 1
+    session id: 5
+    is_accelerated: 1
+[2026-11-27 07:43:57.949] [I] [61740] Magelight: view 10 loading from disk (C:\Skyrim\dev\skyrim\Data\Magelight\SkyrimNet_DOM\views/wheel/index.html)
+[2026-11-27 07:43:57.967] [I] [61740] Magelight: bridge installed on view 10 (1 JS listeners)
+[2026-11-27 07:43:57.967] [I] [61740] Magelight: 1 JS listener shim(s) refreshed on view 10
+[2026-11-27 07:43:57.968] [I] [61740] Magelight: bridge installed on view 10 (1 JS listeners)
+[2026-11-27 07:43:57.969] [I] [61740] Magelight: DOM ready (view 10)
+[2026-11-27 07:43:58.814] [I] [61740] Magelight: view 1 page settled
+[2026-11-27 07:43:59.298] [I] [39948] Magelight: present cost over 117 frames - prelude 0.01ms, execute 0.10ms, composite 0.03ms, total avg 0.14ms, WORST 5.21ms (uiMode=false, views=2, page thread: 108 frames, 10 presents without a new one; async: 0 recorded frames waiting, 15 run in all)
+[2026-11-27 07:43:59.331] [I] [61740] Magelight: page thread over 109 frames - page work 0.05ms, ul.update 0.12ms, ul.render 1.71ms, total avg 1.89ms, WORST 172.64ms, 54 frames/s
+[2026-11-27 07:44:00.729] [I] [74652] Magelight: SetUIMode(true, paused) begin - view 8 'index' of SkyrimNet_SexLab
+[2026-11-27 07:44:00.729] [I] [74652] Magelight: focus menu show queued
+[2026-11-27 07:44:00.729] [I] [74652] Magelight: controls suspended
+[2026-11-27 07:44:00.729] [I] [74652] Magelight: UI mode ON (cursor up, game controls suspended)
+[2026-11-27 07:44:00.731] [I] [39948] Magelight: Windows cursor kept inside the game window (0,0 3840x2160) while a page holds the mouse
+[2026-11-27 07:44:00.731] [I] [61740] Magelight: view 8 focused
+[2026-11-27 07:44:00.731] [I] [61740] Magelight: text focus view 8 null -> IME off
+[2026-11-27 07:44:00.733] [I] [39948] Magelight: drawn cursor built at 48px
+[2026-11-27 07:44:00.738] [I] [22360] Magelight: menu 'MagelightFocus' depth 10 flags 0xC84D [pauses,usesCursor,customRendering,keepsCursor]
+[2026-11-27 07:44:00.738] [I] [22360] Magelight: menu 'MagelightFocus' OPENED while UI mode is on
+[2026-11-27 07:44:00.740] [I] [22360] Magelight: menu 'Cursor Menu' OPENED while UI mode is on
+[2026-11-27 07:44:00.742] [I] [73532] Magelight: keyboard at UI mode entry: foreground 0x2d129c Skyrim Special Edition (the game's); window thread's focus 0x2d129c Skyrim Special Edition (the game's), active 0x2d129c Skyrim Special Edition (the game's), capture none
+[2026-11-27 07:44:00.742] [I] [73532] Magelight: keyboard device read answers 0x0
+[2026-11-27 07:44:01.016] [I] [61740] Magelight: view 8 page settled
+[2026-11-27 07:44:01.298] [I] [39948] Magelight: present cost over 108 frames - prelude 0.01ms, execute 0.09ms, composite 0.05ms, total avg 0.15ms, WORST 2.73ms (uiMode=true, views=2, page thread: 108 frames, 2 presents without a new one; async: 0 recorded frames waiting, 26 run in all)
+[2026-11-27 07:44:01.331] [I] [61740] Magelight: page thread over 108 frames - page work 0.48ms, ul.update 0.16ms, ul.render 0.08ms, total avg 0.72ms, WORST 20.77ms, 54 frames/s
+[2026-11-27 07:44:01.348] [I] [39948] Magelight: the views draw after every menu (at Present, not in the UI pass)
+[2026-11-27 07:44:01.349] [I] [39948] Magelight: the game's cursor while a page holds the mouse: open, depth 13, hidden, not drawn (skipGameCursor) (movie visible false), movie 'Interface/CursorMenu.swf', drawn under the pages (the views draw last); Windows' cursor hidden over the game
+[2026-11-27 07:44:01.349] [I] [39948] Magelight: cursor after UI mode entry: thread 39948 (window thread 39948), showCursorCount -1, Windows cursor hidden, mouse exclusive
+[2026-11-27 07:44:01.898] [I] [39948] Magelight: the game's cursor draw is being skipped while a page holds the mouse (59 draws in the last second)
+[2026-11-27 07:44:03.298] [I] [39948] Magelight: present cost over 111 frames - prelude 0.03ms, execute 0.17ms, composite 0.03ms, total avg 0.23ms, WORST 2.27ms (uiMode=true, views=2, page thread: 111 frames, 0 presents without a new one; async: 0 recorded frames waiting, 66 run in all)
+[2026-11-27 07:44:03.332] [I] [61740] Magelight: page thread over 110 frames - page work 0.31ms, ul.update 0.07ms, ul.render 0.31ms, total avg 0.69ms, WORST 15.29ms, 55 frames/s
+[2026-11-27 07:44:05.298] [I] [39948] Magelight: present cost over 108 frames - prelude 0.02ms, execute 0.23ms, composite 0.03ms, total avg 0.29ms, WORST 2.94ms (uiMode=true, views=2, page thread: 105 frames, 7 presents without a new one; async: 0 recorded frames waiting, 91 run in all)
+[2026-11-27 07:44:05.332] [I] [61740] Magelight: page thread over 106 frames - page work 2.10ms, ul.update 0.18ms, ul.render 0.51ms, total avg 2.79ms, WORST 74.39ms, 53 frames/s
+[2026-11-27 07:44:07.316] [I] [39948] Magelight: present cost over 109 frames - prelude 0.03ms, execute 0.00ms, composite 0.04ms, total avg 0.07ms, WORST 0.16ms (uiMode=true, views=2, page thread: 109 frames, 0 presents without a new one; async: 0 recorded frames waiting, 94 run in all)
+[2026-11-27 07:44:07.332] [I] [61740] Magelight: page thread over 108 frames - page work 0.01ms, ul.update 0.09ms, ul.render 0.03ms, total avg 0.13ms, WORST 4.27ms, 54 frames/s
+[2026-11-27 07:44:07.649] [I] [39948] Magelight: keys hdtSMP64.dll polls are hidden while a page holds UI mode (Magelight.json "blockPolledKeys": false allows them)
+[2026-11-27 07:44:07.650] [I] [39948] Magelight: Escape WM_KEYDOWN VK_ESCAPE scan=0x01 - IME composing=false list=false editor composition=false last IME message -1 ms ago; composing for Escape=false ended on this key=false IME's press held=false -> to the page (it captured Escape)
+[2026-11-27 07:44:07.650] [I] [39948] Magelight: Escape WM_CHAR 0x1B scan=0x01 - IME composing=false list=false editor composition=false last IME message -1 ms ago; composing for Escape=false ended on this key=false IME's press held=false -> to the page
+[2026-11-27 07:44:07.682] [I] [39948] Magelight[v4]: SkyrimNet_SexLab releases UI mode (view 8)
+[2026-11-27 07:44:07.682] [I] [39948] Magelight: UI mode release asked (view 8, the holder's own release)
+[2026-11-27 07:44:07.682] [I] [39948] Magelight: SetUIMode(false) begin - view 8 'index' of SkyrimNet_SexLab
+[2026-11-27 07:44:07.683] [I] [39948] Magelight: Windows cursor released (UI mode ended)
+[2026-11-27 07:44:07.683] [I] [39948] Magelight: focus menu hide queued
+[2026-11-27 07:44:07.683] [I] [39948] Magelight: controls restored
+[2026-11-27 07:44:07.683] [I] [39948] Magelight: UI mode OFF
+[2026-11-27 07:44:07.683] [I] [39948] Magelight: menu 'MagelightFocus' CLOSED after UI mode ended
+[2026-11-27 07:44:07.684] [I] [39948] Magelight: menu 'Cursor Menu' CLOSED after UI mode ended
+[2026-11-27 07:44:07.699] [I] [61740] Magelight: view 8 unfocused
+[2026-11-27 07:44:08.188] [I] [32116] Magelight: cursor after UI mode exit: thread 32116 (window thread 39948), showCursorCount -1, Windows cursor hidden, mouse exclusive
+[2026-11-27 07:44:09.332] [I] [39948] Magelight: present cost over 119 frames - prelude 0.01ms, execute 0.00ms, composite 0.03ms, total avg 0.05ms, WORST 0.08ms (uiMode=false, views=2, page thread: 119 frames, 0 presents without a new one; async: 0 recorded frames waiting, 96 run in all)
+[2026-11-27 07:44:09.365] [I] [61740] Magelight: page thread over 119 frames - page work 0.07ms, ul.update 0.07ms, ul.render 0.02ms, total avg 0.16ms, WORST 6.48ms, 59 frames/s
+[2026-11-27 07:44:09.605] [I] [74652] Magelight: SetUIMode(true, paused) begin - view 6 'wheel' of SkyrimNetWheel
+[2026-11-27 07:44:09.605] [I] [74652] Magelight: focus menu show queued
+[2026-11-27 07:44:09.605] [I] [74652] Magelight: controls suspended
+[2026-11-27 07:44:09.605] [I] [74652] Magelight: UI mode ON (cursor up, game controls suspended)
+[2026-11-27 07:44:09.615] [I] [39948] Magelight: Windows cursor kept inside the game window (0,0 3840x2160) while a page holds the mouse
+[2026-11-27 07:44:09.615] [I] [61740] Magelight: view 6 focused
+[2026-11-27 07:44:09.620] [I] [7372] Magelight: menu 'MagelightFocus' OPENED while UI mode is on
+[2026-11-27 07:44:09.622] [I] [7372] Magelight: menu 'Cursor Menu' OPENED while UI mode is on
+[2026-11-27 07:44:09.624] [I] [73532] Magelight: keyboard at UI mode entry: foreground 0x2d129c Skyrim Special Edition (the game's); window thread's focus 0x2d129c Skyrim Special Edition (the game's), active 0x2d129c Skyrim Special Edition (the game's), capture none
+[2026-11-27 07:44:09.882] [I] [61740] Magelight: view 6 page settled
+[2026-11-27 07:44:11.338] [I] [39948] Magelight: present cost over 111 frames - prelude 0.03ms, execute 0.08ms, composite 0.05ms, total avg 0.17ms, WORST 3.11ms (uiMode=true, views=2, page thread: 106 frames, 6 presents without a new one; async: 2 recorded frames waiting, 99 run in all)
+[2026-11-27 07:44:11.374] [I] [61740] Magelight: page thread over 107 frames - page work 1.29ms, ul.update 0.38ms, ul.render 0.31ms, total avg 1.97ms, WORST 104.02ms, 53 frames/s
+[2026-11-27 07:44:11.676] [I] [50544] Magelight[v4]: SkyrimNetWheel releases UI mode (view 6)
+[2026-11-27 07:44:11.676] [I] [50544] Magelight: UI mode release asked (view 6, the holder's own release)
+[2026-11-27 07:44:11.699] [I] [39948] Magelight: SetUIMode(false) begin - view 6 'wheel' of SkyrimNetWheel
+[2026-11-27 07:44:11.699] [I] [39948] Magelight: Windows cursor released (UI mode ended)
+[2026-11-27 07:44:11.699] [I] [39948] Magelight: focus menu hide queued
+[2026-11-27 07:44:11.700] [I] [39948] Magelight: controls restored
+[2026-11-27 07:44:11.700] [I] [39948] Magelight: UI mode OFF
+[2026-11-27 07:44:11.701] [I] [39948] Magelight: menu 'MagelightFocus' CLOSED after UI mode ended
+[2026-11-27 07:44:11.702] [I] [39948] Magelight: menu 'Cursor Menu' CLOSED after UI mode ended
+[2026-11-27 07:44:11.716] [I] [61740] Magelight: view 6 unfocused
+[2026-11-27 07:44:13.349] [I] [39948] Magelight: present cost over 110 frames - prelude 0.01ms, execute 0.05ms, composite 0.05ms, total avg 0.11ms, WORST 0.63ms (uiMode=false, views=2, page thread: 110 frames, 0 presents without a new one; async: 0 recorded frames waiting, 123 run in all)
+[2026-11-27 07:44:13.382] [I] [61740] Magelight: page thread over 110 frames - page work 0.15ms, ul.update 0.16ms, ul.render 0.24ms, total avg 0.56ms, WORST 12.95ms, 55 frames/s
+[2026-11-27 07:44:14.131] [I] [73532] Magelight: SetUIMode(true, paused) begin - view 8 'index' of SkyrimNet_SexLab
+[2026-11-27 07:44:14.131] [I] [73532] Magelight: focus menu show queued
+[2026-11-27 07:44:14.131] [I] [73532] Magelight: controls suspended
+[2026-11-27 07:44:14.131] [I] [73532] Magelight: UI mode ON (cursor up, game controls suspended)
+[2026-11-27 07:44:14.132] [I] [39948] Magelight: Windows cursor kept inside the game window (0,0 3840x2160) while a page holds the mouse
+[2026-11-27 07:44:14.133] [I] [61740] Magelight: view 8 focused
+[2026-11-27 07:44:14.137] [I] [22360] Magelight: menu 'MagelightFocus' OPENED while UI mode is on
+[2026-11-27 07:44:14.139] [I] [22360] Magelight: menu 'Cursor Menu' OPENED while UI mode is on
+[2026-11-27 07:44:14.141] [I] [22360] Magelight: keyboard at UI mode entry: foreground 0x2d129c Skyrim Special Edition (the game's); window thread's focus 0x2d129c Skyrim Special Edition (the game's), active 0x2d129c Skyrim Special Edition (the game's), capture none
+[2026-11-27 07:44:15.349] [I] [39948] Magelight: present cost over 110 frames - prelude 0.02ms, execute 0.11ms, composite 0.03ms, total avg 0.17ms, WORST 3.69ms (uiMode=true, views=2, page thread: 108 frames, 6 presents without a new one; async: 0 recorded frames waiting, 139 run in all)
+[2026-11-27 07:44:15.383] [I] [61740] Magelight: page thread over 108 frames - page work 1.65ms, ul.update 0.17ms, ul.render 0.26ms, total avg 2.08ms, WORST 61.46ms, 54 frames/s
+[2026-11-27 07:44:15.417] [I] [39948] Magelight: Escape WM_KEYDOWN VK_ESCAPE scan=0x01 - IME composing=false list=false editor composition=false last IME message -1 ms ago; composing for Escape=false ended on this key=false IME's press held=false -> to the page (it captured Escape)
+[2026-11-27 07:44:15.417] [I] [39948] Magelight: Escape WM_CHAR 0x1B scan=0x01 - IME composing=false list=false editor composition=false last IME message -1 ms ago; composing for Escape=false ended on this key=false IME's press held=false -> to the page
+[2026-11-27 07:44:15.450] [I] [39948] Magelight[v4]: SkyrimNet_SexLab releases UI mode (view 8)
+[2026-11-27 07:44:15.450] [I] [39948] Magelight: UI mode release asked (view 8, the holder's own release)
+[2026-11-27 07:44:15.450] [I] [39948] Magelight: SetUIMode(false) begin - view 8 'index' of SkyrimNet_SexLab
+[2026-11-27 07:44:15.450] [I] [39948] Magelight: Windows cursor released (UI mode ended)
+[2026-11-27 07:44:15.450] [I] [39948] Magelight: focus menu hide queued
+[2026-11-27 07:44:15.450] [I] [39948] Magelight: controls restored
+[2026-11-27 07:44:15.450] [I] [39948] Magelight: UI mode OFF
+[2026-11-27 07:44:15.451] [I] [39948] Magelight: menu 'MagelightFocus' CLOSED after UI mode ended
+[2026-11-27 07:44:15.451] [I] [39948] Magelight: menu 'Cursor Menu' CLOSED after UI mode ended
+[2026-11-27 07:44:15.466] [I] [61740] Magelight: view 8 unfocused
+[2026-11-27 07:44:17.349] [I] [39948] Magelight: present cost over 120 frames - prelude 0.01ms, execute 0.00ms, composite 0.03ms, total avg 0.04ms, WORST 0.08ms (uiMode=false, views=2, page thread: 118 frames, 4 presents without a new one; async: 0 recorded frames waiting, 140 run in all)
+[2026-11-27 07:44:17.399] [I] [61740] Magelight: page thread over 119 frames - page work 0.89ms, ul.update 0.04ms, ul.render 0.02ms, total avg 0.96ms, WORST 49.84ms, 59 frames/s
+[2026-11-27 07:44:19.349] [I] [39948] Magelight: present cost over 118 frames - prelude 0.01ms, execute 0.00ms, composite 0.03ms, total avg 0.04ms, WORST 0.07ms (uiMode=false, views=2, page thread: 118 frames, 0 presents without a new one; async: 0 recorded frames waiting, 142 run in all)
+[2026-11-27 07:44:19.399] [I] [61740] Magelight: page thread over 118 frames - page work 0.01ms, ul.update 0.09ms, ul.render 0.02ms, total avg 0.12ms, WORST 3.51ms, 59 frames/s
+[2026-11-27 07:44:20.471] [I] [61740] Magelight: memory (after UI mode) - JS 9.9 MB in 14 documents, WebCore 23.3 MB, script cache 2.9 MB, image cache 0.1 MB, page tiles 209.0 MB, GPU textures 16.3 MB + render targets 591.9 MB; game process private 10.4 GB; views 10 live, 0 hibernated, 0 not loaded; MSAA 4x offered, no page target asked for it; system RAM 27.5 of 63.9 GB free, commit 27.1 of 103.0 GB free (Windows' commit reading: low use); video memory 5.12 of 9.07 GB budget; read in 4.5 ms
+[2026-11-27 07:44:21.349] [I] [39948] Magelight: present cost over 119 frames - prelude 0.01ms, execute 0.00ms, composite 0.03ms, total avg 0.04ms, WORST 0.06ms (uiMode=false, views=2, page thread: 119 frames, 0 presents without a new one; async: 0 recorded frames waiting, 142 run in all)
+[2026-11-27 07:44:21.400] [I] [61740] Magelight: page thread over 119 frames - page work 0.01ms, ul.update 0.06ms, ul.render 0.02ms, total avg 0.09ms, WORST 2.50ms, 59 frames/s
+[2026-11-27 07:44:22.598] [I] [32116] Magelight: SetUIMode(true, paused) begin - view 8 'index' of SkyrimNet_SexLab
+[2026-11-27 07:44:22.598] [I] [32116] Magelight: focus menu show queued
+[2026-11-27 07:44:22.598] [I] [32116] Magelight: controls suspended
+[2026-11-27 07:44:22.598] [I] [32116] Magelight: UI mode ON (cursor up, game controls suspended)
+[2026-11-27 07:44:22.600] [I] [61740] Magelight: view 8 focused
+[2026-11-27 07:44:22.605] [I] [37488] Magelight: menu 'MagelightFocus' OPENED while UI mode is on
+[2026-11-27 07:44:22.607] [I] [37488] Magelight: menu 'Cursor Menu' OPENED while UI mode is on
+[2026-11-27 07:44:22.609] [I] [7372] Magelight: keyboard at UI mode entry: foreground 0x2d129c Skyrim Special Edition (the game's); window thread's focus 0x2d129c Skyrim Special Edition (the game's), active 0x2d129c Skyrim Special Edition (the game's), capture none
+[2026-11-27 07:44:23.350] [I] [39948] Magelight: present cost over 113 frames - prelude 0.01ms, execute 0.13ms, composite 0.03ms, total avg 0.17ms, WORST 2.76ms (uiMode=true, views=2, page thread: 111 frames, 6 presents without a new one; async: 0 recorded frames waiting, 159 run in all)
+[2026-11-27 07:44:23.400] [I] [61740] Magelight: page thread over 111 frames - page work 1.54ms, ul.update 0.11ms, ul.render 0.32ms, total avg 1.98ms, WORST 60.94ms, 55 frames/s
+[2026-11-27 07:44:25.350] [I] [39948] Magelight: present cost over 113 frames - prelude 0.03ms, execute 0.11ms, composite 0.04ms, total avg 0.18ms, WORST 1.62ms (uiMode=true, views=2, page thread: 112 frames, 3 presents without a new one; async: 0 recorded frames waiting, 183 run in all)
+[2026-11-27 07:44:25.400] [I] [61740] Magelight: page thread over 111 frames - page work 0.90ms, ul.update 0.09ms, ul.render 0.29ms, total avg 1.28ms, WORST 50.91ms, 55 frames/s
+[2026-11-27 07:44:27.353] [I] [39948] Magelight: present cost over 111 frames - prelude 0.02ms, execute 0.09ms, composite 0.03ms, total avg 0.15ms, WORST 0.75ms (uiMode=true, views=2, page thread: 111 frames, 1 presents without a new one; async: 1 recorded frames waiting, 210 run in all)
+[2026-11-27 07:44:27.417] [I] [61740] Magelight: page thread over 112 frames - page work 0.03ms, ul.update 0.24ms, ul.render 0.20ms, total avg 0.47ms, WORST 24.12ms, 56 frames/s
+[2026-11-27 07:44:29.367] [I] [39948] Magelight: present cost over 97 frames - prelude 0.03ms, execute 0.26ms, composite 0.04ms, total avg 0.33ms, WORST 2.23ms (uiMode=true, views=2, page thread: 96 frames, 3 presents without a new one; async: 0 recorded frames waiting, 259 run in all)
+[2026-11-27 07:44:29.417] [I] [61740] Magelight: page thread over 96 frames - page work 1.01ms, ul.update 0.13ms, ul.render 0.48ms, total avg 1.62ms, WORST 51.32ms, 48 frames/s
+[2026-11-27 07:44:31.384] [I] [39948] Magelight: present cost over 104 frames - prelude 0.03ms, execute 0.08ms, composite 0.04ms, total avg 0.14ms, WORST 1.62ms (uiMode=true, views=2, page thread: 103 frames, 2 presents without a new one; async: 0 recorded frames waiting, 274 run in all)
+[2026-11-27 07:44:31.417] [I] [61740] Magelight: page thread over 102 frames - page work 0.58ms, ul.update 0.05ms, ul.render 0.17ms, total avg 0.80ms, WORST 56.12ms, 51 frames/s
+[2026-11-27 07:44:33.384] [I] [39948] Magelight: present cost over 110 frames - prelude 0.02ms, execute 0.09ms, composite 0.03ms, total avg 0.14ms, WORST 2.65ms (uiMode=true, views=2, page thread: 110 frames, 0 presents without a new one; async: 0 recorded frames waiting, 283 run in all)
+[2026-11-27 07:44:33.434] [I] [61740] Magelight: page thread over 111 frames - page work 0.34ms, ul.update 0.08ms, ul.render 0.19ms, total avg 0.61ms, WORST 13.05ms, 55 frames/s
+[2026-11-27 07:44:35.384] [I] [39948] Magelight: present cost over 115 frames - prelude 0.02ms, execute 0.02ms, composite 0.03ms, total avg 0.08ms, WORST 1.35ms (uiMode=true, views=2, page thread: 115 frames, 0 presents without a new one; async: 0 recorded frames waiting, 288 run in all)
+[2026-11-27 07:44:35.435] [I] [61740] Magelight: page thread over 115 frames - page work 0.15ms, ul.update 0.09ms, ul.render 0.07ms, total avg 0.31ms, WORST 15.41ms, 57 frames/s
+[2026-11-27 07:44:37.402] [I] [39948] Magelight: present cost over 117 frames - prelude 0.02ms, execute 0.02ms, composite 0.03ms, total avg 0.08ms, WORST 1.62ms (uiMode=true, views=2, page thread: 117 frames, 0 presents without a new one; async: 1 recorded frames waiting, 291 run in all)
+[2026-11-27 07:44:37.436] [I] [61740] Magelight: page thread over 116 frames - page work 0.04ms, ul.update 0.05ms, ul.render 0.05ms, total avg 0.14ms, WORST 2.38ms, 58 frames/s
+[2026-11-27 07:44:38.351] [I] [39948] Magelight[v4]: SkyrimNet_SexLab releases UI mode (view 8)
+[2026-11-27 07:44:38.351] [I] [39948] Magelight: UI mode release asked (view 8, the holder's own release)
+[2026-11-27 07:44:38.352] [I] [39948] Magelight: SetUIMode(false) begin - view 8 'index' of SkyrimNet_SexLab
+[2026-11-27 07:44:38.352] [I] [39948] Magelight: focus menu hide queued
+[2026-11-27 07:44:38.352] [I] [39948] Magelight: controls restored
+[2026-11-27 07:44:38.352] [I] [39948] Magelight: UI mode OFF
+[2026-11-27 07:44:38.352] [I] [39948] Magelight: menu 'MagelightFocus' CLOSED after UI mode ended
+[2026-11-27 07:44:38.353] [I] [39948] Magelight: menu 'Cursor Menu' CLOSED after UI mode ended
+[2026-11-27 07:44:38.370] [I] [61740] Magelight: view 8 unfocused
+[2026-11-27 07:44:39.418] [I] [39948] Magelight: present cost over 109 frames - prelude 0.01ms, execute 0.07ms, composite 0.03ms, total avg 0.11ms, WORST 2.10ms (uiMode=false, views=2, page thread: 109 frames, 0 presents without a new one; async: 0 recorded frames waiting, 309 run in all)
+[2026-11-27 07:44:39.451] [I] [61740] Magelight: page thread over 109 frames - page work 0.07ms, ul.update 0.11ms, ul.render 0.12ms, total avg 0.31ms, WORST 9.37ms, 54 frames/s
+[2026-11-27 07:44:41.418] [I] [39948] Magelight: present cost over 118 frames - prelude 0.01ms, execute 0.00ms, composite 0.03ms, total avg 0.04ms, WORST 0.06ms (uiMode=false, views=2, page thread: 118 frames, 0 presents without a new one; async: 0 recorded frames waiting, 311 run in all)
+[2026-11-27 07:44:41.451] [I] [61740] Magelight: page thread over 118 frames - page work 0.01ms, ul.update 0.07ms, ul.render 0.02ms, total avg 0.10ms, WORST 2.95ms, 59 frames/s
+[2026-11-27 07:44:43.418] [I] [39948] Magelight: present cost over 116 frames - prelude 0.01ms, execute 0.00ms, composite 0.03ms, total avg 0.04ms, WORST 0.10ms (uiMode=false, views=2, page thread: 116 frames, 0 presents without a new one; async: 0 recorded frames waiting, 312 run in all)
+[2026-11-27 07:44:43.468] [I] [61740] Magelight: page thread over 117 frames - page work 0.01ms, ul.update 0.07ms, ul.render 0.02ms, total avg 0.09ms, WORST 2.16ms, 58 frames/s
+[2026-11-27 07:44:45.435] [I] [39948] Magelight: present cost over 118 frames - prelude 0.01ms, execute 0.00ms, composite 0.03ms, total avg 0.04ms, WORST 0.08ms (uiMode=false, views=2, page thread: 118 frames, 0 presents without a new one; async: 0 recorded frames waiting, 312 run in all)
+[2026-11-27 07:44:45.468] [I] [61740] Magelight: page thread over 117 frames - page work 0.01ms, ul.update 0.03ms, ul.render 0.02ms, total avg 0.05ms, WORST 0.18ms, 58 frames/s
+[2026-11-27 07:44:47.435] [I] [39948] Magelight: present cost over 120 frames - prelude 0.01ms, execute 0.00ms, composite 0.03ms, total avg 0.04ms, WORST 0.07ms (uiMode=false, views=2, page thread: 120 frames, 0 presents without a new one; async: 0 recorded frames waiting, 312 run in all)
+[2026-11-27 07:44:47.485] [I] [61740] Magelight: page thread over 121 frames - page work 0.01ms, ul.update 0.03ms, ul.render 0.02ms, total avg 0.05ms, WORST 0.13ms, 60 frames/s
+[2026-11-27 07:44:49.435] [I] [39948] Magelight: present cost over 118 frames - prelude 0.01ms, execute 0.00ms, composite 0.03ms, total avg 0.04ms, WORST 0.07ms (uiMode=false, views=2, page thread: 119 frames, 0 presents without a new one; async: 0 recorded frames waiting, 312 run in all)
+[2026-11-27 07:44:49.485] [I] [61740] Magelight: page thread over 118 frames - page work 0.01ms, ul.update 0.03ms, ul.render 0.02ms, total avg 0.05ms, WORST 0.19ms, 59 frames/s
+[2026-11-27 07:44:51.435] [I] [39948] Magelight: present cost over 109 frames - prelude 0.01ms, execute 0.00ms, composite 0.03ms, total avg 0.04ms, WORST 0.07ms (uiMode=false, views=2, page thread: 108 frames, 0 presents without a new one; async: 0 recorded frames waiting, 312 run in all)
+[2026-11-27 07:44:51.486] [I] [61740] Magelight: page thread over 108 frames - page work 0.01ms, ul.update 0.03ms, ul.render 0.02ms, total avg 0.06ms, WORST 0.24ms, 54 frames/s
+[2026-11-27 07:44:52.202] [I] [61740] Magelight: view 9 page settled
+[2026-11-27 07:44:53.435] [I] [39948] Magelight: present cost over 106 frames - prelude 0.01ms, execute 0.04ms, composite 0.04ms, total avg 0.09ms, WORST 4.27ms (uiMode=false, views=3, page thread: 107 frames, 0 presents without a new one; async: 0 recorded frames waiting, 314 run in all)
+[2026-11-27 07:44:53.502] [I] [61740] Magelight: page thread over 108 frames - page work 0.03ms, ul.update 0.06ms, ul.render 0.06ms, total avg 0.15ms, WORST 9.50ms, 54 frames/s
+[2026-11-27 07:44:55.339] [I] [61740] Magelight: memory (periodic) - JS 10.2 MB in 14 documents, WebCore 24.6 MB, script cache 2.9 MB, image cache 0.1 MB, page tiles 223.1 MB, GPU textures 16.3 MB + render targets 605.4 MB; game process private 10.4 GB; views 10 live, 0 hibernated, 0 not loaded; MSAA 4x offered, no page target asked for it; system RAM 27.5 of 63.9 GB free, commit 27.5 of 103.0 GB free (Windows' commit reading: low use); video memory 5.14 of 9.07 GB budget; read in 3.4 ms
+[2026-11-27 07:44:55.435] [I] [39948] Magelight: present cost over 110 frames - prelude 0.01ms, execute 0.00ms, composite 0.04ms, total avg 0.05ms, WORST 0.09ms (uiMode=false, views=3, page thread: 109 frames, 0 presents without a new one; async: 0 recorded frames waiting, 315 run in all)
+[2026-11-27 07:44:55.502] [I] [61740] Magelight: page thread over 110 frames - page work 0.01ms, ul.update 0.03ms, ul.render 0.02ms, total avg 0.06ms, WORST 0.19ms, 55 frames/s
+[2026-11-27 07:44:57.452] [I] [39948] Magelight: present cost over 118 frames - prelude 0.01ms, execute 0.00ms, composite 0.04ms, total avg 0.05ms, WORST 0.08ms (uiMode=false, views=3, page thread: 118 frames, 0 presents without a new one; async: 0 recorded frames waiting, 315 run in all)
+[2026-11-27 07:44:57.502] [I] [61740] Magelight: page thread over 117 frames - page work 0.01ms, ul.update 0.06ms, ul.render 0.02ms, total avg 0.09ms, WORST 1.86ms, 58 frames/s
+[2026-11-27 07:44:59.452] [I] [39948] Magelight: present cost over 113 frames - prelude 0.01ms, execute 0.00ms, composite 0.04ms, total avg 0.05ms, WORST 0.08ms (uiMode=false, views=3, page thread: 113 frames, 0 presents without a new one; async: 0 recorded frames waiting, 315 run in all)
+[2026-11-27 07:44:59.502] [I] [61740] Magelight: page thread over 113 frames - page work 0.01ms, ul.update 0.03ms, ul.render 0.02ms, total avg 0.06ms, WORST 0.15ms, 56 frames/s
+[2026-11-27 07:45:01.453] [I] [39948] Magelight: present cost over 112 frames - prelude 0.01ms, execute 0.00ms, composite 0.04ms, total avg 0.05ms, WORST 0.08ms (uiMode=false, views=3, page thread: 112 frames, 0 presents without a new one; async: 0 recorded frames waiting, 316 run in all)
+[2026-11-27 07:45:01.503] [I] [61740] Magelight: page thread over 111 frames - page work 0.01ms, ul.update 0.11ms, ul.render 0.02ms, total avg 0.14ms, WORST 4.77ms, 55 frames/s
+[2026-11-27 07:45:03.469] [I] [39948] Magelight: present cost over 109 frames - prelude 0.01ms, execute 0.00ms, composite 0.04ms, total avg 0.05ms, WORST 0.08ms (uiMode=false, views=3, page thread: 109 frames, 0 presents without a new one; async: 0 recorded frames waiting, 318 run in all)
+[2026-11-27 07:45:03.519] [I] [61740] Magelight: page thread over 110 frames - page work 0.01ms, ul.update 0.03ms, ul.render 0.02ms, total avg 0.06ms, WORST 0.15ms, 55 frames/s
+[2026-11-27 07:46:00.756] [I] [39948] Magelight: present cost over 96 frames - prelude 0.01ms, execute 0.00ms, composite 0.04ms, total avg 0.05ms, WORST 0.13ms (uiMode=false, views=3, page thread: 96 frames, 0 presents without a new one; async: 0 recorded frames waiting, 318 run in all)
+[2026-11-27 07:46:00.768] [I] [61740] Magelight: page thread over 93 frames - page work 0.01ms, ul.update 0.16ms, ul.render 0.02ms, total avg 0.18ms, WORST 12.27ms, 2 frames/s
+[2026-11-27 07:46:00.920] [I] [37788] Magelight stall: none sampled - the game presented no frame for 55618 ms while its window was in the background (55387 ms away)
+[2026-11-27 07:46:02.737] [I] [67056] Magelight: view 3 world freeze requested
+[2026-11-27 07:46:02.744] [I] [61740] Magelight: view 3 prepaint off
+[2026-11-27 07:46:02.750] [I] [22360] Magelight: SetUIMode(true, paused) begin - view 3 'dashboard' of SkyrimNet
+[2026-11-27 07:46:02.750] [I] [22360] Magelight: focus menu show queued
+[2026-11-27 07:46:02.750] [I] [22360] Magelight: controls suspended
+[2026-11-27 07:46:02.750] [I] [22360] Magelight: UI mode ON (cursor up, game controls suspended)
+[2026-11-27 07:46:02.757] [I] [39948] Magelight: present cost over 110 frames - prelude 0.01ms, execute 0.11ms, composite 0.03ms, total avg 0.15ms, WORST 6.72ms (uiMode=true, views=4, page thread: 110 frames, 0 presents without a new one; async: 0 recorded frames waiting, 320 run in all)
+[2026-11-27 07:46:02.757] [I] [61740] Magelight: view 3 focused
+[2026-11-27 07:46:02.764] [I] [73532] Magelight: world freeze ON (focus menu open)
+[2026-11-27 07:46:02.765] [I] [73532] Magelight: menu 'MagelightFocus' OPENED while UI mode is on
+[2026-11-27 07:46:02.767] [I] [73532] Magelight: menu 'Cursor Menu' OPENED while UI mode is on
+[2026-11-27 07:46:02.769] [I] [74652] Magelight: keyboard at UI mode entry: foreground 0x2d129c Skyrim Special Edition (the game's); window thread's focus 0x2d129c Skyrim Special Edition (the game's), active 0x2d129c Skyrim Special Edition (the game's), capture none
+[2026-11-27 07:46:02.775] [I] [61740] Magelight: page thread over 110 frames - page work 0.06ms, ul.update 0.27ms, ul.render 0.09ms, total avg 0.41ms, WORST 17.88ms, 55 frames/s
+[2026-11-27 07:46:04.757] [I] [39948] Magelight: present cost over 104 frames - prelude 0.02ms, execute 0.18ms, composite 0.04ms, total avg 0.24ms, WORST 4.14ms (uiMode=true, views=2, page thread: 104 frames, 1 presents without a new one; async: 0 recorded frames waiting, 344 run in all)
+[2026-11-27 07:46:04.791] [I] [61740] Magelight: page thread over 106 frames - page work 0.02ms, ul.update 1.05ms, ul.render 0.39ms, total avg 1.45ms, WORST 22.01ms, 53 frames/s
+[2026-11-27 07:46:06.758] [I] [39948] Magelight: present cost over 115 frames - prelude 0.03ms, execute 0.01ms, composite 0.04ms, total avg 0.07ms, WORST 0.35ms (uiMode=true, views=2, page thread: 115 frames, 0 presents without a new one; async: 0 recorded frames waiting, 345 run in all)
+[2026-11-27 07:46:06.791] [I] [61740] Magelight: page thread over 114 frames - page work 0.01ms, ul.update 0.16ms, ul.render 0.02ms, total avg 0.18ms, WORST 4.38ms, 57 frames/s
+[2026-11-27 07:46:08.758] [I] [39948] Magelight: present cost over 102 frames - prelude 0.02ms, execute 0.01ms, composite 0.04ms, total avg 0.07ms, WORST 0.19ms (uiMode=true, views=2, page thread: 102 frames, 0 presents without a new one; async: 0 recorded frames waiting, 346 run in all)
+[2026-11-27 07:46:08.808] [I] [61740] Magelight: page thread over 104 frames - page work 0.01ms, ul.update 0.52ms, ul.render 0.02ms, total avg 0.54ms, WORST 14.71ms, 52 frames/s
+[2026-11-27 07:46:10.774] [I] [39948] Magelight: present cost over 118 frames - prelude 0.02ms, execute 0.00ms, composite 0.03ms, total avg 0.06ms, WORST 0.16ms (uiMode=true, views=2, page thread: 118 frames, 0 presents without a new one; async: 0 recorded frames waiting, 347 run in all)
+[2026-11-27 07:46:10.808] [I] [61740] Magelight: page thread over 117 frames - page work 0.01ms, ul.update 0.15ms, ul.render 0.02ms, total avg 0.17ms, WORST 2.92ms, 58 frames/s
+[2026-11-27 07:46:12.775] [I] [39948] Magelight: present cost over 119 frames - prelude 0.02ms, execute 0.00ms, composite 0.03ms, total avg 0.06ms, WORST 0.12ms (uiMode=true, views=2, page thread: 119 frames, 0 presents without a new one; async: 0 recorded frames waiting, 347 run in all)
+[2026-11-27 07:46:12.825] [I] [61740] Magelight: page thread over 120 frames - page work 0.01ms, ul.update 0.16ms, ul.render 0.02ms, total avg 0.19ms, WORST 4.58ms, 60 frames/s
+[2026-11-27 07:46:14.775] [I] [39948] Magelight: present cost over 105 frames - prelude 0.03ms, execute 0.01ms, composite 0.04ms, total avg 0.07ms, WORST 0.17ms (uiMode=true, views=2, page thread: 105 frames, 0 presents without a new one; async: 0 recorded frames waiting, 349 run in all)
+[2026-11-27 07:46:14.825] [I] [61740] Magelight: page thread over 105 frames - page work 0.11ms, ul.update 0.24ms, ul.render 0.03ms, total avg 0.38ms, WORST 5.46ms, 52 frames/s
+[2026-11-27 07:46:16.775] [I] [39948] Magelight: present cost over 107 frames - prelude 0.02ms, execute 0.01ms, composite 0.03ms, total avg 0.07ms, WORST 0.28ms (uiMode=true, views=2, page thread: 107 frames, 0 presents without a new one; async: 0 recorded frames waiting, 363 run in all)
+[2026-11-27 07:46:16.825] [I] [61740] Magelight: page thread over 107 frames - page work 0.10ms, ul.update 0.07ms, ul.render 0.09ms, total avg 0.25ms, WORST 1.89ms, 53 frames/s
+[2026-11-27 07:46:18.775] [I] [39948] Magelight: present cost over 113 frames - prelude 0.03ms, execute 0.08ms, composite 0.03ms, total avg 0.14ms, WORST 2.64ms (uiMode=true, views=2, page thread: 113 frames, 0 presents without a new one; async: 0 recorded frames waiting, 374 run in all)
+[2026-11-27 07:46:18.825] [I] [61740] Magelight: page thread over 113 frames - page work 0.10ms, ul.update 0.41ms, ul.render 0.22ms, total avg 0.73ms, WORST 13.32ms, 56 frames/s
+[2026-11-27 07:46:20.775] [I] [39948] Magelight: present cost over 108 frames - prelude 0.03ms, execute 0.16ms, composite 0.03ms, total avg 0.23ms, WORST 2.63ms (uiMode=true, views=2, page thread: 108 frames, 0 presents without a new one; async: 0 recorded frames waiting, 397 run in all)
+[2026-11-27 07:46:20.825] [I] [61740] Magelight: page thread over 108 frames - page work 0.09ms, ul.update 0.19ms, ul.render 0.28ms, total avg 0.56ms, WORST 7.15ms, 54 frames/s
+[2026-11-27 07:46:22.775] [I] [39948] Magelight: present cost over 115 frames - prelude 0.02ms, execute 0.10ms, composite 0.04ms, total avg 0.16ms, WORST 3.04ms (uiMode=true, views=2, page thread: 113 frames, 3 presents without a new one; async: 0 recorded frames waiting, 415 run in all)
+[2026-11-27 07:46:22.826] [I] [61740] Magelight: page thread over 113 frames - page work 0.20ms, ul.update 0.33ms, ul.render 0.61ms, total avg 1.14ms, WORST 75.24ms, 56 frames/s
+[2026-11-27 07:46:24.784] [I] [39948] Magelight: present cost over 107 frames - prelude 0.03ms, execute 0.70ms, composite 0.04ms, total avg 0.76ms, WORST 2.28ms (uiMode=true, views=2, page thread: 107 frames, 0 presents without a new one; async: 1 recorded frames waiting, 483 run in all)
+[2026-11-27 07:46:24.838] [I] [61740] Magelight: page thread over 107 frames - page work 0.14ms, ul.update 0.05ms, ul.render 2.24ms, total avg 2.43ms, WORST 6.71ms, 53 frames/s
+[2026-11-27 07:46:26.787] [I] [39948] Magelight: present cost over 116 frames - prelude 0.03ms, execute 0.66ms, composite 0.03ms, total avg 0.71ms, WORST 1.63ms (uiMode=true, views=2, page thread: 116 frames, 0 presents without a new one; async: 1 recorded frames waiting, 561 run in all)
+[2026-11-27 07:46:26.842] [I] [61740] Magelight: page thread over 116 frames - page work 0.08ms, ul.update 0.06ms, ul.render 1.99ms, total avg 2.13ms, WORST 4.85ms, 58 frames/s
+[2026-11-27 07:46:28.792] [I] [39948] Magelight: present cost over 110 frames - prelude 0.03ms, execute 0.13ms, composite 0.04ms, total avg 0.20ms, WORST 1.17ms (uiMode=true, views=2, page thread: 110 frames, 0 presents without a new one; async: 0 recorded frames waiting, 579 run in all)
+[2026-11-27 07:46:28.849] [I] [61740] Magelight: page thread over 110 frames - page work 0.02ms, ul.update 0.22ms, ul.render 0.50ms, total avg 0.74ms, WORST 5.47ms, 55 frames/s
+[2026-11-27 07:46:30.792] [I] [39948] Magelight: present cost over 116 frames - prelude 0.02ms, execute 0.29ms, composite 0.03ms, total avg 0.34ms, WORST 1.79ms (uiMode=true, views=2, page thread: 116 frames, 0 presents without a new one; async: 0 recorded frames waiting, 610 run in all)
+[2026-11-27 07:46:30.859] [I] [61740] Magelight: page thread over 117 frames - page work 0.02ms, ul.update 0.04ms, ul.render 0.70ms, total avg 0.77ms, WORST 3.51ms, 58 frames/s
+[2026-11-27 07:46:32.793] [I] [39948] Magelight: present cost over 116 frames - prelude 0.02ms, execute 0.00ms, composite 0.03ms, total avg 0.06ms, WORST 0.18ms (uiMode=true, views=2, page thread: 116 frames, 0 presents without a new one; async: 0 recorded frames waiting, 612 run in all)
+[2026-11-27 07:46:32.859] [I] [61740] Magelight: page thread over 116 frames - page work 0.01ms, ul.update 0.06ms, ul.render 0.02ms, total avg 0.08ms, WORST 2.30ms, 58 frames/s
+[2026-11-27 07:46:34.801] [I] [39948] Magelight: present cost over 118 frames - prelude 0.02ms, execute 0.25ms, composite 0.03ms, total avg 0.30ms, WORST 2.60ms (uiMode=true, views=2, page thread: 119 frames, 0 presents without a new one; async: 1 recorded frames waiting, 641 run in all)
+[2026-11-27 07:46:34.860] [I] [61740] Magelight: page thread over 117 frames - page work 0.03ms, ul.update 0.08ms, ul.render 0.70ms, total avg 0.80ms, WORST 4.24ms, 58 frames/s
+[2026-11-27 07:46:36.810] [I] [39948] Magelight: present cost over 112 frames - prelude 0.02ms, execute 0.44ms, composite 0.03ms, total avg 0.50ms, WORST 1.57ms (uiMode=true, views=2, page thread: 111 frames, 0 presents without a new one; async: 0 recorded frames waiting, 694 run in all)
+[2026-11-27 07:46:36.877] [I] [61740] Magelight: page thread over 113 frames - page work 0.05ms, ul.update 0.06ms, ul.render 1.32ms, total avg 1.42ms, WORST 4.04ms, 56 frames/s
+[2026-11-27 07:46:38.810] [I] [39948] Magelight: present cost over 116 frames - prelude 0.02ms, execute 0.00ms, composite 0.03ms, total avg 0.06ms, WORST 0.23ms (uiMode=true, views=2, page thread: 116 frames, 0 presents without a new one; async: 0 recorded frames waiting, 695 run in all)
+[2026-11-27 07:46:38.877] [I] [61740] Magelight: page thread over 115 frames - page work 0.01ms, ul.update 0.06ms, ul.render 0.01ms, total avg 0.08ms, WORST 2.26ms, 57 frames/s
+[2026-11-27 07:46:40.826] [I] [39948] Magelight: present cost over 108 frames - prelude 0.02ms, execute 0.32ms, composite 0.03ms, total avg 0.38ms, WORST 2.25ms (uiMode=true, views=2, page thread: 108 frames, 0 presents without a new one; async: 0 recorded frames waiting, 727 run in all)
+[2026-11-27 07:46:40.877] [I] [61740] Magelight: page thread over 108 frames - page work 0.04ms, ul.update 0.07ms, ul.render 0.92ms, total avg 1.02ms, WORST 5.85ms, 54 frames/s
+[2026-11-27 07:46:42.829] [I] [39948] Magelight: present cost over 118 frames - prelude 0.02ms, execute 0.02ms, composite 0.03ms, total avg 0.08ms, WORST 1.26ms (uiMode=true, views=2, page thread: 118 frames, 0 presents without a new one; async: 1 recorded frames waiting, 728 run in all)
+[2026-11-27 07:46:42.885] [I] [61740] Magelight: page thread over 118 frames - page work 0.03ms, ul.update 0.06ms, ul.render 0.18ms, total avg 0.26ms, WORST 4.02ms, 59 frames/s
+[2026-11-27 07:46:44.844] [I] [39948] Magelight: present cost over 115 frames - prelude 0.03ms, execute 0.22ms, composite 0.03ms, total avg 0.28ms, WORST 1.82ms (uiMode=true, views=2, page thread: 115 frames, 0 presents without a new one; async: 0 recorded frames waiting, 755 run in all)
+[2026-11-27 07:46:44.894] [I] [61740] Magelight: page thread over 115 frames - page work 0.01ms, ul.update 0.04ms, ul.render 0.61ms, total avg 0.65ms, WORST 4.57ms, 57 frames/s
+[2026-11-27 07:46:46.845] [I] [39948] Magelight: present cost over 110 frames - prelude 0.02ms, execute 0.02ms, composite 0.03ms, total avg 0.07ms, WORST 1.53ms (uiMode=true, views=2, page thread: 110 frames, 0 presents without a new one; async: 1 recorded frames waiting, 756 run in all)
+[2026-11-27 07:46:46.901] [I] [61740] Magelight: page thread over 110 frames - page work 0.03ms, ul.update 0.06ms, ul.render 0.18ms, total avg 0.27ms, WORST 4.93ms, 55 frames/s
+[2026-11-27 07:46:48.861] [I] [39948] Magelight: present cost over 108 frames - prelude 0.03ms, execute 0.85ms, composite 0.03ms, total avg 0.91ms, WORST 2.55ms (uiMode=true, views=2, page thread: 108 frames, 0 presents without a new one; async: 0 recorded frames waiting, 833 run in all)
+[2026-11-27 07:46:48.911] [I] [61740] Magelight: page thread over 108 frames - page work 0.05ms, ul.update 0.08ms, ul.render 2.27ms, total avg 2.40ms, WORST 5.15ms, 54 frames/s
+[2026-11-27 07:46:50.867] [I] [39948] Magelight: present cost over 114 frames - prelude 0.02ms, execute 0.69ms, composite 0.03ms, total avg 0.75ms, WORST 1.98ms (uiMode=true, views=2, page thread: 114 frames, 0 presents without a new one; async: 1 recorded frames waiting, 909 run in all)
+[2026-11-27 07:46:50.922] [I] [61740] Magelight: page thread over 114 frames - page work 0.07ms, ul.update 0.05ms, ul.render 2.41ms, total avg 2.52ms, WORST 5.52ms, 57 frames/s
+[2026-11-27 07:46:52.894] [I] [39948] Magelight: present cost over 112 frames - prelude 0.02ms, execute 0.15ms, composite 0.04ms, total avg 0.21ms, WORST 1.32ms (uiMode=true, views=2, page thread: 112 frames, 0 presents without a new one; async: 0 recorded frames waiting, 928 run in all)
+[2026-11-27 07:46:52.932] [I] [61740] Magelight: page thread over 111 frames - page work 0.02ms, ul.update 0.04ms, ul.render 0.48ms, total avg 0.54ms, WORST 4.83ms, 55 frames/s
+[2026-11-27 07:46:54.894] [I] [39948] Magelight: present cost over 118 frames - prelude 0.02ms, execute 0.24ms, composite 0.04ms, total avg 0.30ms, WORST 1.65ms (uiMode=true, views=2, page thread: 118 frames, 0 presents without a new one; async: 0 recorded frames waiting, 954 run in all)
+[2026-11-27 07:46:54.944] [I] [61740] Magelight: page thread over 119 frames - page work 0.02ms, ul.update 0.06ms, ul.render 0.70ms, total avg 0.78ms, WORST 5.51ms, 59 frames/s
+[2026-11-27 07:46:56.895] [I] [39948] Magelight: present cost over 107 frames - prelude 0.02ms, execute 0.10ms, composite 0.03ms, total avg 0.16ms, WORST 5.13ms (uiMode=true, views=2, page thread: 107 frames, 0 presents without a new one; async: 0 recorded frames waiting, 971 run in all)
+[2026-11-27 07:46:56.944] [I] [61740] Magelight: page thread over 107 frames - page work 0.22ms, ul.update 0.07ms, ul.render 0.22ms, total avg 0.52ms, WORST 6.73ms, 53 frames/s
+[2026-11-27 07:46:58.895] [I] [39948] Magelight: present cost over 114 frames - prelude 0.02ms, execute 0.04ms, composite 0.03ms, total avg 0.09ms, WORST 1.39ms (uiMode=true, views=2, page thread: 114 frames, 0 presents without a new one; async: 1 recorded frames waiting, 1035 run in all)
+[2026-11-27 07:46:58.945] [I] [61740] Magelight: page thread over 113 frames - page work 0.11ms, ul.update 0.06ms, ul.render 0.18ms, total avg 0.35ms, WORST 5.81ms, 56 frames/s
+[2026-11-27 07:47:00.895] [I] [39948] Magelight: present cost over 114 frames - prelude 0.02ms, execute 0.07ms, composite 0.03ms, total avg 0.13ms, WORST 2.35ms (uiMode=true, views=2, page thread: 113 frames, 3 presents without a new one; async: 0 recorded frames waiting, 1091 run in all)
+[2026-11-27 07:47:00.961] [I] [61740] Magelight: page thread over 115 frames - page work 0.19ms, ul.update 0.20ms, ul.render 0.34ms, total avg 0.73ms, WORST 40.80ms, 57 frames/s
+[2026-11-27 07:47:02.895] [I] [39948] Magelight: present cost over 118 frames - prelude 0.02ms, execute 0.00ms, composite 0.03ms, total avg 0.06ms, WORST 0.14ms (uiMode=true, views=2, page thread: 118 frames, 0 presents without a new one; async: 0 recorded frames waiting, 1092 run in all)
+[2026-11-27 07:47:02.962] [I] [61740] Magelight: page thread over 118 frames - page work 0.01ms, ul.update 0.03ms, ul.render 0.01ms, total avg 0.05ms, WORST 0.25ms, 59 frames/s
+[2026-11-27 07:47:04.895] [I] [39948] Magelight: present cost over 115 frames - prelude 0.02ms, execute 0.00ms, composite 0.04ms, total avg 0.06ms, WORST 0.18ms (uiMode=true, views=2, page thread: 115 frames, 0 presents without a new one; async: 0 recorded frames waiting, 1093 run in all)
+[2026-11-27 07:47:04.978] [I] [61740] Magelight: page thread over 116 frames - page work 0.01ms, ul.update 0.12ms, ul.render 0.01ms, total avg 0.14ms, WORST 3.05ms, 58 frames/s
+[2026-11-27 07:47:06.895] [I] [39948] Magelight: present cost over 120 frames - prelude 0.02ms, execute 0.00ms, composite 0.03ms, total avg 0.06ms, WORST 0.18ms (uiMode=true, views=2, page thread: 120 frames, 0 presents without a new one; async: 0 recorded frames waiting, 1094 run in all)
+[2026-11-27 07:47:06.979] [I] [61740] Magelight: page thread over 120 frames - page work 0.01ms, ul.update 0.03ms, ul.render 0.01ms, total avg 0.05ms, WORST 0.14ms, 60 frames/s
+[2026-11-27 07:47:08.895] [I] [39948] Magelight: present cost over 112 frames - prelude 0.02ms, execute 0.11ms, composite 0.03ms, total avg 0.16ms, WORST 1.82ms (uiMode=true, views=2, page thread: 112 frames, 0 presents without a new one; async: 0 recorded frames waiting, 1117 run in all)
+[2026-11-27 07:47:08.979] [I] [61740] Magelight: page thread over 112 frames - page work 0.17ms, ul.update 0.04ms, ul.render 0.37ms, total avg 0.58ms, WORST 6.08ms, 56 frames/s
+[2026-11-27 07:47:09.979] [I] [61740] Magelight: 1 JS listener shim(s) refreshed on view 10
+[2026-11-27 07:47:10.896] [I] [39948] Magelight: present cost over 116 frames - prelude 0.02ms, execute 0.05ms, composite 0.03ms, total avg 0.11ms, WORST 2.23ms (uiMode=true, views=2, page thread: 116 frames, 1 presents without a new one; async: 0 recorded frames waiting, 1124 run in all)
+[2026-11-27 07:47:10.979] [I] [61740] Magelight: page thread over 114 frames - page work 0.03ms, ul.update 0.15ms, ul.render 0.44ms, total avg 0.63ms, WORST 32.57ms, 57 frames/s
+[2026-11-27 07:47:11.396] [I] [39948] Magelight: Escape WM_KEYDOWN VK_ESCAPE scan=0x01 - IME composing=false list=false editor composition=false last IME message -1 ms ago; composing for Escape=false ended on this key=false IME's press held=false -> to the page (it captured Escape)
+[2026-11-27 07:47:11.396] [I] [39948] Magelight: Escape WM_CHAR 0x1B scan=0x01 - IME composing=false list=false editor composition=false last IME message -1 ms ago; composing for Escape=false ended on this key=false IME's press held=false -> to the page
+[2026-11-27 07:47:11.429] [I] [43968] Magelight[v4]: SkyrimNet releases UI mode (view 3)
+[2026-11-27 07:47:11.429] [I] [43968] Magelight: UI mode release asked (view 3, the holder's own release)
+[2026-11-27 07:47:11.429] [I] [43968] Magelight: view 3 world freeze withdrawn
+[2026-11-27 07:47:11.446] [I] [39948] Magelight: SetUIMode(false) begin - view 3 'dashboard' of SkyrimNet
+[2026-11-27 07:47:11.446] [I] [39948] Magelight: world freeze OFF (UI mode exit)
+[2026-11-27 07:47:11.446] [I] [39948] Magelight: focus menu hide queued
+[2026-11-27 07:47:11.446] [I] [39948] Magelight: controls restored
+[2026-11-27 07:47:11.446] [I] [39948] Magelight: UI mode OFF
+[2026-11-27 07:47:11.447] [I] [39948] Magelight: menu 'MagelightFocus' CLOSED after UI mode ended
+[2026-11-27 07:47:11.447] [I] [39948] Magelight: menu 'Cursor Menu' CLOSED after UI mode ended
+[2026-11-27 07:47:11.470] [I] [61740] Magelight: view 3 unfocused
+[2026-11-27 07:47:12.896] [I] [39948] Magelight: present cost over 101 frames - prelude 0.01ms, execute 0.08ms, composite 0.03ms, total avg 0.12ms, WORST 3.24ms (uiMode=false, views=3, page thread: 101 frames, 2 presents without a new one; async: 0 recorded frames waiting, 1163 run in all)
+[2026-11-27 07:47:12.996] [I] [61740] Magelight: page thread over 104 frames - page work 0.05ms, ul.update 0.54ms, ul.render 0.09ms, total avg 0.68ms, WORST 27.38ms, 52 frames/s
+[2026-11-27 07:47:14.896] [I] [39948] Magelight: present cost over 102 frames - prelude 0.01ms, execute 0.02ms, composite 0.04ms, total avg 0.06ms, WORST 1.55ms (uiMode=false, views=3, page thread: 102 frames, 0 presents without a new one; async: 0 recorded frames waiting, 1164 run in all)
+[2026-11-27 07:47:14.996] [I] [61740] Magelight: page thread over 102 frames - page work 0.01ms, ul.update 0.10ms, ul.render 0.03ms, total avg 0.14ms, WORST 2.73ms, 51 frames/s
+[2026-11-27 07:47:16.146] [I] [22360] Magelight: menu 'Journal Menu' depth 5 flags 0xF6D [pauses,usesCursor,topmostRendered]
+[2026-11-27 07:47:16.466] [I] [61740] Magelight: memory (after UI mode) - JS 12.6 MB in 10 documents, WebCore 23.1 MB, script cache 7.5 MB, image cache 0.0 MB, page tiles 191.4 MB, GPU textures 16.2 MB + render targets 545.1 MB; game process private 10.3 GB; views 10 live, 0 hibernated, 0 not loaded; MSAA 4x offered, no page target asked for it; system RAM 27.6 of 63.9 GB free, commit 26.7 of 103.0 GB free (Windows' commit reading: low use); video memory 3.28 of 9.07 GB budget; read in 3.5 ms
+[2026-11-27 07:47:16.896] [I] [39948] Magelight: present cost over 115 frames - prelude 0.01ms, execute 0.02ms, composite 0.03ms, total avg 0.05ms, WORST 0.11ms (uiMode=false, views=1, page thread: 115 frames, 0 presents without a new one; async: 0 recorded frames waiting, 1200 run in all)
+[2026-11-27 07:47:16.996] [I] [61740] Magelight: page thread over 115 frames - page work 0.03ms, ul.update 0.07ms, ul.render 0.06ms, total avg 0.16ms, WORST 2.74ms, 57 frames/s
+[2026-11-27 07:47:18.896] [I] [39948] Magelight: present cost over 117 frames - prelude 0.01ms, execute 0.00ms, composite 0.03ms, total avg 0.04ms, WORST 0.09ms (uiMode=false, views=2, page thread: 117 frames, 0 presents without a new one; async: 0 recorded frames waiting, 1202 run in all)
+[2026-11-27 07:47:19.013] [I] [61740] Magelight: page thread over 118 frames - page work 0.02ms, ul.update 0.04ms, ul.render 0.02ms, total avg 0.08ms, WORST 0.56ms, 59 frames/s
+[2026-11-27 07:47:20.715] [I] [36064] Magelight: view 3 world freeze requested
+[2026-11-27 07:47:20.721] [I] [7372] Magelight: SetUIMode(true, paused) begin - view 3 'dashboard' of SkyrimNet
+[2026-11-27 07:47:20.721] [I] [7372] Magelight: focus menu show queued
+[2026-11-27 07:47:20.721] [I] [7372] Magelight: controls suspended
+[2026-11-27 07:47:20.721] [I] [7372] Magelight: UI mode ON (cursor up, game controls suspended)
+[2026-11-27 07:47:20.730] [I] [61740] Magelight: view 3 focused
+[2026-11-27 07:47:20.737] [I] [7372] Magelight: world freeze ON (focus menu open)
+[2026-11-27 07:47:20.739] [I] [7372] Magelight: menu 'MagelightFocus' OPENED while UI mode is on
+[2026-11-27 07:47:20.741] [I] [7372] Magelight: menu 'Cursor Menu' OPENED while UI mode is on
+[2026-11-27 07:47:20.743] [I] [32116] Magelight: keyboard at UI mode entry: foreground 0x2d129c Skyrim Special Edition (the game's); window thread's focus 0x2d129c Skyrim Special Edition (the game's), active 0x2d129c Skyrim Special Edition (the game's), capture none
+[2026-11-27 07:47:20.905] [I] [39948] Magelight: present cost over 114 frames - prelude 0.01ms, execute 0.09ms, composite 0.03ms, total avg 0.13ms, WORST 2.46ms (uiMode=true, views=3, page thread: 114 frames, 0 presents without a new one; async: 1 recorded frames waiting, 1211 run in all)
+[2026-11-27 07:47:21.031] [I] [61740] Magelight: page thread over 113 frames - page work 0.06ms, ul.update 0.49ms, ul.render 0.19ms, total avg 0.73ms, WORST 16.23ms, 56 frames/s
+[2026-11-27 07:47:22.913] [I] [39948] Magelight: present cost over 112 frames - prelude 0.02ms, execute 0.06ms, composite 0.04ms, total avg 0.12ms, WORST 1.83ms (uiMode=true, views=2, page thread: 112 frames, 0 presents without a new one; async: 0 recorded frames waiting, 1229 run in all)
+[2026-11-27 07:47:23.063] [I] [61740] Magelight: page thread over 113 frames - page work 0.12ms, ul.update 0.11ms, ul.render 0.11ms, total avg 0.34ms, WORST 6.10ms, 56 frames/s
+[2026-11-27 07:47:24.913] [I] [39948] Magelight: present cost over 108 frames - prelude 0.02ms, execute 0.08ms, composite 0.03ms, total avg 0.14ms, WORST 2.42ms (uiMode=true, views=2, page thread: 108 frames, 1 presents without a new one; async: 0 recorded frames waiting, 1247 run in all)
+[2026-11-27 07:47:25.064] [I] [61740] Magelight: page thread over 110 frames - page work 0.23ms, ul.update 0.15ms, ul.render 0.19ms, total avg 0.57ms, WORST 21.00ms, 55 frames/s
+[2026-11-27 07:47:26.914] [I] [39948] Magelight: present cost over 105 frames - prelude 0.03ms, execute 0.15ms, composite 0.03ms, total avg 0.21ms, WORST 2.12ms (uiMode=true, views=2, page thread: 105 frames, 0 presents without a new one; async: 0 recorded frames waiting, 1296 run in all)
+[2026-11-27 07:47:27.097] [I] [61740] Magelight: page thread over 103 frames - page work 0.20ms, ul.update 0.07ms, ul.render 0.42ms, total avg 0.68ms, WORST 2.88ms, 51 frames/s
+[2026-11-27 07:47:28.914] [I] [39948] Magelight: present cost over 106 frames - prelude 0.02ms, execute 0.20ms, composite 0.03ms, total avg 0.26ms, WORST 2.48ms (uiMode=true, views=2, page thread: 105 frames, 2 presents without a new one; async: 0 recorded frames waiting, 1320 run in all)
+[2026-11-27 07:47:29.098] [I] [61740] Magelight: page thread over 107 frames - page work 0.10ms, ul.update 0.31ms, ul.render 0.66ms, total avg 1.08ms, WORST 62.43ms, 53 frames/s
+[2026-11-27 07:47:30.915] [I] [39948] Magelight: present cost over 106 frames - prelude 0.03ms, execute 0.48ms, composite 0.03ms, total avg 0.54ms, WORST 2.46ms (uiMode=true, views=2, page thread: 106 frames, 0 presents without a new one; async: 1 recorded frames waiting, 1369 run in all)
+[2026-11-27 07:47:31.111] [I] [61740] Magelight: page thread over 108 frames - page work 0.37ms, ul.update 0.06ms, ul.render 1.54ms, total avg 1.96ms, WORST 5.21ms, 54 frames/s
+[2026-11-27 07:47:32.931] [I] [39948] Magelight: present cost over 114 frames - prelude 0.02ms, execute 1.00ms, composite 0.03ms, total avg 1.05ms, WORST 1.66ms (uiMode=true, views=2, page thread: 114 frames, 0 presents without a new one; async: 0 recorded frames waiting, 1482 run in all)
+[2026-11-27 07:47:33.126] [I] [61740] Magelight: page thread over 114 frames - page work 0.10ms, ul.update 0.06ms, ul.render 2.91ms, total avg 3.07ms, WORST 4.11ms, 57 frames/s
+[2026-11-27 07:47:34.947] [I] [39948] Magelight: present cost over 117 frames - prelude 0.02ms, execute 0.22ms, composite 0.03ms, total avg 0.28ms, WORST 1.51ms (uiMode=true, views=2, page thread: 117 frames, 0 presents without a new one; async: 0 recorded frames waiting, 1511 run in all)
+[2026-11-27 07:47:35.131] [I] [61740] Magelight: page thread over 117 frames - page work 0.01ms, ul.update 0.13ms, ul.render 0.41ms, total avg 0.55ms, WORST 3.56ms, 58 frames/s
+[2026-11-27 07:47:36.965] [I] [39948] Magelight: present cost over 114 frames - prelude 0.02ms, execute 0.47ms, composite 0.03ms, total avg 0.53ms, WORST 1.83ms (uiMode=true, views=2, page thread: 114 frames, 0 presents without a new one; async: 0 recorded frames waiting, 1565 run in all)
+[2026-11-27 07:47:37.134] [I] [61740] Magelight: page thread over 110 frames - page work 0.09ms, ul.update 0.05ms, ul.render 1.44ms, total avg 1.58ms, WORST 4.03ms, 55 frames/s
+[2026-11-27 07:47:38.981] [I] [39948] Magelight: present cost over 115 frames - prelude 0.02ms, execute 0.44ms, composite 0.03ms, total avg 0.50ms, WORST 1.93ms (uiMode=true, views=2, page thread: 115 frames, 0 presents without a new one; async: 0 recorded frames waiting, 1614 run in all)
+[2026-11-27 07:47:39.148] [I] [61740] Magelight: page thread over 117 frames - page work 0.03ms, ul.update 0.04ms, ul.render 1.26ms, total avg 1.34ms, WORST 3.84ms, 58 frames/s
+[2026-11-27 07:47:40.998] [I] [39948] Magelight: present cost over 118 frames - prelude 0.02ms, execute 0.00ms, composite 0.03ms, total avg 0.06ms, WORST 0.24ms (uiMode=true, views=2, page thread: 118 frames, 0 presents without a new one; async: 0 recorded frames waiting, 1615 run in all)
+[2026-11-27 07:47:41.165] [I] [61740] Magelight: page thread over 119 frames - page work 0.01ms, ul.update 0.06ms, ul.render 0.02ms, total avg 0.09ms, WORST 2.19ms, 59 frames/s
+[2026-11-27 07:47:42.998] [I] [39948] Magelight: present cost over 120 frames - prelude 0.02ms, execute 0.00ms, composite 0.03ms, total avg 0.06ms, WORST 0.13ms (uiMode=true, views=2, page thread: 120 frames, 0 presents without a new one; async: 0 recorded frames waiting, 1616 run in all)
+[2026-11-27 07:47:43.165] [I] [61740] Magelight: page thread over 119 frames - page work 0.01ms, ul.update 0.06ms, ul.render 0.02ms, total avg 0.08ms, WORST 2.22ms, 59 frames/s
+[2026-11-27 07:47:44.998] [I] [39948] Magelight: present cost over 102 frames - prelude 0.03ms, execute 0.01ms, composite 0.04ms, total avg 0.08ms, WORST 0.27ms (uiMode=true, views=2, page thread: 102 frames, 0 presents without a new one; async: 0 recorded frames waiting, 1617 run in all)
+[2026-11-27 07:47:45.181] [I] [61740] Magelight: page thread over 104 frames - page work 0.01ms, ul.update 0.03ms, ul.render 0.02ms, total avg 0.06ms, WORST 0.17ms, 52 frames/s
+[2026-11-27 07:47:46.998] [I] [39948] Magelight: present cost over 116 frames - prelude 0.03ms, execute 0.01ms, composite 0.04ms, total avg 0.07ms, WORST 0.20ms (uiMode=true, views=2, page thread: 116 frames, 0 presents without a new one; async: 0 recorded frames waiting, 1618 run in all)
+[2026-11-27 07:47:47.182] [I] [61740] Magelight: page thread over 116 frames - page work 0.01ms, ul.update 0.06ms, ul.render 0.02ms, total avg 0.09ms, WORST 2.43ms, 58 frames/s
+[2026-11-27 07:47:48.998] [I] [39948] Magelight: present cost over 119 frames - prelude 0.02ms, execute 0.00ms, composite 0.03ms, total avg 0.06ms, WORST 0.15ms (uiMode=true, views=2, page thread: 119 frames, 0 presents without a new one; async: 0 recorded frames waiting, 1618 run in all)
+[2026-11-27 07:47:49.182] [I] [61740] Magelight: page thread over 119 frames - page work 0.01ms, ul.update 0.03ms, ul.render 0.01ms, total avg 0.05ms, WORST 0.14ms, 59 frames/s
+[2026-11-27 07:47:50.999] [I] [39948] Magelight: present cost over 120 frames - prelude 0.02ms, execute 0.00ms, composite 0.03ms, total avg 0.06ms, WORST 0.16ms (uiMode=true, views=2, page thread: 120 frames, 0 presents without a new one; async: 0 recorded frames waiting, 1618 run in all)
+[2026-11-27 07:47:51.182] [I] [61740] Magelight: page thread over 119 frames - page work 0.01ms, ul.update 0.03ms, ul.render 0.01ms, total avg 0.05ms, WORST 0.17ms, 59 frames/s
+[2026-11-27 07:47:52.999] [I] [39948] Magelight: present cost over 117 frames - prelude 0.02ms, execute 0.00ms, composite 0.03ms, total avg 0.06ms, WORST 0.20ms (uiMode=true, views=2, page thread: 117 frames, 0 presents without a new one; async: 0 recorded frames waiting, 1619 run in all)
+[2026-11-27 07:47:53.199] [I] [61740] Magelight: page thread over 116 frames - page work 0.01ms, ul.update 0.03ms, ul.render 0.01ms, total avg 0.05ms, WORST 0.16ms, 58 frames/s
+[2026-11-27 07:47:54.999] [I] [39948] Magelight: present cost over 116 frames - prelude 0.03ms, execute 0.00ms, composite 0.03ms, total avg 0.06ms, WORST 0.20ms (uiMode=true, views=2, page thread: 116 frames, 0 presents without a new one; async: 0 recorded frames waiting, 1619 run in all)
+[2026-11-27 07:47:55.216] [I] [61740] Magelight: page thread over 120 frames - page work 0.01ms, ul.update 0.05ms, ul.render 0.01ms, total avg 0.08ms, WORST 1.97ms, 60 frames/s
+[2026-11-27 07:47:56.999] [I] [39948] Magelight: present cost over 117 frames - prelude 0.02ms, execute 0.00ms, composite 0.03ms, total avg 0.06ms, WORST 0.15ms (uiMode=true, views=2, page thread: 117 frames, 0 presents without a new one; async: 0 recorded frames waiting, 1619 run in all)
+[2026-11-27 07:47:57.216] [I] [61740] Magelight: page thread over 117 frames - page work 0.01ms, ul.update 0.03ms, ul.render 0.01ms, total avg 0.05ms, WORST 0.19ms, 58 frames/s
+[2026-11-27 07:47:58.999] [I] [39948] Magelight: present cost over 115 frames - prelude 0.03ms, execute 0.01ms, composite 0.04ms, total avg 0.07ms, WORST 0.34ms (uiMode=true, views=2, page thread: 115 frames, 0 presents without a new one; async: 0 recorded frames waiting, 1620 run in all)
+[2026-11-27 07:47:59.216] [I] [61740] Magelight: page thread over 114 frames - page work 0.01ms, ul.update 0.03ms, ul.render 0.01ms, total avg 0.05ms, WORST 0.20ms, 57 frames/s
+[2026-11-27 07:48:00.999] [I] [39948] Magelight: present cost over 113 frames - prelude 0.03ms, execute 0.01ms, composite 0.05ms, total avg 0.08ms, WORST 0.26ms (uiMode=true, views=2, page thread: 114 frames, 0 presents without a new one; async: 0 recorded frames waiting, 1622 run in all)
+[2026-11-27 07:48:01.216] [I] [61740] Magelight: page thread over 112 frames - page work 0.01ms, ul.update 0.10ms, ul.render 0.02ms, total avg 0.12ms, WORST 5.47ms, 56 frames/s
+[2026-11-27 07:48:02.999] [I] [39948] Magelight: present cost over 112 frames - prelude 0.03ms, execute 0.01ms, composite 0.04ms, total avg 0.08ms, WORST 0.19ms (uiMode=true, views=2, page thread: 111 frames, 0 presents without a new one; async: 0 recorded frames waiting, 1624 run in all)
+[2026-11-27 07:48:03.216] [I] [61740] Magelight: page thread over 114 frames - page work 0.01ms, ul.update 0.05ms, ul.render 0.01ms, total avg 0.07ms, WORST 1.04ms, 57 frames/s
+[2026-11-27 07:48:04.999] [I] [39948] Magelight: present cost over 112 frames - prelude 0.03ms, execute 0.01ms, composite 0.04ms, total avg 0.08ms, WORST 0.22ms (uiMode=true, views=2, page thread: 112 frames, 0 presents without a new one; async: 0 recorded frames waiting, 1624 run in all)
+[2026-11-27 07:48:05.216] [I] [61740] Magelight: page thread over 112 frames - page work 0.01ms, ul.update 0.03ms, ul.render 0.01ms, total avg 0.05ms, WORST 0.32ms, 56 frames/s
+[2026-11-27 07:48:07.000] [I] [39948] Magelight: present cost over 112 frames - prelude 0.02ms, execute 0.01ms, composite 0.04ms, total avg 0.07ms, WORST 0.16ms (uiMode=true, views=2, page thread: 112 frames, 0 presents without a new one; async: 0 recorded frames waiting, 1624 run in all)
+[2026-11-27 07:48:07.216] [I] [61740] Magelight: page thread over 112 frames - page work 0.01ms, ul.update 0.03ms, ul.render 0.01ms, total avg 0.05ms, WORST 0.16ms, 56 frames/s
+[2026-11-27 07:48:09.000] [I] [39948] Magelight: present cost over 117 frames - prelude 0.02ms, execute 0.01ms, composite 0.04ms, total avg 0.07ms, WORST 0.18ms (uiMode=true, views=2, page thread: 117 frames, 0 presents without a new one; async: 0 recorded frames waiting, 1625 run in all)
+[2026-11-27 07:48:09.216] [I] [61740] Magelight: page thread over 117 frames - page work 0.01ms, ul.update 0.04ms, ul.render 0.01ms, total avg 0.06ms, WORST 1.61ms, 58 frames/s
+[2026-11-27 07:48:11.000] [I] [39948] Magelight: present cost over 119 frames - prelude 0.02ms, execute 0.00ms, composite 0.04ms, total avg 0.06ms, WORST 0.09ms (uiMode=true, views=2, page thread: 119 frames, 0 presents without a new one; async: 0 recorded frames waiting, 1625 run in all)
+[2026-11-27 07:48:11.217] [I] [61740] Magelight: page thread over 119 frames - page work 0.01ms, ul.update 0.03ms, ul.render 0.01ms, total avg 0.05ms, WORST 0.12ms, 59 frames/s
+[2026-11-27 07:48:13.000] [I] [39948] Magelight: present cost over 114 frames - prelude 0.03ms, execute 0.01ms, composite 0.04ms, total avg 0.08ms, WORST 0.23ms (uiMode=true, views=2, page thread: 114 frames, 0 presents without a new one; async: 0 recorded frames waiting, 1625 run in all)
+[2026-11-27 07:48:13.217] [I] [61740] Magelight: page thread over 111 frames - page work 0.01ms, ul.update 0.03ms, ul.render 0.01ms, total avg 0.05ms, WORST 0.21ms, 55 frames/s
+[2026-11-27 07:48:15.000] [I] [39948] Magelight: present cost over 109 frames - prelude 0.03ms, execute 0.01ms, composite 0.05ms, total avg 0.09ms, WORST 0.22ms (uiMode=true, views=2, page thread: 109 frames, 0 presents without a new one; async: 0 recorded frames waiting, 1625 run in all)
+[2026-11-27 07:48:15.217] [I] [61740] Magelight: page thread over 111 frames - page work 0.01ms, ul.update 0.03ms, ul.render 0.01ms, total avg 0.05ms, WORST 0.22ms, 55 frames/s
+[2026-11-27 07:48:17.000] [I] [39948] Magelight: present cost over 110 frames - prelude 0.03ms, execute 0.01ms, composite 0.04ms, total avg 0.08ms, WORST 0.27ms (uiMode=true, views=2, page thread: 110 frames, 0 presents without a new one; async: 0 recorded frames waiting, 1625 run in all)
+[2026-11-27 07:48:17.217] [I] [61740] Magelight: page thread over 111 frames - page work 0.01ms, ul.update 0.10ms, ul.render 0.01ms, total avg 0.12ms, WORST 3.08ms, 55 frames/s
+[2026-11-27 07:48:19.000] [I] [39948] Magelight: present cost over 119 frames - prelude 0.02ms, execute 0.00ms, composite 0.03ms, total avg 0.06ms, WORST 0.13ms (uiMode=true, views=2, page thread: 119 frames, 0 presents without a new one; async: 0 recorded frames waiting, 1625 run in all)
+[2026-11-27 07:48:19.217] [I] [61740] Magelight: page thread over 119 frames - page work 0.01ms, ul.update 0.03ms, ul.render 0.01ms, total avg 0.05ms, WORST 0.18ms, 59 frames/s
+[2026-11-27 07:48:21.001] [I] [39948] Magelight: present cost over 119 frames - prelude 0.03ms, execute 0.01ms, composite 0.04ms, total avg 0.07ms, WORST 0.15ms (uiMode=true, views=2, page thread: 119 frames, 0 presents without a new one; async: 0 recorded frames waiting, 1625 run in all)
+[2026-11-27 07:48:21.217] [I] [61740] Magelight: page thread over 118 frames - page work 0.01ms, ul.update 0.09ms, ul.render 0.01ms, total avg 0.11ms, WORST 6.43ms, 59 frames/s
+[2026-11-27 07:48:23.018] [I] [39948] Magelight: present cost over 110 frames - prelude 0.02ms, execute 0.01ms, composite 0.04ms, total avg 0.07ms, WORST 0.13ms (uiMode=true, views=2, page thread: 110 frames, 0 presents without a new one; async: 0 recorded frames waiting, 1625 run in all)
+[2026-11-27 07:48:23.218] [I] [61740] Magelight: page thread over 110 frames - page work 0.01ms, ul.update 0.03ms, ul.render 0.01ms, total avg 0.05ms, WORST 0.17ms, 55 frames/s
+[2026-11-27 07:48:25.034] [I] [39948] Magelight: present cost over 116 frames - prelude 0.03ms, execute 0.01ms, composite 0.04ms, total avg 0.07ms, WORST 0.12ms (uiMode=true, views=2, page thread: 116 frames, 0 presents without a new one; async: 0 recorded frames waiting, 1625 run in all)
+[2026-11-27 07:48:25.218] [I] [61740] Magelight: page thread over 114 frames - page work 0.01ms, ul.update 0.03ms, ul.render 0.02ms, total avg 0.06ms, WORST 0.28ms, 57 frames/s
+[2026-11-27 07:48:27.034] [I] [39948] Magelight: present cost over 115 frames - prelude 0.02ms, execute 0.01ms, composite 0.04ms, total avg 0.07ms, WORST 0.12ms (uiMode=true, views=2, page thread: 115 frames, 0 presents without a new one; async: 0 recorded frames waiting, 1625 run in all)
+[2026-11-27 07:48:27.235] [I] [61740] Magelight: page thread over 117 frames - page work 0.01ms, ul.update 0.03ms, ul.render 0.01ms, total avg 0.05ms, WORST 0.13ms, 58 frames/s
+[2026-11-27 07:48:29.035] [I] [39948] Magelight: present cost over 118 frames - prelude 0.03ms, execute 0.01ms, composite 0.04ms, total avg 0.07ms, WORST 0.17ms (uiMode=true, views=2, page thread: 118 frames, 0 presents without a new one; async: 0 recorded frames waiting, 1625 run in all)
+[2026-11-27 07:48:29.235] [I] [61740] Magelight: page thread over 118 frames - page work 0.01ms, ul.update 0.03ms, ul.render 0.01ms, total avg 0.05ms, WORST 0.18ms, 59 frames/s
+[2026-11-27 07:48:31.052] [I] [39948] Magelight: present cost over 109 frames - prelude 0.03ms, execute 0.01ms, composite 0.04ms, total avg 0.07ms, WORST 0.20ms (uiMode=true, views=2, page thread: 110 frames, 0 presents without a new one; async: 0 recorded frames waiting, 1625 run in all)
+[2026-11-27 07:48:31.251] [I] [61740] Magelight: page thread over 108 frames - page work 0.01ms, ul.update 0.03ms, ul.render 0.01ms, total avg 0.05ms, WORST 0.17ms, 54 frames/s
+[2026-11-27 07:48:33.068] [I] [39948] Magelight: present cost over 117 frames - prelude 0.03ms, execute 0.01ms, composite 0.04ms, total avg 0.07ms, WORST 0.12ms (uiMode=true, views=2, page thread: 116 frames, 0 presents without a new one; async: 0 recorded frames waiting, 1625 run in all)
+[2026-11-27 07:48:33.252] [I] [61740] Magelight: page thread over 116 frames - page work 0.01ms, ul.update 0.10ms, ul.render 0.01ms, total avg 0.12ms, WORST 4.70ms, 58 frames/s
+[2026-11-27 07:48:35.069] [I] [39948] Magelight: present cost over 114 frames - prelude 0.03ms, execute 0.01ms, composite 0.04ms, total avg 0.07ms, WORST 0.10ms (uiMode=true, views=2, page thread: 114 frames, 0 presents without a new one; async: 0 recorded frames waiting, 1625 run in all)
+[2026-11-27 07:48:35.252] [I] [61740] Magelight: page thread over 115 frames - page work 0.01ms, ul.update 0.03ms, ul.render 0.01ms, total avg 0.05ms, WORST 0.12ms, 57 frames/s
+[2026-11-27 07:48:37.069] [I] [39948] Magelight: present cost over 103 frames - prelude 0.03ms, execute 0.01ms, composite 0.05ms, total avg 0.08ms, WORST 0.17ms (uiMode=true, views=2, page thread: 103 frames, 0 presents without a new one; async: 0 recorded frames waiting, 1625 run in all)
+[2026-11-27 07:48:37.252] [I] [61740] Magelight: page thread over 101 frames - page work 0.01ms, ul.update 0.03ms, ul.render 0.01ms, total avg 0.05ms, WORST 0.11ms, 50 frames/s
+[2026-11-27 07:48:39.069] [I] [39948] Magelight: present cost over 114 frames - prelude 0.03ms, execute 0.01ms, composite 0.04ms, total avg 0.08ms, WORST 0.13ms (uiMode=true, views=2, page thread: 114 frames, 0 presents without a new one; async: 0 recorded frames waiting, 1625 run in all)
+[2026-11-27 07:48:39.269] [I] [61740] Magelight: page thread over 117 frames - page work 0.01ms, ul.update 0.03ms, ul.render 0.01ms, total avg 0.05ms, WORST 0.15ms, 58 frames/s
+[2026-11-27 07:48:41.069] [I] [39948] Magelight: present cost over 107 frames - prelude 0.03ms, execute 0.01ms, composite 0.04ms, total avg 0.08ms, WORST 0.20ms (uiMode=true, views=2, page thread: 107 frames, 0 presents without a new one; async: 0 recorded frames waiting, 1625 run in all)
+[2026-11-27 07:48:41.269] [I] [61740] Magelight: page thread over 107 frames - page work 0.01ms, ul.update 0.03ms, ul.render 0.02ms, total avg 0.05ms, WORST 0.22ms, 53 frames/s
+[2026-11-27 07:48:43.069] [I] [39948] Magelight: present cost over 117 frames - prelude 0.02ms, execute 0.01ms, composite 0.04ms, total avg 0.07ms, WORST 0.11ms (uiMode=true, views=2, page thread: 117 frames, 0 presents without a new one; async: 0 recorded frames waiting, 1625 run in all)
+[2026-11-27 07:48:43.269] [I] [61740] Magelight: page thread over 117 frames - page work 0.01ms, ul.update 0.03ms, ul.render 0.01ms, total avg 0.05ms, WORST 0.18ms, 58 frames/s
+[2026-11-27 07:48:45.069] [I] [39948] Magelight: present cost over 105 frames - prelude 0.03ms, execute 0.64ms, composite 0.04ms, total avg 0.70ms, WORST 7.69ms (uiMode=true, views=2, page thread: 105 frames, 0 presents without a new one; async: 0 recorded frames waiting, 1662 run in all)
+[2026-11-27 07:48:45.270] [I] [61740] Magelight: page thread over 105 frames - page work 0.06ms, ul.update 0.06ms, ul.render 1.45ms, total avg 1.56ms, WORST 13.48ms, 52 frames/s
+[2026-11-27 07:48:47.069] [I] [39948] Magelight: present cost over 119 frames - prelude 0.02ms, execute 0.00ms, composite 0.03ms, total avg 0.06ms, WORST 0.12ms (uiMode=true, views=2, page thread: 119 frames, 0 presents without a new one; async: 0 recorded frames waiting, 1662 run in all)
+[2026-11-27 07:48:47.286] [I] [61740] Magelight: page thread over 120 frames - page work 0.01ms, ul.update 0.08ms, ul.render 0.01ms, total avg 0.11ms, WORST 3.33ms, 60 frames/s
+[2026-11-27 07:48:49.085] [I] [39948] Magelight: present cost over 120 frames - prelude 0.02ms, execute 0.15ms, composite 0.03ms, total avg 0.20ms, WORST 1.65ms (uiMode=true, views=2, page thread: 120 frames, 0 presents without a new one; async: 1 recorded frames waiting, 1679 run in all)
+[2026-11-27 07:48:49.287] [I] [61740] Magelight: page thread over 118 frames - page work 0.16ms, ul.update 0.03ms, ul.render 0.68ms, total avg 0.87ms, WORST 4.33ms, 59 frames/s
+[2026-11-27 07:48:51.086] [I] [39948] Magelight: present cost over 110 frames - prelude 0.02ms, execute 0.14ms, composite 0.03ms, total avg 0.19ms, WORST 2.48ms (uiMode=true, views=2, page thread: 110 frames, 0 presents without a new one; async: 1 recorded frames waiting, 1728 run in all)
+[2026-11-27 07:48:51.303] [I] [61740] Magelight: page thread over 112 frames - page work 0.24ms, ul.update 0.06ms, ul.render 0.31ms, total avg 0.62ms, WORST 6.99ms, 56 frames/s
+[2026-11-27 07:48:53.086] [I] [39948] Magelight: present cost over 108 frames - prelude 0.02ms, execute 0.04ms, composite 0.03ms, total avg 0.09ms, WORST 0.19ms (uiMode=true, views=2, page thread: 108 frames, 0 presents without a new one; async: 1 recorded frames waiting, 1836 run in all)
+[2026-11-27 07:48:53.320] [I] [61740] Magelight: page thread over 107 frames - page work 0.01ms, ul.update 0.07ms, ul.render 0.17ms, total avg 0.25ms, WORST 2.59ms, 53 frames/s
+[2026-11-27 07:48:54.287] [I] [39948] Magelight: Escape WM_KEYDOWN VK_ESCAPE scan=0x01 - IME composing=false list=false editor composition=false last IME message -1 ms ago; composing for Escape=false ended on this key=false IME's press held=false -> to the page (it captured Escape)
+[2026-11-27 07:48:54.287] [I] [39948] Magelight: Escape WM_CHAR 0x1B scan=0x01 - IME composing=false list=false editor composition=false last IME message -1 ms ago; composing for Escape=false ended on this key=false IME's press held=false -> to the page
+[2026-11-27 07:48:54.320] [I] [64644] Magelight[v4]: SkyrimNet releases UI mode (view 3)
+[2026-11-27 07:48:54.320] [I] [64644] Magelight: UI mode release asked (view 3, the holder's own release)
+[2026-11-27 07:48:54.320] [I] [64644] Magelight: view 3 world freeze withdrawn
+[2026-11-27 07:48:54.337] [I] [39948] Magelight: SetUIMode(false) begin - view 3 'dashboard' of SkyrimNet
+[2026-11-27 07:48:54.337] [I] [39948] Magelight: world freeze OFF (UI mode exit)
+[2026-11-27 07:48:54.337] [I] [39948] Magelight: focus menu hide queued
+[2026-11-27 07:48:54.337] [I] [39948] Magelight: controls restored
+[2026-11-27 07:48:54.337] [I] [39948] Magelight: UI mode OFF
+[2026-11-27 07:48:54.338] [I] [39948] Magelight: menu 'MagelightFocus' CLOSED after UI mode ended
+[2026-11-27 07:48:54.338] [I] [39948] Magelight: menu 'Cursor Menu' CLOSED after UI mode ended
+[2026-11-27 07:48:54.364] [I] [61740] Magelight: view 3 unfocused
+[2026-11-27 07:48:55.103] [I] [39948] Magelight: present cost over 108 frames - prelude 0.02ms, execute 0.10ms, composite 0.03ms, total avg 0.14ms, WORST 5.56ms (uiMode=false, views=3, page thread: 108 frames, 2 presents without a new one; async: 0 recorded frames waiting, 1912 run in all)
+[2026-11-27 07:48:55.338] [I] [61740] Magelight: page thread over 110 frames - page work 0.06ms, ul.update 0.54ms, ul.render 0.11ms, total avg 0.71ms, WORST 27.51ms, 55 frames/s
+[2026-11-27 07:48:56.698] [I] [37488] Magelight: SetUIMode(true, paused) begin - view 8 'index' of SkyrimNet_SexLab
+[2026-11-27 07:48:56.698] [I] [37488] Magelight: focus menu show queued
+[2026-11-27 07:48:56.698] [I] [37488] Magelight: controls suspended
+[2026-11-27 07:48:56.699] [I] [37488] Magelight: UI mode ON (cursor up, game controls suspended)
+[2026-11-27 07:48:56.704] [I] [61740] Magelight: view 8 focused
+[2026-11-27 07:48:56.734] [I] [7372] Magelight: menu 'MagelightFocus' OPENED while UI mode is on
+[2026-11-27 07:48:56.736] [I] [7372] Magelight: menu 'Cursor Menu' OPENED while UI mode is on
+[2026-11-27 07:48:56.738] [I] [37488] Magelight: keyboard at UI mode entry: foreground 0x2d129c Skyrim Special Edition (the game's); window thread's focus 0x2d129c Skyrim Special Edition (the game's), active 0x2d129c Skyrim Special Edition (the game's), capture none
+[2026-11-27 07:48:57.105] [I] [39948] Magelight: present cost over 103 frames - prelude 0.01ms, execute 0.23ms, composite 0.03ms, total avg 0.27ms, WORST 2.89ms (uiMode=true, views=2, page thread: 103 frames, 0 presents without a new one; async: 1 recorded frames waiting, 1962 run in all)
+[2026-11-27 07:48:57.357] [I] [61740] Magelight: page thread over 102 frames - page work 0.36ms, ul.update 0.19ms, ul.render 0.28ms, total avg 0.83ms, WORST 17.11ms, 51 frames/s
+[2026-11-27 07:48:59.105] [I] [39948] Magelight: present cost over 116 frames - prelude 0.02ms, execute 0.05ms, composite 0.03ms, total avg 0.10ms, WORST 2.48ms (uiMode=true, views=2, page thread: 116 frames, 1 presents without a new one; async: 1 recorded frames waiting, 1972 run in all)
+[2026-11-27 07:48:59.370] [I] [61740] Magelight: page thread over 116 frames - page work 0.23ms, ul.update 0.13ms, ul.render 0.12ms, total avg 0.47ms, WORST 22.30ms, 58 frames/s
+[2026-11-27 07:49:01.120] [I] [39948] Magelight: present cost over 114 frames - prelude 0.02ms, execute 0.10ms, composite 0.03ms, total avg 0.16ms, WORST 3.06ms (uiMode=true, views=2, page thread: 114 frames, 0 presents without a new one; async: 0 recorded frames waiting, 1991 run in all)
+[2026-11-27 07:49:01.387] [I] [61740] Magelight: page thread over 117 frames - page work 0.08ms, ul.update 0.04ms, ul.render 0.08ms, total avg 0.19ms, WORST 3.40ms, 58 frames/s
+[2026-11-27 07:49:03.121] [I] [39948] Magelight: present cost over 97 frames - prelude 0.02ms, execute 0.20ms, composite 0.03ms, total avg 0.25ms, WORST 2.60ms (uiMode=true, views=2, page thread: 97 frames, 1 presents without a new one; async: 0 recorded frames waiting, 2014 run in all)
+[2026-11-27 07:49:03.387] [I] [61740] Magelight: page thread over 92 frames - page work 0.56ms, ul.update 0.10ms, ul.render 0.33ms, total avg 0.99ms, WORST 23.34ms, 46 frames/s
+[2026-11-27 07:49:05.137] [I] [39948] Magelight: present cost over 113 frames - prelude 0.02ms, execute 0.05ms, composite 0.03ms, total avg 0.10ms, WORST 0.80ms (uiMode=true, views=2, page thread: 113 frames, 0 presents without a new one; async: 0 recorded frames waiting, 2026 run in all)
+[2026-11-27 07:49:05.404] [I] [61740] Magelight: page thread over 118 frames - page work 0.02ms, ul.update 0.03ms, ul.render 0.07ms, total avg 0.13ms, WORST 0.90ms, 59 frames/s
+[2026-11-27 07:49:07.154] [I] [39948] Magelight: present cost over 113 frames - prelude 0.02ms, execute 0.05ms, composite 0.03ms, total avg 0.10ms, WORST 1.85ms (uiMode=true, views=2, page thread: 113 frames, 0 presents without a new one; async: 0 recorded frames waiting, 2038 run in all)
+[2026-11-27 07:49:07.405] [I] [61740] Magelight: page thread over 109 frames - page work 0.17ms, ul.update 0.04ms, ul.render 0.14ms, total avg 0.35ms, WORST 11.30ms, 54 frames/s
+[2026-11-27 07:49:08.138] [I] [39948] Magelight[v4]: SkyrimNet_SexLab releases UI mode (view 8)
+[2026-11-27 07:49:08.138] [I] [39948] Magelight: UI mode release asked (view 8, the holder's own release)
+[2026-11-27 07:49:08.138] [I] [39948] Magelight: SetUIMode(false) begin - view 8 'index' of SkyrimNet_SexLab
+[2026-11-27 07:49:08.138] [I] [39948] Magelight: focus menu hide queued
+[2026-11-27 07:49:08.138] [I] [39948] Magelight: controls restored
+[2026-11-27 07:49:08.138] [I] [39948] Magelight: UI mode OFF
+[2026-11-27 07:49:08.139] [I] [39948] Magelight: menu 'MagelightFocus' CLOSED after UI mode ended
+[2026-11-27 07:49:08.139] [I] [39948] Magelight: menu 'Cursor Menu' CLOSED after UI mode ended
+[2026-11-27 07:49:08.156] [I] [61740] Magelight: view 8 unfocused
+[2026-11-27 07:49:09.154] [I] [39948] Magelight: present cost over 106 frames - prelude 0.01ms, execute 0.12ms, composite 0.03ms, total avg 0.17ms, WORST 2.70ms (uiMode=false, views=3, page thread: 106 frames, 0 presents without a new one; async: 0 recorded frames waiting, 2058 run in all)
+[2026-11-27 07:49:09.421] [I] [61740] Magelight: page thread over 110 frames - page work 0.08ms, ul.update 0.12ms, ul.render 0.12ms, total avg 0.32ms, WORST 7.95ms, 55 frames/s
+[2026-11-27 07:49:11.154] [I] [39948] Magelight: present cost over 97 frames - prelude 0.01ms, execute 0.03ms, composite 0.03ms, total avg 0.07ms, WORST 2.09ms (uiMode=false, views=3, page thread: 97 frames, 0 presents without a new one; async: 0 recorded frames waiting, 2060 run in all)
+[2026-11-27 07:49:11.421] [I] [61740] Magelight: page thread over 94 frames - page work 0.01ms, ul.update 0.13ms, ul.render 0.03ms, total avg 0.18ms, WORST 3.17ms, 47 frames/s
+[2026-11-27 07:49:13.154] [I] [39948] Magelight: present cost over 106 frames - prelude 0.01ms, execute 0.02ms, composite 0.03ms, total avg 0.07ms, WORST 2.26ms (uiMode=false, views=3, page thread: 106 frames, 0 presents without a new one; async: 0 recorded frames waiting, 2062 run in all)
+[2026-11-27 07:49:13.158] [I] [61740] Magelight: memory (after UI mode) - JS 11.3 MB in 10 documents, WebCore 22.2 MB, script cache 5.8 MB, image cache 0.0 MB, page tiles 191.2 MB, GPU textures 16.3 MB + render targets 573.1 MB; game process private 10.4 GB; views 10 live, 0 hibernated, 0 not loaded; MSAA 4x offered, no page target asked for it; system RAM 27.8 of 63.9 GB free, commit 27.5 of 103.0 GB free (Windows' commit reading: low use); video memory 3.63 of 9.07 GB budget; read in 3.8 ms
+[2026-11-27 07:49:13.501] [I] [61740] Magelight: page thread over 100 frames - page work 0.01ms, ul.update 0.08ms, ul.render 0.03ms, total avg 0.13ms, WORST 2.54ms, 48 frames/s
+[2026-11-27 07:49:15.154] [I] [39948] Magelight: present cost over 96 frames - prelude 0.01ms, execute 0.16ms, composite 0.04ms, total avg 0.20ms, WORST 5.29ms (uiMode=false, views=3, page thread: 96 frames, 1 presents without a new one; async: 0 recorded frames waiting, 2078 run in all)
+[2026-11-27 07:49:15.522] [I] [61740] Magelight: page thread over 105 frames - page work 0.10ms, ul.update 0.47ms, ul.render 0.30ms, total avg 0.87ms, WORST 24.33ms, 52 frames/s
+[2026-11-27 07:49:17.155] [I] [39948] Magelight: present cost over 93 frames - prelude 0.01ms, execute 0.30ms, composite 0.03ms, total avg 0.34ms, WORST 3.56ms (uiMode=false, views=3, page thread: 93 frames, 0 presents without a new one; async: 1 recorded frames waiting, 2164 run in all)
+[2026-11-27 07:49:17.522] [I] [61740] Magelight: page thread over 93 frames - page work 0.16ms, ul.update 0.53ms, ul.render 0.78ms, total avg 1.48ms, WORST 11.25ms, 46 frames/s
+[2026-11-27 07:49:19.156] [I] [39948] Magelight: present cost over 84 frames - prelude 0.01ms, execute 0.32ms, composite 0.03ms, total avg 0.36ms, WORST 3.70ms (uiMode=false, views=3, page thread: 84 frames, 0 presents without a new one; async: 1 recorded frames waiting, 2238 run in all)
+[2026-11-27 07:49:19.539] [I] [61740] Magelight: page thread over 84 frames - page work 0.19ms, ul.update 0.61ms, ul.render 0.74ms, total avg 1.55ms, WORST 12.73ms, 42 frames/s
+[2026-11-27 07:49:21.172] [I] [39948] Magelight: present cost over 92 frames - prelude 0.01ms, execute 0.23ms, composite 0.03ms, total avg 0.27ms, WORST 3.11ms (uiMode=false, views=3, page thread: 92 frames, 0 presents without a new one; async: 1 recorded frames waiting, 2314 run in all)
+[2026-11-27 07:49:21.540] [I] [61740] Magelight: page thread over 91 frames - page work 0.15ms, ul.update 0.47ms, ul.render 0.65ms, total avg 1.28ms, WORST 10.62ms, 45 frames/s
+[2026-11-27 07:49:23.172] [I] [39948] Magelight: present cost over 86 frames - prelude 0.01ms, execute 0.32ms, composite 0.03ms, total avg 0.36ms, WORST 3.32ms (uiMode=false, views=3, page thread: 86 frames, 0 presents without a new one; async: 1 recorded frames waiting, 2394 run in all)
+[2026-11-27 07:49:23.557] [I] [61740] Magelight: page thread over 87 frames - page work 0.18ms, ul.update 0.63ms, ul.render 0.78ms, total avg 1.59ms, WORST 15.92ms, 43 frames/s
+[2026-11-27 07:49:25.172] [I] [39948] Magelight: present cost over 86 frames - prelude 0.01ms, execute 0.31ms, composite 0.03ms, total avg 0.35ms, WORST 3.34ms (uiMode=false, views=3, page thread: 86 frames, 0 presents without a new one; async: 1 recorded frames waiting, 2480 run in all)
+[2026-11-27 07:49:25.573] [I] [61740] Magelight: page thread over 87 frames - page work 0.17ms, ul.update 0.55ms, ul.render 0.78ms, total avg 1.51ms, WORST 10.76ms, 43 frames/s
+[2026-11-27 07:49:27.173] [I] [39948] Magelight: present cost over 87 frames - prelude 0.01ms, execute 0.30ms, composite 0.03ms, total avg 0.33ms, WORST 2.88ms (uiMode=false, views=3, page thread: 87 frames, 0 presents without a new one; async: 1 recorded frames waiting, 2564 run in all)
+[2026-11-27 07:49:27.573] [I] [61740] Magelight: page thread over 87 frames - page work 0.20ms, ul.update 0.59ms, ul.render 0.76ms, total avg 1.55ms, WORST 12.90ms, 43 frames/s
+[2026-11-27 07:49:29.173] [I] [39948] Magelight: present cost over 85 frames - prelude 0.01ms, execute 0.31ms, composite 0.03ms, total avg 0.35ms, WORST 3.62ms (uiMode=false, views=3, page thread: 85 frames, 0 presents without a new one; async: 1 recorded frames waiting, 2639 run in all)
+[2026-11-27 07:49:29.590] [I] [61740] Magelight: page thread over 88 frames - page work 0.15ms, ul.update 0.49ms, ul.render 0.70ms, total avg 1.34ms, WORST 10.54ms, 44 frames/s
+[2026-11-27 07:49:31.173] [I] [39948] Magelight: present cost over 90 frames - prelude 0.01ms, execute 0.30ms, composite 0.03ms, total avg 0.34ms, WORST 3.17ms (uiMode=false, views=3, page thread: 90 frames, 1 presents without a new one; async: 1 recorded frames waiting, 2728 run in all)
+[2026-11-27 07:49:31.590] [I] [61740] Magelight: page thread over 87 frames - page work 0.18ms, ul.update 0.74ms, ul.render 0.79ms, total avg 1.71ms, WORST 17.80ms, 43 frames/s
+[2026-11-27 07:49:33.173] [I] [39948] Magelight: present cost over 82 frames - prelude 0.01ms, execute 0.36ms, composite 0.03ms, total avg 0.40ms, WORST 3.65ms (uiMode=false, views=3, page thread: 82 frames, 0 presents without a new one; async: 1 recorded frames waiting, 2810 run in all)
+[2026-11-27 07:49:33.624] [I] [61740] Magelight: page thread over 83 frames - page work 0.18ms, ul.update 0.59ms, ul.render 0.79ms, total avg 1.56ms, WORST 10.88ms, 41 frames/s
+[2026-11-27 07:49:35.173] [I] [39948] Magelight: present cost over 86 frames - prelude 0.01ms, execute 0.32ms, composite 0.03ms, total avg 0.36ms, WORST 3.42ms (uiMode=false, views=3, page thread: 86 frames, 0 presents without a new one; async: 1 recorded frames waiting, 2896 run in all)
+[2026-11-27 07:49:35.624] [I] [61740] Magelight: page thread over 88 frames - page work 0.17ms, ul.update 0.55ms, ul.render 0.79ms, total avg 1.51ms, WORST 10.48ms, 44 frames/s
+[2026-11-27 07:49:37.190] [I] [39948] Magelight: present cost over 86 frames - prelude 0.01ms, execute 0.32ms, composite 0.03ms, total avg 0.35ms, WORST 3.55ms (uiMode=false, views=3, page thread: 86 frames, 0 presents without a new one; async: 1 recorded frames waiting, 2981 run in all)
+[2026-11-27 07:49:37.641] [I] [61740] Magelight: page thread over 84 frames - page work 0.20ms, ul.update 0.59ms, ul.render 0.82ms, total avg 1.61ms, WORST 11.74ms, 42 frames/s
+[2026-11-27 07:49:39.190] [I] [39948] Magelight: present cost over 84 frames - prelude 0.01ms, execute 0.33ms, composite 0.03ms, total avg 0.37ms, WORST 3.54ms (uiMode=false, views=3, page thread: 84 frames, 0 presents without a new one; async: 1 recorded frames waiting, 3054 run in all)
+[2026-11-27 07:49:39.641] [I] [61740] Magelight: page thread over 85 frames - page work 0.20ms, ul.update 0.56ms, ul.render 0.74ms, total avg 1.50ms, WORST 12.13ms, 42 frames/s
+[2026-11-27 07:49:41.190] [I] [39948] Magelight: present cost over 84 frames - prelude 0.01ms, execute 0.34ms, composite 0.03ms, total avg 0.38ms, WORST 3.33ms (uiMode=false, views=3, page thread: 84 frames, 0 presents without a new one; async: 1 recorded frames waiting, 3138 run in all)
+[2026-11-27 07:49:41.657] [I] [61740] Magelight: page thread over 84 frames - page work 0.18ms, ul.update 0.56ms, ul.render 0.80ms, total avg 1.54ms, WORST 10.91ms, 42 frames/s
+[2026-11-27 07:49:43.207] [I] [39948] Magelight: present cost over 88 frames - prelude 0.01ms, execute 0.32ms, composite 0.03ms, total avg 0.36ms, WORST 3.21ms (uiMode=false, views=3, page thread: 88 frames, 0 presents without a new one; async: 1 recorded frames waiting, 3226 run in all)
+[2026-11-27 07:49:43.674] [I] [61740] Magelight: page thread over 89 frames - page work 0.18ms, ul.update 0.56ms, ul.render 0.83ms, total avg 1.56ms, WORST 11.11ms, 44 frames/s
+[2026-11-27 07:49:45.207] [I] [39948] Magelight: present cost over 88 frames - prelude 0.01ms, execute 0.32ms, composite 0.03ms, total avg 0.36ms, WORST 3.54ms (uiMode=false, views=3, page thread: 88 frames, 0 presents without a new one; async: 1 recorded frames waiting, 3312 run in all)
+[2026-11-27 07:49:45.675] [I] [61740] Magelight: page thread over 88 frames - page work 0.19ms, ul.update 0.59ms, ul.render 0.82ms, total avg 1.59ms, WORST 13.07ms, 44 frames/s
+[2026-11-27 07:49:47.207] [I] [39948] Magelight: present cost over 86 frames - prelude 0.01ms, execute 0.30ms, composite 0.03ms, total avg 0.34ms, WORST 3.51ms (uiMode=false, views=3, page thread: 86 frames, 0 presents without a new one; async: 1 recorded frames waiting, 3389 run in all)
+[2026-11-27 07:49:47.707] [I] [61740] Magelight: page thread over 86 frames - page work 0.16ms, ul.update 0.59ms, ul.render 0.69ms, total avg 1.44ms, WORST 11.09ms, 42 frames/s
+[2026-11-27 07:49:49.224] [I] [39948] Magelight: present cost over 84 frames - prelude 0.01ms, execute 0.32ms, composite 0.03ms, total avg 0.36ms, WORST 3.33ms (uiMode=false, views=3, page thread: 84 frames, 0 presents without a new one; async: 1 recorded frames waiting, 3462 run in all)
+[2026-11-27 07:49:49.725] [I] [61740] Magelight: page thread over 86 frames - page work 0.18ms, ul.update 0.57ms, ul.render 0.78ms, total avg 1.54ms, WORST 10.98ms, 43 frames/s
+[2026-11-27 07:49:51.242] [I] [39948] Magelight: present cost over 90 frames - prelude 0.01ms, execute 0.33ms, composite 0.03ms, total avg 0.37ms, WORST 3.74ms (uiMode=false, views=3, page thread: 90 frames, 0 presents without a new one; async: 1 recorded frames waiting, 3546 run in all)
+[2026-11-27 07:49:51.758] [I] [61740] Magelight: page thread over 90 frames - page work 0.20ms, ul.update 0.67ms, ul.render 0.78ms, total avg 1.65ms, WORST 12.75ms, 44 frames/s
+[2026-11-27 07:49:53.258] [I] [39948] Magelight: present cost over 88 frames - prelude 0.01ms, execute 0.31ms, composite 0.03ms, total avg 0.35ms, WORST 3.16ms (uiMode=false, views=3, page thread: 88 frames, 0 presents without a new one; async: 1 recorded frames waiting, 3629 run in all)
+[2026-11-27 07:49:53.775] [I] [61740] Magelight: page thread over 87 frames - page work 0.18ms, ul.update 0.56ms, ul.render 0.80ms, total avg 1.54ms, WORST 10.97ms, 43 frames/s
+[2026-11-27 07:49:55.274] [I] [39948] Magelight: present cost over 88 frames - prelude 0.01ms, execute 0.29ms, composite 0.03ms, total avg 0.33ms, WORST 3.39ms (uiMode=false, views=3, page thread: 88 frames, 0 presents without a new one; async: 0 recorded frames waiting, 3704 run in all)
+[2026-11-27 07:49:55.801] [I] [61740] Magelight: page thread over 89 frames - page work 0.18ms, ul.update 0.55ms, ul.render 0.73ms, total avg 1.46ms, WORST 10.87ms, 44 frames/s
+[2026-11-27 07:49:57.275] [I] [39948] Magelight: present cost over 85 frames - prelude 0.01ms, execute 0.32ms, composite 0.03ms, total avg 0.36ms, WORST 3.28ms (uiMode=false, views=3, page thread: 85 frames, 0 presents without a new one; async: 1 recorded frames waiting, 3782 run in all)
+[2026-11-27 07:49:57.819] [I] [61740] Magelight: page thread over 85 frames - page work 0.18ms, ul.update 0.57ms, ul.render 0.79ms, total avg 1.54ms, WORST 10.92ms, 42 frames/s
+[2026-11-27 07:49:59.291] [I] [39948] Magelight: present cost over 90 frames - prelude 0.01ms, execute 0.32ms, composite 0.03ms, total avg 0.36ms, WORST 3.55ms (uiMode=false, views=3, page thread: 90 frames, 0 presents without a new one; async: 1 recorded frames waiting, 3865 run in all)
+[2026-11-27 07:49:59.825] [I] [61740] Magelight: page thread over 91 frames - page work 0.18ms, ul.update 0.55ms, ul.render 0.77ms, total avg 1.50ms, WORST 10.76ms, 45 frames/s
+[2026-11-27 07:50:01.292] [I] [39948] Magelight: present cost over 90 frames - prelude 0.01ms, execute 0.31ms, composite 0.03ms, total avg 0.35ms, WORST 3.39ms (uiMode=false, views=3, page thread: 90 frames, 0 presents without a new one; async: 1 recorded frames waiting, 3948 run in all)
+[2026-11-27 07:50:01.842] [I] [61740] Magelight: page thread over 90 frames - page work 0.18ms, ul.update 0.55ms, ul.render 0.79ms, total avg 1.52ms, WORST 12.01ms, 45 frames/s
+[2026-11-27 07:50:03.309] [I] [39948] Magelight: present cost over 86 frames - prelude 0.01ms, execute 0.33ms, composite 0.03ms, total avg 0.37ms, WORST 3.46ms (uiMode=false, views=3, page thread: 86 frames, 0 presents without a new one; async: 1 recorded frames waiting, 4034 run in all)
+[2026-11-27 07:50:03.861] [I] [61740] Magelight: page thread over 87 frames - page work 0.19ms, ul.update 0.59ms, ul.render 0.84ms, total avg 1.62ms, WORST 11.80ms, 43 frames/s
+[2026-11-27 07:50:05.309] [I] [39948] Magelight: present cost over 86 frames - prelude 0.01ms, execute 0.29ms, composite 0.03ms, total avg 0.33ms, WORST 3.46ms (uiMode=false, views=3, page thread: 86 frames, 0 presents without a new one; async: 1 recorded frames waiting, 4110 run in all)
+[2026-11-27 07:50:05.876] [I] [61740] Magelight: page thread over 90 frames - page work 0.15ms, ul.update 0.49ms, ul.render 0.73ms, total avg 1.37ms, WORST 10.93ms, 45 frames/s
+[2026-11-27 07:50:07.342] [I] [39948] Magelight: present cost over 88 frames - prelude 0.01ms, execute 0.31ms, composite 0.03ms, total avg 0.34ms, WORST 3.24ms (uiMode=false, views=3, page thread: 88 frames, 0 presents without a new one; async: 1 recorded frames waiting, 4198 run in all)
+[2026-11-27 07:50:07.879] [I] [61740] Magelight: page thread over 83 frames - page work 0.19ms, ul.update 0.58ms, ul.render 0.85ms, total avg 1.63ms, WORST 11.06ms, 41 frames/s
+[2026-11-27 07:50:09.362] [I] [39948] Magelight: present cost over 86 frames - prelude 0.01ms, execute 0.35ms, composite 0.03ms, total avg 0.39ms, WORST 3.21ms (uiMode=false, views=3, page thread: 87 frames, 0 presents without a new one; async: 1 recorded frames waiting, 4278 run in all)
+[2026-11-27 07:50:09.879] [I] [61740] Magelight: page thread over 85 frames - page work 0.19ms, ul.update 0.58ms, ul.render 0.83ms, total avg 1.59ms, WORST 11.18ms, 42 frames/s
+[2026-11-27 07:50:11.378] [I] [39948] Magelight: present cost over 84 frames - prelude 0.01ms, execute 0.36ms, composite 0.03ms, total avg 0.40ms, WORST 4.57ms (uiMode=false, views=3, page thread: 83 frames, 0 presents without a new one; async: 1 recorded frames waiting, 4361 run in all)
+[2026-11-27 07:50:11.893] [I] [61740] Magelight: page thread over 85 frames - page work 0.18ms, ul.update 0.55ms, ul.render 0.83ms, total avg 1.57ms, WORST 10.64ms, 42 frames/s
+[2026-11-27 07:50:13.379] [I] [39948] Magelight: present cost over 86 frames - prelude 0.01ms, execute 0.29ms, composite 0.03ms, total avg 0.33ms, WORST 3.42ms (uiMode=false, views=3, page thread: 86 frames, 0 presents without a new one; async: 1 recorded frames waiting, 4439 run in all)
+[2026-11-27 07:50:13.910] [I] [61740] Magelight: page thread over 86 frames - page work 0.16ms, ul.update 0.50ms, ul.render 0.73ms, total avg 1.39ms, WORST 10.88ms, 43 frames/s
+[2026-11-27 07:50:15.395] [I] [39948] Magelight: present cost over 85 frames - prelude 0.01ms, execute 0.32ms, composite 0.03ms, total avg 0.35ms, WORST 3.08ms (uiMode=false, views=3, page thread: 85 frames, 0 presents without a new one; async: 1 recorded frames waiting, 4524 run in all)
+[2026-11-27 07:50:15.927] [I] [61740] Magelight: page thread over 84 frames - page work 0.19ms, ul.update 0.58ms, ul.render 0.81ms, total avg 1.58ms, WORST 11.35ms, 42 frames/s
+[2026-11-27 07:50:17.409] [I] [39948] Magelight: present cost over 102 frames - prelude 0.01ms, execute 0.17ms, composite 0.03ms, total avg 0.21ms, WORST 4.01ms (uiMode=false, views=3, page thread: 102 frames, 0 presents without a new one; async: 1 recorded frames waiting, 4576 run in all)
+[2026-11-27 07:50:17.933] [I] [61740] Magelight: page thread over 101 frames - page work 0.14ms, ul.update 0.36ms, ul.render 0.48ms, total avg 0.98ms, WORST 13.26ms, 50 frames/s
+[2026-11-27 07:50:19.426] [I] [39948] Magelight: present cost over 107 frames - prelude 0.01ms, execute 0.07ms, composite 0.03ms, total avg 0.10ms, WORST 2.93ms (uiMode=false, views=1, page thread: 107 frames, 0 presents without a new one; async: 0 recorded frames waiting, 4603 run in all)
+[2026-11-27 07:50:19.943] [I] [61740] Magelight: page thread over 117 frames - page work 0.01ms, ul.update 0.03ms, ul.render 0.05ms, total avg 0.08ms, WORST 0.77ms, 58 frames/s

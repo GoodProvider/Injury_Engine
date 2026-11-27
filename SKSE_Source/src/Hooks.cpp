@@ -174,11 +174,15 @@ namespace
             const bool hurt = before && before->GetActorValueModifier(RE::ACTOR_VALUE_MODIFIER::kDamage, RE::ActorValue::kHealth) < -0.5f;
             const bool added = func(a_this, a_data);
             if (Verbose()) {
-                auto* target = skyrim_cast<RE::Actor*>(a_this);
+                // refused applications only for torture effects: a cloak / aura pulses every actor around several
+                // times a second and would bury every other line
                 const auto* mgef = a_data.effect ? a_data.effect->baseEffect : nullptr;
-                SKSE::log::debug("[hook] AddTarget victim:{:08X} effect:{:08X} item:{:08X} caster:{:08X} added:{} torture source:{}",
-                    target ? target->GetFormID() : 0, mgef ? mgef->GetFormID() : 0, a_data.magicItem ? a_data.magicItem->GetFormID() : 0,
-                    a_data.caster ? a_data.caster->GetFormID() : 0, added, mgef ? Classifier::TortureSourceOfEffect(mgef) : -1);
+                const int torture = mgef ? Classifier::TortureSourceOfEffect(mgef) : -1;
+                if (added || torture >= 0) {
+                    SKSE::log::debug("[hook] AddTarget victim:{:08X} effect:{:08X} item:{:08X} caster:{:08X} added:{} torture source:{}",
+                        before ? before->GetFormID() : 0, mgef ? mgef->GetFormID() : 0, a_data.magicItem ? a_data.magicItem->GetFormID() : 0,
+                        a_data.caster ? a_data.caster->GetFormID() : 0, added, torture);
+                }
             }
             if (added) {
                 auto* actor = skyrim_cast<RE::Actor*>(a_this);
