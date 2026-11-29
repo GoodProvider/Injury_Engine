@@ -11,6 +11,10 @@
 #include <string>
 #include <unordered_map>
 
+#include <cctype>
+
+#include <windows.h>
+
 // Vtable hooks on Character and PlayerCharacter:
 //   MagicTarget::AddTarget          every effect applied to an actor, with the magic item and caster
 //                                   (instant potions included), so healing sources can be named.
@@ -479,6 +483,80 @@ namespace
         static inline REL::Relocation<decltype(thunk)> func;
     };
 
+    // True when the page holding [a_address, a_address + a_size) is committed and executable (safe to read code bytes).
+    bool ReadableCode(std::uintptr_t a_address, std::size_t a_size)
+    {
+        MEMORY_BASIC_INFORMATION info{};
+        if (VirtualQuery(reinterpret_cast<LPCVOID>(a_address), &info, sizeof(info)) == 0 || info.State != MEM_COMMIT) {
+            return false;
+        }
+        constexpr DWORD kExec = PAGE_EXECUTE | PAGE_EXECUTE_READ | PAGE_EXECUTE_READWRITE | PAGE_EXECUTE_WRITECOPY;
+        if ((info.Protect & kExec) == 0 || (info.Protect & PAGE_GUARD) != 0) {
+            return false;
+        }
+        const auto regionEnd = reinterpret_cast<std::uintptr_t>(info.BaseAddress) + info.RegionSize;
+        return a_address + a_size <= regionEnd;
+    }
+
+    // A call site may already be hooked by someone else. Another SKSE plugin's write_call chains fine (its trampoline
+    // jumps into its own DLL), but a .NET Script Framework hook does not: its stub finds the hook by the return address
+    // on the stack, so calling it from our thunk throws "Trying to invoke missing hook" (crash 2026-11-29). The E8 call
+    // at a_site is followed through trampoline jumps (FF 25 abs64, E9 rel32); chainable when it ends in the game or in
+    // a loaded DLL that is not NetScriptFramework, not when it ends in anonymous code or in NetScriptFramework.
+    bool CallSiteChainable(std::uintptr_t a_site, const char* a_name)
+    {
+        const auto gameBase = REL::Module::get().base();
+        const HMODULE game = GetModuleHandleW(nullptr);
+        const auto inGame = [game](std::uintptr_t a_address) {
+            HMODULE owner = nullptr;
+            return GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
+                       reinterpret_cast<LPCWSTR>(a_address), &owner) && owner == game;
+        };
+        std::uintptr_t dest = a_site + 5 + static_cast<std::intptr_t>(*reinterpret_cast<const std::int32_t*>(a_site + 1));
+        for (int hop = 0; hop < 4; ++hop) {
+            if (inGame(dest)) {
+                return true;
+            }
+            if (!ReadableCode(dest, 14)) {
+                break;
+            }
+            const auto* code = reinterpret_cast<const std::uint8_t*>(dest);
+            if (code[0] == 0xFF && code[1] == 0x25 && *reinterpret_cast<const std::int32_t*>(dest + 2) == 0) {
+                dest = *reinterpret_cast<const std::uintptr_t*>(dest + 6);
+            } else if (code[0] == 0xE9) {
+                dest = dest + 5 + static_cast<std::intptr_t>(*reinterpret_cast<const std::int32_t*>(dest + 1));
+            } else {
+                break;
+            }
+        }
+        if (inGame(dest)) {
+            return true;
+        }
+        HMODULE module = nullptr;
+        std::string moduleName;
+        if (GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
+                reinterpret_cast<LPCWSTR>(dest), &module) && module) {
+            char buffer[MAX_PATH]{};
+            if (GetModuleFileNameA(module, buffer, MAX_PATH) > 0) {
+                moduleName = buffer;
+                if (const auto slash = moduleName.find_last_of("\\/"); slash != std::string::npos) {
+                    moduleName.erase(0, slash + 1);
+                }
+            }
+        }
+        std::string lower = moduleName;
+        for (auto& c : lower) {
+            c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+        }
+        if (module && !moduleName.empty() && lower.rfind("netscriptframework", 0) != 0) {
+            SKSE::log::info("{} call site {:X} already hooked by {}: chaining", a_name, a_site - gameBase, moduleName);
+            return true;
+        }
+        SKSE::log::warn("{} hook skipped: call site {:X} already hooked by {} (.NET Script Framework?), which can't be chained",
+            a_name, a_site - gameBase, moduleName.empty() ? "code outside any module"s : moduleName);
+        return false;
+    }
+
     void InstallProcessHitData()
     {
         if (REL::Module::IsVR()) {
@@ -488,6 +566,10 @@ namespace
         REL::Relocation<std::uintptr_t> target{ REL::RelocationID(37673, 38627), REL::VariantOffset(0x3C0, 0x4A8, 0) };
         if (*reinterpret_cast<const std::uint8_t*>(target.address()) != 0xE8) {
             SKSE::log::warn("ProcessHitData hook skipped: no call at {:X}; punches are restored after the hit", target.offset());
+            return;
+        }
+        if (!CallSiteChainable(target.address(), "ProcessHitData")) {
+            SKSE::log::warn("ProcessHitData: punches are restored after the hit instead");
             return;
         }
         ProcessHitData::func = SKSE::GetTrampoline().write_call<5>(target.address(), ProcessHitData::thunk);
@@ -504,6 +586,10 @@ namespace
         if (*reinterpret_cast<const std::uint8_t*>(target.address()) != 0xE8) {
             SKSE::log::warn("GetFactionFightReaction hook skipped: no call at {:X}; whipped NPCs are calmed after combat starts",
                 target.offset());
+            return;
+        }
+        if (!CallSiteChainable(target.address(), "GetFactionFightReaction")) {
+            SKSE::log::warn("GetFactionFightReaction: whipped NPCs are calmed after combat starts instead");
             return;
         }
         FightReaction::func = SKSE::GetTrampoline().write_call<5>(target.address(), FightReaction::thunk);

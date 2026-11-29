@@ -514,3 +514,12 @@ Notes: [notes/SkyrimSE_AccurateProjectileCollision/README.md](notes/SkyrimSE_Acc
   running play: `Calendar::GetCurrentGameTime() * 86400 / GetTimescale()` (`PrecisionBridge::GameSeconds`; float
   game days are precise to ~0.07 real s at timescale 20, enough for second-scale windows). Sub-second windows
   inside one hit (melee stash) stay on `steady_clock`.
+- **.NET Script Framework hooks can't be chained with `write_call`.** NSF (and its plugins: Requiem setups use
+  newrite / meh321 ones) hooks a call site with its own `E8` to a stub in anonymous memory, and the stub finds its
+  hook by the return address on the stack. A `write_call` over it passes a `0xE8` check, saves the stub as "the
+  original", and our thunk's call into it hands NSF a return address inside `Injury_Engine.dll`: NSF throws
+  `Trying to invoke missing hook (<our address>)` (crash 2026-11-29, 0.2.3, RVA 0x44B04 = right after
+  `call [ProcessHitData::func]`; the "Currently executing .NET event" line is only the last NSF event). Before a
+  call-site hook, `CallSiteChainable` (`Hooks.cpp`) follows the call through `FF 25 abs64` / `E9` jumps: the game or
+  another DLL (an SKSE plugin's trampoline) = chain; anonymous code or a NetScriptFramework module = skip with a
+  warning and use the fallback. vfunc hooks are not affected (no return-address lookup).

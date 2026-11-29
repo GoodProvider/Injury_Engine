@@ -1,3 +1,18 @@
+https://github.com/GoodProvider/Injury_Engine/releases/tag/0.3.0
+
+Torture actions and body part release. Requires SkyrimNet 0.25.0 (Beta 25) or later, SKSE, Address Library, PapyrusUtil SE and Magelight UI 1.7.1 or later; optional Precision, Accurate Projectile Collision, Diary of Mine and SkyrimNet_SexLab. Running tortures and body parts were tested in game during development; the .NET Script Framework crash fix is not yet verified in game.
+
+- **Running tortures.** New action categories `TortureBegins` / `TortureStops` with `hits` `3|9|many`, run on quest `Injury_Engine_Torture` (0x826, 5 slots) with torturer / tortured factions (0x829 / 0x82A). `Torture_Target` is retired (`Actions.TortureTarget` stays as a wrapper).
+- **Real attacks from the DLL.** `StrikeChain.cpp` swings on each `attackStop`, glides the torturer back into reach, and casts fire / frost / shock by launching the spell projectile at the victim's chest, landing the torture directly when no real tick arrives.
+- **Only usable methods.** Native decorators `injury_engine_torture_methods` (and `_hints`, `_any`) list whip / slap / punch / fire / frost / shock by what the actor can use now; pinch and pull stay injury sources only.
+- **Victim pose.** The NPC victim holds still (0x828), cowers, and covers up with Diary of Mine past halfway to collapse (`TortureProgress`); a collapse ends the torture (`IsDowned`).
+- **SexLab torture panel.** A TargetMenu **Torture** option ships here (option JSON + PrismaUI panel); status via `Actions.TortureStatus`, with unusable methods and busy actors greyed out. GLOB `injury_engine_installed` (0x82B) hides SkyrimNet_SexLab's Whip actions.
+- **Begin / end narration.** Text keys `action.begin` / `action.end` / `action.end_collapsed`, settings `injury_engine.narration.torture_begin_mode` / `torture_end_mode`.
+- **Part graph.** body.json `links`, `side` and `within`: a full part spills to the nearest linked part (own small parts first, then the same side), for real and torture damage.
+- **Precision body parts.** With Precision, melee hits and whip lashes land on the struck bone's part (body.json `nodes`); with Accurate Projectile Collision too, arrows and spells do (`Projectile::AddImpact` hook).
+- **NSF crash fix.** The `ProcessHitData` / `GetFactionFightReaction` call hooks skip a site already hooked by .NET Script Framework (`CallSiteChainable`) instead of crashing.
+- **Settings.** `injury_engine.action.torture_max_seconds` (180), `injury_engine.action.few_strikes` (3); `require_whip` now defaults to off.
+
 https://github.com/GoodProvider/Injury_Engine/releases/tag/0.2.3
 
 Death narration setting release. Requires SkyrimNet 0.25.0 (Beta 25) or later, SKSE, Address Library, PapyrusUtil SE and Magelight UI 1.7.1 or later. Verified in game.

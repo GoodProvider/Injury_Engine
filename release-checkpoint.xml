@@ -5,10 +5,10 @@
     <project>Injury_Engine</project>
     <summary>Per-body-part injury tracking for SkyrimNet: real damage by type, torture damage and a padded whip, with healing, narration, prompts and an overlay.</summary>
     <repository_root>c:\Skyrim\dev\mods\Injury_Engine</repository_root>
-    <updated>2026-11-26</updated>
-    <base_tag>0.2.2</base_tag>
-    <next_version>0.2.3</next_version>
-    <version_status>Makefile, manifest.json, manifest.yaml, CMakeLists.txt and version.rc all 0.2.3 (check-version.py passes); changelogs cover 0.2.3 ("Bowels empty at death (%)" setting injury_engine.death.soil_chance, JSON key death.soil_chance renamed death.soil_scale); verified in game (checkpoints/2026-11-25-empty-bowels); packaged by make release, not tagged or published</version_status>
+    <updated>2026-11-29</updated>
+    <base_tag>0.2.3</base_tag>
+    <next_version>0.3.0</next_version>
+    <version_status>Makefile, manifest.json, manifest.yaml, CMakeLists.txt and version.rc all 0.3.0 (check-version.py passes); changelogs cover 0.3.0 since 0.2.3 (running tortures TortureBegins / TortureStops, DLL strike chain, SexLab torture panel, part graph, Precision / APC body parts, NSF crash fix); 0.2.3 was packaged but never tagged, so it is the base; NSF fix not yet verified in game; packaged by make release, not tagged or published</version_status>
     <related_artifacts>
       <artifact role="release rules">release-guide.md</artifact>
       <artifact role="release skill">.claude/skills/release/SKILL.md</artifact>
