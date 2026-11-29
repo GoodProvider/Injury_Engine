@@ -21,11 +21,24 @@
     { "name": "right front legs", "region": "leg", "weight": 0.8 },
     { "name": "left hind legs", "region": "leg", "weight": 0.8 },
     { "name": "right hind legs", "region": "leg", "weight": 0.8 },
-    { "name": "nipples", "region": "nipple", "sexual": true, "max": 8, "real_max": 10, "weight": 0.2 },
-    { "name": "pussy", "region": "vulva", "sexual": true, "sex": "female", "max": 8, "real_max": 10, "weight": 0.2 },
-    { "name": "penis", "region": "penis", "sexual": true, "sex": "male", "max": 8, "real_max": 10, "weight": 0.2 },
-    { "name": "lips", "region": "lips", "sexual": true, "max": 6, "real_max": 5, "weight": 0.25 },
-    { "name": "ass hole", "region": "anus", "sexual": true, "max": 6, "real_max": 5, "weight": 0.15 }
+    { "name": "nipples", "within": "thorax", "region": "nipple", "sexual": true, "max": 8, "real_max": 10, "weight": 0.2 },
+    { "name": "pussy", "within": "abdomen", "region": "vulva", "sexual": true, "sex": "female", "max": 8, "real_max": 10, "weight": 0.2 },
+    { "name": "penis", "within": "abdomen", "region": "penis", "sexual": true, "sex": "male", "max": 8, "real_max": 10, "weight": 0.2 },
+    { "name": "lips", "within": "head", "region": "lips", "sexual": true, "max": 6, "real_max": 5, "weight": 0.25 },
+    { "name": "ass hole", "within": "abdomen", "region": "anus", "sexual": true, "max": 6, "real_max": 5, "weight": 0.15 }
+  ],
+  "links": [
+    ["head", "thorax"],
+    ["thorax", "abdomen"],
+    ["thorax", "left front legs"],
+    ["thorax", "right front legs"],
+    ["abdomen", "left hind legs"],
+    ["abdomen", "right hind legs"],
+    ["thorax", "nipples"],
+    ["abdomen", "pussy"],
+    ["abdomen", "penis"],
+    ["head", "lips"],
+    ["abdomen", "ass hole"]
   ],
   "overlay_order": ["head", "thorax", "abdomen", "left front legs", "right front legs", "left hind legs", "right hind legs"],
   "disabled_sources": []

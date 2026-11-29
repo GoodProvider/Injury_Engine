@@ -410,6 +410,14 @@ namespace TruceDecision
             ApiReady() ? "available" : "unavailable");
     }
 
+    bool RegisterDecorator(const char* name, const char* description, std::function<std::string(RE::Actor*)> callback)
+    {
+        if (!g_apiFound || !CrossDllStdStringSafe() || !PublicGetVersion || PublicGetVersion() < 5 || !PublicRegisterDecorator) {
+            return false;
+        }
+        return PublicRegisterDecorator(name, description, std::move(callback));
+    }
+
     void Reset()
     {
         g_inFlight.clear();

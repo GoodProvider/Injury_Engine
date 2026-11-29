@@ -24,6 +24,11 @@
     { "name": "fins", "region": "fin", "weight": 0.8 },
     { "name": "tail", "region": "tail" }
   ],
+  "links": [
+    ["head", "body"],
+    ["body", "fins"],
+    ["body", "tail"]
+  ],
   "overlay_order": [
     "head",
     "body",

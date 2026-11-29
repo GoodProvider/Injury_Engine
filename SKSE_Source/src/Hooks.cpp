@@ -1,7 +1,10 @@
 #include "Classifier.h"
 #include "InjuryConfig.h"
 #include "InjuryEngine.h"
+#include "PrecisionBridge.h"
+#include "StrikeChain.h"
 
+#include <atomic>
 #include <chrono>
 #include <cmath>
 #include <mutex>
@@ -41,6 +44,14 @@ namespace
 
     thread_local int g_inHandle = 0;
 
+    // Precision's pre-hit callback runs right before DealDamage in the same call stack: a stashed part older than this
+    // belongs to another hit.
+    constexpr double kPrecisionMeleeAge = 0.1;
+    // projectile ages are seconds of running play (PrecisionBridge::GameSeconds): a pause does not age the impact
+    constexpr double kPrecisionProjectileAge = 1.0;  // arrow / spell ticks after the last impact of that shooter
+    // a free Torture spell's ticks: concentration ticks keep landing up to ~2 s after the last impact (checkpoint 24)
+    constexpr double kTortureProjectileAge = 3.0;
+
     // Melee hits ProcessHitData zeroed (torture points taken, or the Torture Padded Whip), per victim: the next
     // HandleHealthDamage call for that victim by the same attacker within 100 ms, on any thread, only gives back what
     // still landed. Each mark is used once, so a second hit right after is counted normally; another attacker's hit
@@ -52,6 +63,10 @@ namespace
     };
     std::mutex g_handledLock;
     std::unordered_map<RE::FormID, HandledMark> g_handled;
+
+    // Order probe (verbose only): ProcessHitData (37673) and FightReaction (37672) share one counter, so the log shows
+    // which runs first for a hit. Phase B of the swing-based ally override needs ProcessHitData first.
+    std::atomic<std::uint32_t> g_hitSeq{ 0 };
 
     void MarkHandled(RE::Actor* victim, RE::Actor* attacker)
     {
@@ -237,7 +252,24 @@ namespace
             // (ProcessHitData classified the swing itself, so Classify here may name another source for it: a melee
             // result, a torture result or the whip all take the mark)
             const bool handled = (physicalMelee || source == -1 || (source >= 0 && InjuryConfig::IsTorture(source))) && TakeHandled(a_this, a_attacker);
-            const float kept = handled ? 0.0f : source >= 0 ? InjuryEngine::OnDamage(a_this, a_attacker, amount, source, physicalMelee, unarmedForm) : amount;
+            // a real melee hit: the part Precision saw it strike; an arrow or a real spell tick: the part its projectile
+            // struck (Accurate Projectile Collision); none without Precision. An arrow comes as a weapon hit (the bow's
+            // HitData, physicalMelee true) with no Precision melee stash, so the weapon path falls back to the
+            // projectile part and uses it up (one arrow, one impact).
+            int part = -1;
+            if (!handled && source >= 0) {
+                if (physicalMelee) {
+                    part = PrecisionBridge::TakePart(a_this, a_attacker, kPrecisionMeleeAge);
+                    if (part < 0) {
+                        part = PrecisionBridge::TakeProjectilePart(a_this, a_attacker, kPrecisionProjectileAge, true);
+                    }
+                } else if (!InjuryConfig::IsTorture(source)) {
+                    part = PrecisionBridge::TakeProjectilePart(a_this, a_attacker, kPrecisionProjectileAge);
+                }
+            }
+            const float kept = handled  ? 0.0f
+                               : source >= 0 ? InjuryEngine::OnDamage(a_this, a_attacker, amount, source, physicalMelee, unarmedForm, true, true, part)
+                                             : amount;
             auto* av = a_this->AsActorValueOwner();
             const float before = av->GetActorValue(RE::ActorValue::kHealth);
             {
@@ -358,7 +390,10 @@ namespace
             Classifier::MarkQuiet(a_actor);
             Classifier::NoteCalm(a_actor, attacker);
             if (tortureEffect) {
-                InjuryEngine::OnDamage(a_actor, attacker, std::fabs(a_value), source, false);
+                StrikeChain::NoteSpellTick(attacker);  // a running torture's cast landed: no direct tick needed
+                // a free cast's impact part (never stashed for a strike chain's casts): every tick lands there
+                const int part = PrecisionBridge::TakeProjectilePart(a_actor, attacker, kTortureProjectileAge);
+                InjuryEngine::OnDamage(a_actor, attacker, std::fabs(a_value), source, false, false, true, true, part);
             }
             if constexpr (Dual) {
                 if (mgef->data.secondaryAV != RE::ActorValue::kNone && mgef->data.secondaryAV != RE::ActorValue::kHealth) {
@@ -380,6 +415,10 @@ namespace
         static RE::FIGHT_REACTION thunk(RE::Actor* a_subject, RE::Actor* a_attacker)
         {
             const auto reaction = func(a_subject, a_attacker);
+            if (Verbose() && a_subject && a_attacker) {
+                SKSE::log::debug("[hook] fight reaction seq:{} {:08X} -> {:08X} reaction:{} torture attacker:{}", ++g_hitSeq, a_subject->GetFormID(),
+                    a_attacker->GetFormID(), static_cast<int>(reaction), Classifier::IsTortureAttacker(a_attacker));
+            }
             if (reaction == RE::FIGHT_REACTION::kNeutral && a_subject && a_attacker && Classifier::IsTortureAttacker(a_attacker) &&
                 !a_subject->IsHostileToActor(a_attacker)) {
                 Classifier::SuppressFriendHits(a_subject);
@@ -398,6 +437,11 @@ namespace
     {
         static void thunk(RE::Actor* a_victim, RE::HitData& a_hit)
         {
+            if (Verbose() && a_victim) {
+                auto aggressor = a_hit.aggressor.get();
+                SKSE::log::debug("[hook] ProcessHitData seq:{} victim:{:08X} attacker:{:08X} weapon:{:08X} damage:{:.2f}", ++g_hitSeq,
+                    a_victim->GetFormID(), aggressor ? aggressor->GetFormID() : 0, a_hit.weapon ? a_hit.weapon->GetFormID() : 0, a_hit.totalDamage);
+            }
             if (a_victim && !a_victim->IsDead() && a_hit.totalDamage > 0.0f && !InjuryEngine::IsInternalDamage()) {
                 auto attackerPtr = a_hit.aggressor.get();
                 auto* attacker = attackerPtr.get();
@@ -410,7 +454,9 @@ namespace
                     const float damage = a_hit.totalDamage;
                     Classifier::MarkQuiet(a_victim);
                     Classifier::NoteCalm(a_victim, attacker);
-                    InjuryEngine::OnDamage(a_victim, attacker, damage, source, true, unarmedForm);
+                    // the part Precision's pre-hit callback saw this swing strike (same hit, just before)
+                    const int part = PrecisionBridge::TakePart(a_victim, attacker, kPrecisionMeleeAge);
+                    InjuryEngine::OnDamage(a_victim, attacker, damage, source, true, unarmedForm, true, true, part);
                     a_hit.totalDamage = 0.0f;
                     a_hit.physicalDamage = 0.0f;
                     a_hit.bonusHealthDamageMult = 0.0f;

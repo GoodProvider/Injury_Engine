@@ -22,6 +22,10 @@
     { "name": "body", "region": "body", "weight": 1.2 },
     { "name": "tentacles", "region": "tentacle", "weight": 1.2 }
   ],
+  "links": [
+    ["hood", "body"],
+    ["body", "tentacles"]
+  ],
   "overlay_order": [
     "hood",
     "body",

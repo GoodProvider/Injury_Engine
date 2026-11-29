@@ -86,7 +86,7 @@ Int Function SourceCount() global native
 Bool Function IsTorture(String sourceId) global native
 ; Torture source id for an action alias ("whip", "pinch", ...) or for the source id itself. "" when none.
 String Function SourceOfAlias(String alias) global native
-; Torture_Target type list from each torture file's action.alias, joined with "|", action.order first.
+; Action type list from each torture file's action.alias, joined with "|", action.order first.
 String Function ActionAliases() global native
 
 ; Decorator data with text resolved for this actor (empty sources when no injury):
@@ -186,7 +186,30 @@ Function SetIncludeSexualParts(Bool enabled) global native
 ; holds the victim in the bleedout idle until health is above it again.
 Function SetTortureBleedout(Bool enabled) global native
 
+; True while the actor is down: torture bleedout (the DLL only plays the bleedout idle, so Actor.IsBleedingOut, which
+; reads the life state, stays False), the game's own bleedout, or graph bool IsBleedingOut. Use this, not IsBleedingOut.
+Bool Function IsDowned(Actor akActor) global native
+
+; How far torture has taken the actor toward the collapse: 0.0 = full health or no torture, 1.0 = at the torture
+; bleedout line (body.bleedout_below of max health). The torture victim's pose switches at 0.5 (Actions.Cower).
+Float Function TortureProgress(Actor akActor) global native
+
 ; "Verbose logging": debug lines in Injury_Engine.log.
 Function SetVerboseLogging(Bool enabled) global native
 
 Function Forget(Actor akActor) global native
+
+; Running tortures (Injury_Engine_TortureSlot): the strikes run in the DLL. StartStrikes starts (or, already running,
+; refreshes after a 3D reload) attacker's chain on victim: whip / slap / punch swing again on every attackStop (a
+; watchdog re-swings after 2 s, drawing first when sheathed), whip = True queues a lash on each HitFrame (mod event
+; Injury_Engine_Lash, TakeLashes); spell set = the Torture spell is cast from the right hand with Magicka drained at
+; its cost per second, stopping when Magicka runs out and starting again at half of max Magicka; without a real tick
+; from the cast the torture is applied directly. reach (units): above it no swing; the chain sends mod event
+; Injury_Engine_Close (sender = attacker) once and swings again when back in reach. maxSwings > 0 (melee, a short torture):
+; no swing after that many, and the chain ends itself (IsStriking False) once the last swing is over. Not saved.
+Function StartStrikes(Actor attacker, Actor victim, Bool whip, Spell cast, Float reach, Int maxSwings = 0) global native
+Function StopStrikes(Actor attacker) global native
+Bool Function IsStriking(Actor attacker) global native
+Int Function SwingCount(Actor attacker) global native
+; Queued whip lashes as [attacker, victim, attacker, victim, ...]; empties the queue.
+Actor[] Function TakeLashes() global native

@@ -69,6 +69,12 @@
     "ass hole": 0.1
   },
   "action": {
+    "hint": "pinch and twist their skin",
+    "command": "{speaker} to pinch {target}.",
+    "stop_command": "{speaker} to stop pinching {target}.",
+    "begin": "{speaker} reaches for {target} and begins pinching {target}.",
+    "end": "{speaker} lets go and stops pinching {target}.",
+    "end_collapsed": "{target} collapses, and {speaker} lets go and stops pinching {target}.",
     "alias": "pinch",
     "order": 2,
     "verb": "pinches",

@@ -24,6 +24,11 @@
     { "name": "arms", "region": "arm" },
     { "name": "trail", "region": "trail", "weight": 0.8 }
   ],
+  "links": [
+    ["head", "core"],
+    ["core", "arms"],
+    ["core", "trail"]
+  ],
   "overlay_order": [
     "head",
     "core",

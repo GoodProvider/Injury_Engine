@@ -75,6 +75,12 @@
     "points_per_hit": 4
   },
   "action": {
+    "hint": "beat them with your fists",
+    "command": "{speaker} to punch {target}.",
+    "stop_command": "{speaker} to stop punching {target}.",
+    "begin": "{speaker} clenches both fists and begins punching {target}.",
+    "end": "{speaker} lowers both fists and stops punching {target}.",
+    "end_collapsed": "{target} collapses under the punches, and {speaker} lowers both fists and stops punching {target}.",
     "alias": "punch",
     "order": 5,
     "verb": "punches",

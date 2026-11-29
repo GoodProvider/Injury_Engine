@@ -1,0 +1,20 @@
+{
+  "type": "papyrus",
+  "label": "Torture",
+  "source": "torture",
+  "panel": "torture",
+  "panelScript": "panels/injury_engine_torture.js",
+  "closeWebUI": true,
+  "requiresPlugin": "Injury_Engine.esp",
+  "plugin": "Injury_Engine.esp",
+  "questFormId": "0x800",
+  "scriptName": "Injury_Engine_Actions",
+  "executionFunctionName": "TM_StartTorture",
+  "parameterMapping": [
+    { "type": "speaker", "name": "initiator" },
+    { "type": "speaker", "name": "torturer" },
+    { "type": "target", "name": "tortured" },
+    { "type": "dynamic", "name": "method", "description": "whip|slap|punch|fire|frost|shock|stop" },
+    { "type": "dynamic", "name": "hits", "description": "3|9|many" }
+  ]
+}

@@ -38,6 +38,19 @@
     { "name": "tail", "region": "tail", "weight": 0.6 },
     { "name": "lungs", "region": "lungs", "lungs": true }
   ],
+  "links": [
+    ["head", "neck"],
+    ["neck", "back"],
+    ["neck", "belly"],
+    ["back", "belly"],
+    ["back", "left wing"],
+    ["back", "right wing"],
+    ["belly", "left foreleg"],
+    ["belly", "right foreleg"],
+    ["belly", "left hind leg"],
+    ["belly", "right hind leg"],
+    ["back", "tail"]
+  ],
   "overlay_order": [
     "head",
     "neck",

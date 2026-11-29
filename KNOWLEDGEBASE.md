@@ -2,6 +2,10 @@
 
 Quirks and lessons for Injury_Engine. Read before changes; append a dated entry (newest first) after a session that found something non-obvious. Entries marked *(from SkyrimNet_SexLab)* were learned there and apply here too.
 
+## Papyrus IsBleedingOut misses torture bleedout (2026-11-28, needs in-game verification)
+
+The DLL downs a tortured actor only with the `BleedOutStart` graph event (`SendBleedout`); that plays the bleedout idle but leaves the actor's life state alone. Papyrus `Actor.IsBleedingOut()` (CommonLib `Actor::IsBleedingOut`) tests the life state (kBleedout / kEssentialDown), so it stayed False: a running torture never ended on `collapsed`, and `KeepCowering` re-sent `IdleCowering` to the downed victim every 3 s, standing it up (`downed ... stood up, back into bleedout` again and again; checkpoints/2026-11-27-torture-panel/logs/2026-11-28-18-42-35). Use native `Injury_Engine_Engine.IsDowned(actor)` (`g_downed`, life state, or graph bool `IsBleedingOut`) in Papyrus, never `IsBleedingOut()`.
+
 ## The reply gate starved death lines in combat (2026-10-20, needs in-game verification)
 
 From `checkpoints/to-quite/logs/2026-10-20-11-36-51/`: all 4 deaths had DLL text, but every one went out as an `injury_death` event. A killing blow usually lands 1–2 s after a hit DirectNarration on the same pair. That narration asks the victim to reply, and the victim is now dead. In combat, barks keep the speech queue busy and reset the audio-ended time, so `ClaimNarration` saw neither "replied" nor 15 s of "silence", and the single try fell back to the event. Fix (Papyrus): the gate opens when `last_direct_target` is dead, and a gated death is held for 1 s (`DeathTick`, `KEY_DP_*`) before becoming the event. `ClaimNarration` now logs a closed gate (verbose, at most once a second), and hits log which check failed (`mode` / `cooloff` / `not visible` / `gate`).
@@ -73,6 +77,14 @@ A spell counts as hostile when any of its effects has the MGEF `Hostile` flag, i
 ## Stop_Fighting / Start_Fighting and the torture calm (2026-10-15)
 
 Papyrus `StopCombat` alone does not stick on a hostile NPC: its Aggression makes it pick the fight up again on the next detection. An accepted `Stop_Fighting` therefore sets Aggression 0 (restored after 24 game hours, or by `Start_Fighting`); a refused one only stops combat, so the fight may resume (by design). The stop is the torture calm's (`StopCombat` + `StopCombatAndAlarmOnActor`), as an SKSE task. The calm itself (entry above) would cancel a `Start_Fighting` issued within 3 s of a torture hit between the same pair (the combat start lands inside `kCalmWindow`), and the lash's `kIgnoreFriendlyHits` flag would keep the target from treating hits as attacks, so `Start_Fighting` calls `ForgetCalm` first. Unverified in game: whether `StartCombat` sticks for a follower ordered against an ally, and whether SkyrimNet finds decision templates under `external/goodprovider.injuryengine/prompts/decisions/`.
+
+## Spriggit leaves out alias ID 0: every other quest alias needs an explicit `ID` (2026-11-27)
+
+A hand-written quest JSON whose aliases carry no `"ID"` gives every alias ID 0. The scripts bound to aliases 1..n then fail on every load with `Unable to bind script <X> (<X>->ReferenceAlias->Alias) to <nullptr alias> (1) on <nullptr quest> (FE05C826) because their base types do not match`, and `GetAlias(1..n)` returns None. Only alias 0 works. Write `"ID": 1` … `n` (Spriggit omits only 0) and round-trip with `convert-from-plugin` to confirm. Seen with `Injury_Engine_Torture` 0x826 Torturer1..4: only one torture could run.
+
+## Torture method lists in action YAML come from native decorators (2026-11-27)
+
+Action `description` strings are rendered by Inja with `npc.UUID` (SkyrimNet_SexLab `SEXLAB_STOP` → `helpers/sexlab/none_stop`). Parameter descriptions are rendered too (SeverActions uses `{{ player.name }}` there), but this is **not yet verified in game for this mod**: if `openrouter_input.log` shows a raw `{{ ... }}`, put a static list back in the `type` description. Papyrus decorators can return empty in action context (see below), so `TortureMethods.cpp` registers native ones (`PublicRegisterDecorator`, API v5+). Their callbacks run on SkyrimNet threads, so they only read a cache; inventory and spell checks run in an `AddTask`. The first render for an actor gets the safe default (hand methods, plus whip when `require_whip` is off).
 
 ## LLM actions are YAML, not Papyrus RegisterAction (2026-10-15)
 
@@ -172,7 +184,7 @@ Whip points hold health down by `deficit × 0.9 × max / 186`; real points are w
 
 ## Papyrus: `key` is reserved, native strings come back case-folded risk (2026-10-06)
 
-A Papyrus parameter named `key` fails to compile ("key is not a variable"); use `setting` or similar. Strings returned by natives are `BSFixedString` and Papyrus interns strings case-insensitively (the reason `kind` / `source` travel as numbers); narration text from `HitText` / `HealMapText` is long and unique enough that this has not shown up, but if a sentence ever comes back with odd casing, return it through a different channel (e.g. `std::string` registered as a plain string).
+A Papyrus parameter named `key` fails to compile ("key is not a variable"); use `setting` or similar. Strings returned by natives are `BSFixedString` and Papyrus interns strings case-insensitively (the reason `kind` / `source` travel as numbers); narration text from `HitText` / `HealMapText` is long and unique enough that this has not shown up, but if a sentence ever comes back with odd casing, return it through a different channel (e.g. `std::string` registered as a plain string). Short Papyrus string literals do flip case: `Actions.TortureStatus` returned the role `"torturer"` as `Torturer` and the methods `fire` / `frost` / `shock` as `Fire` / `Frost` / `Shock` (2026-11-29; whichever spelling the string table met first wins), and the SexLab torture panel's exact `===` compare missed a running torture. Any JS / C++ consumer of Papyrus-built strings must compare case-insensitively (the panel's `parseStatus` lowercases).
 
 ## CommonLibSSE vtable slot comments are hex (2026-10-06)
 
@@ -315,6 +327,8 @@ An area heal (Greater Heal) reaches `AddTarget` once per target, so each target 
 
 The 2026-10-16 freeze note named `ConvertHealth` / `TakeHealth` as the next suspects: they (and `HealPart`) called `DamageActorValue` / `RestoreActorValue` while holding `InjuryEngine::g_lock`, and `SyncHealth` holds that lock for its whole loop while damage hooks on other threads wait for it. These calls now go through `ChangeHealth`. When a `HealthBatch` is open on the thread (in `SyncHealth`, `HitPoints`, the locked block of `OnTortureDamage` and `HealPart`), the change waits in the batch and is applied under `InternalScope` after the unlock. The batch is declared before the `lock_guard`, so it is destroyed after it. Reads made while changes are still pending add `PendingHealth(id)`: `EffectiveHealth`, the `FitRealToHealth` missing health, `UpdateBleedout` and the torture log line. Rule: new code that changes health under `g_lock` calls `ChangeHealth`, never the engine directly, and any health read inside the lock adds `PendingHealth`.
 
+Health *reads* stay under the lock (decided 2026-11-27, review checkpoint 02). A value read before `g_lock` goes stale while the thread waits: another thread holding the lock queues a `HealthBatch` loss that lands after its unlock, before the waiting thread gets the lock. `ConvertHealth` would then see fake excess health and heal torture points that should stay. The reads under the lock are plain actor-value reads (`GetActorValue`, `GetPermanentActorValue`, `GetActorValueModifier`, `IsInFaction`). No freeze has been traced to them, and every engine *action* under the lock is deferred (`ChangeHealth`, `SendBleedout` and `Classifier::StopFighting` run as SKSE tasks). Do not snapshot health before the lock.
+
 ## Fortify Health is not healing and not torture room (2026-11-05, needs in-game verification)
 
 The KB logged 580/550: current health includes temporary buffs, but the permanent max does not include them. `ConvertHealth` used `health - WoundedLevel` as its healing excess, so a Courage / Fortify Health buff did two things:
@@ -351,6 +365,8 @@ The MO2 profile `SkyrimNet SexLab` (`C:\Skyrim\dev\profiles\SkyrimNet SexLab\mod
 - The method leg of the `healing_<method>_<caster>_to_<target>` id used to be one script variable for every session, so an `again` event could carry the last healed actor's method. It is now the list `hs_meth`, set by `HealOpen` / `HealRefresh`.
 
 ## Torture_Target: one action per speaker, lent whips come back on load (2026-11-06)
+
+(`Torture_Target` was retired 2026-11-28: a short torture is now `SpeakerTorturesTarget` with `hits: few` in a torture slot. `action_start` is only read for old saves; the lent-whip rule below still holds for the slots.)
 
 - `injury_engine.action_start` on the speaker ignores a second `Torture_Target` while the first is under 60 real seconds old. Two actions on one speaker used to share the whip, the in-action flag and the re-equip.
 - A whip the action lent is marked (`whip_lent`, `whip_previous`, quest list `whip_lent_actors`). A later action reuses it instead of treating it as the speaker's own, and `Actions.ReturnLentWhips` (every load, from `Setup`) takes it back from a speaker whose action is no longer running.
@@ -396,3 +412,105 @@ The MO2 profile `SkyrimNet SexLab` (`C:\Skyrim\dev\profiles\SkyrimNet SexLab\mod
 
 - An essential NPC (Lucan Valerius in Riverwood, many named townsfolk) drops into bleedout below 0 health and sends no `TESDeathEvent`, so `DeathSink` never runs and no death line (and no `death.soil` line) is narrated. Health keeps going negative (`damage ... victim already at -30.0 health, ignored`) and the actor is later healed and forgotten.
 - Seen while testing the "Bowels empty at death" setting: at 100% the only actor who went down was Lucan (checkpoints/2026-11-25-empty-bowels/logs/2026-11-26-08-04-33/Injury_Engine.log, lines 715-3701), so the setting looked broken. Test killing-blow text on bandits or other non-essential actors.
+
+## Running tortures: package overrides and spell strikes (2026-11-27)
+
+`Injury_Engine_TortureSlot` holds the torturer with a Wait package override (`ActorUtil`, 0x827) and an NPC victim with Wait + StopMovement (0x828). **Never call the latent `Actor.PathToReference` inside the repeating slot tick:** in game (2026-11-28, follower Nia, victim out of whip reach) the slot lifted the hold override, `EvaluatePackage` gave the follower her own package back (she sheathed the lent whip and sandboxed), and `PathToReference` neither moved her nor returned, so `Tick` blocked forever with no trace (`ticking` stayed True). Now the hold is on only within `StrikeReach`; farther, the tick lifts it, calls `Actions.Approach` (`KeepOffsetFromActor`, a non-latent movement override, not saved, cleared by `ClearKeepOffsetFromActor`) and returns; the next tick checks again. `Torture_Target` uses `Actions.WalkTo` (Approach + 0.25 s poll, 10 s). **Unverified:** that `KeepOffsetFromActor` moves a follower whose follow package is running (fallback: a Travel / Follow package to a linked ref via `ActorUtil`). Since 2026-11-28 every strike is a real attack animation (`Actions.StrikeOnce`). Slap (Diary of Mine `DOMSlap` equipped) and punch (empty hands) send `attackStart` and rely on the swing's real hit, which the DLL classifies as torture. A scripted `Main.Torture` on top would count twice, so a miss lands nothing. Fire / frost / shock equip the Torture spell in the right hand and send `BeginCastRight`, with `InterruptCast` after 1.2 s; the hooks land the ticks with the real caster. NPCs re-equip their own weapons on their own, so `EnsureArmed` runs before every strike. **Unverified in game:** whether the walk works with the override lifted; whether `attackStart` on an out-of-combat NPC lands a real hit on the victim at 70 units; whether `BeginCastRight` makes an NPC fire its equipped spell (fallback: keep the animation and add `spell.Cast(torturer, victim)` inside the window). The YAML gates use `is_in_faction` with the faction EditorIDs, as SkyrimNet DOM does; unverified that SkyrimNet resolves EditorIDs of ESL-flagged records.
+
+**Visible strikes (2026-11-28, Nia whipping Coralyn within reach):** (1) A Wait override without the PACK flag `WeaponDrawn` lets the AI sheathe between strikes (no unequip event; it looks like the whip was put away). 0x827 now has `WeaponDrawn`. (2) An `attackStart` sent while the draw animation still plays is dropped. A fixed `Wait(0.6)` after `DrawWeapon` was too short, so `StrikeOnce` polls `IsWeaponDrawn` and then waits 0.3 s more (`DrawAndWait`). (3) A scripted hit on a timer (`Wait(0.45)` then `Main.Lash`) plays and narrates even when no swing happens. The whip lash now waits for the `HitFrame` animation event (`RegisterForAnimationEvent` on the Actions quest; the timeout is traced). (4) Papyrus `Utility.Wait` can stretch to 10+ s in a heavy load order (14 s seen between two strikes, with XPMSE `fnis_aa` error spam on every equip). Never rely on short waits for timing, and re-check that a strike is still wanted (`injury_engine.in_action`) after every wait: a Stop came in mid-strike and the late lash still landed. Retest 08:53 (logs `checkpoints/2026-11-27-torture-panel/logs/2026-11-28-09-01-42/`): `HitFrame` does reach the quest script for an NPC whip swing (only the first two strikes, right after a draw, timed out). (5) The "equip, unequip, equip" seen at the start was a draw in `ArmTorture` before the walk: the approach lifted the hold package, the follower package sheathed, and the first strike drew again. Superseded by (8): keep the hold package (`WeaponDrawn`) on during the walk instead, and once striking, walk back only well beyond reach (hysteresis, `LeaveReach` 1.5 x): swings and the victim's flinch drift the distance (1.5 m to 2.25 m seen with a 1.7 m whip reach). (6) Pace strikes on the `attackStop` animation event, not a fixed gap: an `attackStart` mid-swing is dropped, and a fixed gap is either too short or too slow. (7) `Debug.SendAnimationEvent(npc, "BeginCastRight")` never fires the NPC's equipped spell (09:12 test: no torture tick at all in `Injury_Engine.log`); the DLL casts with `CastSpellImmediate` and drains Magicka itself. (8) Papyrus overhead between swings (`Main.Lash`, return, trace, `RegisterForSingleUpdate`, `EnsureArmed`, `DrawAndWait`) stretched a ~1 s swing to 1.5–3 s per strike in this load order; the next `attackStart` now goes out from a C++ `BSAnimationGraphEvent` sink on `attackStop` (`StrikeChain.cpp`), the lash goes back to Papyrus through a queue + mod event. (9) Stuck walks: `KeepOffsetFromActor` can stall short of the target (3.7 m for 14 s). Practice in SexLab / OStim / follower frameworks: judge "stuck" by lack of progress, not total time, and `MoveTo` with an offset (it lands on the ground, no navmesh test); never move the player. (10) Retest 09:33 (logs `checkpoints/2026-11-27-torture-panel/logs/2026-11-28-09-49-00/`): `KeepOffsetFromActor` to a point in front of the victim (`offsetY` > 0 in the target's frame) makes a torturer coming from behind circle the victim, and a follow radius of 0.4 x reach let it stop exactly at the reach edge (1.01 m against a 1.00 m reach) until the stuck teleport. Aim at a point on the line from the victim toward the torturer (`GetHeadingAngle`), well inside reach, and re-apply it every poll. (11) Every whip / slap / punch hit pushes the victim back ~0.1 m (0.6 m to 1.5 m over 8 swings); hits stop connecting beyond ~1.2 m between centers, so a 1.5 x reach hysteresis meant 10+ s of swings at air. The chain checks the distance before each swing and the torturer steps in. (12) `MagicCaster::CastSpellImmediate` of a concentration spell (the Flames copy) from an NPC's right-hand caster, repeated every 0.25 s, landed no effect at all at 2.1 m (no `AddTarget` from the caster in 20 s); the chain applies the torture directly while no real tick arrives. (13) A torture punch on a follower victim made it start combat on every hit (calmed at once), and no `GetFactionFightReaction` call was logged at all for those hits: the Simple Offence Suppression call site is not on this path for that victim (not investigated yet). The slot now ends a torture only after 2 s of combat in a row. (14) Retest 09:59 (logs `checkpoints/2026-11-27-torture-panel/logs/2026-11-28-10-22-10/`): the strike chain's positions show the *torturer* moves back 20–40 units on each whip swing (the victim moved ~25 units in two minutes), and the slap moves the victim instead. A `KeepOffsetFromActor` step-in of 0.2–0.6 m still walks a semicircle / back-and-forth (AI pathing turns the body to walk a short distance). Short corrections are now a straight `Actor::SetPosition` glide from the chain (every frame while gliding, 140 units/s, facing the victim) up to 2 x reach; `KeepOffsetFromActor` only for real walks. (15) `CastSpellImmediate` from an actor's right-hand caster aims along the caster's heading from the hand node, not at the target argument, so with the body facing the victim's center the beam passed beside it. Launch the projectile directly (`Projectile::LaunchData` with the hand's magic node as origin, pitch / heading to the victim's `NPC Spine2 [Spn2]`; pitch positive = down).
+
+## Diary of Mine slaves may not hold weapons (2026-11-28)
+
+- DOM's `DOM_Actor.OnObjectEquipped` (`PAH Diary Of Mine/Scripts/Source/DOM_Actor.psc` ~4997) takes back any weapon equipped on a slave whose `mind.should_hold_weapons` is false (`EquipItemWearable(..., should_hold_weapons = false)`). The only exception is `is_training` with a DOM / Zaz punishment weapon. Only slaves are restricted (`DOM_Mind.psc` ~1101); their permission is FACT `DOMShouldHoldWeapons` (DiaryOfMine.esm 0x88C6D9), and a slave is in `DOMPlayerSlaveFaction` (0x56C505, `DOM_API.IsDOMSlave`).
+- Seen in game: Coralyn (DOM slave) whipping Nia through `Torture_Target`. `EnsureArmed` equipped the lent padded whip on every strike, DOM unequipped it (`DOM_Actor: Coralyn: RegisterForOrder event=ApplyEquipmentEffects` after each equip), no swing played, and the lash fell back to `no HitFrame ... lashing anyway` from 2.7 m away (checkpoints/2026-11-27-torture-panel/logs/2026-11-28-17-33-25/Papyrus.0.log, lines 1388-1633).
+- Rule: don't equip weapons on such a slave. `Actions.WeaponsForbidden` and `TortureMethods.cpp` `ReadMask` drop whip and slap for them. Any other mod that manages NPC outfits can cause the same loop.
+
+## Cower idle on a torture victim (2026-11-28)
+
+- Vanilla loose cower loop: Skyrim.esm IDLE `IdleCoweringLoose` 0x0EFC68, anim event `IdleCowering`, no conditions
+  (`0_Master.hkx`). `IdleCowerEnter` 0xEF94C / `IdleCowerEnterInstant` 0xEF94B have conditions; `IdleCowerExit` 0xEF94D
+  sends `IdleChairExitStart`. Leave the loop with `IdleForceDefaultState`.
+- A hit stagger, a package idle (the Wait override plays idles) or getting up from bleedout ends the loop, so the
+  torture re-sends it every 3 s (`Actions.KeepCowering`), never while the victim bleeds out.
+- Seen in game: without a hold, a `Torture_Target` victim kept sandboxing away (Nia, 2.4 m then 4 m), and the Papyrus
+  one-`attackStart`-per-strike path got no `attackStop` for punches (no swing). `Torture_Target` then held the victim and
+  struck through the DLL chain with `maxSwings`; since 2026-11-28 a short torture is a slot with `max_swings` (hits
+  few). `SwingCount` reads 0 once a chain has ended, so the slot keeps the last count it saw (`chain_swings`).
+
+## Whip drift and missed swings (2026-11-29)
+
+- Each whip swing pushes the torturer back a little. With the glide stop at 70 units the distance crept from 0.97 m
+  to 1.26 m in about five swings; at 1.26 m (under the 95-unit chain reach, so no glide) every swing missed: no
+  `hit event` in Injury_Engine.log and no HitFrame lash either
+  (checkpoints/2026-11-27-torture-panel/logs/2026-11-29-08-43-32/Injury_Engine.log lines 743-792,
+  Papyrus.0.log 2406-2422). The victim was in Diary of Mine's `cover_self` gesture (Papyrus.0.log 2272).
+- A reach check alone can't see this: the chain now counts swings that end without a real hit (`NoteMeleeHit` from
+  the `TESHitEvent` sink) and glides in closer after two. HitFrame is not proof of a hit; a `TESHitEvent` with the
+  torturer as cause is.
+- `Actor::SetLooking` (SetRotationX) pitches an NPC; whether vanilla melee hit detection honours the pitch is not
+  verified. Distance is the lever that is known to work.
+- Diary of Mine's covering poses are anim events from its own behaviour files (`DOM_Animator.GetCoveringPose`, list
+  `DOMIdleFemaleCovering` / `DOMIdleMaleCovering` in `SKSE/Plugins/StorageUtilData/Diary Of Mine/Animations.json`);
+  the defaults `DOMZaZCoverSelfF` / `DOMZaZCoverSelfM` exist whenever DOM is installed. Send them only when
+  DiaryOfMine.esm is loaded.
+
+## Precision decides melee hits (2026-11-29)
+
+Notes: [notes/precision/README.md](notes/precision/README.md).
+
+- With Precision (ersh1) installed, a melee hit lands only where the swing's capsule touches the victim's ragdoll.
+  While the swing has a Precision collision, vanilla hit detection is off, so a swing that passes over a cowering
+  or covering victim lands nothing.
+- Precision hits still end in vanilla `DealDamage` (SE 37673 / AE 38627), so the `ProcessHitData` hook, the hit sink
+  and `NoteMeleeHit` keep working.
+- Precision pitches NPC swings (graph float `Collision_PitchMult`, degrees, negative = down) only toward a
+  `currentCombatTarget`. Torturers are out of combat and swing level; `SetLooking` does not feed that variable.
+- `bNoPlayerTeammateAttackCollision` (on by default) drops every player ↔ teammate and teammate ↔ teammate contact,
+  in or out of combat. Torture between followers can't land melee hits under Precision.
+- Never `ToggleDisableActor` a victim through Precision's API: its character controller does not become hittable
+  (only ragdoll-less actors such as wisps are), so the victim becomes unhittable.
+
+## Precision: our own pitch, missed-swing landing, struck body part (2026-11-29)
+
+- `Collision_PitchMult` is ours to write during an out-of-combat swing: Precision only overwrites it toward a combat
+  target and resets it to 0 when the attack ends. `StrikeChain::AimPrecision` writes it on `attackStart` and again
+  on every walk tick while the swing is open; `GetGraphVariableFloat` false = no Precision behavior patch, skip.
+- The pre-hit callback runs right before `DealDamage` in the same stack, so a part stashed per (victim, attacker) is
+  read by `ProcessHitData` / `HandleHealthDamage` within 100 ms; whip lashes come later (ENCH or `HitFrame`), 0.5 s.
+- `REX::W32::GetModuleHandle` is the wide call in our CommonLib: Precision's header needs `GetModuleHandleW(L"...")`.
+- Part graph: a part with no `links` entry never receives a spill; `LoadLinks` warns. Lungs are never linked.
+
+## Accurate Projectile Collision: projectiles hit Precision ragdolls (2026-11-29)
+
+Notes: [notes/SkyrimSE_AccurateProjectileCollision/README.md](notes/SkyrimSE_AccurateProjectileCollision/README.md).
+
+- APC only registers two Precision V4 callbacks: projectile / spell / cone layers collide with Precision's Body
+  (ragdoll clone) layer, and stop colliding with the capsule of a Precision-active actor (within 4000 units of the
+  player, not ragdoll-less). Hits stay fully vanilla: no Precision hit callback fires for a projectile, so a
+  Precision `PreHitCallback` never gives a projectile's bone. Use the projectile's `AddImpact` / `ImpactData`.
+- Cone layer trap: `kConeProjectile` is added to the Body layer under `bEnableArrow` but cut from the capsule under
+  `bEnableSpell`; arrows off + spells on = cone projectiles hit nothing near the player.
+- Torture spells cast by the strike chain aim at `NPC Spine2 [Spn2]`: a body part taken from the impact would put
+  every fire / frost / shock torture on the torso, so those keep their `part_weights` roll. A free cast (the player
+  aiming Torture Frostbite at the head) must use the impact: the roll narrated a head shot as the left arm / ass hole
+  (2026-11-29). `NoteImpact` tells them apart with `StrikeChain::IsStriking(shooter)`.
+- Implemented (2026-11-29, untested): `Projectile::AddImpact` is vfunc 0xBD on SE / AE (CommonLib marks it
+  `SKYRIM_REL_VR_VIRTUAL`, so the VR index differs: not hooked on VR). Hook it on each projectile class vtable [0]
+  (arrow, missile, flame, cone, beam); it also runs for walls and the ground, so check for an actor first. Spell
+  damage has no `HitData`: the part is kept for 1 s after the last impact and every Health tick in that window uses
+  it. APC is enabled in the `SkyrimNet SexLab` MO2 profile.
+- **`AddImpact` returns `ImpactData*`, though CommonLib declares it `void`.** The caller (AE 44204) writes
+  `impact->unk48 = 1` through the return value. A `void` thunk drops RAX and the game crashes at
+  `mov byte ptr [r13+0x48], 0x01` with a garbage r13, and our DLL is not on the stack (crash 2026-11-29, an arrow
+  into an NPC's head). The thunk must return the original's pointer. When hooking any CommonLib `void` vfunc, check
+  what the caller does with RAX.
+- **Arrows are weapon hits, not projectile hits, in `HandleHealthDamage`.** A bow / crossbow shot passes the
+  melee `ProcessHitData` hook with the bow's `HitData`, and `Classify` reports `physicalMelee` true. Reading the
+  projectile part only for non-melee hits sent every arrow to a random part (2026-11-29: impact `NPC Head` -> face,
+  narrated left arm). The weapon path falls back to the projectile stash when Precision's melee stash is empty.
+- **`steady_clock` windows count paused time.** A spell's ticks stop while a menu pauses the game and resume
+  afterwards, but a wall-clock window kept running: a free Torture Frostbite paused for ~3 s lost its 3 s impact
+  part and the rest of its ticks landed on random parts (2026-11-29). Windows that span game ticks use seconds of
+  running play: `Calendar::GetCurrentGameTime() * 86400 / GetTimescale()` (`PrecisionBridge::GameSeconds`; float
+  game days are precise to ~0.07 real s at timescale 20, enough for second-scale windows). Sub-second windows
+  inside one hit (melee stash) stay on `steady_clock`.

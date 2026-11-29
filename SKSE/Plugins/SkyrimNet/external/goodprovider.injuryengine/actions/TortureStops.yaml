@@ -1,0 +1,20 @@
+customCategory: injury_engine_torture_stops
+name: TortureStops
+description: "Category: a torture under way ends in this line: the speaker stops torturing someone, or whoever is torturing the speaker stops (begging, mercy, an order). Only when it really stops now; pleading that goes unanswered is words."
+enabled: true
+eligibilityRules:
+  - conditions:
+      - decoratorName: is_in_faction
+        arguments:
+          - currentActor
+          - Injury_Engine_TorturerFaction
+        comparisonOperator: "=="
+        expectedValue: true
+      - decoratorName: is_in_faction
+        arguments:
+          - currentActor
+          - Injury_Engine_TorturedFaction
+        comparisonOperator: "=="
+        expectedValue: true
+    logicalOperator: OR
+    required: true

@@ -1,0 +1,2 @@
+5344 2026-11-28 18:01:51.935610300 -0800 /c/Users/bhuff/OneDrive/Documents/my games/Skyrim Special Edition/Logs/Script/Papyrus.0.log
+24500 2026-11-28 18:01:53.366337400 -0800 /c/Users/bhuff/OneDrive/Documents/my games/Skyrim Special Edition/SKSE/Injury_Engine.log

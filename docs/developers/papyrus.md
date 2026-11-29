@@ -9,7 +9,9 @@ Contracts: [../reference/papyrus-rules.md](../reference/papyrus-rules.md), [../r
 | Path | Role |
 |------|------|
 | `Scripts/Source/Injury_Engine_Main.psc` | Quest script: setup, settings, `OnLash`, narration batching, healing poll, `SyncHealth` loop, decorator |
-| `Scripts/Source/Injury_Engine_Actions.psc` | Execution of the YAML actions `Torture_Target` (`TortureTarget`), `Stop_Fighting` (`StopFighting`), `Stop_Fighting_by_Yielding` (`StopFightingByYielding`), `Start_Fighting` (`StartFighting`): member functions with positional params; the YAML (`external/goodprovider.injuryengine/actions/`) holds names, descriptions and eligibility. Native `ActionAliases` is no longer used; truce answers (`OnTruce`) and the Aggression calm (`Calm`, `RestoreAggression`, `RestoreExpiredTruces`) |
+| `Scripts/Source/Injury_Engine_Actions.psc` | Execution of the YAML actions `SpeakerTorturesTarget` / `TargetTorturesSpeaker` (`hits` 3 / 9 / many, legacy few → `StrikesOfHits` → `BeginTorture`), the stop actions, `Stop_Fighting` (`StopFighting`), `Stop_Fighting_by_Yielding` (`StopFightingByYielding`), `Start_Fighting` (`StartFighting`): member functions with positional params; the YAML (`external/goodprovider.injuryengine/actions/`) holds names, descriptions and eligibility. Native `ActionAliases` is no longer used; truce answers (`OnTruce`) and the Aggression calm (`Calm`, `RestoreAggression`, `RestoreExpiredTruces`) |
+| `Scripts/Source/Injury_Engine_Torture.psc` | Quest `Injury_Engine_Torture` (0x826): the running tortures (until stopped), 5 slots reached by `GetAlias(0..4)`; `StartTorture`, `StopTorture`, `SlotOf` / `SlotOfVictim`, `Validate` (every load, from `Actions.Setup`) |
+| `Scripts/Source/Injury_Engine_TortureSlot.psc` | Alias `Torturer0..4`: one torture. Factions 0x829 / 0x82A and package overrides 0x827 / 0x828 (`ActorUtil`, priority 100) while it runs; `Actions.ArmTorture` at the start, continuous real attacks from the DLL strike chain (`Engine.StartStrikes`), the NPC victim held still and cowering (`Actions.HoldVictim` / `KeepCowering` / `ReleaseVictim`), `Actions.DisarmTorture` at the end; ends on stop, death, combat, victim bleedout, unload or `torture_max_seconds` |
 | `Scripts/Source/Injury_Engine_LashEffect.psc` | Enchantment effect on a real weapon hit → `Main.OnLash` |
 | `Scripts/Source/Injury_Engine_PlayerRef.psc` | Player alias (load game → setup) |
 | `Scripts/Source/Injury_Engine_Engine.psc` | Natives in `Injury_Engine.dll` |
@@ -28,7 +30,8 @@ Schema: `SKSE/Plugins/SkyrimNet/config/plugins/Injury_Engine/manifest.yaml`. `Ma
 
 | Key | Used by |
 |-----|---------|
-| `injury_engine.action.require_whip`, `injury_engine.action.give_to_player`, `injury_engine.action.max_strikes` | Action eligibility, setup (`give_to_player` = "Add gear to player": `GiveGear` adds the whip and the Torture Flames / Frostbite / Sparks spells); `max_strikes` needs a reload (re-registers the action) |
+| `injury_engine.action.require_whip`, `injury_engine.action.give_to_player`, `injury_engine.action.few_strikes` | Action eligibility, setup (`give_to_player` = "Add gear to player": `GiveGear` adds the whip and the Torture Flames / Frostbite / Sparks spells); `few_strikes` = strikes of a `hits: few` torture (spells: seconds of casting) |
+| `injury_engine.action.torture_max_seconds` | `Main.torture_max_seconds` (default `whipping.json` `defaults.torture_max_seconds`, 180): a running torture (panel / TortureBegins) ends after this many real seconds; 0 = only when stopped |
 | `injury_engine.healing.hours_per_point`, `injury_engine.healing.regen_rate` | Passed to the DLL (`SetHoursPerPoint`, `SetRegenRate`) |
 | `injury_engine.ranges.minor_min`, `major_min`, `severe_min` | Passed to the DLL (`SetInjuryRanges`; defaults `whipping.json` `defaults.range_minor / range_major / range_severe`): real-wound stage starts in percent of a part's real max |
 | `injury_engine.death.soil_chance` | Passed to the DLL (`SetSoilChance`; default `whipping.json` `defaults.soil_chance`, 10): a humanoid's chance in percent of the `death.soil` line; each source / group multiplies it by its `death.soil_scale` (humanoid 1, 0 never), capped at 100% |
@@ -67,10 +70,13 @@ Natives behind them: `Engine.RealHit(actor, attacker, source, points)` / `Engine
 
 | Key | Role |
 |-----|------|
-| `injury_engine.in_action` | Set during `Torture_Target` so the enchantment hit is not counted twice |
+| `injury_engine.in_action` | Set on the torturer while a torture slot runs, so the enchantment hit is not counted twice |
 | `injury_engine.in_action_time` | Real time `in_action` was last refreshed (each strike); `LashEffect` treats an older (3 s) or future stamp as left over from a load and clears the flag |
-| `injury_engine.action_start` | Float on the speaker: real time its `Torture_Target` started; a second action on the same speaker is ignored while it is under 60 s old (`Actions.ActionRunning`; a future stamp is from an earlier game process) |
-| `injury_engine.whip_lent` / `injury_engine.whip_previous` | Int / form on the speaker: `Torture_Target` lent it a padded whip, and the weapon it held before; a later action reuses the lent whip instead of keeping it |
+| `injury_engine.arm_right` / `arm_left` / `arm_spell_right` / `arm_spell_left` / `arm_source` | Hands an armed torturer held before `Actions.ArmTorture`, and the source it was armed for; `DisarmTorture` re-equips them |
+| `injury_engine.armed_actors` (form list, Actions quest) | Armed torturers; `ReturnLentWhips` disarms the ones no action or torture holds any more (a load cut it short) |
+| `injury_engine.lent_weapon` | Which weapon a lend gave (padded whip or Diary of Mine's `DOMSlap`); unset = padded whip |
+| `injury_engine.action_start` | Float on the speaker: real time its `Torture_Target` started (retired; only read for old saves); a second action on the same speaker is ignored while it is under 60 s old (`Actions.ActionRunning`; a future stamp is from an earlier game process) |
+| `injury_engine.whip_lent` / `injury_engine.whip_previous` | Int / form on the speaker: a torture lent it a padded whip, and the weapon it held before; a later action reuses the lent whip instead of keeping it |
 | `injury_engine.whip_lent_actors` (form list on the quest) | Speakers holding a lent whip; `Actions.ReturnLentWhips` (from `Setup`, every load) takes the whip back from each whose action is no longer running and re-equips the previous weapon |
 | `injury_engine.pending_parts` / `_level` / `_count` | Hits since the last narration (part bitmask, worst level, count) |
 | `injury_engine.hs_*` (lists on the Main quest) | Heal session per healed actor: target, caster, last time `IsHealing`, last narration time, last line sent, held start line, event method (`hs_meth`: the method leg of that session's own `healing_<method>_…` id). Code that yields (`PairVisible`, `ClaimNarration`, `HealMapText`) finds the session again with `HealFind` before writing |

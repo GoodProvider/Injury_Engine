@@ -24,13 +24,20 @@
     "lungs"
   ],
   "parts": [
-    { "name": "face", "region": "head" },
-    { "name": "left arm", "region": "arm" },
-    { "name": "right arm", "region": "arm" },
-    { "name": "back", "region": "body" },
-    { "name": "left leg", "region": "leg" },
-    { "name": "right leg", "region": "leg" },
+    { "name": "face", "nodes": ["NPC Head", "NPC Neck"], "region": "head" },
+    { "name": "left arm", "nodes": ["NPC L Clavicle", "NPC L UpperArm", "NPC L Forearm", "NPC L Hand", "NPC L Finger"], "region": "arm" },
+    { "name": "right arm", "nodes": ["NPC R Clavicle", "NPC R UpperArm", "NPC R Forearm", "NPC R Hand", "NPC R Finger"], "region": "arm" },
+    { "name": "back", "nodes": ["NPC Spine", "NPC Pelvis"], "region": "body" },
+    { "name": "left leg", "nodes": ["NPC L Thigh", "NPC L Calf", "NPC L Foot", "NPC L Toe"], "region": "leg" },
+    { "name": "right leg", "nodes": ["NPC R Thigh", "NPC R Calf", "NPC R Foot", "NPC R Toe"], "region": "leg" },
     { "name": "lungs", "region": "lungs", "lungs": true }
+  ],
+  "links": [
+    ["face", "back"],
+    ["back", "left arm"],
+    ["back", "right arm"],
+    ["back", "left leg"],
+    ["back", "right leg"]
   ],
   "overlay_order": [
     "face",

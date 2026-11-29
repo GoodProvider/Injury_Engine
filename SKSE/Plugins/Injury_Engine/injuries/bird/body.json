@@ -31,6 +31,12 @@
     { "name": "legs", "region": "leg", "weight": 0.7 },
     { "name": "lungs", "region": "lungs", "lungs": true }
   ],
+  "links": [
+    ["head", "body"],
+    ["body", "left wing"],
+    ["body", "right wing"],
+    ["body", "legs"]
+  ],
   "overlay_order": [
     "head",
     "body",

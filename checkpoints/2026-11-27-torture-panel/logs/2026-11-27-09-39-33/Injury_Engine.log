@@ -1,0 +1,364 @@
+[09:35:25] Injury_Engine loading
+[09:35:25] MagicTarget::AddTarget hooks installed
+[09:35:25] ActorValueOwner::ModActorValue hooks installed
+[09:35:25] ValueModifierEffect::ModifyActorValue hooks installed (plain, dual and absorb)
+[09:35:25] GetFactionFightReaction hook installed
+[09:35:25] ProcessHitData hook installed
+[09:35:25] Actor::HandleHealthDamage hooks installed
+[09:35:25] Papyrus functions registered
+[09:35:53] injuries: loading from C:\Skyrim\dev\skyrim\data\SKSE\Plugins\Injury_Engine\injuries
+[09:35:53] injuries: loaded whipping.json (whipping, model torture)
+[09:35:53] injuries: loaded arrow.json (arrow, model health)
+[09:35:53] injuries: loaded blood_magic.json (blood_magic, model health)
+[09:35:53] injuries: loaded bludgeoning.json (bludgeoning, model health)
+[09:35:53] injuries: loaded burning.json (burning, model health)
+[09:35:53] injuries: loaded clawing.json (clawing, model health)
+[09:35:53] injuries: loaded draining.json (draining, model health)
+[09:35:53] injuries: loaded drowning.json (drowning, model health)
+[09:35:53] injuries: loaded falling.json (falling, model torture)
+[09:35:53] injuries: loaded falling.json (falling_real, model health)
+[09:35:53] injuries: loaded fire.json (fire, model torture)
+[09:35:53] injuries: loaded freezing.json (freezing, model health)
+[09:35:53] injuries: loaded frost.json (frost, model torture)
+[09:35:53] injuries: loaded generic.json (generic, model health)
+[09:35:53] injuries: loaded mauling.json (mauling, model health)
+[09:35:53] injuries: loaded piercing.json (piercing, model health)
+[09:35:53] injuries: loaded pinching.json (pinching, model torture)
+[09:35:53] injuries: loaded poisoning.json (poisoning, model health)
+[09:35:53] injuries: loaded pulling.json (pulling, model torture)
+[09:35:53] injuries: loaded punching.json (punching, model torture)
+[09:35:53] injuries: loaded shock.json (shock, model torture)
+[09:35:53] injuries: loaded shocking.json (shocking, model health)
+[09:35:53] injuries: loaded slapping.json (slapping, model torture)
+[09:35:53] injuries: loaded slashing.json (slashing, model health)
+[09:35:53] injuries: 26 classify rules
+[09:35:53] injuries: group beast_humanoid loaded (7 parts: 6 core, 0 sexual, lungs yes; 5 own files; disabled 0)
+[09:35:53] injuries: group bird loaded (6 parts: 5 core, 0 sexual, lungs yes; 5 own files; disabled 0)
+[09:35:53] injuries: group construct loaded (6 parts: 6 core, 0 sexual, lungs no; 5 own files; disabled 0)
+[09:35:53] injuries: group crustacean loaded (5 parts: 5 core, 0 sexual, lungs no; 5 own files; disabled 0)
+[09:35:53] injuries: group dragon loaded (12 parts: 11 core, 0 sexual, lungs yes; 5 own files; disabled 0)
+[09:35:53] injuries: group dragon_skeletal loaded (11 parts: 11 core, 0 sexual, lungs no; 5 own files; disabled 0)
+[09:35:53] injuries: group dragon_undead loaded (11 parts: 11 core, 0 sexual, lungs no; 5 own files; disabled 0)
+[09:35:53] injuries: group elemental loaded (5 parts: 5 core, 0 sexual, lungs no; 5 own files; disabled 0)
+[09:35:53] injuries: group fish loaded (4 parts: 4 core, 0 sexual, lungs no; 5 own files; disabled 0)
+[09:35:53] injuries: group humanoid_undead loaded (11 parts: 6 core, 5 sexual, lungs no; 5 own files; disabled 0)
+[09:35:53] injuries: group humanoid_vampire loaded (13 parts: 7 core, 5 sexual, lungs yes; 5 own files; disabled 0)
+[09:35:53] injuries: group humanoid_werewolf loaded (13 parts: 7 core, 5 sexual, lungs yes; 11 own files; disabled 0)
+[09:35:53] injuries: group insectoid loaded (12 parts: 7 core, 5 sexual, lungs no; 11 own files; disabled 0)
+[09:35:53] injuries: group plant loaded (6 parts: 6 core, 0 sexual, lungs no; 5 own files; disabled 0)
+[09:35:53] injuries: group quadruped loaded (8 parts: 7 core, 0 sexual, lungs yes; 7 own files; disabled 0)
+[09:35:53] injuries: group spectral_dragon loaded (11 parts: 11 core, 0 sexual, lungs no; 5 own files; disabled 0)
+[09:35:53] injuries: group spirit loaded (4 parts: 4 core, 0 sexual, lungs no; 5 own files; disabled 0)
+[09:35:53] injuries: group tentacled loaded (3 parts: 3 core, 0 sexual, lungs no; 5 own files; disabled 0)
+[09:35:53] injuries: races.json: 46 races, 1 strip prefixes, 52 race forms, 72 contains rules, 7 keyword rules, 2 actors, default humanoid
+[09:35:53] race dump: Dragonborn.esm 04024038 DLC2BoarRace -> quadruped (contains boar)
+[09:35:53] race dump: Dragonborn.esm 0401A50A DLC2ThirskRieklingRace -> humanoid (default)
+[09:35:53] race dump: Dragonborn.esm 04017F44 DLC2RieklingRace -> humanoid (race)
+[09:35:53] race dump: Dragonborn.esm 040179CF DLC2MountedRieklingRace -> humanoid (default)
+[09:35:53] race dump: Skyrim.esm 000B214B dunMiddenEmptyRace -> humanoid (default)
+[09:35:53] race dump: ccbgssse040-advobgobs.esl FE021800 ccBGSSSE040_GoblinRace -> humanoid (default)
+[09:35:53] race dump: ccbgssse040-advobgobs.esl FE021807 ccBGSSSE040_GoblinRaceDuplicate -> humanoid (default)
+[09:35:53] race dump: Dragonborn.esm 0403C35F DLC2FakeCoffinRace -> humanoid (default)
+[09:35:53] race dump: ccbgssse018-shadowrend.esl FE010824 BGSSSE018_ArgonianRaceDoppelganger -> humanoid (keywords)
+[09:35:53] race dump: Skyrim.esm 00013740 ArgonianRace -> humanoid (race)
+[09:35:53] race dump: Skyrim.esm 0008883A ArgonianRaceVampire -> humanoid (race)
+[09:35:53] race dump: Skyrim.esm 000131E7 BearBrownRace -> quadruped (race_form)
+[09:35:53] race dump: Skyrim.esm 0008883C BretonRaceVampire -> humanoid (race)
+[09:35:53] race dump: Skyrim.esm 00108272 BretonRaceChildVampire -> humanoid (race)
+[09:35:53] race dump: Skyrim.esm 0002C65C BretonRaceChild -> humanoid (keywords)
+[09:35:53] race dump: Skyrim.esm 00097A3D DA13AfflictedRace -> humanoid (keywords)
+[09:35:53] race dump: Skyrim.esm 00013741 BretonRace -> humanoid (race)
+[09:35:53] race dump: Skyrim.esm 000131E8 BearBlackRace -> quadruped (race_form)
+[09:35:53] race dump: Dawnguard.esm 02015136 DLC1_BF_ChaurusRace -> insectoid (contains chaurus)
+[09:35:53] race dump: Skyrim.esm 000A5601 ChaurusReaperRace -> insectoid (race)
+[09:35:53] race dump: Skyrim.esm 000131EB ChaurusRace -> insectoid (race)
+[09:35:53] race dump: Dawnguard.esm 020051FB DLC1ChaurusHunterRace -> insectoid (race_form)
+[09:35:53] race dump: nwsFollowerFramework.esp 2341F943 nwsFollowerContainerRace -> humanoid (default)
+[09:35:53] race dump: ccbgssse025-advdsgs.esm 0C1B6918 ccBGSSSE025_CorruptedSprigganRaceMania -> plant (contains spriggan)
+[09:35:53] race dump: ccbgssse025-advdsgs.esm 0C1B691F ccBGSSSE025_CorruptedSprigganRaceDementia -> plant (contains spriggan)
+[09:35:53] race dump: KuroneFollowers.esp FE04F87F UUU_WoodElfRace_Coco -> humanoid (keywords)
+[09:35:53] race dump: KuroneFollowers.esp FE04F880 GGG_RedguardRace_Ela -> humanoid (keywords)
+[09:35:53] race dump: KuroneFollowers.esp FE04F87C QQQ_HighElfRace_Ina -> humanoid (keywords)
+[09:35:53] race dump: KuroneFollowers.esp FE04F87D VVV_NordRace_Kyrie -> humanoid (keywords)
+[09:35:53] race dump: KuroneFollowers.esp FE04FD61 KKK_DarkElfRace_Lamia -> humanoid (keywords)
+[09:35:53] race dump: KuroneFollowers.esp FE04F881 TTT_NordRace_Lili -> humanoid (keywords)
+[09:35:53] race dump: KuroneFollowers.esp FE04F87B NNN_ImperialRace_Nina -> humanoid (keywords)
+[09:35:53] race dump: KuroneFollowers.esp FE04F87A JJJ_ImperialRace_sasha -> humanoid (keywords)
+[09:35:53] race dump: KuroneFollowers.esp FE04F879 MMM_ImperialRace_saya -> humanoid (keywords)
+[09:35:53] race dump: KuroneFollowers.esp FE04F87E YYY_BretonRace_Yumi -> humanoid (keywords)
+[09:35:53] race dump: Skyrim.esm 00013742 DarkElfRace -> humanoid (race)
+[09:35:53] race dump: Skyrim.esm 0008883D DarkElfRaceVampire -> humanoid (race)
+[09:35:53] race dump: ccbgssse025-advdsgs.esm 0C000817 ccBGSSSE025_DarkSeducerRace -> humanoid (keywords)
+[09:35:53] race dump: Dawnguard.esm 02003D02 DLC1DeathHoundCompanionRace -> quadruped (race_form)
+[09:35:53] race dump: Skyrim.esm 00104F45 WhiteStagRace -> quadruped (race_form)
+[09:35:53] race dump: Dawnguard.esm 0200D0B2 DLC1DeerGlowRace -> quadruped (contains deer)
+[09:35:53] race dump: Skyrim.esm 000CF89B DeerRace -> quadruped (contains deer)
+[09:35:53] race dump: Skyrim.esm 000131ED ElkRace -> quadruped (contains elk)
+[09:35:53] race dump: Skyrim.esm 00000019 DefaultRace -> humanoid (default)
+[09:35:53] race dump: Skyrim.esm 000F905F MG07DogRace -> quadruped (contains dog)
+[09:35:53] race dump: Skyrim.esm 000CD657 DA03BarbasDogRace -> quadruped (contains dog)
+[09:35:53] race dump: Dawnguard.esm 0200C5F0 DLC1DeathHoundRace -> quadruped (contains deathhound)
+[09:35:53] race dump: Dawnguard.esm 02018B36 DLC1HuskyBareRace -> quadruped (contains husky)
+[09:35:53] race dump: Dawnguard.esm 02018B33 DLC1HuskyArmoredRace -> quadruped (race_form)
+[09:35:53] race dump: Skyrim.esm 000F1AC4 DogCompanionRace -> quadruped (contains dog)
+[09:35:53] race dump: Skyrim.esm 000131EE DogRace -> quadruped (contains dog)
+[09:35:53] race dump: Dawnguard.esm 02003D01 DLC1HuskyArmoredCompanionRace -> quadruped (contains husky)
+[09:35:53] race dump: Dawnguard.esm 020122B7 DLC1HuskyBareCompanionRace -> quadruped (contains husky)
+[09:35:53] race dump: Update.esm 01002F93 ccBGSSSE036_BoneWolfCompanionRace -> quadruped (contains wolf)
+[09:35:53] race dump: Skyrim.esm 000EBE18 SkeletonNecroPriestRace -> humanoid_undead (contains skeleton)
+[09:35:53] race dump: Skyrim.esm 000131EF DragonPriestRace -> humanoid_undead (race)
+[09:35:53] race dump: ccvsvsse003-necroarts.esl FE03780C ccVSVSSE003_LichRace -> humanoid_undead (contains lich)
+[09:35:53] race dump: Dragonborn.esm 0403911A DLC2AcolyteDragonPriestRace -> humanoid_undead (race_form)
+[09:35:53] race dump: Skyrim.esm 001052A3 UndeadDragonRace -> dragon_skeletal (race_form)
+[09:35:53] race dump: Dragonborn.esm 0402C88C DLC2DragonBlackRace -> dragon (contains dragon)
+[09:35:53] race dump: Dragonborn.esm 0402C88B DragonBlackRace -> dragon (contains dragon)
+[09:35:53] race dump: Skyrim.esm 00012E82 DragonRace -> dragon (race)
+[09:35:53] race dump: Dawnguard.esm 020117DE DLC1UndeadDragonRace -> dragon_skeletal (race)
+[09:35:53] race dump: Skyrim.esm 000E7713 AlduinRace -> dragon (keywords)
+[09:35:53] race dump: Dragonborn.esm 0402A6FD DLC2HulkingDraugrRace -> humanoid_undead (contains draugr)
+[09:35:53] race dump: Skyrim.esm 00000D53 DraugrRace -> humanoid_undead (race)
+[09:35:53] race dump: Dawnguard.esm 0200894D DLC1SoulCairnSkeletonArmorRace -> humanoid_undead (contains skeleton)
+[09:35:53] race dump: Dragonborn.esm 0401B637 DLC2AshSpawnRace -> humanoid_undead (race_form)
+[09:35:53] race dump: Dawnguard.esm 0200483B testDraugrRace -> humanoid_undead (contains draugr)
+[09:35:53] race dump: Dawnguard.esm 020023E2 SkeletonArmorRace -> humanoid_undead (contains skeleton)
+[09:35:53] race dump: Skyrim.esm 000F71DC DraugrMagicRace -> humanoid_undead (race)
+[09:35:53] race dump: Dawnguard.esm 02007AF3 DLC1SoulCairnKeeperRace -> humanoid (default)
+[09:35:53] race dump: Dragonborn.esm 04035538 DLC2DremoraRace -> humanoid (keywords)
+[09:35:53] race dump: Skyrim.esm 000131F0 DremoraRace -> humanoid (race)
+[09:35:53] race dump: Skyrim.esm 000131F1 DwarvenCenturionRace -> construct (race)
+[09:35:53] race dump: ccbgssse010-petdwarvenarmoredmudcrab.esl FE006800 ccBGSSSE010_PetDwarvenMudcrabRace -> construct (contains dwarven)
+[09:35:53] race dump: Dragonborn.esm 0402B014 DLC2DwarvenBallistaRace -> construct (contains dwarven)
+[09:35:53] race dump: Skyrim.esm 000131F2 DwarvenSphereRace -> construct (race)
+[09:35:53] race dump: ccafdsse001-dwesanctuary.esm 0E000800 ccAARSSE001DwarvenSpherePetRace -> construct (contains dwarven)
+[09:35:53] race dump: ccafdsse001-dwesanctuary.esm 0E000802 ccAARSSE001DwarvenSpiderPetRace -> construct (contains dwarven)
+[09:35:53] race dump: Skyrim.esm 000131F3 DwarvenSpiderRace -> construct (race)
+[09:35:53] race dump: ccbgssse025-advdsgs.esm 0C000A76 ccBGSSSE025_ElytraRace -> insectoid (contains elytra)
+[09:35:53] race dump: ccbgssse025-advdsgs.esm 0C000A52 ccBGSSSE025_ElytraRace_PET -> insectoid (contains elytra)
+[09:35:53] race dump: Skyrim.esm 000B6F95 MagicAnomalyRace -> humanoid (default)
+[09:35:53] race dump: Skyrim.esm 000131F4 FalmerRace -> humanoid (race)
+[09:35:53] race dump: Dawnguard.esm 0201AACC FalmerFrozenVampRace -> humanoid (default)
+[09:35:53] race dump: Skyrim.esm 000131F5 AtronachFlameRace -> elemental (race_form)
+[09:35:53] race dump: ccvsvsse002-pets.esl FE01580E ccVSVSSE002_FoxRace -> quadruped (contains fox)
+[09:35:53] race dump: Skyrim.esm 00109C7C FoxRace -> quadruped (race_form)
+[09:35:53] race dump: Skyrim.esm 000131F6 AtronachFrostRace -> elemental (race_form)
+[09:35:53] race dump: Skyrim.esm 000131F8 FrostbiteSpiderRace -> insectoid (race)
+[09:35:53] race dump: Skyrim.esm 0004E507 FrostbiteSpiderRaceGiant -> insectoid (race)
+[09:35:53] race dump: Dragonborn.esm 04027483 DLC2ExpSpiderPackmuleRace -> insectoid (contains spider)
+[09:35:53] race dump: Skyrim.esm 00053477 FrostbiteSpiderRaceLarge -> insectoid (race)
+[09:35:53] race dump: Dragonborn.esm 04014449 DLC2ExpSpiderBaseRace -> insectoid (contains spider)
+[09:35:53] race dump: ccvsvsse002-pets.esl FE015811 ccVSVSSE002_SpiderRace -> insectoid (contains spider)
+[09:35:53] race dump: Dawnguard.esm 02019D86 DLC1GargoyleVariantGreenRace -> elemental (contains gargoyle)
+[09:35:53] race dump: Dawnguard.esm 02010D00 DLC1GargoyleVariantBossRace -> elemental (race_form)
+[09:35:53] race dump: Dawnguard.esm 0200A2C6 DLC1GargoyleRace -> elemental (contains gargoyle)
+[09:35:53] race dump: Dragonborn.esm 0401CAD8 DLC2GhostFrostGiantRace -> spirit (contains ghost)
+[09:35:53] race dump: ccvsvsse003-necroarts.esl FE03780E ccVSVSSE003_BoneColossusRace -> humanoid_undead (contains bonecolossus)
+[09:35:53] race dump: Skyrim.esm 000CAE13 C00GiantOutsideWhiterunRace -> humanoid (default)
+[09:35:53] race dump: Skyrim.esm 000131F9 GiantRace -> humanoid (race)
+[09:35:53] race dump: ccvsvsse002-pets.esl FE015812 ccVSVSSE002_GoatRace -> quadruped (contains goat)
+[09:35:53] race dump: Skyrim.esm 0006FC4A GoatDomesticsRace -> quadruped (contains goat)
+[09:35:53] race dump: Skyrim.esm 000131FA GoatRace -> quadruped (race_form)
+[09:35:53] race dump: ccbgssse025-advdsgs.esm 0C000816 ccBGSSSE025_GoldenSaintRace -> humanoid (keywords)
+[09:35:53] race dump: Skyrim.esm 000131FB HagravenRace -> humanoid (race)
+[09:35:53] race dump: Skyrim.esm 00013743 HighElfRace -> humanoid (race)
+[09:35:53] race dump: Dawnguard.esm 0200377D SnowElfRace -> humanoid (keywords)
+[09:35:53] race dump: Skyrim.esm 00088840 HighElfRaceVampire -> humanoid (race)
+[09:35:53] race dump: Skyrim.esm 0004E785 CowRace -> quadruped (race_form)
+[09:35:53] race dump: Dragonborn.esm 0401DCB9 DLC2SeekerRace -> tentacled (race_form)
+[09:35:53] race dump: Skyrim.esm 000131FC HorkerRace -> quadruped (race_form)
+[09:35:53] race dump: ccbgssse001-fish.esm 06000BFC ccBGSSSE001_HorkerRaceVampire -> quadruped (contains horker)
+[09:35:53] race dump: Skyrim.esm 000DE505 CartHorseRace -> quadruped (contains horse)
+[09:35:53] race dump: ccvsvsse001-winter.esl FE01ED61 ccVSVSSE001_ReindeerRace -> quadruped (contains deer)
+[09:35:53] race dump: Skyrim.esm 000131FD HorseRace -> quadruped (race_form)
+[09:35:53] race dump: Skyrim.esm 000131FE IceWraithRace -> spirit (race_form)
+[09:35:53] race dump: Dragonborn.esm 04029EE7 DLC2dunKarstaagIceWraithRace -> spirit (contains icewraith)
+[09:35:53] race dump: Skyrim.esm 0002C659 ImperialRaceChild -> humanoid (keywords)
+[09:35:53] race dump: Skyrim.esm 00013744 ImperialRace -> humanoid (race)
+[09:35:53] race dump: Skyrim.esm 00088844 ImperialRaceVampire -> humanoid (race)
+[09:35:53] race dump: Skyrim.esm 00071E6A InvisibleRace -> humanoid (keywords)
+[09:35:53] race dump: ccbgssse018-shadowrend.esl FE010828 BGSSSE018_KhajiitRaceDoppelganger -> humanoid (keywords)
+[09:35:53] race dump: Skyrim.esm 00013745 KhajiitRace -> humanoid (race)
+[09:35:53] race dump: Skyrim.esm 00088845 KhajiitRaceVampire -> humanoid (race)
+[09:35:53] race dump: Dragonborn.esm 04014495 DLC2LurkerRace -> beast_humanoid (race_form)
+[09:35:53] race dump: Skyrim.esm 000131FF MammothRace -> quadruped (race_form)
+[09:35:53] race dump: ccbgssse001-fish.esm 060FEC48 ccBGSSSE001_MudcrabRaceFlamingPot -> crustacean (contains mudcrab)
+[09:35:53] race dump: ccbgssse001-fish.esm 0600081B ccBGSSSE001_MudcrabRaceFrenzied -> crustacean (contains mudcrab)
+[09:35:53] race dump: Dragonborn.esm 0401B647 DLC2MudcrabSolstheimRace -> crustacean (contains mudcrab)
+[09:35:53] race dump: Skyrim.esm 000BA545 MudcrabRace -> crustacean (race_form)
+[09:35:53] race dump: ccbgssse001-fish.esm 06033A4F ccBGSSSE001_ViriyaMudcrabPetRace -> crustacean (contains mudcrab)
+[09:35:53] race dump: Dragonborn.esm 04028580 DLC2NetchCalfRace -> tentacled (contains netch)
+[09:35:53] race dump: Dragonborn.esm 0401FEB8 DLC2NetchRace -> tentacled (race_form)
+[09:35:53] race dump: Update.esm 01002F74 ccBGSSSE035_NixHoundCompanionRace -> quadruped (contains hound)
+[09:35:53] race dump: ccbgssse035-petnhound.esl FE011861 ccBGSSSE035_NixHoundEnemyRace -> quadruped (contains hound)
+[09:35:53] race dump: ccbgssse018-shadowrend.esl FE010829 BGSSSE018_NordRaceDoppelganger -> humanoid (keywords)
+[09:35:53] race dump: Dawnguard.esm 02004D31 TestRace -> humanoid (keywords)
+[09:35:53] race dump: Skyrim.esm 00013746 NordRace -> humanoid (race)
+[09:35:53] race dump: Skyrim.esm 0007EAF3 NordRaceAstrid -> humanoid (keywords)
+[09:35:53] race dump: SkadiFollower.esp FE04C85F SkadiRace -> humanoid (keywords)
+[09:35:53] race dump: Skyrim.esm 00088794 NordRaceVampire -> humanoid (race)
+[09:35:53] race dump: Skyrim.esm 0010760A ManakinRace -> humanoid (keywords)
+[09:35:53] race dump: Dawnguard.esm 0200E88A DLC1NordRace -> humanoid (keywords)
+[09:35:53] race dump: Dragonborn.esm 0403CA97 DLC2MiraakRace -> humanoid (default)
+[09:35:53] race dump: Skyrim.esm 0002C65B NordRaceChild -> humanoid (keywords)
+[09:35:53] race dump: Skyrim.esm 000A82BA ElderRaceVampire -> humanoid (race)
+[09:35:53] race dump: Skyrim.esm 00067CD8 ElderRace -> humanoid (race)
+[09:35:53] race dump: ccbgssse018-shadowrend.esl FE01082A BGSSSE018_OrcRaceDoppelganger -> humanoid (keywords)
+[09:35:53] race dump: Skyrim.esm 000A82B9 OrcRaceVampire -> humanoid (race)
+[09:35:53] race dump: Skyrim.esm 00013747 OrcRace -> humanoid (race)
+[09:35:53] race dump: ccvsvsse002-pets.esl FE01580F ccVSVSSE002_RabbitRace -> quadruped (contains rabbit)
+[09:35:53] race dump: Skyrim.esm 0006DC99 HareRace -> quadruped (race_form)
+[09:35:53] race dump: Skyrim.esm 000A919D ChickenRace -> bird (race_form)
+[09:35:53] race dump: Skyrim.esm 00013748 RedguardRace -> humanoid (race)
+[09:35:53] race dump: Skyrim.esm 00088846 RedguardRaceVampire -> humanoid (race)
+[09:35:53] race dump: Skyrim.esm 0002C65A RedguardRaceChild -> humanoid (keywords)
+[09:35:53] race dump: Dawnguard.esm 0200D0B6 DLC1SabreCatGlowRace -> quadruped (race_form)
+[09:35:53] race dump: Skyrim.esm 00013200 SabreCatRace -> quadruped (contains sabrecat)
+[09:35:53] race dump: Dragonborn.esm 0401B658 DLC2AshHopperRace -> insectoid (race_form)
+[09:35:53] race dump: ccvsvsse002-pets.esl FE015810 ccVSVSSE002_SkeeverRace -> quadruped (contains skeever)
+[09:35:53] race dump: Skyrim.esm 00013201 SkeeverRace -> quadruped (contains skeever)
+[09:35:53] race dump: Skyrim.esm 000C3EDF SkeeverWhiteRace -> quadruped (race_form)
+[09:35:53] race dump: Dawnguard.esm 02006AFA DLC1SoulCairnSkeletonNecroRace -> humanoid_undead (contains skeleton)
+[09:35:53] race dump: Dragonborn.esm 0403CECB DLC2RigidSkeletonRace -> humanoid_undead (contains skeleton)
+[09:35:53] race dump: ccvsvsse003-necroarts.esl FE03780D ccVSVSSE003_TorturedShadeRace -> humanoid (default)
+[09:35:53] race dump: Dawnguard.esm 02019FD3 DLC1BlackSkeletonRace -> humanoid_undead (contains skeleton)
+[09:35:53] race dump: Skyrim.esm 000B9FD7 RigidSkeletonRace -> humanoid_undead (contains skeleton)
+[09:35:53] race dump: Skyrim.esm 000B7998 skeletonRace -> humanoid_undead (race)
+[09:35:53] race dump: Skyrim.esm 000EB872 SkeletonNecroRace -> humanoid_undead (race)
+[09:35:53] race dump: Dawnguard.esm 0200A94B DLC01SoulCairnBonemanRace -> humanoid_undead (contains boneman)
+[09:35:53] race dump: Skyrim.esm 00013203 SlaughterfishRace -> fish (race_form)
+[09:35:53] race dump: Skyrim.esm 000131E9 BearSnowRace -> quadruped (race_form)
+[09:35:53] race dump: Dawnguard.esm 020117F4 DLC1TrollFrostRaceArmored -> beast_humanoid (race_form)
+[09:35:53] race dump: Skyrim.esm 00013206 TrollFrostRace -> beast_humanoid (contains troll)
+[09:35:53] race dump: Skyrim.esm 00013202 SabreCatSnowyRace -> quadruped (race_form)
+[09:35:53] race dump: Dragonborn.esm 0401F98F dlc2SpectralDragonRace -> spectral_dragon (race_form)
+[09:35:53] race dump: Dragonborn.esm 0401B644 DLC2SprigganBurntRace -> plant (contains spriggan)
+[09:35:53] race dump: Dawnguard.esm 02013B77 SprigganEarthMotherRace -> plant (contains spriggan)
+[09:35:53] race dump: Skyrim.esm 00013204 SprigganRace -> plant (contains spriggan)
+[09:35:53] race dump: Skyrim.esm 000F3903 SprigganMatronRace -> plant (race_form)
+[09:35:53] race dump: Dragonborn.esm 04027BFC dlc2AshGuardianRace -> elemental (race_form)
+[09:35:53] race dump: Skyrim.esm 000131F7 AtronachStormRace -> elemental (contains atronach)
+[09:35:53] race dump: Dawnguard.esm 02015C34 DLC1LD_ForgemasterRace -> construct (race_form)
+[09:35:53] race dump: Dawnguard.esm 020117F5 DLC1TrollRaceArmored -> beast_humanoid (race_form)
+[09:35:53] race dump: Skyrim.esm 00013205 TrollRace -> beast_humanoid (contains troll)
+[09:35:53] race dump: Dawnguard.esm 0200283A DLC1VampireBeastRace -> humanoid_vampire (race)
+[09:35:53] race dump: ccbgssse069-contest.esl FE036829 ccBGSSSE069_FrostbiteSpiderRaceGiant -> insectoid (contains spider)
+[09:35:53] race dump: Skyrim.esm 000CDD84 WerewolfBeastRace -> humanoid_werewolf (race)
+[09:35:53] race dump: Dragonborn.esm 0401E17B DLC2WerebearBeastRace -> humanoid_werewolf (race)
+[09:35:53] race dump: ccbgssse067-daedinv.esm 0B1DB955 ccBGSSSE067_WightRace -> humanoid_undead (contains wight)
+[09:35:53] race dump: Skyrim.esm 000F1182 WispShadeRace -> spirit (contains wisp)
+[09:35:53] race dump: Skyrim.esm 00013208 WispRace -> spirit (race_form)
+[09:35:53] race dump: ccvsvsse003-necroarts.esl FE03780F ccVSVSSE003_WailingWraithRace -> spirit (contains wraith)
+[09:35:53] race dump: Dragonborn.esm 04029EFC DLC2dunInstrumentsRace -> humanoid (default)
+[09:35:53] race dump: Dawnguard.esm 02002AE0 DLC1SoulCairnSoulWispRace -> spirit (race_form)
+[09:35:53] race dump: Skyrim.esm 00013209 WitchlightRace -> spirit (contains witchlight)
+[09:35:53] race dump: Skyrim.esm 0009AA3C SwarmRace -> humanoid (default)
+[09:35:53] race dump: Skyrim.esm 0009AA44 SprigganSwarmRace -> plant (contains spriggan)
+[09:35:53] race dump: Skyrim.esm 0001320A WolfRace -> quadruped (race_form)
+[09:35:53] race dump: Skyrim.esm 00106C10 C06WolfSpiritRace -> quadruped (contains wolf)
+[09:35:53] race dump: ccbgssse018-shadowrend.esl FE01082B BGSSSE018_WoodElfRaceDoppelganger -> humanoid (keywords)
+[09:35:53] race dump: Skyrim.esm 00088884 WoodElfRaceVampire -> humanoid (race)
+[09:35:53] race dump: Skyrim.esm 00013749 WoodElfRace -> humanoid (race)
+[09:35:53] race dump: ccbgssse003-zombies.esl FE001D6B ccBGSSSE003ZombieRace -> humanoid_undead (contains zombie)
+[09:35:53] race dump: 207 races
+[09:35:53] Classifier: weapon DiaryOfMine.esm 0x404724 -> 16404724 (slapping)
+[09:35:53] Classifier: torture MGEF Injury_Engine.esp 0x813 -> FE05C813 (fire)
+[09:35:53] Classifier: torture MGEF Injury_Engine.esp 0x814 -> FE05C814 (frost)
+[09:35:53] Classifier: torture MGEF Injury_Engine.esp 0x815 -> FE05C815 (shock)
+[09:35:53] Classifier: hit, combat and active effect event sinks registered
+[09:35:53] InjuryEngine: death and object load event sinks registered
+[09:35:53] InjuryEngine: scene factions SexLab:found OStim:found
+[09:35:53] truce: SkyrimNet API found (version 15), decisions available
+[09:35:53] Overlay: view created
+[09:36:12] co-save loaded 1 actors (record version 8)
+[09:36:13] Overlay: DomReady
+[09:36:14] Overlay: enabled
+[09:36:14] verbose logging on
+[09:36:15] [hook] AddTarget victim:00000014 effect:1C00182C item:1C00182E caster:00000014 added:true torture source:-1
+[09:36:15] [hook] AddTarget victim:00000014 effect:1C000D63 item:1C000D64 caster:00000014 added:true torture source:-1
+[09:36:20] [hook] AddTarget victim:00000014 effect:290CC298 item:290CC299 caster:00000014 added:true torture source:-1
+[09:36:20] [hook] AddTarget victim:00000014 effect:290A8B7E item:290A8B7F caster:00000014 added:true torture source:-1
+[09:36:20] [hook] AddTarget victim:29000D95 effect:290A8B7E item:290A8B7F caster:29000D95 added:true torture source:-1
+[09:36:45] hours per point 1.00
+[09:36:45] regen rate 10.0%
+[09:36:45] include sexual parts true
+[09:36:45] uncaused min percent 5.0%
+[09:36:45] soil chance 100.0%
+[09:36:45] injury ranges minor 9% major 75% severe 90%
+[09:37:16] [hook] AddTarget victim:24005902 effect:00109631 item:0010E307 caster:24005902 added:true torture source:-1
+[09:37:16] [hook] AddTarget victim:24005902 effect:00109630 item:0010E307 caster:24005902 added:true torture source:-1
+[09:37:18] [hook] AddTarget victim:00000014 effect:11038058 item:11038059 caster:00000014 added:true torture source:-1
+[09:37:18] [hook] AddTarget victim:00000014 effect:1103FC37 item:11038059 caster:00000014 added:true torture source:-1
+[09:37:18] [hook] AddTarget victim:00000014 effect:1103FC38 item:11038059 caster:00000014 added:true torture source:-1
+[09:37:18] [hook] AddTarget victim:00000014 effect:1107E075 item:11038059 caster:00000014 added:true torture source:-1
+[09:37:18] [hook] AddTarget victim:00000014 effect:1107F09D item:11038059 caster:00000014 added:true torture source:-1
+[09:37:18] [hook] AddTarget victim:00000014 effect:1107E073 item:11038059 caster:00000014 added:true torture source:-1
+[09:37:21] race 00013749 WoodElfRace -> humanoid (race)
+[09:37:21] take health 29000D95 points:1 health:150.0 -> 149.1 (max 150.0, floor 15.0)
+[09:37:21] torture: Nia The Nerd (24005902) ➤ Coralyn (29000D95) | whipping right leg point:0+1 level:undamaged amount:0.0 health:99.4% actual:150.0/150.0 skipped:0
+[09:37:21] hit 29000D95 whipping part:right leg level:0 types:whipping:1 fresh:true deficit:0 -> 1
+[09:37:21] take health 29000D95 points:1 health:149.1 -> 148.2 (max 150.0, floor 15.0)
+[09:37:21] hit 29000D95 whipping part:right leg level:1 types:whipping:2 fresh:false deficit:1 -> 2
+[09:37:21] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:37:21] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:37:21] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:37:21] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:37:21] Overlay: push 1053 bytes
+[09:37:21] take hits: 29000D95 whipping mask:32 level:0 fresh:true count:1
+[09:37:21] Torture:Short:Start Nia The Nerd hits Coralyn with a biting leather lash hitting Coralyn's right leg, a sudden, sharp slap of raw shock. The bite is clean and hot, an electric burst that rattles Coralyn's nerves and makes Coralyn flinch, leaving a pulsing throb behind as Coralyn's body scrambles to react.
+[09:37:21] Torture:direct:Start Nia The Nerd hits Coralyn with a biting leather lash, The bite is clean and hot, an electric burst that rattles Coralyn's nerves and makes Coralyn flinch, leaving a pulsing throb behind as Coralyn's body scrambles to react.
+[09:37:22] [hook] ModActorValue victim:29000D95 damage:-1.82 skipped (in HandleHealthDamage:false internal:true)
+[09:37:22] [hook] HandleHealthDamage victim:29000D95 damage:-1.82 internal, passed
+[09:37:22] scan effects 29000D95
+[09:37:22] [hook] ModActorValue victim:29000D95 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[09:37:22] [hook] HandleHealthDamage victim:29000D95 damage:-0.61 internal, passed
+[09:37:23] [hook] ModActorValue victim:29000D95 damage:-0.76 skipped (in HandleHealthDamage:false internal:true)
+[09:37:23] [hook] HandleHealthDamage victim:29000D95 damage:-0.76 internal, passed
+[09:37:23] scan effects 29000D95
+[09:37:24] take health 29000D95 points:1 health:148.9 -> 147.9 (max 150.0, floor 15.0)
+[09:37:24] torture: Nia The Nerd (24005902) ➤ Coralyn (29000D95) | whipping back point:0+1 level:undamaged amount:0.0 health:98.6% actual:148.9/150.0 skipped:1
+[09:37:24] hit 29000D95 whipping part:back level:0 types:whipping:1 fresh:false deficit:2 -> 3
+[09:37:24] take health 29000D95 points:1 health:147.9 -> 147.0 (max 150.0, floor 15.0)
+[09:37:24] hit 29000D95 whipping part:back level:1 types:whipping:2 fresh:false deficit:3 -> 4
+[09:37:24] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:37:24] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:37:24] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:37:24] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:37:24] Overlay: push 1053 bytes
+[09:37:24] [hook] ModActorValue victim:29000D95 damage:-0.68 skipped (in HandleHealthDamage:false internal:true)
+[09:37:24] [hook] HandleHealthDamage victim:29000D95 damage:-0.68 internal, passed
+[09:37:24] scan effects 29000D95
+[09:37:24] take hits: 29000D95 whipping mask:8 level:0 fresh:false count:1
+[09:37:25] Torture:Short:Update Nia The Nerd hits Coralyn with a biting leather lash hitting Coralyn's back, a sudden, sharp slap of raw shock. The bite is clean and hot, an electric burst that rattles Coralyn's nerves and makes Coralyn flinch, leaving a pulsing throb behind as Coralyn's body scrambles to react.
+[09:37:25] [hook] ModActorValue victim:29000D95 damage:-1.92 skipped (in HandleHealthDamage:false internal:true)
+[09:37:25] [hook] HandleHealthDamage victim:29000D95 damage:-1.92 internal, passed
+[09:37:25] scan effects 29000D95
+[09:37:26] [hook] ModActorValue victim:29000D95 damage:-0.63 skipped (in HandleHealthDamage:false internal:true)
+[09:37:26] [hook] HandleHealthDamage victim:29000D95 damage:-0.63 internal, passed
+[09:38:13] take health 29000D95 points:1 health:146.8 -> 145.8 (max 150.0, floor 15.0)
+[09:38:13] torture: Nia The Nerd (24005902) ➤ Coralyn (29000D95) | whipping back point:2+1 level:light amount:0.0 health:97.2% actual:146.8/150.0 skipped:1
+[09:38:13] hit 29000D95 whipping part:back level:1 types:whipping:3 fresh:false deficit:4 -> 5
+[09:38:13] take health 29000D95 points:1 health:145.8 -> 144.9 (max 150.0, floor 15.0)
+[09:38:13] hit 29000D95 whipping part:back level:1 types:whipping:4 fresh:false deficit:5 -> 6
+[09:38:13] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:38:13] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:38:13] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:38:13] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:38:13] Overlay: push 1053 bytes
+[09:38:13] take hits: 29000D95 whipping mask:8 level:1 fresh:false count:1
+[09:38:14] Torture:Short:Update Nia The Nerd hits Coralyn with a biting leather lash hitting Coralyn's back across skin that is already tender. The dull ache spikes into a searing, white-hot flash as the lash digs into swollen, inflamed flesh, driving the breath from Coralyn's lungs and turning a sore spot into radiating fire.
+[09:38:14] Torture:direct:Update Nia The Nerd hits Coralyn again and again with a biting leather lash, the last one hitting Coralyn's back across skin that is already tender. The dull ache spikes into a searing, white-hot flash as the lash digs into swollen, inflamed flesh, driving the breath from Coralyn's lungs and turning a sore spot into radiating fire.
+[09:38:14] [hook] ModActorValue victim:29000D95 damage:-0.40 skipped (in HandleHealthDamage:false internal:true)
+[09:38:14] [hook] HandleHealthDamage victim:29000D95 damage:-0.40 internal, passed
+[09:38:14] scan effects 29000D95
+[09:39:12] scan effects 29000D95
+[09:39:12] [hook] ModActorValue victim:29000D95 damage:-1.11 skipped (in HandleHealthDamage:false internal:true)
+[09:39:12] [hook] HandleHealthDamage victim:29000D95 damage:-1.11 internal, passed
+[09:39:13] [hook] ModActorValue victim:29000D95 damage:-0.71 skipped (in HandleHealthDamage:false internal:true)
+[09:39:13] [hook] HandleHealthDamage victim:29000D95 damage:-0.71 internal, passed
+[09:39:13] scan effects 29000D95
+[09:39:13] convert 29000D95 excess:0.71 budget:0.94 credit:0.00 spent:0.91 source:false full_speed:false points left:5
+[09:39:13] Overlay: push 1053 bytes
+[09:39:14] [hook] ModActorValue victim:29000D95 damage:-1.67 skipped (in HandleHealthDamage:false internal:true)
+[09:39:14] [hook] HandleHealthDamage victim:29000D95 damage:-1.67 internal, passed
+[09:39:14] [hook] ModActorValue victim:29000D95 damage:-0.81 skipped (in HandleHealthDamage:false internal:true)
+[09:39:14] [hook] HandleHealthDamage victim:29000D95 damage:-0.81 internal, passed
+[09:39:14] scan effects 29000D95

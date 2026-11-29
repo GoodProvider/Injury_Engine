@@ -1,0 +1,1119 @@
+Unhandled native exception occurred at 0x7FF691BCCCB0 (SkyrimSE.exe+56CCB0) on thread 9384!
+
+FrameworkName: NetScriptFramework
+FrameworkVersion: 15
+FrameworkArchitecture: x64
+GameLibrary: SkyrimSE
+GameLibraryVersion: 18
+ApplicationName: SkyrimSE.exe
+ApplicationVersion: 1.5.97.0
+VersionInfo: Successfully loaded
+Time: 27 Nov 2026 18:25:55.134
+
+Possible relevant objects (14)
+{
+  [   1]    TESTopic(Name: `Hit`, FormId: 0006F404, File: `Skyrim.esm`)
+  [   1]    TESNPC(Name: `????????????`, FormId: 000DD641, File: `Requiem.esp <- Requiem Records Fix.esp <- Skyrim.esm`)
+  [   1]    Character(FormId: 00034167, File: `Unofficial Skyrim Special Edition Patch.esp`, BaseForm: TESNPC(Name: `????????????`, FormId: 000DD641, File: `Requiem.esp <- Requiem Records Fix.esp <- Skyrim.esm`))
+  [  31]    TESTopicInfo(FormId: 0006F455, File: `Skyrim.esm`)
+  [  60]    TESQuest(Name: _M_QuestRiftGatherIngrHigh `?????????????? ???????????? ????????????????????`, FormId: 4101337E, File: `Missives.esp`)
+  [  66]    SpellItem(Name: `?????????? ????????????`, FormId: 000BB96B, File: `Requiem for a Dream - Magick.esp <- Requiem.esp <- Skyrim.esm`)
+  [  88]    TESNPC(Name: `Melaran`, FormId: 00013299, File: `AI Overhaul.esp <- Requiem for the Indifferent.esp <- Requiem Records Fix.esp <- Unofficial Skyrim Special Edition Patch.esp <- Skyrim.esm`)
+  [  88]    Character(FormId: 0001A638, File: `Skyrim.esm`, BaseForm: TESNPC(Name: `Melaran`, FormId: 00013299, File: `AI Overhaul.esp <- Requiem for the Indifferent.esp <- Requiem Records Fix.esp <- Unofficial Skyrim Special Edition Patch.esp <- Skyrim.esm`))
+  [ 115]    EffectSetting(Name: `???????????? ????????????`, FormId: 0005DBAE, File: `Requiem.esp <- Skyrim.esm`)
+  [ 179]    BGSProjectile(FormId: 000A9D92, File: `Skyrim.esm`)
+  [ 179]    BeamProjectile(FormId: FF0036F7, BaseForm: BGSProjectile(FormId: 000A9D92, File: `Skyrim.esm`))
+  [ 300]    BSFadeNode(Name: `skeleton.nif`, Owner: `Character(FormId: 00034167, File: `Unofficial Skyrim Special Edition Patch.esp`, BaseForm: TESNPC(Name: `????????????`, FormId: 000DD641, File: `Requiem.esp <- Requiem Records Fix.esp <- Skyrim.esm`))`)
+  [ 501]    NiPointLight(Name: ` PtLight`)
+  [ 513]    BSFadeNode(Name: `LightningBolt02`, Owner: `BeamProjectile(FormId: FF0036F7, BaseForm: BGSProjectile(FormId: 000A9D92, File: `Skyrim.esm`))`)
+}
+
+Probable callstack
+{
+  [0]   0x7FF691BCCCB0     (SkyrimSE.exe+56CCB0)          unk_56CCB0+0
+  [1]   0x7FF691CC4C16     (SkyrimSE.exe+664C16)          unk_664A00+216
+  [2]   0x7FF691CC492C     (SkyrimSE.exe+66492C)          unk_664650+2DC
+  [3]   0x7FF691CA488F     (SkyrimSE.exe+64488F)          unk_644820+6F
+  [4]   0x7FF691DC9259     (SkyrimSE.exe+769259)          unk_768DA0+4B9
+  [5]   0x7FF691C56534     (SkyrimSE.exe+5F6534)          Character::unk_5F63C0+174
+  [6]   0x7FF691C907FD     (SkyrimSE.exe+6307FD)          MagicTarget::Func8_630710+ED
+  [7]   0x7FF691BB4BC7     (SkyrimSE.exe+554BC7)          MagicTarget::unk_554700+4C7
+  [8]   0x1CCBB8E95EE      (po3_PapyrusExtender.dll+195EE)
+  [9]   0x1D096CC3D00                                     
+}
+
+Registers
+{
+  AX:       0x1D0ED34F200      (void*)
+  BX:       0x1D2857B3380      (char**) "\r"
+  CX:       0x0                (NULL)
+  DX:       0x1D243F08A80      (void*)
+  SI:       0x741FDAE8A8       (void*)
+  DI:       0x1D242B88BC0      (char**) " "
+  BP:       0xFFFFFFFF         (u32):[4294967295]
+  SP:       0x741FDAE7E8       (void*)
+  IP:       0x7FF691BCCCB0     (SkyrimSE.exe+56CCB0) (void*)
+  R8:       0x1844831A         (u32):[407143194]
+  R9:       0x741FDAE6F8       (void*)
+  R10:      0x6                (u8):[6]
+  R11:      0x741FDAE790       (Character**) -> (FormId: 00034167, File: `Unofficial Skyrim Special Edition Patch.esp`, BaseForm: TESNPC(Name: `????????????`, FormId: 000DD641, File: `Requiem.esp <- Requiem Records Fix.esp <- Skyrim.esm`))
+  R12:      0x0                (NULL)
+  R13:      0x1D0CDF16740      (TESTopic*) -> (Name: `Hit`, FormId: 0006F404, File: `Skyrim.esm`)
+  R14:      0x0                (NULL)
+  R15:      0x1D285B59300      (Character*) -> (FormId: 00034167, File: `Unofficial Skyrim Special Edition Patch.esp`, BaseForm: TESNPC(Name: `????????????`, FormId: 000DD641, File: `Requiem.esp <- Requiem Records Fix.esp <- Skyrim.esm`))
+  Flags:    0x10202           
+  XMM0:     (double)0 / (float)0
+  XMM1:     (double)0 / (float)0
+  XMM2:     (double)0 / (float)0
+  XMM3:     (double)0 / (float)0
+  XMM4:     (double)0 / (float)0
+  XMM5:     (double)0 / (float)0
+  XMM6:     (double)0 / (float)0
+  XMM7:     (double)5.26354424712089E-315 / (float)1
+  XMM8:     (double)5.26354424712089E-315 / (float)1
+  XMM9:     (double)5.8889778770904E-315 / (float)35736.97
+  XMM10:    (double)1.64159276624021E-314 / (float)-8906.825
+  XMM11:    (double)5.65347085470747E-315 / (float)721.0181
+  XMM12:    (double)5.736779991461E-315 / (float)2904.761
+  XMM13:    (double)1.61889432328847E-314 / (float)-206.1474
+  XMM14:    (double)5.51609545228158E-315 / (float)69.99125
+  XMM15:    (double)5.93184858558407E-315 / (float)73728
+}
+
+Stack
+{
+  [SP+0]    0x7FF691CC4C16     (SkyrimSE.exe+664C16) (void*)
+  [SP+8]    0x1D20012DF9D      (void*)
+  [SP+10]   0x1D2857B3380      (char**) "\r"
+  [SP+18]   0x741FDAE8A8       (void*)
+  [SP+20]   0x741FDAE8A8       (void*)
+  [SP+28]   0x1D285B59300      (Character*) -> (FormId: 00034167, File: `Unofficial Skyrim Special Edition Patch.esp`, BaseForm: TESNPC(Name: `????????????`, FormId: 000DD641, File: `Requiem.esp <- Requiem Records Fix.esp <- Skyrim.esm`))
+  [SP+30]   0x7FFC21A43911     (tbbmalloc.dll+13911) (void*)
+  [SP+38]   0xFFFFFFFFFFFFFFFE (i64):[-2]
+  [SP+40]   0x0                (NULL)
+  [SP+48]   0x1D285B59300      (Character*) -> (FormId: 00034167, File: `Unofficial Skyrim Special Edition Patch.esp`, BaseForm: TESNPC(Name: `????????????`, FormId: 000DD641, File: `Requiem.esp <- Requiem Records Fix.esp <- Skyrim.esm`))
+  [SP+50]   0x1D41FBD9580      (void*)
+  [SP+58]   0xFFFFFFFF         (u32):[4294967295]
+  [SP+60]   0x0                (NULL)
+  [SP+68]   0x1D2857B3380      (char**) "\r"
+  [SP+70]   0x7FF691CC492C     (SkyrimSE.exe+66492C) (void*)
+  [SP+78]   0x0                (NULL)
+  [SP+80]   0x741FDAE8A8       (void*)
+  [SP+88]   0x1D41FBD9580      (void*)
+  [SP+90]   0x741FDAE8C0       (void*)
+  [SP+98]   0x1                (u8):[1]
+  [SP+A0]   0x0                (NULL)
+  [SP+A8]   0x741FDAE941       (void*)
+  [SP+B0]   0x7FF692264EFE     (SkyrimSE.exe+C04EFE) (void*)
+  [SP+B8]   0x1D41FBD9580      (void*)
+  [SP+C0]   0x1D41FBD9580      (void*)
+  [SP+C8]   0x1CCE8094038      (char*) "u"
+  [SP+D0]   0xFFFFFFFFFFFFFFFE (i64):[-2]
+  [SP+D8]   0x1                (u8):[1]
+  [SP+E0]   0x1D285B59300      (Character*) -> (FormId: 00034167, File: `Unofficial Skyrim Special Edition Patch.esp`, BaseForm: TESNPC(Name: `????????????`, FormId: 000DD641, File: `Requiem.esp <- Requiem Records Fix.esp <- Skyrim.esm`))
+  [SP+E8]   0x1D0CDF1D580      (TESTopicInfo*) -> (FormId: 0006F455, File: `Skyrim.esm`)
+  [SP+F0]   0x1D0CDF1D580      (TESTopicInfo*) -> (FormId: 0006F455, File: `Skyrim.esm`)
+  [SP+F8]   0x1D               (u8):[29]
+  [SP+100]  0x1D2857B3380      (char**) "\r"
+  [SP+108]  0x1D0CDF16740      (TESTopic*) -> (Name: `Hit`, FormId: 0006F404, File: `Skyrim.esm`)
+  [SP+110]  0x7FF691CA488F     (SkyrimSE.exe+64488F) (void*)
+  [SP+118]  0x6D               (u8):[109]
+  [SP+120]  0x0                (NULL)
+  [SP+128]  0x0                (NULL)
+  [SP+130]  0x1D0CDF1D580      (TESTopicInfo*) -> (FormId: 0006F455, File: `Skyrim.esm`)
+  [SP+138]  0x741FDAE900       (char*) "m"
+  [SP+140]  0x0                (NULL)
+  [SP+148]  0x1                (u8):[1]
+  [SP+150]  0x0                (NULL)
+  [SP+158]  0x0                (NULL)
+  [SP+160]  0x1D00000003       (u64):[124554051587]
+  [SP+168]  0x1D661010000      (void*)
+  [SP+170]  0xFFFFFFFFFFFFFFFE (i64):[-2]
+  [SP+178]  0x0                (NULL)
+  [SP+180]  0x1D285B59300      (Character*) -> (FormId: 00034167, File: `Unofficial Skyrim Special Edition Patch.esp`, BaseForm: TESNPC(Name: `????????????`, FormId: 000DD641, File: `Requiem.esp <- Requiem Records Fix.esp <- Skyrim.esm`))
+  [SP+188]  0x1D0CDF1D580      (TESTopicInfo*) -> (FormId: 0006F455, File: `Skyrim.esm`)
+  [SP+190]  0x7FF691660000     (SkyrimSE.exe+0) (char*) "MZ?"
+  [SP+198]  0x1D               (u8):[29]
+  [SP+1A0]  0x7FF691DC9259     (SkyrimSE.exe+769259) (void*)
+  [SP+1A8]  0x741FDAE900       (char*) "m"
+  [SP+1B0]  0x0                (NULL)
+  [SP+1B8]  0x0                (NULL)
+  [SP+1C0]  0x3                (u8):[3]
+  [SP+1C8]  0x0                (NULL)
+  [SP+1D0]  0x1D2D612FF00      (TESQuest**) -> (Name: _M_QuestRiftGatherIngrHigh `?????????????? ???????????? ????????????????????`, FormId: 4101337E, File: `Missives.esp`)
+  [SP+1D8]  0x1D2D612E301      (void*)
+  [SP+1E0]  0x741FDAEA00       (DualValueModifierEffect**)
+  [SP+1E8]  0x1D285B59300      (Character*) -> (FormId: 00034167, File: `Unofficial Skyrim Special Edition Patch.esp`, BaseForm: TESNPC(Name: `????????????`, FormId: 000DD641, File: `Requiem.esp <- Requiem Records Fix.esp <- Skyrim.esm`))
+  [SP+1F0]  0x102              (u16):[258]
+  [SP+1F8]  0x1D285B59300      (Character*) -> (FormId: 00034167, File: `Unofficial Skyrim Special Edition Patch.esp`, BaseForm: TESNPC(Name: `????????????`, FormId: 000DD641, File: `Requiem.esp <- Requiem Records Fix.esp <- Skyrim.esm`))
+  [SP+200]  0x1D0C2175200      (SpellItem*) -> (Name: `?????????? ????????????`, FormId: 000BB96B, File: `Requiem for a Dream - Magick.esp <- Requiem.esp <- Skyrim.esm`)
+  [SP+208]  0x1D210FC6F94      (void*)
+  [SP+210]  0x7FF691BC7205     (SkyrimSE.exe+567205) (void*)
+  [SP+218]  0x1D210FC6F20      (DualValueModifierEffect*)
+  [SP+220]  0x7FF600100CB2     (u64):[140694539734194]
+  [SP+228]  0x3F800000         (u32):[1065353216] (f32):[1]
+  [SP+230]  0x0                (NULL)
+  [SP+238]  0x42200000         (u32):[1109393408] (f32):[40]
+  [SP+240]  0x0                (NULL)
+  [SP+248]  0x1                (u8):[1]
+  [SP+250]  0x0                (NULL)
+  [SP+258]  0x1D0F1D3F970      (ScriptEffect**)
+  [SP+260]  0x1D285B59398      (MagicTarget*) -> Character(FormId: 00034167, File: `Unofficial Skyrim Special Edition Patch.esp`, BaseForm: TESNPC(Name: `????????????`, FormId: 000DD641, File: `Requiem.esp <- Requiem Records Fix.esp <- Skyrim.esm`))
+  [SP+268]  0x1                (u8):[1]
+  [SP+270]  0x7FF691C56534     (SkyrimSE.exe+5F6534) (void*)
+  [SP+278]  0x1D285B59300      (Character*) -> (FormId: 00034167, File: `Unofficial Skyrim Special Edition Patch.esp`, BaseForm: TESNPC(Name: `????????????`, FormId: 000DD641, File: `Requiem.esp <- Requiem Records Fix.esp <- Skyrim.esm`))
+  [SP+280]  0x741FDAEB89       (void*)
+  [SP+288]  0x1                (u8):[1]
+  [SP+290]  0x1D285B59300      (Character*) -> (FormId: 00034167, File: `Unofficial Skyrim Special Edition Patch.esp`, BaseForm: TESNPC(Name: `????????????`, FormId: 000DD641, File: `Requiem.esp <- Requiem Records Fix.esp <- Skyrim.esm`))
+  [SP+298]  0x1D00000001D      (void*)
+  [SP+2A0]  0x1D285B59300      (Character*) -> (FormId: 00034167, File: `Unofficial Skyrim Special Edition Patch.esp`, BaseForm: TESNPC(Name: `????????????`, FormId: 000DD641, File: `Requiem.esp <- Requiem Records Fix.esp <- Skyrim.esm`))
+  [SP+2A8]  0x0                (NULL)
+  [SP+2B0]  0x1D0C3A21C00      (Character*) -> (FormId: 0001A638, File: `Skyrim.esm`, BaseForm: TESNPC(Name: `Melaran`, FormId: 00013299, File: `AI Overhaul.esp <- Requiem for the Indifferent.esp <- Requiem Records Fix.esp <- Unofficial Skyrim Special Edition Patch.esp <- Skyrim.esm`))
+  [SP+2B8]  0x1D285B59398      (MagicTarget*) -> Character(FormId: 00034167, File: `Unofficial Skyrim Special Edition Patch.esp`, BaseForm: TESNPC(Name: `????????????`, FormId: 000DD641, File: `Requiem.esp <- Requiem Records Fix.esp <- Skyrim.esm`))
+  [SP+2C0]  0x7FF691BA8A46     (SkyrimSE.exe+548A46) (void*)
+  [SP+2C8]  0x1D210FC6F20      (DualValueModifierEffect*)
+  [SP+2D0]  0x7FF691C907FD     (SkyrimSE.exe+6307FD) (void*)
+  [SP+2D8]  0x1D285B59398      (MagicTarget*) -> Character(FormId: 00034167, File: `Unofficial Skyrim Special Edition Patch.esp`, BaseForm: TESNPC(Name: `????????????`, FormId: 000DD641, File: `Requiem.esp <- Requiem Records Fix.esp <- Skyrim.esm`))
+  [SP+2E0]  0x1D285B59398      (MagicTarget*) -> Character(FormId: 00034167, File: `Unofficial Skyrim Special Edition Patch.esp`, BaseForm: TESNPC(Name: `????????????`, FormId: 000DD641, File: `Requiem.esp <- Requiem Records Fix.esp <- Skyrim.esm`))
+  [SP+2E8]  0x1D210FC6FB8      (void*)
+  [SP+2F0]  0x0                (NULL)
+  [SP+2F8]  0x1D210FC6F20      (DualValueModifierEffect*)
+  [SP+300]  0x7FF691BB4BC7     (SkyrimSE.exe+554BC7) (void*)
+  [SP+308]  0x1D285B59398      (MagicTarget*) -> Character(FormId: 00034167, File: `Unofficial Skyrim Special Edition Patch.esp`, BaseForm: TESNPC(Name: `????????????`, FormId: 000DD641, File: `Requiem.esp <- Requiem Records Fix.esp <- Skyrim.esm`))
+  [SP+310]  0x741FDAEEF0       (Character**) -> (FormId: 0001A638, File: `Skyrim.esm`, BaseForm: TESNPC(Name: `Melaran`, FormId: 00013299, File: `AI Overhaul.esp <- Requiem for the Indifferent.esp <- Requiem Records Fix.esp <- Unofficial Skyrim Special Edition Patch.esp <- Skyrim.esm`))
+  [SP+318]  0x1D285B59398      (MagicTarget*) -> Character(FormId: 00034167, File: `Unofficial Skyrim Special Edition Patch.esp`, BaseForm: TESNPC(Name: `????????????`, FormId: 000DD641, File: `Requiem.esp <- Requiem Records Fix.esp <- Skyrim.esm`))
+  [SP+320]  0x740000006D       (u64):[498216206445]
+  [SP+328]  0x0                (NULL)
+  [SP+330]  0x7FF694587F00     (SkyrimSE.exe+2F27F00) (BSTEventSink<TESGrabReleaseEvent>*) -> SkyrimVM
+  [SP+338]  0xFFFFFFFFFFFFFFFE (i64):[-2]
+  [SP+340]  0x0                (NULL)
+  [SP+348]  0x7FF692D2DCA8     (SkyrimSE.exe+16CDCA8) (void*)
+  [SP+350]  0x0                (NULL)
+  [SP+358]  0x741FDAEBC8       (void*)
+  [SP+360]  0x1D0B27BC100      (BSScript::Internal::VirtualMachine*)
+  [SP+368]  0x0                (NULL)
+  [SP+370]  0x1D285B59398      (MagicTarget*) -> Character(FormId: 00034167, File: `Unofficial Skyrim Special Edition Patch.esp`, BaseForm: TESNPC(Name: `????????????`, FormId: 000DD641, File: `Requiem.esp <- Requiem Records Fix.esp <- Skyrim.esm`))
+  [SP+378]  0x1D0C3A21C00      (Character*) -> (FormId: 0001A638, File: `Skyrim.esm`, BaseForm: TESNPC(Name: `Melaran`, FormId: 00013299, File: `AI Overhaul.esp <- Requiem for the Indifferent.esp <- Requiem Records Fix.esp <- Unofficial Skyrim Special Edition Patch.esp <- Skyrim.esm`))
+  [SP+380]  0x7442200000       (u64):[499325599744] (f32):[40]
+  [SP+388]  0x1D0C21FFE40      (EffectSetting*) -> (Name: `???????????? ????????????`, FormId: 0005DBAE, File: `Requiem.esp <- Skyrim.esm`)
+  [SP+390]  0x1D0C2175200      (SpellItem*) -> (Name: `?????????? ????????????`, FormId: 000BB96B, File: `Requiem for a Dream - Magick.esp <- Requiem.esp <- Skyrim.esm`)
+  [SP+398]  0x94587F00         (u32):[2488827648]
+  [SP+3A0]  0x7FF691F8774C     (SkyrimSE.exe+92774C) (void*)
+  [SP+3A8]  0x0                (NULL)
+  [SP+3B0]  0x0                (NULL)
+  [SP+3B8]  0x42200000         (u32):[1109393408] (f32):[40]
+  [SP+3C0]  0x0                (NULL)
+  [SP+3C8]  0x1D285B59300      (Character*) -> (FormId: 00034167, File: `Unofficial Skyrim Special Edition Patch.esp`, BaseForm: TESNPC(Name: `????????????`, FormId: 000DD641, File: `Requiem.esp <- Requiem Records Fix.esp <- Skyrim.esm`))
+  [SP+3D0]  0x1D285B59398      (MagicTarget*) -> Character(FormId: 00034167, File: `Unofficial Skyrim Special Edition Patch.esp`, BaseForm: TESNPC(Name: `????????????`, FormId: 000DD641, File: `Requiem.esp <- Requiem Records Fix.esp <- Skyrim.esm`))
+  [SP+3D8]  0x1                (u8):[1]
+  [SP+3E0]  0x0                (NULL)
+  [SP+3E8]  0x741FDAEEF0       (Character**) -> (FormId: 0001A638, File: `Skyrim.esm`, BaseForm: TESNPC(Name: `Melaran`, FormId: 00013299, File: `AI Overhaul.esp <- Requiem for the Indifferent.esp <- Requiem Records Fix.esp <- Unofficial Skyrim Special Edition Patch.esp <- Skyrim.esm`))
+  [SP+3F0]  0x1D285B59398      (MagicTarget*) -> Character(FormId: 00034167, File: `Unofficial Skyrim Special Edition Patch.esp`, BaseForm: TESNPC(Name: `????????????`, FormId: 000DD641, File: `Requiem.esp <- Requiem Records Fix.esp <- Skyrim.esm`))
+  [SP+3F8]  0x741FDAED20       (ActorMagicCaster**)
+  [SP+400]  0x1CCBB8E95EE      (po3_PapyrusExtender.dll+195EE) (void*)
+  [SP+408]  0x1D096CC3D00      (BSTEventSink<TESPerkEntryRunEvent>**) -> SkyrimVM
+  [SP+410]  0x0                (NULL)
+  [SP+418]  0x1D00000006D      (void*)
+  [SP+420]  0x1D0C3A21C00      (Character*) -> (FormId: 0001A638, File: `Skyrim.esm`, BaseForm: TESNPC(Name: `Melaran`, FormId: 00013299, File: `AI Overhaul.esp <- Requiem for the Indifferent.esp <- Requiem Records Fix.esp <- Unofficial Skyrim Special Edition Patch.esp <- Skyrim.esm`))
+  [SP+428]  0x0                (NULL)
+  [SP+430]  0x7FF69351FF30     (SkyrimSE.exe+1EBFF30) (void*)
+  [SP+438]  0x1D285B59398      (MagicTarget*) -> Character(FormId: 00034167, File: `Unofficial Skyrim Special Edition Patch.esp`, BaseForm: TESNPC(Name: `????????????`, FormId: 000DD641, File: `Requiem.esp <- Requiem Records Fix.esp <- Skyrim.esm`))
+  [SP+440]  0x1D0C2175200      (SpellItem*) -> (Name: `?????????? ????????????`, FormId: 000BB96B, File: `Requiem for a Dream - Magick.esp <- Requiem.esp <- Skyrim.esm`)
+  [SP+448]  0x1D0C3A21C00      (Character*) -> (FormId: 0001A638, File: `Skyrim.esm`, BaseForm: TESNPC(Name: `Melaran`, FormId: 00013299, File: `AI Overhaul.esp <- Requiem for the Indifferent.esp <- Requiem Records Fix.esp <- Unofficial Skyrim Special Edition Patch.esp <- Skyrim.esm`))
+  [SP+450]  0x7FF691C908A7     (SkyrimSE.exe+6308A7) (void*)
+  [SP+458]  0xFFFFFFFFFFFFFFFE (i64):[-2]
+  [SP+460]  0x7FF69351FF30     (SkyrimSE.exe+1EBFF30) (void*)
+  [SP+468]  0xFFFFFFFFFFFFFFFE (i64):[-2]
+  [SP+470]  0x1D4625BCA00      (ActorMagicCaster*)
+  [SP+478]  0x1D285B59300      (Character*) -> (FormId: 00034167, File: `Unofficial Skyrim Special Edition Patch.esp`, BaseForm: TESNPC(Name: `????????????`, FormId: 000DD641, File: `Requiem.esp <- Requiem Records Fix.esp <- Skyrim.esm`))
+  [SP+480]  0x1D285B59398      (MagicTarget*) -> Character(FormId: 00034167, File: `Unofficial Skyrim Special Edition Patch.esp`, BaseForm: TESNPC(Name: `????????????`, FormId: 000DD641, File: `Requiem.esp <- Requiem Records Fix.esp <- Skyrim.esm`))
+  [SP+488]  0x1                (u8):[1]
+  [SP+490]  0x0                (NULL)
+  [SP+498]  0x741FDAEEF0       (Character**) -> (FormId: 0001A638, File: `Skyrim.esm`, BaseForm: TESNPC(Name: `Melaran`, FormId: 00013299, File: `AI Overhaul.esp <- Requiem for the Indifferent.esp <- Requiem Records Fix.esp <- Unofficial Skyrim Special Edition Patch.esp <- Skyrim.esm`))
+  [SP+4A0]  0x5DBAE            (u32):[383918]
+  [SP+4A8]  0x741FDAED20       (ActorMagicCaster**)
+  [SP+4B0]  0x7FF691BB393D     (SkyrimSE.exe+55393D) (void*)
+  [SP+4B8]  0x1D285B59398      (MagicTarget*) -> Character(FormId: 00034167, File: `Unofficial Skyrim Special Edition Patch.esp`, BaseForm: TESNPC(Name: `????????????`, FormId: 000DD641, File: `Requiem.esp <- Requiem Records Fix.esp <- Skyrim.esm`))
+  [SP+4C0]  0x1D0C3A21C00      (Character*) -> (FormId: 0001A638, File: `Skyrim.esm`, BaseForm: TESNPC(Name: `Melaran`, FormId: 00013299, File: `AI Overhaul.esp <- Requiem for the Indifferent.esp <- Requiem Records Fix.esp <- Unofficial Skyrim Special Edition Patch.esp <- Skyrim.esm`))
+  [SP+4C8]  0x1D0C3A21C00      (Character*) -> (FormId: 0001A638, File: `Skyrim.esm`, BaseForm: TESNPC(Name: `Melaran`, FormId: 00013299, File: `AI Overhaul.esp <- Requiem for the Indifferent.esp <- Requiem Records Fix.esp <- Unofficial Skyrim Special Edition Patch.esp <- Skyrim.esm`))
+  [SP+4D0]  0x1D096CC3DD8      (void*)
+  [SP+4D8]  0x42200000         (u32):[1109393408] (f32):[40]
+  [SP+4E0]  0x0                (NULL)
+  [SP+4E8]  0x1D0C3A21C00      (Character*) -> (FormId: 0001A638, File: `Skyrim.esm`, BaseForm: TESNPC(Name: `Melaran`, FormId: 00013299, File: `AI Overhaul.esp <- Requiem for the Indifferent.esp <- Requiem Records Fix.esp <- Unofficial Skyrim Special Edition Patch.esp <- Skyrim.esm`))
+  [SP+4F0]  0x1D285B59300      (Character*) -> (FormId: 00034167, File: `Unofficial Skyrim Special Edition Patch.esp`, BaseForm: TESNPC(Name: `????????????`, FormId: 000DD641, File: `Requiem.esp <- Requiem Records Fix.esp <- Skyrim.esm`))
+  [SP+4F8]  0x1D285B59300      (Character*) -> (FormId: 00034167, File: `Unofficial Skyrim Special Edition Patch.esp`, BaseForm: TESNPC(Name: `????????????`, FormId: 000DD641, File: `Requiem.esp <- Requiem Records Fix.esp <- Skyrim.esm`))
+  [SP+500]  0x1D0C3A21C00      (Character*) -> (FormId: 0001A638, File: `Skyrim.esm`, BaseForm: TESNPC(Name: `Melaran`, FormId: 00013299, File: `AI Overhaul.esp <- Requiem for the Indifferent.esp <- Requiem Records Fix.esp <- Unofficial Skyrim Special Edition Patch.esp <- Skyrim.esm`))
+  [SP+508]  0x1D20005DBAE      (void*)
+  [SP+510]  0x1D0C2175200      (SpellItem*) -> (Name: `?????????? ????????????`, FormId: 000BB96B, File: `Requiem for a Dream - Magick.esp <- Requiem.esp <- Skyrim.esm`)
+  [SP+518]  0x741FDAEDB8       (void*)
+  [SP+520]  0x7FF691C93880     (SkyrimSE.exe+633880) (void*)
+  [SP+528]  0x100CB20012DF9D   (u64):[4517558272319389]
+  [SP+530]  0xFFFFFFFFFFFFFFFE (i64):[-2]
+  [SP+538]  0x1D4625BCA00      (ActorMagicCaster*)
+  [SP+540]  0x741FDAEEF0       (Character**) -> (FormId: 0001A638, File: `Skyrim.esm`, BaseForm: TESNPC(Name: `Melaran`, FormId: 00013299, File: `AI Overhaul.esp <- Requiem for the Indifferent.esp <- Requiem Records Fix.esp <- Unofficial Skyrim Special Edition Patch.esp <- Skyrim.esm`))
+  [SP+548]  0x1D0C2175200      (SpellItem*) -> (Name: `?????????? ????????????`, FormId: 000BB96B, File: `Requiem for a Dream - Magick.esp <- Requiem.esp <- Skyrim.esm`)
+  [SP+550]  0x1D285B59398      (MagicTarget*) -> Character(FormId: 00034167, File: `Unofficial Skyrim Special Edition Patch.esp`, BaseForm: TESNPC(Name: `????????????`, FormId: 000DD641, File: `Requiem.esp <- Requiem Records Fix.esp <- Skyrim.esm`))
+  [SP+558]  0x741FDAEDB8       (void*)
+  [SP+560]  0x7FF691C93123     (SkyrimSE.exe+633123) (void*)
+  [SP+568]  0x1D285B59398      (MagicTarget*) -> Character(FormId: 00034167, File: `Unofficial Skyrim Special Edition Patch.esp`, BaseForm: TESNPC(Name: `????????????`, FormId: 000DD641, File: `Requiem.esp <- Requiem Records Fix.esp <- Skyrim.esm`))
+  [SP+570]  0x1D200100CB2      (void*)
+  [SP+578]  0x1D5A52C7CE0      (void*)
+  [SP+580]  0x1D000100CB2      (void*)
+  [SP+588]  0x1D285BFFB00      (BeamProjectile*) -> (FormId: FF0036F7, BaseForm: BGSProjectile(FormId: 000A9D92, File: `Skyrim.esm`))
+  [SP+590]  0x1D4625BCA00      (ActorMagicCaster*)
+  [SP+598]  0xFFFFFFFFFFFFFFFE (i64):[-2]
+  [SP+5A0]  0x7FF691BB7160     (SkyrimSE.exe+557160) (void*)
+  [SP+5A8]  0x1D0C215CF10      (void*)
+  [SP+5B0]  0x741FDAEE80       (MagicItemDataCollector*)
+  [SP+5B8]  0x741FDAEF00       (void*)
+  [SP+5C0]  0x0                (NULL)
+  [SP+5C8]  0x741FDAEEB0       (char*) "?"
+  [SP+5D0]  0x0                (NULL)
+  [SP+5D8]  0x1D4625BCA00      (ActorMagicCaster*)
+  [SP+5E0]  0x1D285B59398      (MagicTarget*) -> Character(FormId: 00034167, File: `Unofficial Skyrim Special Edition Patch.esp`, BaseForm: TESNPC(Name: `????????????`, FormId: 000DD641, File: `Requiem.esp <- Requiem Records Fix.esp <- Skyrim.esm`))
+  [SP+5E8]  0x0                (NULL)
+  [SP+5F0]  0x741FDAF288       (void*)
+  [SP+5F8]  0x1D0C2175200      (SpellItem*) -> (Name: `?????????? ????????????`, FormId: 000BB96B, File: `Requiem for a Dream - Magick.esp <- Requiem.esp <- Skyrim.esm`)
+  [SP+600]  0x1D285BFFB00      (BeamProjectile*) -> (FormId: FF0036F7, BaseForm: BGSProjectile(FormId: 000A9D92, File: `Skyrim.esm`))
+  [SP+608]  0x741FDAEF00       (void*)
+  [SP+610]  0x7FF691BAE060     (SkyrimSE.exe+54E060) (void*)
+  [SP+618]  0x1D0D52D2DC0      (void*)
+  [SP+620]  0x1D0C3A21C00      (Character*) -> (FormId: 0001A638, File: `Skyrim.esm`, BaseForm: TESNPC(Name: `Melaran`, FormId: 00013299, File: `AI Overhaul.esp <- Requiem for the Indifferent.esp <- Requiem Records Fix.esp <- Unofficial Skyrim Special Edition Patch.esp <- Skyrim.esm`))
+  [SP+628]  0x1D0D52D2DE0      (void*)
+  [SP+630]  0x1D0C2175200      (SpellItem*) -> (Name: `?????????? ????????????`, FormId: 000BB96B, File: `Requiem for a Dream - Magick.esp <- Requiem.esp <- Skyrim.esm`)
+  [SP+638]  0x4087F7A04087F7A0 (u64):[4649957407932807072] (f64):[766.953248083348] (f32):[4.248978]
+  [SP+640]  0x4087F7A04087F7A0 (u64):[4649957407932807072] (f64):[766.953248083348] (f32):[4.248978]
+  [SP+648]  0x100CB23F483000   (u64):[4517559332777984] (f32):[0.7819824]
+  [SP+650]  0x1D0C3A21C00      (Character*) -> (FormId: 0001A638, File: `Skyrim.esm`, BaseForm: TESNPC(Name: `Melaran`, FormId: 00013299, File: `AI Overhaul.esp <- Requiem for the Indifferent.esp <- Requiem Records Fix.esp <- Unofficial Skyrim Special Edition Patch.esp <- Skyrim.esm`))
+  [SP+658]  0x1D0C3A21C00      (Character*) -> (FormId: 0001A638, File: `Skyrim.esm`, BaseForm: TESNPC(Name: `Melaran`, FormId: 00013299, File: `AI Overhaul.esp <- Requiem for the Indifferent.esp <- Requiem Records Fix.esp <- Unofficial Skyrim Special Edition Patch.esp <- Skyrim.esm`))
+  [SP+660]  0x7FF692112C67     (SkyrimSE.exe+AB2C67) (void*)
+  [SP+668]  0x741FDAEF20       (void*)
+  [SP+670]  0x741FDAED40       (void*)
+  [SP+678]  0x0                (NULL)
+  [SP+680]  0x0                (NULL)
+  [SP+688]  0x0                (NULL)
+  [SP+690]  0x7FF600000000     (u64):[140694538682368]
+  [SP+698]  0x7FF692C97648     (SkyrimSE.exe+1637648) (void*)
+  [SP+6A0]  0x0                (NULL)
+  [SP+6A8]  0x0                (NULL)
+  [SP+6B0]  0x0                (NULL)
+  [SP+6B8]  0x1D200000000      (u64):[2001454759936]
+  [SP+6C0]  0x1D0C215CF40      (void*)
+  [SP+6C8]  0x9C               (u8):[156]
+  [SP+6D0]  0x0                (NULL)
+  [SP+6D8]  0x600000000        (u64):[25769803776]
+  [SP+6E0]  0x7FF6920C2D00     (SkyrimSE.exe+A62D00) (char*) ",??$?"
+  [SP+6E8]  0x1D285B59398      (MagicTarget*) -> Character(FormId: 00034167, File: `Unofficial Skyrim Special Edition Patch.esp`, BaseForm: TESNPC(Name: `????????????`, FormId: 000DD641, File: `Requiem.esp <- Requiem Records Fix.esp <- Skyrim.esm`))
+  [SP+6F0]  0x1D0C3A21C00      (Character*) -> (FormId: 0001A638, File: `Skyrim.esm`, BaseForm: TESNPC(Name: `Melaran`, FormId: 00013299, File: `AI Overhaul.esp <- Requiem for the Indifferent.esp <- Requiem Records Fix.esp <- Unofficial Skyrim Special Edition Patch.esp <- Skyrim.esm`))
+  [SP+6F8]  0x1D0C2175200      (SpellItem*) -> (Name: `?????????? ????????????`, FormId: 000BB96B, File: `Requiem for a Dream - Magick.esp <- Requiem.esp <- Skyrim.esm`)
+  [SP+700]  0x7FF600010000     (u64):[140694538747904]
+  [SP+708]  0x1D0C3A21C00      (Character*) -> (FormId: 0001A638, File: `Skyrim.esm`, BaseForm: TESNPC(Name: `Melaran`, FormId: 00013299, File: `AI Overhaul.esp <- Requiem for the Indifferent.esp <- Requiem Records Fix.esp <- Unofficial Skyrim Special Edition Patch.esp <- Skyrim.esm`))
+  [SP+710]  0x1D0C2175200      (SpellItem*) -> (Name: `?????????? ????????????`, FormId: 000BB96B, File: `Requiem for a Dream - Magick.esp <- Requiem.esp <- Skyrim.esm`)
+  [SP+718]  0x1D0C215CF40      (void*)
+  [SP+720]  0x0                (NULL)
+  [SP+728]  0x741FDAEF40       (MagicCaster::PostCreationCallback*)
+  [SP+730]  0x741FDAEED0       (MagicTarget**) -> Character(FormId: 00034167, File: `Unofficial Skyrim Special Edition Patch.esp`, BaseForm: TESNPC(Name: `????????????`, FormId: 000DD641, File: `Requiem.esp <- Requiem Records Fix.esp <- Skyrim.esm`))
+  [SP+738]  0x4710C047471A34F1 (u64):[5120804188688364785] (f32):[39476.94]
+  [SP+740]  0x42200000C60CA1D2 (u64):[4764808409080701394] (f32):[-9000.455]
+  [SP+748]  0x13F800000        (u64):[5360320512] (f32):[1]
+  [SP+750]  0x741FDA0001       (void*)
+  [SP+758]  0x7FF692C99878     (SkyrimSE.exe+1639878) (void*)
+  [SP+760]  0x1D4625BCA00      (ActorMagicCaster*)
+  [SP+768]  0x1D0C215CF40      (void*)
+  [SP+770]  0x1D0C215CF40      (void*)
+  [SP+778]  0x1D0C3A21C00      (Character*) -> (FormId: 0001A638, File: `Skyrim.esm`, BaseForm: TESNPC(Name: `Melaran`, FormId: 00013299, File: `AI Overhaul.esp <- Requiem for the Indifferent.esp <- Requiem Records Fix.esp <- Unofficial Skyrim Special Edition Patch.esp <- Skyrim.esm`))
+  [SP+780]  0x1D285BFFB00      (BeamProjectile*) -> (FormId: FF0036F7, BaseForm: BGSProjectile(FormId: 000A9D92, File: `Skyrim.esm`))
+  [SP+788]  0x743F800000       (u64):[499281559552] (f32):[1]
+  [SP+790]  0x741FDAF288       (void*)
+  [SP+798]  0x0                (NULL)
+  [SP+7A0]  0x1D0C2175200      (SpellItem*) -> (Name: `?????????? ????????????`, FormId: 000BB96B, File: `Requiem for a Dream - Magick.esp <- Requiem.esp <- Skyrim.esm`)
+  [SP+7A8]  0xFFFFFFFFFFFFFFFE (i64):[-2]
+  [SP+7B0]  0x7FF691C905BF     (SkyrimSE.exe+6305BF) (void*)
+  [SP+7B8]  0x448F995E         (u32):[1150261598] (f32):[1148.793]
+  [SP+7C0]  0x0                (NULL)
+  [SP+7C8]  0x741FDAF0E0       (void*)
+  [SP+7D0]  0x1D285B59300      (Character*) -> (FormId: 00034167, File: `Unofficial Skyrim Special Edition Patch.esp`, BaseForm: TESNPC(Name: `????????????`, FormId: 000DD641, File: `Requiem.esp <- Requiem Records Fix.esp <- Skyrim.esm`))
+  [SP+7D8]  0x4                (u8):[4]
+  [SP+7E0]  0x1D0C2175200      (SpellItem*) -> (Name: `?????????? ????????????`, FormId: 000BB96B, File: `Requiem for a Dream - Magick.esp <- Requiem.esp <- Skyrim.esm`)
+  [SP+7E8]  0x1D0C3A21C00      (Character*) -> (FormId: 0001A638, File: `Skyrim.esm`, BaseForm: TESNPC(Name: `Melaran`, FormId: 00013299, File: `AI Overhaul.esp <- Requiem for the Indifferent.esp <- Requiem Records Fix.esp <- Unofficial Skyrim Special Edition Patch.esp <- Skyrim.esm`))
+  [SP+7F0]  0x7FF691C929EA     (SkyrimSE.exe+6329EA) (void*)
+  [SP+7F8]  0x1D0C215CF10      (void*)
+  [SP+800]  0x0                (NULL)
+  [SP+808]  0x1D0C215CF40      (void*)
+  [SP+810]  0x1D0C3A21C00      (Character*) -> (FormId: 0001A638, File: `Skyrim.esm`, BaseForm: TESNPC(Name: `Melaran`, FormId: 00013299, File: `AI Overhaul.esp <- Requiem for the Indifferent.esp <- Requiem Records Fix.esp <- Unofficial Skyrim Special Edition Patch.esp <- Skyrim.esm`))
+  [SP+818]  0x45358C2D         (u32):[1161137197] (f32):[2904.761]
+  [SP+820]  0x0                (NULL)
+  [SP+828]  0x44344128         (u32):[1144275240] (f32):[721.0181]
+  [SP+830]  0x0                (NULL)
+  [SP+838]  0xFFFFFFFFFFFFFFFE (i64):[-2]
+  [SP+840]  0x741FDAEE90       (void*)
+  [SP+848]  0x4718ED77         (u32):[1192815991] (f32):[39149.46]
+  [SP+850]  0x0                (NULL)
+  [SP+858]  0xBF800000         (u32):[3212836864] (f32):[-1]
+  [SP+860]  0x0                (NULL)
+  [SP+868]  0x0                (NULL)
+  [SP+870]  0x0                (NULL)
+  [SP+878]  0x1D4625BCA00      (ActorMagicCaster*)
+  [SP+880]  0x1D285B59300      (Character*) -> (FormId: 00034167, File: `Unofficial Skyrim Special Edition Patch.esp`, BaseForm: TESNPC(Name: `????????????`, FormId: 000DD641, File: `Requiem.esp <- Requiem Records Fix.esp <- Skyrim.esm`))
+  [SP+888]  0x0                (NULL)
+  [SP+890]  0x741FDAF288       (void*)
+  [SP+898]  0x1D285B59300      (Character*) -> (FormId: 00034167, File: `Unofficial Skyrim Special Edition Patch.esp`, BaseForm: TESNPC(Name: `????????????`, FormId: 000DD641, File: `Requiem.esp <- Requiem Records Fix.esp <- Skyrim.esm`))
+  [SP+8A0]  0x1D285BFFB00      (BeamProjectile*) -> (FormId: FF0036F7, BaseForm: BGSProjectile(FormId: 000A9D92, File: `Skyrim.esm`))
+  [SP+8A8]  0x1D0C3A21C00      (Character*) -> (FormId: 0001A638, File: `Skyrim.esm`, BaseForm: TESNPC(Name: `Melaran`, FormId: 00013299, File: `AI Overhaul.esp <- Requiem for the Indifferent.esp <- Requiem Records Fix.esp <- Unofficial Skyrim Special Edition Patch.esp <- Skyrim.esm`))
+  [SP+8B0]  0x7FF691DB2AFB     (SkyrimSE.exe+752AFB) (char*) "L??$?"
+  [SP+8B8]  0x1D0C3A21C00      (Character*) -> (FormId: 0001A638, File: `Skyrim.esm`, BaseForm: TESNPC(Name: `Melaran`, FormId: 00013299, File: `AI Overhaul.esp <- Requiem for the Indifferent.esp <- Requiem Records Fix.esp <- Unofficial Skyrim Special Edition Patch.esp <- Skyrim.esm`))
+  [SP+8C0]  0x741FDAF288       (void*)
+  [SP+8C8]  0x1D285BFFB00      (BeamProjectile*) -> (FormId: FF0036F7, BaseForm: BGSProjectile(FormId: 000A9D92, File: `Skyrim.esm`))
+  [SP+8D0]  0x1D285B59300      (Character*) -> (FormId: 00034167, File: `Unofficial Skyrim Special Edition Patch.esp`, BaseForm: TESNPC(Name: `????????????`, FormId: 000DD641, File: `Requiem.esp <- Requiem Records Fix.esp <- Skyrim.esm`))
+  [SP+8D8]  0x74BF800000       (u64):[501429043200] (f32):[-1]
+  [SP+8E0]  0x7400000000       (u64):[498216206336]
+  [SP+8E8]  0x440A0600440E6900 (u64):[4902737742557767936] (f32):[569.6406]
+  [SP+8F0]  0xC3023300         (u32):[3271701248] (f32):[-130.1992]
+  [SP+8F8]  0x42200000         (u32):[1109393408] (f32):[40]
+  [SP+900]  0x100CB2           (u32):[1051826]
+  [SP+908]  0x1D0C3A21C00      (Character*) -> (FormId: 0001A638, File: `Skyrim.esm`, BaseForm: TESNPC(Name: `Melaran`, FormId: 00013299, File: `AI Overhaul.esp <- Requiem for the Indifferent.esp <- Requiem Records Fix.esp <- Unofficial Skyrim Special Edition Patch.esp <- Skyrim.esm`))
+  [SP+910]  0xFFFFFFFFFFFFFFFE (i64):[-2]
+  [SP+918]  0x0                (NULL)
+  [SP+920]  0x0                (NULL)
+  [SP+928]  0x0                (NULL)
+  [SP+930]  0x0                (NULL)
+  [SP+938]  0x1E               (u8):[30]
+  [SP+940]  0x1D285B59300      (Character*) -> (FormId: 00034167, File: `Unofficial Skyrim Special Edition Patch.esp`, BaseForm: TESNPC(Name: `????????????`, FormId: 000DD641, File: `Requiem.esp <- Requiem Records Fix.esp <- Skyrim.esm`))
+  [SP+948]  0x741FDAF430       (void*)
+  [SP+950]  0x1D5AC02EE00      (BSFadeNode*) -> (Name: `skeleton.nif`, Owner: `Character(FormId: 00034167, File: `Unofficial Skyrim Special Edition Patch.esp`, BaseForm: TESNPC(Name: `????????????`, FormId: 000DD641, File: `Requiem.esp <- Requiem Records Fix.esp <- Skyrim.esm`))`)
+  [SP+958]  0x1D285BFFB00      (BeamProjectile*) -> (FormId: FF0036F7, BaseForm: BGSProjectile(FormId: 000A9D92, File: `Skyrim.esm`))
+  [SP+960]  0x7FF691DB27C8     (SkyrimSE.exe+7527C8) (void*)
+  [SP+968]  0x1D0C3A21C00      (Character*) -> (FormId: 0001A638, File: `Skyrim.esm`, BaseForm: TESNPC(Name: `Melaran`, FormId: 00013299, File: `AI Overhaul.esp <- Requiem for the Indifferent.esp <- Requiem Records Fix.esp <- Unofficial Skyrim Special Edition Patch.esp <- Skyrim.esm`))
+  [SP+970]  0x741FDAF288       (void*)
+  [SP+978]  0x1D285B59300      (Character*) -> (FormId: 00034167, File: `Unofficial Skyrim Special Edition Patch.esp`, BaseForm: TESNPC(Name: `????????????`, FormId: 000DD641, File: `Requiem.esp <- Requiem Records Fix.esp <- Skyrim.esm`))
+  [SP+980]  0x7FF691C65865     (SkyrimSE.exe+605865) (void*)
+  [SP+988]  0x0                (NULL)
+  [SP+990]  0x1D0C3A21C00      (Character*) -> (FormId: 0001A638, File: `Skyrim.esm`, BaseForm: TESNPC(Name: `Melaran`, FormId: 00013299, File: `AI Overhaul.esp <- Requiem for the Indifferent.esp <- Requiem Records Fix.esp <- Unofficial Skyrim Special Edition Patch.esp <- Skyrim.esm`))
+  [SP+998]  0xFFFFFFFFFFFFFFFE (i64):[-2]
+  [SP+9A0]  0x0                (NULL)
+  [SP+9A8]  0x1D0C3A21C00      (Character*) -> (FormId: 0001A638, File: `Skyrim.esm`, BaseForm: TESNPC(Name: `Melaran`, FormId: 00013299, File: `AI Overhaul.esp <- Requiem for the Indifferent.esp <- Requiem Records Fix.esp <- Unofficial Skyrim Special Edition Patch.esp <- Skyrim.esm`))
+  [SP+9B0]  0xFFFFFFFFFFFFFFFE (i64):[-2]
+  [SP+9B8]  0x7F7FFFFF         (u32):[2139095039]
+  [SP+9C0]  0x0                (NULL)
+  [SP+9C8]  0x43A3BD3C         (u32):[1134804284] (f32):[327.4784]
+  [SP+9D0]  0x0                (NULL)
+  [SP+9D8]  0x1E               (u8):[30]
+  [SP+9E0]  0x0                (NULL)
+  [SP+9E8]  0x0                (NULL)
+  [SP+9F0]  0x1D5AC02EE00      (BSFadeNode*) -> (Name: `skeleton.nif`, Owner: `Character(FormId: 00034167, File: `Unofficial Skyrim Special Edition Patch.esp`, BaseForm: TESNPC(Name: `????????????`, FormId: 000DD641, File: `Requiem.esp <- Requiem Records Fix.esp <- Skyrim.esm`))`)
+  [SP+9F8]  0x1D285B59300      (Character*) -> (FormId: 00034167, File: `Unofficial Skyrim Special Edition Patch.esp`, BaseForm: TESNPC(Name: `????????????`, FormId: 000DD641, File: `Requiem.esp <- Requiem Records Fix.esp <- Skyrim.esm`))
+  [SP+A00]  0x741FDAF4D0       (void*)
+  [SP+A08]  0x741FDAF300       (void*)
+  [SP+A10]  0x7FF691DAF9EA     (SkyrimSE.exe+74F9EA) (void*)
+  [SP+A18]  0x1D200100CB2      (void*)
+  [SP+A20]  0x1D285BFFB00      (BeamProjectile*) -> (FormId: FF0036F7, BaseForm: BGSProjectile(FormId: 000A9D92, File: `Skyrim.esm`))
+  [SP+A28]  0x741FDAF288       (void*)
+  [SP+A30]  0x741FDAF298       (void*)
+  [SP+A38]  0x1D00000001E      (void*)
+  [SP+A40]  0x74B0C87E93       (u64):[501182135955]
+  [SP+A48]  0x741FDAF430       (void*)
+  [SP+A50]  0x7FF69468D5F0     (SkyrimSE.exe+302D5F0) (bhkCollisionFilter*)
+  [SP+A58]  0x0                (NULL)
+  [SP+A60]  0x0                (NULL)
+  [SP+A68]  0x43FF4BC6440BD646 (u64):[4899718234519623238] (f32):[559.348]
+  [SP+A70]  0x4124D322C2FE8335 (u64):[4694108857880707893] (f64):[682385.380848026] (f32):[-127.2563]
+  [SP+A78]  0xC03C804F422601D1 (i64):[-4594656441924189743] (f64):[-28.5012093870917] (f32):[41.50177]
+  [SP+A80]  0xBF504AFDBE24E410 (i64):[-4661143160651193328] (f64):[-0.000994441791205117] (f32):[-0.1610262]
+  [SP+A88]  0x43F0F019E        (u64):[18237817246] (f32):[0.5586184]
+  [SP+A90]  0xC2FE8335         (u32):[3271459637] (f32):[-127.2563]
+  [SP+A98]  0x5F05880800000001 (u64):[6847028376427823105]
+  [SP+AA0]  0x4710C047471A34F1 (u64):[5120804188688364785] (f32):[39476.94]
+  [SP+AA8]  0x58684C11C60CA1D2 (u64):[6370425312136438226] (f32):[-9000.455]
+  [SP+AB0]  0xBF504AFDBE24E410 (i64):[-4661143160651193328] (f64):[-0.000994441791205117] (f32):[-0.1610262]
+  [SP+AB8]  0x33F0F019E        (u64):[13942849950] (f32):[0.5586184]
+  [SP+AC0]  0x7FF6920DB1F2     (SkyrimSE.exe+A7B1F2) (void*)
+  [SP+AC8]  0x1CD3FD15800      (ahkpWorld*)
+  [SP+AD0]  0x741FDAF4D0       (void*)
+  [SP+AD8]  0xBF504AFDBE24E410 (i64):[-4661143160651193328] (f64):[-0.000994441791205117] (f32):[-0.1610262]
+  [SP+AE0]  0x3BDDC8123F0F019E (u64):[4313823998783717790] (f32):[0.5586184]
+  [SP+AE8]  0x3EE88B72         (u32):[1055427442] (f32):[0.4541889]
+  [SP+AF0]  0x6B682E72FFFFFFFF (u64):[7739487031092314111]
+  [SP+AF8]  0x0                (NULL)
+  [SP+B00]  0x7FF6FFFFFFFF     (u64):[140698833649663]
+  [SP+B08]  0x7FF6945881A8     (SkyrimSE.exe+2F281A8) (SkyrimScript::HandlePolicy*)
+  [SP+B10]  0x0                (NULL)
+  [SP+B18]  0xBFCED61900000000 (i64):[-4625524364400394240] (f64):[-0.240908741950989]
+  [SP+B20]  0x8000000080000000 (i64):[-9223372034707292160]
+  [SP+B28]  0x1CD3F80A820      (hkScaledMoppBvTreeShape**)
+  [SP+B30]  0x0                (NULL)
+  [SP+B38]  0xFFFFFFFFFFFFFFFE (i64):[-2]
+  [SP+B40]  0x1D285B59300      (Character*) -> (FormId: 00034167, File: `Unofficial Skyrim Special Edition Patch.esp`, BaseForm: TESNPC(Name: `????????????`, FormId: 000DD641, File: `Requiem.esp <- Requiem Records Fix.esp <- Skyrim.esm`))
+  [SP+B48]  0x440BD646440BD646 (u64):[4903248216600598086] (f32):[559.348]
+  [SP+B50]  0x440BD646440BD646 (u64):[4903248216600598086] (f32):[559.348]
+  [SP+B58]  0x4124D3224124D322 (u64):[4694108855702180642] (f64):[682385.127234075] (f32):[10.30155]
+  [SP+B60]  0x4124D3224124D322 (u64):[4694108855702180642] (f64):[682385.127234075] (f32):[10.30155]
+  [SP+B68]  0xBE24E410BE24E410 (i64):[-4745417346780961776] (f32):[-0.1610262]
+  [SP+B70]  0xBE24E410BE24E410 (i64):[-4745417346780961776] (f32):[-0.1610262]
+  [SP+B78]  0xC79FFF40         (u32):[3349151552] (f32):[-81918.5]
+  [SP+B80]  0x0                (NULL)
+  [SP+B88]  0x440BD646         (u32):[1141626438] (f32):[559.348]
+  [SP+B90]  0x0                (NULL)
+  [SP+B98]  0x43FF4BC6         (u32):[1140804550] (f32):[510.592]
+  [SP+BA0]  0x0                (NULL)
+  [SP+BA8]  0xC2FE8335         (u32):[3271459637] (f32):[-127.2563]
+  [SP+BB0]  0x0                (NULL)
+  [SP+BB8]  0x0                (NULL)
+  [SP+BC0]  0x0                (NULL)
+  [SP+BC8]  0x3F800000         (u32):[1065353216] (f32):[1]
+  [SP+BD0]  0x0                (NULL)
+  [SP+BD8]  0x4124D322         (u32):[1092932386] (f32):[10.30155]
+  [SP+BE0]  0x0                (NULL)
+  [SP+BE8]  0x422601D1         (u32):[1109787089] (f32):[41.50177]
+  [SP+BF0]  0x0                (NULL)
+  [SP+BF8]  0x7F7FFFFF         (u32):[2139095039]
+  [SP+C00]  0x0                (NULL)
+  [SP+C08]  0xFFFFFFFF         (u32):[4294967295]
+  [SP+C10]  0x1D285BFFB00      (BeamProjectile*) -> (FormId: FF0036F7, BaseForm: BGSProjectile(FormId: 000A9D92, File: `Skyrim.esm`))
+  [SP+C18]  0x0                (NULL)
+  [SP+C20]  0x1D0B4502100      (bhkWorldM*)
+  [SP+C28]  0x7FF692BA0490     (SkyrimSE.exe+1540490) (void*)
+  [SP+C30]  0x1D0C3A21C00      (Character*) -> (FormId: 0001A638, File: `Skyrim.esm`, BaseForm: TESNPC(Name: `Melaran`, FormId: 00013299, File: `AI Overhaul.esp <- Requiem for the Indifferent.esp <- Requiem Records Fix.esp <- Unofficial Skyrim Special Edition Patch.esp <- Skyrim.esm`))
+  [SP+C38]  0x741FDAF530       (SkyrimScript::HandlePolicy**)
+  [SP+C40]  0x7FF691DAF54E     (SkyrimSE.exe+74F54E) (void*)
+  [SP+C48]  0xE3B0001          (u32):[238747649]
+  [SP+C50]  0x1                (u8):[1]
+  [SP+C58]  0x1D0C4010540      (BGSProjectile*) -> (FormId: 000A9D92, File: `Skyrim.esm`)
+  [SP+C60]  0x41047A6036034AF6 (u64):[4685004066013793014] (f64):[167756.026373468]
+  [SP+C68]  0xA867DF557F7FFFFF (i64):[-6311830794432151553]
+  [SP+C70]  0x4669BE79316E8EEF (u64):[5073795882939223791]
+  [SP+C78]  0x471BBE7D37638E39 (u64):[5123898446073531961]
+  [SP+C80]  0x45395FA047D00180 (u64):[4988123204293755264] (f32):[106499]
+  [SP+C88]  0xBB0B470337638E39 (i64):[-4968799684733465031]
+  [SP+C90]  0x470002FFC5FFF403 (u64):[5116092474254685187] (f32):[-8190.501]
+  [SP+C98]  0xB2BD0B2800000000 (i64):[-5567281297933467648]
+  [SP+CA0]  0xC4924D244483AC71 (i64):[-4282275477512278927] (f32):[1053.389]
+  [SP+CA8]  0xC483AC71C4124B15 (i64):[-4286392815705765099] (f32):[-585.1732]
+  [SP+CB0]  0x1D0C3A21C00      (Character*) -> (FormId: 0001A638, File: `Skyrim.esm`, BaseForm: TESNPC(Name: `Melaran`, FormId: 00013299, File: `AI Overhaul.esp <- Requiem for the Indifferent.esp <- Requiem Records Fix.esp <- Unofficial Skyrim Special Edition Patch.esp <- Skyrim.esm`))
+  [SP+CB8]  0x43FF4BC6440BD646 (u64):[4899718234519623238] (f32):[559.348]
+  [SP+CC0]  0xC2FE8335         (u32):[3271459637] (f32):[-127.2563]
+  [SP+CC8]  0x422601D14124D322 (u64):[4766499253870973730] (f32):[10.30155]
+  [SP+CD0]  0xC03C804F         (u32):[3225190479] (f32):[-2.945331]
+  [SP+CD8]  0xE3B001E          (u32):[238747678]
+  [SP+CE0]  0xFFFFFFFFFFFFFFFE (i64):[-2]
+  [SP+CE8]  0x43FF4BC6440BD646 (u64):[4899718234519623238] (f32):[559.348]
+  [SP+CF0]  0xC2FE8335         (u32):[3271459637] (f32):[-127.2563]
+  [SP+CF8]  0x440A0600440E6993 (u64):[4902737742557768083] (f32):[569.6496]
+  [SP+D00]  0xC302339C         (u32):[3271701404] (f32):[-130.2016]
+  [SP+D08]  0xE3B000700001F00  (u64):[1025413370221698816]
+  [SP+D10]  0x18B747776FB077E1 (u64):[1780970755948836833]
+  [SP+D18]  0xBF504AFDBE24E410 (i64):[-4661143160651193328] (f64):[-0.000994441791205117] (f32):[-0.1610262]
+  [SP+D20]  0x3BDDC8123F0F019E (u64):[4313823998783717790] (f32):[0.5586184]
+  [SP+D28]  0x3EE88B72         (u32):[1055427442] (f32):[0.4541889]
+  [SP+D30]  0x6B682E72FFFFFFFF (u64):[7739487031092314111]
+  [SP+D38]  0x0                (NULL)
+  [SP+D40]  0x7FF6FFFFFFFF     (u64):[140698833649663]
+  [SP+D48]  0x7FF6945881A8     (SkyrimSE.exe+2F281A8) (SkyrimScript::HandlePolicy*)
+  [SP+D50]  0x0                (NULL)
+  [SP+D58]  0x1D000000000      (void*)
+  [SP+D60]  0x7FFC1D590BBC     (EngineFixes.dll+40BBC) (void*)
+  [SP+D68]  0x1CD3F80A820      (hkScaledMoppBvTreeShape**)
+  [SP+D70]  0x0                (NULL)
+  [SP+D78]  0x422601D14124D322 (u64):[4766499253870973730] (f32):[10.30155]
+  [SP+D80]  0xC03C804F         (u32):[3225190479] (f32):[-2.945331]
+  [SP+D88]  0x0                (NULL)
+  [SP+D90]  0x0                (NULL)
+  [SP+D98]  0x0                (NULL)
+  [SP+DA0]  0x741FDAF610       (hkpAllRayHitTempCollector*)
+  [SP+DA8]  0x0                (NULL)
+  [SP+DB0]  0x741FDAF5E8       (void*)
+  [SP+DB8]  0x3E761B853F7875D1 (u64):[4500815136712848849] (f32):[0.9705477]
+  [SP+DC0]  0xBE76B0CC3C879CC3 (i64):[-4722392768016048957] (f32):[0.01655424]
+  [SP+DC8]  0x3D8895CC3F77DF78 (u64):[4433958537616940920] (f32):[0.9682536]
+  [SP+DD0]  0xBD8CBADF00000000 (i64):[-4788246836861206528]
+  [SP+DD8]  0x3F7F6517         (u32):[1065313559] (f32):[0.9976363]
+  [SP+DE0]  0x7FFC1D63AE00     (EngineFixes.dll+EAE00) (void*)
+  [SP+DE8]  0x446A177C446A177C (u64):[4929778564601616252] (f32):[936.3669]
+  [SP+DF0]  0x446A177C446A177C (u64):[4929778564601616252] (f32):[936.3669]
+  [SP+DF8]  0xC4924D24C4924D24 (i64):[-4282275475363836636] (f32):[-1170.411]
+  [SP+E00]  0xC4924D24C4924D24 (i64):[-4282275475363836636] (f32):[-1170.411]
+  [SP+E08]  0x741FDAF6E0       (void*)
+  [SP+E10]  0xFFFFFF0036F7     (u64):[281474959947511]
+  [SP+E18]  0x1CCE8094038      (char*) "u"
+  [SP+E20]  0xFFFFFF0036F7     (u64):[281474959947511]
+  [SP+E28]  0x7FF692BA0490     (SkyrimSE.exe+1540490) (void*)
+  [SP+E30]  0x3F800000         (u32):[1065353216] (f32):[1]
+  [SP+E38]  0x741FDAF630       (void*)
+  [SP+E40]  0x8000000800000004 (i64):[-9223372002495037436]
+  [SP+E48]  0xBF504AFDBE24E410 (i64):[-4661143160651193328] (f64):[-0.000994441791205117] (f32):[-0.1610262]
+  [SP+E50]  0x3BDDC8123F0F019E (u64):[4313823998783717790] (f32):[0.5586184]
+  [SP+E58]  0x3EE88B72         (u32):[1055427442] (f32):[0.4541889]
+  [SP+E60]  0x6B682E72FFFFFFFF (u64):[7739487031092314111]
+  [SP+E68]  0x0                (NULL)
+  [SP+E70]  0x7FF6FFFFFFFF     (u64):[140698833649663]
+  [SP+E78]  0x7FF6945881A8     (SkyrimSE.exe+2F281A8) (SkyrimScript::HandlePolicy*)
+  [SP+E80]  0x0                (NULL)
+  [SP+E88]  0x1D600000000      (void*)
+  [SP+E90]  0xFFFFFF003601     (u64):[281474959947265]
+  [SP+E98]  0x1CD3F80A820      (hkScaledMoppBvTreeShape**)
+  [SP+EA0]  0x7FF694588280     (SkyrimSE.exe+2F28280) (void*)
+  [SP+EA8]  0xBF27A2103E135C0D (i64):[-4672587897728967667] (f64):[-0.000180305941319431] (f32):[0.1439058]
+  [SP+EB0]  0xBBD71CBC3F3DF12B (i64):[-4911425273783783125] (f32):[0.7419612]
+  [SP+EB8]  0x3EF3A8DC         (u32):[1056155868] (f32):[0.4758977]
+  [SP+EC0]  0x6B682E72FFFFFFFF (u64):[7739487031092314111]
+  [SP+EC8]  0x200000000        (u64):[8589934592]
+  [SP+ED0]  0x7FF6FFFFFFFF     (u64):[140698833649663]
+  [SP+ED8]  0x1CCE8094038      (char*) "u"
+  [SP+EE0]  0x7FF6917797F6     (SkyrimSE.exe+1197F6) (void*)
+  [SP+EE8]  0xFFFFFFFF00000000 (i64):[-4294967296]
+  [SP+EF0]  0x0                (NULL)
+  [SP+EF8]  0x1CD3F80A820      (hkScaledMoppBvTreeShape**)
+  [SP+F00]  0xFFFF000A9D92     (u64):[281470682439058]
+  [SP+F08]  0xBEE8F461BE07EBBC (i64):[-4690230311269176388] (f64):[-1.18992883821801E-05] (f32):[-0.1327352]
+  [SP+F10]  0x3F616BA3         (u32):[1063349155] (f32):[0.8805487]
+  [SP+F18]  0xFFFFFFFF3F4E9133 (i64):[-3232853709] (f32):[0.8069031]
+  [SP+F20]  0xFFFFFFFF         (u32):[4294967295]
+  [SP+F28]  0x6004A00000000    (u64):[1689167687843840]
+  [SP+F30]  0xFFFFFFFF         (u32):[4294967295]
+  [SP+F38]  0x0                (NULL)
+  [SP+F40]  0x0                (NULL)
+  [SP+F48]  0x7FF600000000     (u64):[140694538682368]
+  [SP+F50]  0x7FF69288F679     (SkyrimSE.exe+122F679) (void*)
+  [SP+F58]  0x1CD3F483020      (hkScaledMoppBvTreeShape**)
+  [SP+F60]  0x741FDAF840       (void*)
+  [SP+F68]  0xBF732BF63D1ED893 (i64):[-4651325653556209517] (f64):[-0.00468059718143911] (f32):[0.03878076]
+  [SP+F70]  0xBD1ED8923E9ECEA6 (i64):[-4819176428612432218] (f32):[0.3101704]
+  [SP+F78]  0x5000D3F593C6F    (u64):[1407431780940911] (f32):[0.8485784]
+  [SP+F80]  0x7FF6FFFFFFFF     (u64):[140698833649663]
+  [SP+F88]  0xFFFFFFFF         (u32):[4294967295]
+  [SP+F90]  0x0                (NULL)
+  [SP+F98]  0x741FDAF918       (NiPointLight**) -> (Name: ` PtLight`)
+  [SP+FA0]  0x1CCE8094038      (char*) "u"
+  [SP+FA8]  0x0                (NULL)
+  [SP+FB0]  0x0                (NULL)
+  [SP+FB8]  0x1CD3EE97820      (hkpTriSampledHeightFieldBvTreeShape**)
+  [SP+FC0]  0x0                (NULL)
+  [SP+FC8]  0x0                (NULL)
+  [SP+FD0]  0x0                (NULL)
+  [SP+FD8]  0xFFFFFFFF3F800000 (i64):[-3229614080] (f32):[1]
+  [SP+FE0]  0x7FF6FFFFFFFF     (u64):[140698833649663]
+  [SP+FE8]  0x74FFFFFFFF       (u64):[502511173631]
+  [SP+FF0]  0x1D2113CD0C0      (BSProceduralLightningController*)
+  [SP+FF8]  0x741FDAFA80       (BSFadeNode**) -> (Name: `LightningBolt02`, Owner: `BeamProjectile(FormId: FF0036F7, BaseForm: BGSProjectile(FormId: 000A9D92, File: `Skyrim.esm`))`)
+}
+
+Modules
+{
+  SkyrimSE.exe:                                     0x7FF691660000
+  ntdll.dll:                                        0x7FFC87470000
+  KERNEL32.DLL:                                     0x7FFC87350000
+  KERNELBASE.dll:                                   0x7FFC84E00000
+  apphelp.dll:                                      0x7FFC80DB0000
+  USER32.dll:                                       0x7FFC86440000
+  win32u.dll:                                       0x7FFC85230000
+  GDI32.dll:                                        0x7FFC87320000
+  gdi32full.dll:                                    0x7FFC84B00000
+  msvcp_win.dll:                                    0x7FFC85360000
+  ucrtbase.dll:                                     0x7FFC85260000
+  ADVAPI32.dll:                                     0x7FFC86080000
+  msvcrt.dll:                                       0x7FFC85D70000
+  sechost.dll:                                      0x7FFC86260000
+  RPCRT4.dll:                                       0x7FFC86B50000
+  bcrypt.dll:                                       0x7FFC85100000
+  SHELL32.dll:                                      0x7FFC85600000
+  ole32.dll:                                        0x7FFC85E10000
+  combase.dll:                                      0x7FFC86FC0000
+  WS2_32.dll:                                       0x7FFC86300000
+  SETUPAPI.dll:                                     0x7FFC86620000
+  cfgmgr32.dll:                                     0x7FFC85130000
+  OLEAUT32.dll:                                     0x7FFC86370000
+  X3DAudio1_7.dll:                                  0x6C410000
+  XINPUT1_3.dll:                                    0x7FFC5CB80000
+  DINPUT8.dll:                                      0x7FFC492A0000
+  binkw64.dll:                                      0x180000000
+  WINHTTP.dll:                                      0x7FFC7E0C0000
+  IPHLPAPI.DLL:                                     0x7FFC83F20000
+  steam_api64.dll:                                  0x7FFC1D9E0000
+  MSVCP140.dll:                                     0x7FFC5F3D0000
+  PSAPI.DLL:                                        0x7FFC87420000
+  SHLWAPI.dll:                                      0x7FFC86AF0000
+  WSOCK32.dll:                                      0x7FFC6E230000
+  VCRUNTIME140.dll:                                 0x7FFC5F3A0000
+  d3dx9_42.dll:                                     0x7FFC5FA60000
+  WINMM.dll:                                        0x7FFC7B1F0000
+  HID.DLL:                                          0x7FFC83320000
+  dxgi.dll:                                         0x7FFC83360000
+  VCRUNTIME140_1.dll:                               0x7FFC5FA50000
+  d3d11.dll:                                        0x1CCE8320000
+  d3dx11_43.dll:                                    0x7FFC48320000
+  D3DCOMPILER_43.dll:                               0x7FFC1D770000
+  IMM32.DLL:                                        0x7FFC86C70000
+  windows.storage.dll:                              0x7FFC82B70000
+  Wldp.dll:                                         0x7FFC84530000
+  SHCORE.dll:                                       0x7FFC85F40000
+  skse64_steam_loader.dll:                          0x7FFC51950000
+  VERSION.dll:                                      0x7FFC7DAD0000
+  profapi.dll:                                      0x7FFC84A30000
+  usvfs_x64.dll:                                    0x7FFC47990000
+  NetScriptFramework.Runtime.dll:                   0x7FFC54BC0000
+  dbghelp.dll:                                      0x7FFC798D0000
+  mscoree.dll:                                      0x7FFC53D90000
+  mscoreei.dll:                                     0x7FFC53CF0000
+  kernel.appcore.dll:                               0x7FFC82970000
+  clr.dll:                                          0x7FFC53250000
+  VCRUNTIME140_1_CLR0400.dll:                       0x7FFC706E0000
+  VCRUNTIME140_CLR0400.dll:                         0x7FFC6A1B0000
+  ucrtbase_clr0400.dll:                             0x7FFC53180000
+  mscorlib.ni.dll:                                  0x7FFC1DFA0000
+  clrjit.dll:                                       0x7FFC46B10000
+  bcryptPrimitives.dll:                             0x7FFC85400000
+  amsi.dll:                                         0x7FFC7B140000
+  USERENV.dll:                                      0x7FFC849F0000
+  MpOav.dll:                                        0x7FFC79620000
+  MPCLIENT.DLL:                                     0x7FFC6C060000
+  WINTRUST.dll:                                     0x7FFC84C20000
+  CRYPT32.dll:                                      0x7FFC84CA0000
+  MSASN1.dll:                                       0x7FFC846C0000
+  gpapi.dll:                                        0x7FFC83330000
+  System.ni.dll:                                    0x7FFC27890000
+  System.Core.ni.dll:                               0x7FFC19540000
+  urlmon.dll:                                       0x7FFC6F060000
+  iertutil.dll:                                     0x7FFC77490000
+  srvcli.dll:                                       0x7FFC70970000
+  netutils.dll:                                     0x7FFC83F60000
+  SspiCli.dll:                                      0x7FFC849B0000
+  PROPSYS.dll:                                      0x7FFC81B60000
+  virtdisk.dll:                                     0x7FFC482F0000
+  FLTLIB.DLL:                                       0x7FFC6E290000
+  NetScriptFramework.SkyrimSE.dll:                  0x7FFC1D650000
+  CRYPTSP.dll:                                      0x7FFC84480000
+  rsaenh.dll:                                       0x7FFC83AD0000
+  CRYPTBASE.dll:                                    0x7FFC844A0000
+  EngineFixes.dll:                                  0x7FFC1D550000
+  tbb.dll:                                          0x7FFC46350000
+  tbbmalloc.dll:                                    0x7FFC21A30000
+  SKSEMenuFramework.dll:                            0x7FFC1D0D0000
+  D3DCOMPILER_47.dll:                               0x7FFC7ED60000
+  skse64_1_5_97.dll:                                0x7FFC1CF80000
+  ActorBasePerkFix.dll:                             0x7FFC4DE90000
+  AHZmoreHUDInventory.dll:                          0x1CC99800000
+  AnimationMotionRevolution.dll:                    0x7FFC193D0000
+  ArcheryLocationalDamage.dll:                      0x7FFC1CE70000
+  BackportedESLSupport.dll:                         0x7FFC1CB40000
+  BattleSummaries.dll:                              0x7FFC192C0000
+  BetterJumpingSE.dll:                              0x7FFC48290000
+  BugFixesSSE.dll:                                  0x7FFC470D0000
+  CastingBar.dll:                                   0x7FFC19140000
+  ClassicSprinting.dll:                             0x7FFC46AC0000
+  CombatMusicFix.dll:                               0x7FFC190A0000
+  ConfigurableChargeTime.dll:                       0x7FFC18C80000
+  CopyPaste.dll:                                    0x7FFC219D0000
+  DisableFollowerCollision.dll:                     0x7FFC1CE10000
+  DisplayEnemyLevel.dll:                            0x7FFC1CAE0000
+  EnchantmentReloadFixSE.dll:                       0x7FFC4DCE0000
+  EquipmentDurability.dll:                          0x7FFC18C10000
+  EVLaS.dll:                                        0x7FFC48580000
+  FaceGenFixes.dll:                                 0x7FFC18B80000
+  FightWithMe.dll:                                  0x7FFC187F0000
+  MSVCP140_CODECVT_IDS.dll:                         0x7FFC71E40000
+  MSVCP140_ATOMIC_WAIT.dll:                         0x7FFC5F470000
+  fiss.dll:                                         0x7FFC46020000
+  FloatingDamage.dll:                               0x7FFC18780000
+  FloatingDamageV2.dll:                             0x7FFC18710000
+  hdtSMP64.dll:                                     0x7FFBF7BE0000
+  HookDamage.dll:                                   0x7FFC186B0000
+  hudextension.dll:                                 0x7FFC45110000
+  InkAndQuill.dll:                                  0x7FFC18570000
+  InsertAttackData.dll:                             0x7FFC18510000
+  InstantlySkipDialogueNG.dll:                      0x7FFC18460000
+  IrvingAI.dll:                                     0x7FFC183D0000
+  IrvingGuardian.dll:                               0x7FFC18360000
+  IrvingMenu.dll:                                   0x7FFC182C0000
+  clbcatq.dll:                                      0x7FFC86F10000
+  wbemprox.dll:                                     0x7FFC7CC50000
+  wbemcomn.dll:                                     0x7FFC7C800000
+  wbemsvc.dll:                                      0x7FFC7B850000
+  fastprox.dll:                                     0x7FFC7B6B0000
+  NSI.dll:                                          0x7FFC86070000
+  dhcpcsvc6.DLL:                                    0x7FFC80D90000
+  dhcpcsvc.DLL:                                     0x7FFC80B20000
+  DNSAPI.dll:                                       0x7FFC83F70000
+  JContainers64.dll:                                0x7FFC17DB0000
+  KeyboardShortcutsFix.dll:                         0x7FFC28D00000
+  KiLoaderSatelliteSKSE.dll:                        0x7FFC18250000
+  imagehlp.dll:                                     0x7FFC865F0000
+  KiLoader.dll:                                     0x7FFC181B0000
+  ENBHelperSE.dll:                                  0x7FFC18140000
+  KiHalloc.dll:                                     0x7FFC70D30000
+  KiENBExtender.dll:                                0x7FFC17C80000
+  loki_DynamicAnimationCasting.dll:                 0x7FFBF7B00000
+  Magelight.dll:                                    0x7FFBF7810000
+  DWrite.dll:                                       0x7FFC58560000
+  Magelight1Core.dll:                               0x7FFBF7480000
+  MgWCore.dll:                                      0x1CCADD20000
+  MSVCP140_2.dll:                                   0x7FFC6EAA0000
+  Magelight1.dll:                                   0x7FFBF72C0000
+  MagelightGPU.dll:                                 0x7FFBF7210000
+  MCMHelper.dll:                                    0x7FFBF70F0000
+  MediaKeysFix.dll:                                 0x7FFBF7050000
+  MenuMaid2.dll:                                    0x7FFBF6F40000
+  MoreInformativeConsole.dll:                       0x7FFBF6E70000
+  OpenAnimationReplacer.dll:                        0x7FFBF6B10000
+  OSLAroused.dll:                                   0x7FFBF6A20000
+  PAPER.dll:                                        0x7FFBF69A0000
+  PapyrusTweaks.dll:                                0x7FFBF68A0000
+  PapyrusUtil.dll:                                  0x7FFBF6710000
+  PartyCombatParameters.dll:                        0x1CCAB860000
+  PayloadInterpreter.dll:                           0x7FFBF65B0000
+  Phantasm.dll:                                     0x7FFBF62D0000
+  PhysicalLetters.dll:                              0x7FFBF5FE0000
+  po3_BaseObjectSwapper.dll:                        0x1CCB9E40000
+  po3_EssentialFavorites.dll:                       0x1CCB9F90000
+  po3_FavoriteMiscItems.dll:                        0x1CCBAC30000
+  po3_PapyrusExtender.dll:                          0x1CCBB8D0000
+  po3_SalesOverflowSolved.dll:                      0x1CCBC7D0000
+  po3_SeasonsOfSkyrim.dll:                          0x1CCBD420000
+  po3_SpellPerkItemDistributor.dll:                 0x1CCBE150000
+  po3_Tweaks.dll:                                   0x1CCBEE50000
+  PriorityMod.dll:                                  0x7FFC47610000
+  PrismaUI.dll:                                     0x1CCBFBA0000
+  COMCTL32.dll:                                     0x7FFC6ECB0000
+  UltralightCore.dll:                               0x1CCC0000000
+  WebCore.dll:                                      0x7FFBCD030000
+  Ultralight.dll:                                   0x1CCC02D0000
+  AppCore.dll:                                      0x1CCC0360000
+  QUI.dll:                                          0x1CCC03C0000
+  QuickLootEE.dll:                                  0x7FFBF1C50000
+  SchlongsOfSkyrim.dll:                             0x1CCC1D50000
+  ScrambledBugs.dll:                                0x7FFBF1BF0000
+  SeverActionsNative.dll:                           0x7FFBE30E0000
+  SeversHearthNative.dll:                           0x7FFBF1AC0000
+  SexLabUtil.dll:                                   0x7FFBF19F0000
+  SimpleBleedoutKO.dll:                             0x1CCC41E0000
+  skee64-memleak-patch.dll:                         0x7FFBF17F0000
+  skee64.dll:                                       0x7FFBF1600000
+  SkyrimNet.dll:                                    0x7FFBC84C0000
+  ncrypt.dll:                                       0x7FFC845A0000
+  Secur32.dll:                                      0x7FFC71E30000
+  VCOMP140.DLL:                                     0x7FFC25B70000
+  NTASN1.dll:                                       0x7FFC84560000
+  DEVOBJ.dll:                                       0x7FFC84890000
+  SkyrimNet_SexLab.dll:                             0x7FFBF14E0000
+  SkyrimOutfitSystemSE.dll:                         0x7FFBE2C20000
+  SkyrimSoulsRE.dll:                                0x7FFBF1440000
+  SSEDisplayTweaks.dll:                             0x7FFBE5BD0000
+  StayAtSystemPageSE.dll:                           0x7FFBF13B0000
+  STFU.dll:                                         0x7FFBE3DE0000
+  StoryRelay.dll:                                   0x7FFBE5B00000
+  tesnative.dll:                                    0x7FFBE5820000
+  TrueDirectionalMovement.dll:                      0x7FFBE5140000
+  TrueHUD.dll:                                      0x7FFBE3D30000
+  UltimateCombat.dll:                               0x7FFBF1370000
+  Wayfarer.dll:                                     0x7FFBE2940000
+  YesImSure.dll:                                    0x7FFBE2890000
+  mswsock.dll:                                      0x7FFC84290000
+  fwpuclnt.dll:                                     0x7FFC7C5E0000
+  rasadhlp.dll:                                     0x7FFC7CC40000
+  uxtheme.dll:                                      0x7FFC823E0000
+  avutil-60.dll:                                    0x7FFBE26A0000
+  swresample-6.dll:                                 0x7FFC47030000
+  avcodec-62.dll:                                   0x7FFBE1300000
+  avformat-62.dll:                                  0x7FFBCCDC0000
+  avfilter-11.dll:                                  0x7FFBC80F0000
+  MSCTF.dll:                                        0x7FFC86140000
+  textinputframework.dll:                           0x7FFC6B640000
+  CoreUIComponents.dll:                             0x7FFC80130000
+  CoreMessaging.dll:                                0x7FFC80540000
+  ntmarta.dll:                                      0x7FFC83D90000
+  wintypes.dll:                                     0x7FFC81D10000
+  d3dcompiler_46e.dll:                              0x7FFBC7D30000
+  KiLoaderSatelliteENB.dllplugin:                   0x7FFBE7450000
+  d3d11.dll:                                        0x7FFC7F780000
+  nvldumdx.dll:                                     0x7FFC77DA0000
+  cryptnet.dll:                                     0x7FFC7DA90000
+  drvstore.dll:                                     0x7FFC7D7B0000
+  nvgpucomp64.dll:                                  0x7FFC62740000
+  NvMessageBus.dll:                                 0x7FFC77A30000
+  NvCamera64.dll:                                   0x7FFBC74A0000
+  XINPUT9_1_0.dll:                                  0x7FFC70A40000
+  WindowsCodecs.dll:                                0x7FFC82190000
+  NvMemMapStoragex.dll:                             0x7FFC77750000
+  POWRPROF.dll:                                     0x7FFC84090000
+  UMPDC.dll:                                        0x7FFC83F00000
+  nvwgf2umx.dll:                                    0x7FFC71E80000
+  nvspcap64.dll:                                    0x7FFC1C950000
+  dxcore.dll:                                       0x7FFC77E70000
+  nvppex.dll:                                       0x7FFBEF660000
+  d3dcompiler_47_64.dll:                            0x7FFBC7010000
+  nvapi64.dll:                                      0x7FFC78CC0000
+  nvapi64_impl.dll:                                 0x7FFC78720000
+  nvcuda64.dll:                                     0x7FFBC64C0000
+  nvdxgdmal64.dll:                                  0x7FFBE1250000
+  nvdiagclt64.dll:                                  0x7FFBCCCE0000
+  nvobjectloader64.dll:                             0x7FFBC5660000
+  dcomp.dll:                                        0x7FFC7FB60000
+  dwmapi.dll:                                       0x7FFC82790000
+  xinput1_4.dll:                                    0x7FFC5F9C0000
+  inputhost.dll:                                    0x7FFC5EE00000
+  DINPUT8.dll:                                      0x7FFC48530000
+  XAudio2_7.dll:                                    0x7FFBCCC50000
+  MMDevApi.dll:                                     0x7FFC7D3B0000
+  resourcepolicyclient.dll:                         0x7FFC82550000
+  AUDIOSES.DLL:                                     0x7FFC6AB90000
+  Windows.UI.dll:                                   0x7FFC6E660000
+  WindowManagementAPI.dll:                          0x7FFC7BBB0000
+  twinapi.appcore.dll:                              0x7FFC7DDC0000
+  avrt.dll:                                         0x7FFC80FD0000
+  DSOUND.DLL:                                       0x7FFC487C0000
+  winmmbase.dll:                                    0x7FFC6E200000
+  onnxruntime_providers_shared.dll:                 0x7FFC82010000
+  onnxruntime_fateless.dll:                         0x7FFBC42B0000
+  MSVCP140_1.dll:                                   0x7FFC82040000
+  Windows.Globalization.dll:                        0x7FFC59F20000
+  Bcp47Langs.dll:                                   0x7FFC6BF20000
+  bcp47mrm.dll:                                     0x7FFC6A140000
+  mtf.dll:                                          0x7FFC4B8D0000
+  webio.dll:                                        0x7FFC7AF60000
+  WINNSI.DLL:                                       0x7FFC80E70000
+  schannel.DLL:                                     0x7FFC839E0000
+  mskeyprotect.dll:                                 0x7FFC71D30000
+  ncryptsslp.dll:                                   0x7FFC71DE0000
+  DPAPI.DLL:                                        0x7FFC848F0000
+}
+
+Plugins (9)
+{
+  actor_limit
+  {
+    Name: "Actor Limit Plugin"
+    Version: 2
+    Assembly: ActorLimitPlugin, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+  }
+
+  arcanecurse
+  {
+    Name: "Arcane Curse"
+    Version: 1
+    Author: "newrite"
+    Assembly: ArcaneCurse, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+  }
+
+  better_telekinesis
+  {
+    Name: "Better Telekinesis"
+    Version: 3
+    Author: "meh321"
+    Assembly: BetterTelekinesis, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+  }
+
+  bloodmagick
+  {
+    Name: "Blood Magick"
+    Version: 1
+    Author: "newrite"
+    Assembly: BloodMagick, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+  }
+
+  custom_skills
+  {
+    Name: "Custom Skills"
+    Version: 1
+    Author: "meh321"
+    Assembly: CustomSkills, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+  }
+
+  gameplaytweaks
+  {
+    Name: "Gameplay Tweaks"
+    Version: 6
+    Author: "meh321"
+    Assembly: GamePlayTweaks, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+  }
+
+  resourcemanager
+  {
+    Name: "Resource Manager"
+    Version: 1
+    Author: "newrite"
+    Assembly: ResourceManager, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+  }
+
+  spellfury
+  {
+    Name: "Spell Fury"
+    Version: 1
+    Author: "newrite"
+    Assembly: SpellFury, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+  }
+
+  supporterplugin
+  {
+    Name: "Supporter"
+    Version: 1
+    Author: "newrite"
+    Assembly: Supporter, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+  }
+}
+
+Game plugins (165)
+{
+  [00] Skyrim.esm
+  [01] Update.esm
+  [02] Dawnguard.esm
+  [03] HearthFires.esm
+  [04] Dragonborn.esm
+  [05] Unofficial Skyrim Special Edition Patch.esp
+  [06] Skyrim Project Optimization - Full Version.esm
+  [07] Requiem Records Fix.esp
+  [08] SexLab.esm
+  [09] SexLabAroused.esm
+  [0A] Schlongs of Skyrim - Core.esm
+  [0B] FISS.esp
+  [0C] SkyUI_SE.esp
+  [0D] UIExtensions.esp
+  [0E] Extended UI.esp
+  [0F] AMatterOfTime.esp
+  [10] WM_WidgetMod.esp
+  [11] STB_ResistsWidget.esp
+  [12] RaceMenu.esp
+  [13] RaceMenuPlugin.esp
+  [14] SkyrimOutfitSystem.esp
+  [15] Dead Body Collision.esp
+  [16] Dual Wield Parrying_SKSE.esp
+  [17] Nyghtfall Music Mod - No Vanilla Music.esp
+  [18] ArtifactsOfBoethiah.esp
+  [19] IceBladeOfTheMonarch.esp
+  [1A] tbmchrysamere.esp
+  [1B] DeadlyDragons.esp
+  [1C] The Path of Transcendence.esp
+  [1D] hz_NonExploitableCrossbowReload.esp
+  [1E] Apocalypse - The Spell Package.esp
+  [1F] Triumvirate - Mage Archetypes.esp
+  [20] UltimateCombat.esp
+  [21] Alternate Start - Live Another Life.esp
+  [22] Heimfeigr.esp
+  [23] Requiem.esp
+  [24] SimpleHorse.esp
+  [25] Requiem - Deadly Dragons.esp
+  [26] More Silver Weapons.esp
+  [27] FromArcana.esp
+  [28] Fozars_Dragonborn_-_Requiem_Patch.esp
+  [29] Requiem for a Dream - Races.esp
+  [2A] Requiem for a Dream - StandingStones.esp
+  [2B] Apocalypse - Requiem Compatibility Patch.esp
+  [2C] Requiem - Breaking Bad.esp
+  [2D] Requiem for a Dream - DivineBlessings.esp
+  [2E] Requiem for a Dream - Triumvirate Patch.esp
+  [2F] Requiem for a Dream - Kelpie.esp
+  [30] Requiem for a Dream - Kelpie - Addon.esp
+  [31] Requiem for a Dream - Mephala.esp
+  [32] Requiem For A Dream - Reward.esp
+  [33] Requiem for a Dream - Lichdom patch.esp
+  [34] Requiem for a Dream - Vampirism.esp
+  [35] Bound Armory Requiem.esp
+  [36] Requiem for a Dream - Animated Armoury.esp
+  [37] Requiem for a Dream - Blood Magick.esp
+  [38] Requiem for a Dream - IceBladeOfTheMonarch.esp
+  [39] Requiem for a Dream - ArtifactsOfBoethiah.esp
+  [3A] Lock&Loot.esp
+  [3B] BetterContainerControls.esp
+  [3C] Requiem - LeazerBoundArmor.esp
+  [3D] UniqueReplacer.esp
+  [3E] Requiem for a Dream - ECP Remesh for Requiem.esp
+  [3F] spelleraser.esp
+  [40] No More Glowing Edges.esp
+  [41] Missives.esp
+  [42] Requiem - NECR.esp
+  [43] CFTO.esp
+  [44] CFTO-CoveredCarriages.esp
+  [45] VioLens.esp
+  [46] Requiem - VioLens.esp
+  [47] Requiem - EnhancedUndeadSummon.esp
+  [48] Requiem for a Dream - Spellfury.esp
+  [49] [RfaD] Pickpocket Rebalance.esp
+  [4A] [RfaD]Merchants_Overhauls.esp
+  [4B] Requiem for a Dream - ArcaneCurse.esp
+  [4C] Requiem - Beware The Dead.esp
+  [4D] PathOfRevenant.esp
+  [4E] Requiem for a Dream - Enchanting.esp
+  [4F] Requiem for a Dream - Alchemy.esp
+  [50] RFAD_Smithing.esp
+  [51] Requiem for a Dream - Shout.esp
+  [52] Requiem for a Dream - Magick.esp
+  [53] Requiem - Beware The Dead Additions.esp
+  [54] Newrite_NETScriptLibs.esp
+  [55] Requiem for a Dream - Resource Manager.esp
+  [56] Requiem for a Dream - Experience.esp
+  [57] HH_SXP_Training.esp
+  [58] Requiem for a Dream.esp
+  [59] RfaD_FIXs.esp
+  [5A] HonedMetal.esp
+  [5B] Requiem - REUS - RfaD.esp
+  [5C] Requiem - Live Another Life.esp
+  [5D] Port_Fixes.esp
+  [5E] Blessed and Damned.esp
+  [5F] Chih_Anarchet_rework.esp
+  [60] BeltedMasks.esp
+  [61] Requiem for a Dream - CustomSkillsIntegration.esp
+  [62] AltCloak.esp
+  [63] Fireball Totem.esp
+  [64] Requiem for the Indifferent.esp
+  [65] SkyrimNet.esp
+  [66] AI Overhaul.esp
+  [67] XPMSE.esp
+  [68] SexLabMatchMaker.esp
+  [69] SOS - Smurf Average Addon.esp
+  [6A] Schlongs of Skyrim.esp
+  [6B] SOS - Shop.esp
+  [6C] SOS - VectorPlexus Muscular Addon.esp
+  [6D] RaceMenuMorphsCBBE.esp
+  [6E] SOS - VectorPlexus Regular Addon.esp
+  [6F] Fabled Forests.esp
+  [70] Aspens Ablaze.esp
+  [71] HappyLittleTrees.esp
+  [72] Folkvangr - Grass and Landscape Overhaul.esp
+  [73] NAT-ENB.esp
+  [74] SLAL_AnimationsByLeito.esp
+  [75] FanDedRalofa.esp
+  [76] FNIS.esp
+  [77] FNISspells.esp
+  [78] NibblesAnimObjects.esp
+  [79] SLALAnimObj.esp
+  [7A] SLAnimLoader.esp
+  [7B] SeverActions.esp
+  [7C] windyridge.esp
+  [7D] RimronAdaelFollower.esp
+  [FE 000] NoMoreMoonSprinting.esl
+  [FE 001] MCMHelper.esp
+  [FE 002] metaSkillMenu.esp
+  [FE 003] AHZmoreHUDInventory.esp
+  [FE 004] TrueHUD.esp
+  [FE 005] MenuMaid2.esp
+  [FE 006] QuickLootEE.esp
+  [FE 007] BookOfPerkPoints.esp
+  [FE 008] TESL-LoadingScreens.esp
+  [FE 009] Dragon Claws Auto-Unlock.esp
+  [FE 00A] ArcheryLocationalDamage.esp
+  [FE 00B] TrueDirectionalMovement.esp
+  [FE 00C] Proving Honor Companions Quest Progression Fix.esp
+  [FE 00D] BetterTelekinesis.esp
+  [FE 00E] SkyrimNet_SexLab.esp
+  [FE 00F] CBBE.esp
+  [FE 010] SnowOverSkyrim.esp
+  [FE 011] Shrubs of Snow.esp
+  [FE 012] Turn of the Seasons.esp
+  [FE 013] TOTS - Icy Waterways.esp
+  [FE 014] TOTS - Happy Little Trees.esp
+  [FE 015] Aspen Realism.esp
+  [FE 016] TOTS - Aspen Realism.esp
+  [FE 017] OSLAroused.esp
+  [FE 018] OAroused.esp
+  [FE 019] PaarthurnaxQuestExpansion.esp
+  [FE 01A] STFU.esp
+  [FE 01B] Wayfarer.esp
+  [FE 01C] NPC Has Something To Say.esp
+  [FE 01D] InkAndQuill.esp
+  [FE 01E] Physical Letters.esp
+  [FE 01F] SLALAnimObjBillyy.esp
+  [FE 020] AIO-SeverActions-Patch.esp
+  [FE 021] SeversHearth.esp
+  [FE 022] MawAssets.esp
+  [FE 023] AwMaleVampiresPack.esp
+  [FE 024] Smelters_Riften & Solitude.esp
+  [FE 025] ODeadlySkyrim.esp
+  [FE 026] SimpleBleedoutKO_001.esp
+}

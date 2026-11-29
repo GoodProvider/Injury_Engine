@@ -25,6 +25,12 @@
     { "name": "right arm", "region": "arm" },
     { "name": "lower body", "region": "lower" }
   ],
+  "links": [
+    ["head", "core"],
+    ["core", "left arm"],
+    ["core", "right arm"],
+    ["core", "lower body"]
+  ],
   "overlay_order": [
     "head",
     "core",

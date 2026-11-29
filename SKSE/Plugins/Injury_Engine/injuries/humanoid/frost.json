@@ -62,6 +62,12 @@
     "points_per_second": 8
   },
   "action": {
+    "hint": "freeze them with the Torture Frostbite spell",
+    "command": "{speaker} to freeze {target} with frost.",
+    "stop_command": "{speaker} to stop freezing {target}.",
+    "begin": "{speaker} raises a hand rimed with frost and begins freezing {target}.",
+    "end": "{speaker} lets the frost fade and stops freezing {target}.",
+    "end_collapsed": "{target} collapses in the frost, and {speaker} lets it fade and stops freezing {target}.",
     "verb": "freezes",
     "animation": ""
   },

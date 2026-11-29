@@ -4,7 +4,7 @@
 
 Per-body-part injuries for [SkyrimNet](https://github.com/MinLL/SkyrimNet-GamePlugin). Damage from any source (swords, arrows, spells, creatures, falls and torture) wounds a body part, and the wound gets worse from light to medium to severe. While the wounds heal, every character who looks at the victim knows what they look like, and the victim knows how they feel. Hits, healing and killing blows are narrated to the LLM, and an overlay shows each tortured actor's damage.
 
-Torture is built in: whipping (with a padded whip), pinching, slapping, pulling, punching, and fire, frost and shock torture spells. Torture hurts but cannot kill. NPCs can torture someone with the Torture_Target LLM action.
+Torture is built in: whipping (with a padded whip), pinching, slapping, pulling, punching, and fire, frost and shock torture spells. Torture hurts but cannot kill. NPCs can torture someone with the torture LLM actions.
 
 ## Features
 
@@ -13,7 +13,8 @@ Torture is built in: whipping (with a padded whip), pinching, slapping, pulling,
 - **Narration**: real-damage hits, torture, healing and killing blows are narrated to the LLM, or recorded as short-lived events when narration isn't allowed. A narration isn't allowed when it is turned off, when the victim is out of sight, or when someone is already speaking. Continuous torture is combined into one narration every few seconds, covering everyone torturing at the same time. A change of method is narrated at once.
 - **Wound prompts**: a character-bio section says what each wounded part looks like. A final-instructions section tells the speaker how their wounds feel, or how the healing feels while a spell, staff or potion is working.
 - **Torture damage**: torture types are whipping, pinching, slapping, pulling and punching (fists outside combat), plus fire, frost and shock torture. Fire, frost and shock come from the spells Torture Flames, Torture Frostbite and Torture Sparks; the normal spells stay real damage. Torture holds health down but never below 10%, so it can't kill. Each type is tracked per body part, but a part counts only its worst type, and healing a part heals every type on it at once.
-- **Torture_Target LLM action**: an NPC walks to the target and whips, pinches, slaps, pulls or punches them 1–N times. Whipping needs the padded whip.
+- **Torture until stopped**: LLM action categories TortureBegins / TortureStops (an NPC starts torturing someone, or gets tortured, and it goes on until someone stops it), and with SkyrimNet_SexLab a **Torture** option in its target menu hotkey: pick who gives the order (you or an NPC), the torturer, the method and the victim. Fire, frost and shock are offered when the torturer knows Flames, Frostbite or Sparks.
+- **Torture LLM actions**: an NPC walks to the target and whips, slaps, punches or burns / freezes / shocks them with a real attack each time, either 3 or 9 strikes (the torture ends by itself) or until someone stops it. The victim cowers while tortured; a victim who collapses from the torture ends it and stays down. Whipping needs the padded whip, and slapping needs Diary of Mine (its slap). Pinching and pulling have no attack animation, so NPCs don't choose them; they remain torture types for other mods.
 - **Stop_Fighting / Stop_Fighting_by_Yielding / Start_Fighting LLM actions**: an NPC in a fight can offer to stop, or yield (surrender: it puts its weapon away at once, and the other side may accept the surrender or keep attacking); SkyrimNet's decision model decides whether the other side accepts (needs a decision provider set up in SkyrimNet, otherwise the offer is refused). Accepted: both stand down and stay calm for a day. Refused: the NPC stands down, the other may fight on. When the offer or surrender is made to you, a Yes / No box asks whether you accept. Any NPC can also start a fight with someone, or switch targets mid-fight.
 - **Padded whip** (`Injury_Engine_PaddedWhip`): every real hit with it is a lash. To get one:
   - craft it at the forge with DOM's recipe (leather strips plus one other vanilla item);
@@ -45,9 +46,10 @@ The whip, its welt decal, and its sounds come from **PAH Diary Of Mine**. This m
 | `injury_engine.narration.health_narration_cooloff` | Health narration cooloff | 6 s | At most one real-damage narration this often |
 | `injury_engine.narration.max_distance` | Narration max distance | 15 m | Farther hits and healing become events |
 | `injury_engine.narration.event_ttl` | Lash event lifetime | 30 s | How long a short-lived hit event stays in the scene context |
-| `injury_engine.action.require_whip` | NPC must already carry a whip | on | Only NPCs carrying the padded whip can whip with Torture_Target. Off: one is handed over for the lashing. |
+| `injury_engine.action.require_whip` | NPC must already carry a whip | off | On: only NPCs carrying the padded whip can whip (the torture actions and the torture panel, where the whip is then greyed out). Off: one is handed over for the lashing. |
 | `injury_engine.action.give_to_player` | Add gear to player | on | Give the player the padded whip and the three torture spells |
-| `injury_engine.action.max_strikes` | Maximum lashes per action | 10 | Most strikes per Torture_Target action (the action offers up to ten) |
+| `injury_engine.action.few_strikes` | Strikes in a short torture | 3 | Only for an older prompt that asks for "few" hits: the torture ends after this many strikes (fire / frost / shock: this many seconds of casting). The actions now ask for 3, 9 or many |
+| `injury_engine.action.torture_max_seconds` | Torture time limit (seconds) | 180 | A torture until stopped also ends after this long (0 = no limit) |
 | `injury_engine.healing.hours_per_point` | Game hours per heal point | 1 | Game hours per torture point healed |
 | `injury_engine.healing.regen_rate` | Natural regen vs. torture wounds (%) | 10 | How fast natural regeneration heals torture wounds |
 | `injury_engine.healing.give_healing_hands` | Add Healing Hands to player | on | Teach the player Healing Hands |
@@ -61,11 +63,13 @@ The whip, its welt decal, and its sounds come from **PAH Diary Of Mine**. This m
 
 SKSE, Address Library for SKSE Plugins, SkyrimNet (Beta 25+), PapyrusUtil SE, and **Magelight UI** 1.7.1+ (Nexus mod 193303; required: the overlay is built on it). PrismaUI is no longer used.
 
+Optional: **Precision** (ersh1). With it, a melee hit wounds the body part it struck (people and humanoid beast forms), torture swings aim down at a cowering victim, and a punch or slap that keeps missing still lands. That last part also covers Precision's "no teammate attack collision" option, which otherwise stops torture between followers from landing. With **Accurate Projectile Collision** as well, arrows and spells also wound the body part they struck.
+
 ## Install
 
 Install `Injury_Engine <version>.7z` with your mod manager (FOMOD). Enable `Injury_Engine.esp`. Two options, both checked by default:
 
-- **Add fight/stop/yield actions**: installs the `Start_Fighting`, `Stop_Fighting` and `Stop_Fighting_by_Yielding` actions. Unchecked, NPCs can't start, stop or yield fights through the LLM (`Torture_Target` is always installed).
+- **Add fight/stop/yield actions**: installs the `Start_Fighting`, `Stop_Fighting` and `Stop_Fighting_by_Yielding` actions. Unchecked, NPCs can't start, stop or yield fights through the LLM (the torture actions are always installed).
 - **Show torture overlay**: unchecked, the dashboard setting "Show torture overlay" defaults to off (it can still be turned on in the dashboard). A value already saved in the SkyrimNet dashboard is kept.
 
 ## How injuries are tracked
@@ -92,7 +96,7 @@ Ordinary damage is classified by what hit the actor:
 | drowning | running out of air under water (lungs only; the stage follows how much of the actor's health the water took) |
 | generic | anything else |
 
-Each health point lost becomes damage on a body part, so all parts at maximum means no health left. Damage goes through the same light, medium and severe stages as torture. Health regained heals random injuries one point at a time, and a type, a body part and the whole body are each reported as they finish healing. A killing blow is narrated with the wound that caused it.
+Each health point lost becomes damage on a body part, so all parts at maximum means no health left. When a part is full, the rest of the attack moves to the nearest part (a full arm spills to the body, then to the leg on the same side). Damage goes through the same light, medium and severe stages as torture. Health regained heals random injuries one point at a time, and a type, a body part and the whole body are each reported as they finish healing. A killing blow is narrated with the wound that caused it.
 
 ### Torture
 
@@ -116,7 +120,7 @@ Real damage first replaces torture damage. While an actor still has torture woun
 
 Everything about injuries lives in `SKSE/Plugins/Injury_Engine/injuries/humanoid/*.json`, one file per source (other body shapes, such as undead, werewolves, insects, animals, dragons, Dwarven machines, atronachs and spirits, have their own folder next to it; `races.json` picks the folder by race):
 - what the LLM reads about injuries;
-- the Torture_Target text;
+- the torture action text;
 - the overlay title and colors;
 - the setting defaults.
 
@@ -136,4 +140,4 @@ Whip mesh, textures, decal and sounds: PAH Diary Of Mine.
 
 ## License
 
-MIT, see [LICENSE](LICENSE). The SKSE plugin statically links [MinLL/CommonLibVR](https://github.com/MinLL/CommonLibVR) 4.39.5 (MIT) and [OpenVR](https://github.com/ValveSoftware/openvr) (BSD-3-Clause).
+MIT, see [LICENSE](LICENSE). The SKSE plugin statically links [MinLL/CommonLibVR](https://github.com/MinLL/CommonLibVR) 4.39.5 (MIT) and [OpenVR](https://github.com/ValveSoftware/openvr) (BSD-3-Clause). `SKSE_Source/include/PrecisionAPI.h` is Precision's modder API header (ersh1/Precision), copied as the header itself invites.

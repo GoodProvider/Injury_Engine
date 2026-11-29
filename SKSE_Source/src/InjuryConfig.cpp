@@ -4,6 +4,7 @@
 #include <cctype>
 #include <cmath>
 #include <cstdlib>
+#include <cstring>
 #include <filesystem>
 #include <fstream>
 #include <iterator>
@@ -284,6 +285,79 @@ namespace InjuryConfig
             }
         }
 
+        // body.json "links": [["face", "back"], ...] two-way part links -> b.dist (BFS link count between every pair,
+        // -1 unreachable). The lungs are never linked (only drowning lands there). No links: b.hasGraph false.
+        void LoadLinks(Body& b, const nlohmann::json& j, const std::string& group)
+        {
+            for (auto& row : b.dist) {
+                row.fill(-1);
+            }
+            b.hasGraph = false;
+            const auto l = j.find("links");
+            const bool hasLinks = l != j.end() && l->is_array();
+            if (!hasLinks && std::ranges::none_of(b.within, [](std::int8_t w) { return w >= 0; })) {
+                return;
+            }
+            const auto find = [&](const nlohmann::json& name) {
+                if (name.is_string()) {
+                    for (int i = 0; i < b.partCount; ++i) {
+                        if (IEquals(b.partName[i], name.get<std::string>())) {
+                            return i;
+                        }
+                    }
+                }
+                return -1;
+            };
+            std::array<std::array<bool, kMaxParts>, kMaxParts> edge{};
+            int edges = 0;
+            // a part's "within" (its larger part) is always a link
+            for (int i = 0; i < b.partCount; ++i) {
+                if (const int w = b.within[i]; w >= 0 && !edge[i][w]) {
+                    edge[i][w] = edge[w][i] = true;
+                    ++edges;
+                }
+            }
+            for (const auto& e : hasLinks ? *l : nlohmann::json::array()) {
+                if (!e.is_array() || e.size() != 2) {
+                    SKSE::log::warn("injuries: group {} body.json links: {} is not a [part, part] pair", group, Dump(e));
+                    continue;
+                }
+                const int a = find(e[0]);
+                const int c = find(e[1]);
+                if (a < 0 || c < 0 || a == c || a == b.lungs || c == b.lungs) {
+                    SKSE::log::warn("injuries: group {} body.json links: {} skipped (unknown part, same part or lungs)", group, Dump(e));
+                    continue;
+                }
+                if (!edge[a][c]) {
+                    edge[a][c] = edge[c][a] = true;
+                    ++edges;
+                }
+            }
+            for (int from = 0; from < b.partCount; ++from) {
+                std::array<int, kMaxParts> queue{};
+                int head = 0;
+                int tail = 0;
+                b.dist[from][from] = 0;
+                queue[tail++] = from;
+                while (head < tail) {
+                    const int at = queue[head++];
+                    for (int to = 0; to < b.partCount; ++to) {
+                        if (edge[at][to] && b.dist[from][to] < 0) {
+                            b.dist[from][to] = static_cast<std::int8_t>(b.dist[from][at] + 1);
+                            queue[tail++] = to;
+                        }
+                    }
+                }
+            }
+            b.hasGraph = edges > 0;
+            for (int i = 0; i < b.partCount; ++i) {
+                if (b.hasGraph && i != b.lungs && std::ranges::none_of(edge[i], [](bool x) { return x; })) {
+                    SKSE::log::warn("injuries: group {} body.json links: part '{}' has no link (it never takes a spill)", group, b.partName[i]);
+                }
+            }
+            SKSE::log::info("injuries: group {} part graph: {} links", group, edges);
+        }
+
         // injuries/<group>/body.json (schema: guide.md "Groups"). False: the group is not loaded.
         bool ReadBodyJson(Body& b, const nlohmann::json& j, const std::string& group)
         {
@@ -316,7 +390,12 @@ namespace InjuryConfig
             {
                 std::string name, region;
                 int max, realMax, sex, kind;  // kind 0 core, 1 sexual, 2 lungs
+                int side;                     // 0 none, 1 left, 2 right
                 float weight;
+                std::vector<std::string> nodes;
+                int facing;                   // 0 any, 1 front, 2 back
+                float nodeShare;
+                std::string within;           // the larger part this small part sits on ("" none)
             };
             std::vector<Def> defs;
             const auto p = j.find("parts");
@@ -338,6 +417,21 @@ namespace InjuryConfig
                 d.weight = std::max(0.0f, e.value("weight", d.kind == 2 ? 0.0f : d.kind == 1 ? 0.2f : 1.0f));
                 const std::string sex = e.value("sex", std::string{});
                 d.sex = sex == "female" ? 1 : sex == "male" ? 2 : 0;
+                const std::string side = e.value("side", std::string{});
+                const auto starts = [&](const char* prefix) { return _strnicmp(d.name.c_str(), prefix, std::strlen(prefix)) == 0; };
+                d.side = IEquals(side, "left") ? 1 : IEquals(side, "right") ? 2 : !side.empty() ? 0 :
+                         starts("left ") ? 1 : starts("right ") ? 2 : 0;
+                if (const auto n = e.find("nodes"); n != e.end() && n->is_array()) {
+                    for (const auto& node : *n) {
+                        if (node.is_string() && !node.get<std::string>().empty()) {
+                            d.nodes.push_back(node.get<std::string>());
+                        }
+                    }
+                }
+                const std::string facing = e.value("facing", std::string{});
+                d.facing = IEquals(facing, "front") ? 1 : IEquals(facing, "back") ? 2 : 0;
+                d.nodeShare = std::clamp(e.value("node_share", 1.0f), 0.0f, 1.0f);
+                d.within = e.value("within", std::string{});
                 defs.push_back(std::move(d));
             }
             if (defs.size() > static_cast<std::size_t>(kMaxParts)) {
@@ -371,10 +465,34 @@ namespace InjuryConfig
                 b.partMax[i] = d.max;
                 b.realMax[i] = d.realMax;
                 b.partWeight[i] = d.weight;
+                b.side[i] = static_cast<std::int8_t>(d.side);
+                b.nodes[i] = d.nodes;
+                b.facing[i] = static_cast<std::int8_t>(d.facing);
+                b.nodeShare[i] = d.nodeShare;
                 if (d.kind == 2) {
                     b.lungs = i;
                 }
             }
+            // within: part name -> index, once every part is known (LoadLinks links the pair)
+            b.within.fill(-1);
+            for (int i = 0; i < b.partCount; ++i) {
+                if (defs[i].within.empty()) {
+                    continue;
+                }
+                int to = -1;
+                for (int k = 0; k < b.partCount; ++k) {
+                    if (IEquals(b.partName[k], defs[i].within)) {
+                        to = k;
+                    }
+                }
+                if (to < 0 || to == i || to == b.lungs || i == b.lungs) {
+                    SKSE::log::warn("injuries: group {} body.json part '{}': within '{}' skipped (unknown part, same part or lungs)", group,
+                        b.partName[i], defs[i].within);
+                    continue;
+                }
+                b.within[i] = static_cast<std::int8_t>(to);
+            }
+            LoadLinks(b, j, group);
             // overlay_order: part names, top to bottom; parts not named follow in body order
             std::vector<int> order;
             if (const auto o = j.find("overlay_order"); o != j.end() && o->is_array()) {

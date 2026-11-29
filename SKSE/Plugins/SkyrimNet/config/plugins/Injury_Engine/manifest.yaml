@@ -59,6 +59,28 @@ schema:
         - "Silent"
       category: "Narration"
 
+    - name: "Torture begins"
+      path: "injury_engine.narration.torture_begin_mode"
+      type: "select"
+      description: "A running torture (until stopped) begins: the torturer takes up the method and starts. Direct Narration: narrated when the actors are in sight and SkyrimNet has answered the last narration, otherwise a short-lived event. Event: always a short-lived event only. Silent: nothing. A method switch is not a new begin."
+      defaultValue: "Direct Narration"
+      options:
+        - "Direct Narration"
+        - "Event"
+        - "Silent"
+      category: "Narration"
+
+    - name: "Torture ends"
+      path: "injury_engine.narration.torture_end_mode"
+      type: "select"
+      description: "A running torture ends: stopped, the victim collapsed, or the time limit. Direct Narration: narrated when the actors are in sight and SkyrimNet has answered the last narration, otherwise a short-lived event. Event: always a short-lived event only. Silent: nothing. Endings by death, combat or unloading are not narrated here."
+      defaultValue: "Direct Narration"
+      options:
+        - "Direct Narration"
+        - "Event"
+        - "Silent"
+      category: "Narration"
+
     - name: "Minimum damage for minor"
       path: "injury_engine.ranges.minor_min"
       type: "int"
@@ -150,8 +172,8 @@ schema:
     - name: "NPC must already carry a whip"
       path: "injury_engine.action.require_whip"
       type: "bool"
-      description: "On: only NPCs who already carry the padded whip can choose the whip in the Torture_Target action (pinching, slapping, pulling and punching need nothing). Off: any NPC can whip and is handed a whip for the lashing (taken back afterwards)."
-      defaultValue: true
+      description: "On: only NPCs who already carry the padded whip are offered the whip (the torture actions and the SexLab torture panel, where it is greyed out); pinching, slapping, pulling and punching need nothing. Off: any NPC can whip and is handed a whip for the lashing (taken back afterwards)."
+      defaultValue: false
       category: "Action"
 
     - name: "Add gear to player"
@@ -161,13 +183,22 @@ schema:
       defaultValue: true
       category: "Action"
 
-    - name: "Maximum lashes per action"
-      path: "injury_engine.action.max_strikes"
+    - name: "Strikes in a short torture"
+      path: "injury_engine.action.few_strikes"
       type: "int"
-      description: "Most strikes (lashes, pinches, slaps, ...) the LLM can choose for one Torture_Target action. The action offers up to ten; this setting caps the count."
+      description: "Torture actions ask for 3, 9 or many hits. This setting is only used when an older prompt asks for a few hits: the torture then ends by itself after this many strikes (lashes, slaps, punches; fire, frost and shock: this many seconds of casting)."
       min: 1
-      max: 20
-      defaultValue: 10
+      max: 10
+      defaultValue: 3
+      category: "Action"
+
+    - name: "Torture time limit (seconds)"
+      path: "injury_engine.action.torture_max_seconds"
+      type: "float"
+      description: "A torture started from the SexLab torture panel or a TortureBegins action goes on until it is stopped, the victim dies or collapses, or a fight starts. It also ends after this many real seconds. 0 = no limit."
+      min: 0
+      max: 3600
+      defaultValue: 180
       category: "Action"
 
     - name: "Game hours per heal point"

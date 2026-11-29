@@ -1,0 +1,2 @@
+No loose files in logs/ to move.
+No logs copied: design/build session (animated torture methods), no in-game run since logs/2026-11-27-09-39-33/.

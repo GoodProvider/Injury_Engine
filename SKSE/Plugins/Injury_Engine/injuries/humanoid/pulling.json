@@ -69,6 +69,12 @@
     "ass hole": 0
   },
   "action": {
+    "hint": "pull their hair, ears or limbs",
+    "command": "{speaker} to pull at {target}.",
+    "stop_command": "{speaker} to stop pulling at {target}.",
+    "begin": "{speaker} grabs hold of {target} and begins pulling at {target}.",
+    "end": "{speaker} lets go and stops pulling at {target}.",
+    "end_collapsed": "{target} collapses, and {speaker} lets go and stops pulling at {target}.",
     "alias": "pull",
     "order": 4,
     "verb": "pulls",

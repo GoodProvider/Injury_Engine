@@ -1,0 +1,42 @@
+customCategory: injury_engine_torture_begins
+name: SpeakerTorturesTarget
+label: Start torturing
+description: "[speaker] starts torturing [target]. [hits]: 3 for a short punishment, 9 for a longer one (both end by themselves), many to keep at it until someone stops it. [type] picks how: {{ injury_engine_torture_hints(npc.UUID) }}."
+questEditorId: Injury_Engine
+scriptName: Injury_Engine_Actions
+executionFunctionName: SpeakerTorturesTarget
+defaultPriority: 5
+parameterMapping:
+  - type: speaker
+    name: speaker
+    description: Speaker Actor parameter (triggering entity)
+  - type: dynamic
+    name: target
+    description: Actor the speaker tortures
+  - type: dynamic
+    name: type
+    description: "{{ injury_engine_torture_methods(npc.UUID) }}"
+  - type: dynamic
+    name: hits
+    description: 3|9|many
+eligibilityRules:
+  - conditions:
+      - decoratorName: is_in_combat
+        arguments:
+          - currentActor
+        comparisonOperator: "=="
+        expectedValue: false
+      - decoratorName: is_in_faction
+        arguments:
+          - currentActor
+          - Injury_Engine_TorturerFaction
+        comparisonOperator: "=="
+        expectedValue: false
+      - decoratorName: is_in_faction
+        arguments:
+          - currentActor
+          - Injury_Engine_TorturedFaction
+        comparisonOperator: "=="
+        expectedValue: false
+    logicalOperator: AND
+    required: true

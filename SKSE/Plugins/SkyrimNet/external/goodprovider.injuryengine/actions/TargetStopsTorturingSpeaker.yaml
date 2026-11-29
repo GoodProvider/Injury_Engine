@@ -1,0 +1,25 @@
+customCategory: injury_engine_torture_stops
+name: TargetStopsTorturingSpeaker
+label: Torture stops
+description: "[target] stops torturing [speaker]: [speaker] begs and [target] relents, or the torture ends now."
+questEditorId: Injury_Engine
+scriptName: Injury_Engine_Actions
+executionFunctionName: TargetStopsTorturingSpeaker
+defaultPriority: 5
+parameterMapping:
+  - type: speaker
+    name: speaker
+    description: Speaker Actor parameter (triggering entity)
+  - type: dynamic
+    name: target
+    description: Actor who was torturing the speaker
+eligibilityRules:
+  - conditions:
+      - decoratorName: is_in_faction
+        arguments:
+          - currentActor
+          - Injury_Engine_TorturedFaction
+        comparisonOperator: "=="
+        expectedValue: true
+    logicalOperator: AND
+    required: true

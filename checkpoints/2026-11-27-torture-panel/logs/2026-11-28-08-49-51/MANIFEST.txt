@@ -1,0 +1,3 @@
+Papyrus.0.log	496591	11/28/2026 08:43:15	C:\Users\bhuff\OneDrive\Documents\my games\Skyrim Special Edition\Logs\Script\Papyrus.0.log
+Injury_Engine.log	78980	11/28/2026 08:43:15	C:\Users\bhuff\OneDrive\Documents\my games\Skyrim Special Edition\SKSE\Injury_Engine.log
+Magelight.log	276334	11/28/2026 08:43:18	C:\Users\bhuff\OneDrive\Documents\my games\Skyrim Special Edition\SKSE\Magelight.log

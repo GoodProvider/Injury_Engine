@@ -26,6 +26,13 @@
     { "name": "legs", "region": "limb" },
     { "name": "steam core", "region": "core", "weight": 0.6 }
   ],
+  "links": [
+    ["head", "chassis"],
+    ["chassis", "left arm"],
+    ["chassis", "right arm"],
+    ["chassis", "legs"],
+    ["chassis", "steam core"]
+  ],
   "overlay_order": [
     "head",
     "chassis",

@@ -1,0 +1,1520 @@
+[09:31:52] Injury_Engine loading
+[09:31:52] MagicTarget::AddTarget hooks installed
+[09:31:52] ActorValueOwner::ModActorValue hooks installed
+[09:31:52] ValueModifierEffect::ModifyActorValue hooks installed (plain, dual and absorb)
+[09:31:52] GetFactionFightReaction hook installed
+[09:31:52] ProcessHitData hook installed
+[09:31:52] Actor::HandleHealthDamage hooks installed
+[09:31:52] Papyrus functions registered
+[09:32:18] injuries: loading from C:\Skyrim\dev\skyrim\data\SKSE\Plugins\Injury_Engine\injuries
+[09:32:18] injuries: loaded whipping.json (whipping, model torture)
+[09:32:18] injuries: loaded arrow.json (arrow, model health)
+[09:32:18] injuries: loaded blood_magic.json (blood_magic, model health)
+[09:32:18] injuries: loaded bludgeoning.json (bludgeoning, model health)
+[09:32:18] injuries: loaded burning.json (burning, model health)
+[09:32:18] injuries: loaded clawing.json (clawing, model health)
+[09:32:18] injuries: loaded draining.json (draining, model health)
+[09:32:18] injuries: loaded drowning.json (drowning, model health)
+[09:32:18] injuries: loaded falling.json (falling, model torture)
+[09:32:18] injuries: loaded falling.json (falling_real, model health)
+[09:32:18] injuries: loaded fire.json (fire, model torture)
+[09:32:18] injuries: loaded freezing.json (freezing, model health)
+[09:32:18] injuries: loaded frost.json (frost, model torture)
+[09:32:18] injuries: loaded generic.json (generic, model health)
+[09:32:18] injuries: loaded mauling.json (mauling, model health)
+[09:32:18] injuries: loaded piercing.json (piercing, model health)
+[09:32:18] injuries: loaded pinching.json (pinching, model torture)
+[09:32:18] injuries: loaded poisoning.json (poisoning, model health)
+[09:32:18] injuries: loaded pulling.json (pulling, model torture)
+[09:32:18] injuries: loaded punching.json (punching, model torture)
+[09:32:18] injuries: loaded shock.json (shock, model torture)
+[09:32:18] injuries: loaded shocking.json (shocking, model health)
+[09:32:18] injuries: loaded slapping.json (slapping, model torture)
+[09:32:18] injuries: loaded slashing.json (slashing, model health)
+[09:32:18] injuries: 26 classify rules
+[09:32:18] injuries: group beast_humanoid loaded (7 parts: 6 core, 0 sexual, lungs yes; 5 own files; disabled 0)
+[09:32:18] injuries: group bird loaded (6 parts: 5 core, 0 sexual, lungs yes; 5 own files; disabled 0)
+[09:32:18] injuries: group construct loaded (6 parts: 6 core, 0 sexual, lungs no; 5 own files; disabled 0)
+[09:32:18] injuries: group crustacean loaded (5 parts: 5 core, 0 sexual, lungs no; 5 own files; disabled 0)
+[09:32:18] injuries: group dragon loaded (12 parts: 11 core, 0 sexual, lungs yes; 5 own files; disabled 0)
+[09:32:18] injuries: group dragon_skeletal loaded (11 parts: 11 core, 0 sexual, lungs no; 5 own files; disabled 0)
+[09:32:18] injuries: group dragon_undead loaded (11 parts: 11 core, 0 sexual, lungs no; 5 own files; disabled 0)
+[09:32:18] injuries: group elemental loaded (5 parts: 5 core, 0 sexual, lungs no; 5 own files; disabled 0)
+[09:32:18] injuries: group fish loaded (4 parts: 4 core, 0 sexual, lungs no; 5 own files; disabled 0)
+[09:32:18] injuries: group humanoid_undead loaded (11 parts: 6 core, 5 sexual, lungs no; 5 own files; disabled 0)
+[09:32:18] injuries: group humanoid_vampire loaded (13 parts: 7 core, 5 sexual, lungs yes; 5 own files; disabled 0)
+[09:32:18] injuries: group humanoid_werewolf loaded (13 parts: 7 core, 5 sexual, lungs yes; 11 own files; disabled 0)
+[09:32:18] injuries: group insectoid loaded (12 parts: 7 core, 5 sexual, lungs no; 11 own files; disabled 0)
+[09:32:18] injuries: group plant loaded (6 parts: 6 core, 0 sexual, lungs no; 5 own files; disabled 0)
+[09:32:18] injuries: group quadruped loaded (8 parts: 7 core, 0 sexual, lungs yes; 7 own files; disabled 0)
+[09:32:18] injuries: group spectral_dragon loaded (11 parts: 11 core, 0 sexual, lungs no; 5 own files; disabled 0)
+[09:32:18] injuries: group spirit loaded (4 parts: 4 core, 0 sexual, lungs no; 5 own files; disabled 0)
+[09:32:18] injuries: group tentacled loaded (3 parts: 3 core, 0 sexual, lungs no; 5 own files; disabled 0)
+[09:32:18] injuries: races.json: 46 races, 1 strip prefixes, 52 race forms, 72 contains rules, 7 keyword rules, 2 actors, default humanoid
+[09:32:18] race dump: Dragonborn.esm 04024038 DLC2BoarRace -> quadruped (contains boar)
+[09:32:18] race dump: Dragonborn.esm 0401A50A DLC2ThirskRieklingRace -> humanoid (default)
+[09:32:18] race dump: Dragonborn.esm 04017F44 DLC2RieklingRace -> humanoid (race)
+[09:32:18] race dump: Dragonborn.esm 040179CF DLC2MountedRieklingRace -> humanoid (default)
+[09:32:18] race dump: Skyrim.esm 000B214B dunMiddenEmptyRace -> humanoid (default)
+[09:32:18] race dump: ccbgssse040-advobgobs.esl FE021800 ccBGSSSE040_GoblinRace -> humanoid (default)
+[09:32:18] race dump: ccbgssse040-advobgobs.esl FE021807 ccBGSSSE040_GoblinRaceDuplicate -> humanoid (default)
+[09:32:18] race dump: Dragonborn.esm 0403C35F DLC2FakeCoffinRace -> humanoid (default)
+[09:32:18] race dump: ccbgssse018-shadowrend.esl FE010824 BGSSSE018_ArgonianRaceDoppelganger -> humanoid (keywords)
+[09:32:18] race dump: Skyrim.esm 00013740 ArgonianRace -> humanoid (race)
+[09:32:18] race dump: Skyrim.esm 0008883A ArgonianRaceVampire -> humanoid (race)
+[09:32:18] race dump: Skyrim.esm 000131E7 BearBrownRace -> quadruped (race_form)
+[09:32:18] race dump: Skyrim.esm 0008883C BretonRaceVampire -> humanoid (race)
+[09:32:18] race dump: Skyrim.esm 00108272 BretonRaceChildVampire -> humanoid (race)
+[09:32:18] race dump: Skyrim.esm 0002C65C BretonRaceChild -> humanoid (keywords)
+[09:32:18] race dump: Skyrim.esm 00097A3D DA13AfflictedRace -> humanoid (keywords)
+[09:32:18] race dump: Skyrim.esm 00013741 BretonRace -> humanoid (race)
+[09:32:18] race dump: Skyrim.esm 000131E8 BearBlackRace -> quadruped (race_form)
+[09:32:18] race dump: Dawnguard.esm 02015136 DLC1_BF_ChaurusRace -> insectoid (contains chaurus)
+[09:32:18] race dump: Skyrim.esm 000A5601 ChaurusReaperRace -> insectoid (race)
+[09:32:18] race dump: Skyrim.esm 000131EB ChaurusRace -> insectoid (race)
+[09:32:18] race dump: Dawnguard.esm 020051FB DLC1ChaurusHunterRace -> insectoid (race_form)
+[09:32:18] race dump: nwsFollowerFramework.esp 2341F943 nwsFollowerContainerRace -> humanoid (default)
+[09:32:18] race dump: ccbgssse025-advdsgs.esm 0C1B6918 ccBGSSSE025_CorruptedSprigganRaceMania -> plant (contains spriggan)
+[09:32:18] race dump: ccbgssse025-advdsgs.esm 0C1B691F ccBGSSSE025_CorruptedSprigganRaceDementia -> plant (contains spriggan)
+[09:32:18] race dump: KuroneFollowers.esp FE04F87F UUU_WoodElfRace_Coco -> humanoid (keywords)
+[09:32:18] race dump: KuroneFollowers.esp FE04F880 GGG_RedguardRace_Ela -> humanoid (keywords)
+[09:32:18] race dump: KuroneFollowers.esp FE04F87C QQQ_HighElfRace_Ina -> humanoid (keywords)
+[09:32:18] race dump: KuroneFollowers.esp FE04F87D VVV_NordRace_Kyrie -> humanoid (keywords)
+[09:32:18] race dump: KuroneFollowers.esp FE04FD61 KKK_DarkElfRace_Lamia -> humanoid (keywords)
+[09:32:18] race dump: KuroneFollowers.esp FE04F881 TTT_NordRace_Lili -> humanoid (keywords)
+[09:32:18] race dump: KuroneFollowers.esp FE04F87B NNN_ImperialRace_Nina -> humanoid (keywords)
+[09:32:18] race dump: KuroneFollowers.esp FE04F87A JJJ_ImperialRace_sasha -> humanoid (keywords)
+[09:32:18] race dump: KuroneFollowers.esp FE04F879 MMM_ImperialRace_saya -> humanoid (keywords)
+[09:32:18] race dump: KuroneFollowers.esp FE04F87E YYY_BretonRace_Yumi -> humanoid (keywords)
+[09:32:18] race dump: Skyrim.esm 00013742 DarkElfRace -> humanoid (race)
+[09:32:18] race dump: Skyrim.esm 0008883D DarkElfRaceVampire -> humanoid (race)
+[09:32:18] race dump: ccbgssse025-advdsgs.esm 0C000817 ccBGSSSE025_DarkSeducerRace -> humanoid (keywords)
+[09:32:18] race dump: Dawnguard.esm 02003D02 DLC1DeathHoundCompanionRace -> quadruped (race_form)
+[09:32:18] race dump: Skyrim.esm 00104F45 WhiteStagRace -> quadruped (race_form)
+[09:32:18] race dump: Dawnguard.esm 0200D0B2 DLC1DeerGlowRace -> quadruped (contains deer)
+[09:32:18] race dump: Skyrim.esm 000CF89B DeerRace -> quadruped (contains deer)
+[09:32:18] race dump: Skyrim.esm 000131ED ElkRace -> quadruped (contains elk)
+[09:32:18] race dump: Skyrim.esm 00000019 DefaultRace -> humanoid (default)
+[09:32:18] race dump: Skyrim.esm 000F905F MG07DogRace -> quadruped (contains dog)
+[09:32:18] race dump: Skyrim.esm 000CD657 DA03BarbasDogRace -> quadruped (contains dog)
+[09:32:18] race dump: Dawnguard.esm 0200C5F0 DLC1DeathHoundRace -> quadruped (contains deathhound)
+[09:32:18] race dump: Dawnguard.esm 02018B36 DLC1HuskyBareRace -> quadruped (contains husky)
+[09:32:18] race dump: Dawnguard.esm 02018B33 DLC1HuskyArmoredRace -> quadruped (race_form)
+[09:32:18] race dump: Skyrim.esm 000F1AC4 DogCompanionRace -> quadruped (contains dog)
+[09:32:18] race dump: Skyrim.esm 000131EE DogRace -> quadruped (contains dog)
+[09:32:18] race dump: Dawnguard.esm 02003D01 DLC1HuskyArmoredCompanionRace -> quadruped (contains husky)
+[09:32:18] race dump: Dawnguard.esm 020122B7 DLC1HuskyBareCompanionRace -> quadruped (contains husky)
+[09:32:18] race dump: Update.esm 01002F93 ccBGSSSE036_BoneWolfCompanionRace -> quadruped (contains wolf)
+[09:32:18] race dump: Skyrim.esm 000EBE18 SkeletonNecroPriestRace -> humanoid_undead (contains skeleton)
+[09:32:18] race dump: Skyrim.esm 000131EF DragonPriestRace -> humanoid_undead (race)
+[09:32:18] race dump: ccvsvsse003-necroarts.esl FE03780C ccVSVSSE003_LichRace -> humanoid_undead (contains lich)
+[09:32:18] race dump: Dragonborn.esm 0403911A DLC2AcolyteDragonPriestRace -> humanoid_undead (race_form)
+[09:32:18] race dump: Skyrim.esm 001052A3 UndeadDragonRace -> dragon_skeletal (race_form)
+[09:32:18] race dump: Dragonborn.esm 0402C88C DLC2DragonBlackRace -> dragon (contains dragon)
+[09:32:18] race dump: Dragonborn.esm 0402C88B DragonBlackRace -> dragon (contains dragon)
+[09:32:18] race dump: Skyrim.esm 00012E82 DragonRace -> dragon (race)
+[09:32:18] race dump: Dawnguard.esm 020117DE DLC1UndeadDragonRace -> dragon_skeletal (race)
+[09:32:18] race dump: Skyrim.esm 000E7713 AlduinRace -> dragon (keywords)
+[09:32:18] race dump: Dragonborn.esm 0402A6FD DLC2HulkingDraugrRace -> humanoid_undead (contains draugr)
+[09:32:18] race dump: Skyrim.esm 00000D53 DraugrRace -> humanoid_undead (race)
+[09:32:18] race dump: Dawnguard.esm 0200894D DLC1SoulCairnSkeletonArmorRace -> humanoid_undead (contains skeleton)
+[09:32:18] race dump: Dragonborn.esm 0401B637 DLC2AshSpawnRace -> humanoid_undead (race_form)
+[09:32:18] race dump: Dawnguard.esm 0200483B testDraugrRace -> humanoid_undead (contains draugr)
+[09:32:18] race dump: Dawnguard.esm 020023E2 SkeletonArmorRace -> humanoid_undead (contains skeleton)
+[09:32:18] race dump: Skyrim.esm 000F71DC DraugrMagicRace -> humanoid_undead (race)
+[09:32:18] race dump: Dawnguard.esm 02007AF3 DLC1SoulCairnKeeperRace -> humanoid (default)
+[09:32:18] race dump: Dragonborn.esm 04035538 DLC2DremoraRace -> humanoid (keywords)
+[09:32:18] race dump: Skyrim.esm 000131F0 DremoraRace -> humanoid (race)
+[09:32:18] race dump: Skyrim.esm 000131F1 DwarvenCenturionRace -> construct (race)
+[09:32:18] race dump: ccbgssse010-petdwarvenarmoredmudcrab.esl FE006800 ccBGSSSE010_PetDwarvenMudcrabRace -> construct (contains dwarven)
+[09:32:18] race dump: Dragonborn.esm 0402B014 DLC2DwarvenBallistaRace -> construct (contains dwarven)
+[09:32:18] race dump: Skyrim.esm 000131F2 DwarvenSphereRace -> construct (race)
+[09:32:18] race dump: ccafdsse001-dwesanctuary.esm 0E000800 ccAARSSE001DwarvenSpherePetRace -> construct (contains dwarven)
+[09:32:18] race dump: ccafdsse001-dwesanctuary.esm 0E000802 ccAARSSE001DwarvenSpiderPetRace -> construct (contains dwarven)
+[09:32:18] race dump: Skyrim.esm 000131F3 DwarvenSpiderRace -> construct (race)
+[09:32:18] race dump: ccbgssse025-advdsgs.esm 0C000A76 ccBGSSSE025_ElytraRace -> insectoid (contains elytra)
+[09:32:18] race dump: ccbgssse025-advdsgs.esm 0C000A52 ccBGSSSE025_ElytraRace_PET -> insectoid (contains elytra)
+[09:32:18] race dump: Skyrim.esm 000B6F95 MagicAnomalyRace -> humanoid (default)
+[09:32:18] race dump: Skyrim.esm 000131F4 FalmerRace -> humanoid (race)
+[09:32:18] race dump: Dawnguard.esm 0201AACC FalmerFrozenVampRace -> humanoid (default)
+[09:32:18] race dump: Skyrim.esm 000131F5 AtronachFlameRace -> elemental (race_form)
+[09:32:18] race dump: ccvsvsse002-pets.esl FE01580E ccVSVSSE002_FoxRace -> quadruped (contains fox)
+[09:32:18] race dump: Skyrim.esm 00109C7C FoxRace -> quadruped (race_form)
+[09:32:18] race dump: Skyrim.esm 000131F6 AtronachFrostRace -> elemental (race_form)
+[09:32:18] race dump: Skyrim.esm 000131F8 FrostbiteSpiderRace -> insectoid (race)
+[09:32:18] race dump: Skyrim.esm 0004E507 FrostbiteSpiderRaceGiant -> insectoid (race)
+[09:32:18] race dump: Dragonborn.esm 04027483 DLC2ExpSpiderPackmuleRace -> insectoid (contains spider)
+[09:32:18] race dump: Skyrim.esm 00053477 FrostbiteSpiderRaceLarge -> insectoid (race)
+[09:32:18] race dump: Dragonborn.esm 04014449 DLC2ExpSpiderBaseRace -> insectoid (contains spider)
+[09:32:18] race dump: ccvsvsse002-pets.esl FE015811 ccVSVSSE002_SpiderRace -> insectoid (contains spider)
+[09:32:18] race dump: Dawnguard.esm 02019D86 DLC1GargoyleVariantGreenRace -> elemental (contains gargoyle)
+[09:32:18] race dump: Dawnguard.esm 02010D00 DLC1GargoyleVariantBossRace -> elemental (race_form)
+[09:32:18] race dump: Dawnguard.esm 0200A2C6 DLC1GargoyleRace -> elemental (contains gargoyle)
+[09:32:18] race dump: Dragonborn.esm 0401CAD8 DLC2GhostFrostGiantRace -> spirit (contains ghost)
+[09:32:18] race dump: ccvsvsse003-necroarts.esl FE03780E ccVSVSSE003_BoneColossusRace -> humanoid_undead (contains bonecolossus)
+[09:32:18] race dump: Skyrim.esm 000CAE13 C00GiantOutsideWhiterunRace -> humanoid (default)
+[09:32:18] race dump: Skyrim.esm 000131F9 GiantRace -> humanoid (race)
+[09:32:18] race dump: ccvsvsse002-pets.esl FE015812 ccVSVSSE002_GoatRace -> quadruped (contains goat)
+[09:32:18] race dump: Skyrim.esm 0006FC4A GoatDomesticsRace -> quadruped (contains goat)
+[09:32:18] race dump: Skyrim.esm 000131FA GoatRace -> quadruped (race_form)
+[09:32:18] race dump: ccbgssse025-advdsgs.esm 0C000816 ccBGSSSE025_GoldenSaintRace -> humanoid (keywords)
+[09:32:18] race dump: Skyrim.esm 000131FB HagravenRace -> humanoid (race)
+[09:32:18] race dump: Skyrim.esm 00013743 HighElfRace -> humanoid (race)
+[09:32:18] race dump: Dawnguard.esm 0200377D SnowElfRace -> humanoid (keywords)
+[09:32:18] race dump: Skyrim.esm 00088840 HighElfRaceVampire -> humanoid (race)
+[09:32:18] race dump: Skyrim.esm 0004E785 CowRace -> quadruped (race_form)
+[09:32:18] race dump: Dragonborn.esm 0401DCB9 DLC2SeekerRace -> tentacled (race_form)
+[09:32:18] race dump: Skyrim.esm 000131FC HorkerRace -> quadruped (race_form)
+[09:32:18] race dump: ccbgssse001-fish.esm 06000BFC ccBGSSSE001_HorkerRaceVampire -> quadruped (contains horker)
+[09:32:18] race dump: Skyrim.esm 000DE505 CartHorseRace -> quadruped (contains horse)
+[09:32:18] race dump: ccvsvsse001-winter.esl FE01ED61 ccVSVSSE001_ReindeerRace -> quadruped (contains deer)
+[09:32:18] race dump: Skyrim.esm 000131FD HorseRace -> quadruped (race_form)
+[09:32:18] race dump: Skyrim.esm 000131FE IceWraithRace -> spirit (race_form)
+[09:32:18] race dump: Dragonborn.esm 04029EE7 DLC2dunKarstaagIceWraithRace -> spirit (contains icewraith)
+[09:32:18] race dump: Skyrim.esm 0002C659 ImperialRaceChild -> humanoid (keywords)
+[09:32:18] race dump: Skyrim.esm 00013744 ImperialRace -> humanoid (race)
+[09:32:18] race dump: Skyrim.esm 00088844 ImperialRaceVampire -> humanoid (race)
+[09:32:18] race dump: Skyrim.esm 00071E6A InvisibleRace -> humanoid (keywords)
+[09:32:18] race dump: ccbgssse018-shadowrend.esl FE010828 BGSSSE018_KhajiitRaceDoppelganger -> humanoid (keywords)
+[09:32:18] race dump: Skyrim.esm 00013745 KhajiitRace -> humanoid (race)
+[09:32:18] race dump: Skyrim.esm 00088845 KhajiitRaceVampire -> humanoid (race)
+[09:32:18] race dump: Dragonborn.esm 04014495 DLC2LurkerRace -> beast_humanoid (race_form)
+[09:32:18] race dump: Skyrim.esm 000131FF MammothRace -> quadruped (race_form)
+[09:32:18] race dump: ccbgssse001-fish.esm 060FEC48 ccBGSSSE001_MudcrabRaceFlamingPot -> crustacean (contains mudcrab)
+[09:32:18] race dump: ccbgssse001-fish.esm 0600081B ccBGSSSE001_MudcrabRaceFrenzied -> crustacean (contains mudcrab)
+[09:32:18] race dump: Dragonborn.esm 0401B647 DLC2MudcrabSolstheimRace -> crustacean (contains mudcrab)
+[09:32:18] race dump: Skyrim.esm 000BA545 MudcrabRace -> crustacean (race_form)
+[09:32:18] race dump: ccbgssse001-fish.esm 06033A4F ccBGSSSE001_ViriyaMudcrabPetRace -> crustacean (contains mudcrab)
+[09:32:18] race dump: Dragonborn.esm 04028580 DLC2NetchCalfRace -> tentacled (contains netch)
+[09:32:18] race dump: Dragonborn.esm 0401FEB8 DLC2NetchRace -> tentacled (race_form)
+[09:32:18] race dump: Update.esm 01002F74 ccBGSSSE035_NixHoundCompanionRace -> quadruped (contains hound)
+[09:32:18] race dump: ccbgssse035-petnhound.esl FE011861 ccBGSSSE035_NixHoundEnemyRace -> quadruped (contains hound)
+[09:32:18] race dump: ccbgssse018-shadowrend.esl FE010829 BGSSSE018_NordRaceDoppelganger -> humanoid (keywords)
+[09:32:18] race dump: Dawnguard.esm 02004D31 TestRace -> humanoid (keywords)
+[09:32:18] race dump: Skyrim.esm 00013746 NordRace -> humanoid (race)
+[09:32:18] race dump: Skyrim.esm 0007EAF3 NordRaceAstrid -> humanoid (keywords)
+[09:32:18] race dump: SkadiFollower.esp FE04C85F SkadiRace -> humanoid (keywords)
+[09:32:18] race dump: Skyrim.esm 00088794 NordRaceVampire -> humanoid (race)
+[09:32:18] race dump: Skyrim.esm 0010760A ManakinRace -> humanoid (keywords)
+[09:32:18] race dump: Dawnguard.esm 0200E88A DLC1NordRace -> humanoid (keywords)
+[09:32:18] race dump: Dragonborn.esm 0403CA97 DLC2MiraakRace -> humanoid (default)
+[09:32:18] race dump: Skyrim.esm 0002C65B NordRaceChild -> humanoid (keywords)
+[09:32:18] race dump: Skyrim.esm 000A82BA ElderRaceVampire -> humanoid (race)
+[09:32:18] race dump: Skyrim.esm 00067CD8 ElderRace -> humanoid (race)
+[09:32:18] race dump: ccbgssse018-shadowrend.esl FE01082A BGSSSE018_OrcRaceDoppelganger -> humanoid (keywords)
+[09:32:18] race dump: Skyrim.esm 000A82B9 OrcRaceVampire -> humanoid (race)
+[09:32:18] race dump: Skyrim.esm 00013747 OrcRace -> humanoid (race)
+[09:32:18] race dump: ccvsvsse002-pets.esl FE01580F ccVSVSSE002_RabbitRace -> quadruped (contains rabbit)
+[09:32:18] race dump: Skyrim.esm 0006DC99 HareRace -> quadruped (race_form)
+[09:32:18] race dump: Skyrim.esm 000A919D ChickenRace -> bird (race_form)
+[09:32:18] race dump: Skyrim.esm 00013748 RedguardRace -> humanoid (race)
+[09:32:18] race dump: Skyrim.esm 00088846 RedguardRaceVampire -> humanoid (race)
+[09:32:18] race dump: Skyrim.esm 0002C65A RedguardRaceChild -> humanoid (keywords)
+[09:32:18] race dump: Dawnguard.esm 0200D0B6 DLC1SabreCatGlowRace -> quadruped (race_form)
+[09:32:18] race dump: Skyrim.esm 00013200 SabreCatRace -> quadruped (contains sabrecat)
+[09:32:18] race dump: Dragonborn.esm 0401B658 DLC2AshHopperRace -> insectoid (race_form)
+[09:32:18] race dump: ccvsvsse002-pets.esl FE015810 ccVSVSSE002_SkeeverRace -> quadruped (contains skeever)
+[09:32:18] race dump: Skyrim.esm 00013201 SkeeverRace -> quadruped (contains skeever)
+[09:32:18] race dump: Skyrim.esm 000C3EDF SkeeverWhiteRace -> quadruped (race_form)
+[09:32:18] race dump: Dawnguard.esm 02006AFA DLC1SoulCairnSkeletonNecroRace -> humanoid_undead (contains skeleton)
+[09:32:18] race dump: Dragonborn.esm 0403CECB DLC2RigidSkeletonRace -> humanoid_undead (contains skeleton)
+[09:32:18] race dump: ccvsvsse003-necroarts.esl FE03780D ccVSVSSE003_TorturedShadeRace -> humanoid (default)
+[09:32:18] race dump: Dawnguard.esm 02019FD3 DLC1BlackSkeletonRace -> humanoid_undead (contains skeleton)
+[09:32:18] race dump: Skyrim.esm 000B9FD7 RigidSkeletonRace -> humanoid_undead (contains skeleton)
+[09:32:18] race dump: Skyrim.esm 000B7998 skeletonRace -> humanoid_undead (race)
+[09:32:18] race dump: Skyrim.esm 000EB872 SkeletonNecroRace -> humanoid_undead (race)
+[09:32:18] race dump: Dawnguard.esm 0200A94B DLC01SoulCairnBonemanRace -> humanoid_undead (contains boneman)
+[09:32:18] race dump: Skyrim.esm 00013203 SlaughterfishRace -> fish (race_form)
+[09:32:18] race dump: Skyrim.esm 000131E9 BearSnowRace -> quadruped (race_form)
+[09:32:18] race dump: Dawnguard.esm 020117F4 DLC1TrollFrostRaceArmored -> beast_humanoid (race_form)
+[09:32:18] race dump: Skyrim.esm 00013206 TrollFrostRace -> beast_humanoid (contains troll)
+[09:32:18] race dump: Skyrim.esm 00013202 SabreCatSnowyRace -> quadruped (race_form)
+[09:32:18] race dump: Dragonborn.esm 0401F98F dlc2SpectralDragonRace -> spectral_dragon (race_form)
+[09:32:18] race dump: Dragonborn.esm 0401B644 DLC2SprigganBurntRace -> plant (contains spriggan)
+[09:32:18] race dump: Dawnguard.esm 02013B77 SprigganEarthMotherRace -> plant (contains spriggan)
+[09:32:18] race dump: Skyrim.esm 00013204 SprigganRace -> plant (contains spriggan)
+[09:32:18] race dump: Skyrim.esm 000F3903 SprigganMatronRace -> plant (race_form)
+[09:32:18] race dump: Dragonborn.esm 04027BFC dlc2AshGuardianRace -> elemental (race_form)
+[09:32:18] race dump: Skyrim.esm 000131F7 AtronachStormRace -> elemental (contains atronach)
+[09:32:18] race dump: Dawnguard.esm 02015C34 DLC1LD_ForgemasterRace -> construct (race_form)
+[09:32:18] race dump: Dawnguard.esm 020117F5 DLC1TrollRaceArmored -> beast_humanoid (race_form)
+[09:32:18] race dump: Skyrim.esm 00013205 TrollRace -> beast_humanoid (contains troll)
+[09:32:18] race dump: Dawnguard.esm 0200283A DLC1VampireBeastRace -> humanoid_vampire (race)
+[09:32:18] race dump: ccbgssse069-contest.esl FE036829 ccBGSSSE069_FrostbiteSpiderRaceGiant -> insectoid (contains spider)
+[09:32:18] race dump: Skyrim.esm 000CDD84 WerewolfBeastRace -> humanoid_werewolf (race)
+[09:32:18] race dump: Dragonborn.esm 0401E17B DLC2WerebearBeastRace -> humanoid_werewolf (race)
+[09:32:18] race dump: ccbgssse067-daedinv.esm 0B1DB955 ccBGSSSE067_WightRace -> humanoid_undead (contains wight)
+[09:32:18] race dump: Skyrim.esm 000F1182 WispShadeRace -> spirit (contains wisp)
+[09:32:18] race dump: Skyrim.esm 00013208 WispRace -> spirit (race_form)
+[09:32:18] race dump: ccvsvsse003-necroarts.esl FE03780F ccVSVSSE003_WailingWraithRace -> spirit (contains wraith)
+[09:32:18] race dump: Dragonborn.esm 04029EFC DLC2dunInstrumentsRace -> humanoid (default)
+[09:32:18] race dump: Dawnguard.esm 02002AE0 DLC1SoulCairnSoulWispRace -> spirit (race_form)
+[09:32:18] race dump: Skyrim.esm 00013209 WitchlightRace -> spirit (contains witchlight)
+[09:32:18] race dump: Skyrim.esm 0009AA3C SwarmRace -> humanoid (default)
+[09:32:18] race dump: Skyrim.esm 0009AA44 SprigganSwarmRace -> plant (contains spriggan)
+[09:32:18] race dump: Skyrim.esm 0001320A WolfRace -> quadruped (race_form)
+[09:32:18] race dump: Skyrim.esm 00106C10 C06WolfSpiritRace -> quadruped (contains wolf)
+[09:32:18] race dump: ccbgssse018-shadowrend.esl FE01082B BGSSSE018_WoodElfRaceDoppelganger -> humanoid (keywords)
+[09:32:18] race dump: Skyrim.esm 00088884 WoodElfRaceVampire -> humanoid (race)
+[09:32:18] race dump: Skyrim.esm 00013749 WoodElfRace -> humanoid (race)
+[09:32:18] race dump: ccbgssse003-zombies.esl FE001D6B ccBGSSSE003ZombieRace -> humanoid_undead (contains zombie)
+[09:32:18] race dump: 207 races
+[09:32:18] Classifier: weapon DiaryOfMine.esm 0x404724 -> 16404724 (slapping)
+[09:32:18] Classifier: torture MGEF Injury_Engine.esp 0x813 -> FE05C813 (fire)
+[09:32:18] Classifier: torture MGEF Injury_Engine.esp 0x814 -> FE05C814 (frost)
+[09:32:18] Classifier: torture MGEF Injury_Engine.esp 0x815 -> FE05C815 (shock)
+[09:32:18] Classifier: hit, combat and active effect event sinks registered
+[09:32:18] InjuryEngine: death and object load event sinks registered
+[09:32:18] InjuryEngine: scene factions SexLab:found OStim:found
+[09:32:18] truce: SkyrimNet API found (version 15), decisions available
+[09:32:18] decorators: registered injury_engine_torture_methods
+[09:32:18] decorators: registered injury_engine_torture_hints
+[09:32:18] decorators: registered injury_engine_strike_methods
+[09:32:18] decorators: registered injury_engine_strike_hints
+[09:32:18] decorators: registered injury_engine_torture_methods_any
+[09:32:18] decorators: registered injury_engine_torture_hints_any
+[09:32:18] Overlay: view created
+[09:32:36] co-save loaded 1 actors (record version 8)
+[09:32:36] Overlay: DomReady
+[09:32:38] Overlay: enabled
+[09:32:38] verbose logging on
+[09:32:39] [hook] AddTarget victim:00000014 effect:1C00182C item:1C00182E caster:00000014 added:true torture source:-1
+[09:32:39] [hook] AddTarget victim:00000014 effect:1C000D63 item:1C000D64 caster:00000014 added:true torture source:-1
+[09:32:59] [hook] AddTarget victim:00000014 effect:290CC298 item:290CC299 caster:00000014 added:true torture source:-1
+[09:32:59] [hook] AddTarget victim:00000014 effect:290A8B7E item:290A8B7F caster:00000014 added:true torture source:-1
+[09:32:59] [hook] AddTarget victim:29000D95 effect:290A8B7E item:290A8B7F caster:29000D95 added:true torture source:-1
+[09:33:07] [hook] AddTarget victim:00000014 effect:11038058 item:11038059 caster:00000014 added:true torture source:-1
+[09:33:07] [hook] AddTarget victim:00000014 effect:1103FC37 item:11038059 caster:00000014 added:true torture source:-1
+[09:33:07] [hook] AddTarget victim:00000014 effect:1103FC38 item:11038059 caster:00000014 added:true torture source:-1
+[09:33:07] [hook] AddTarget victim:00000014 effect:1107E075 item:11038059 caster:00000014 added:true torture source:-1
+[09:33:07] [hook] AddTarget victim:00000014 effect:1107F09D item:11038059 caster:00000014 added:true torture source:-1
+[09:33:07] [hook] AddTarget victim:00000014 effect:1107E073 item:11038059 caster:00000014 added:true torture source:-1
+[09:33:53] [hook] AddTarget victim:24005902 effect:00109631 item:0010E307 caster:24005902 added:true torture source:-1
+[09:33:53] [hook] AddTarget victim:24005902 effect:00109630 item:0010E307 caster:24005902 added:true torture source:-1
+[09:33:53] race 00013749 WoodElfRace -> humanoid (race)
+[09:33:53] Torture:Short:Start Bob orders Nia The Nerd to whip Coralyn with the padded whip.
+[09:34:00] strike chain 24005902: start whip:true spell:00000000
+[09:34:00] strike chain: swing 1 24005902 -> 29000D95 gap:0.00s (first)
+[09:34:01] [hook] AddTarget victim:29000D95 effect:FE05C810 item:FE05C811 caster:24005902 added:true torture source:-1
+[09:34:01] [hook] AddTarget victim:29000D95 effect:FE05C819 item:FE05C811 caster:24005902 added:true torture source:-1
+[09:34:01] [hook] ProcessHitData seq:1 victim:29000D95 attacker:24005902 weapon:FE05C803 damage:1.00
+[09:34:01] classify 29000D95: melee hit weapon FE05C803 attacker 24005902 -> ignore
+[09:34:01] [hook] ProcessHitData padded whip victim:29000D95 attacker:24005902 damage:1.00 -> 0
+[09:34:01] hit event target:29000D95 source:FE05C803 cause:24005902 projectile:00000000 bash:false torture:none whip:true torture weapon:false
+[09:34:01] take health 29000D95 points:1 health:150.0 -> 149.1 (max 150.0, floor 15.0)
+[09:34:01] torture: Nia The Nerd (24005902) ➤ Coralyn (29000D95) | whipping left arm point:0+1 level:undamaged amount:0.0 health:99.4% actual:150.0/150.0 skipped:0
+[09:34:01] hit 29000D95 whipping part:left arm level:0 types:whipping:1 fresh:true deficit:0 -> 1
+[09:34:01] take health 29000D95 points:1 health:149.1 -> 148.2 (max 150.0, floor 15.0)
+[09:34:01] hit 29000D95 whipping part:left arm level:1 types:whipping:2 fresh:false deficit:1 -> 2
+[09:34:01] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:34:01] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:34:01] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:34:01] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:34:01] Overlay: push 1053 bytes
+[09:34:01] take hits: 29000D95 whipping mask:2 level:0 fresh:true count:1
+[09:34:01] strike chain: swing 2 24005902 -> 29000D95 gap:0.83s (next)
+[09:34:01] [hook] AddTarget victim:29000D95 effect:FE05C810 item:FE05C811 caster:24005902 added:true torture source:-1
+[09:34:01] [hook] AddTarget victim:29000D95 effect:FE05C819 item:FE05C811 caster:24005902 added:true torture source:-1
+[09:34:01] [hook] ProcessHitData seq:2 victim:29000D95 attacker:24005902 weapon:FE05C803 damage:1.00
+[09:34:01] classify 29000D95: melee hit weapon FE05C803 attacker 24005902 -> ignore
+[09:34:01] [hook] ProcessHitData padded whip victim:29000D95 attacker:24005902 damage:1.00 -> 0
+[09:34:01] hit event target:29000D95 source:FE05C803 cause:24005902 projectile:00000000 bash:false torture:none whip:true torture weapon:false
+[09:34:02] Torture:Short:Start Nia The Nerd hits Coralyn with a biting leather lash hitting Coralyn's left arm, a sudden, sharp slap of raw shock. The bite is clean and hot, an electric burst that rattles Coralyn's nerves and makes Coralyn flinch, leaving a pulsing throb behind as Coralyn's body scrambles to react.
+[09:34:02] take health 29000D95 points:1 health:150.0 -> 149.1 (max 150.0, floor 15.0)
+[09:34:02] hit 29000D95 whipping part:face level:0 types:whipping:1 fresh:false deficit:2 -> 3
+[09:34:02] take health 29000D95 points:1 health:149.1 -> 148.2 (max 150.0, floor 15.0)
+[09:34:02] hit 29000D95 whipping part:face level:1 types:whipping:2 fresh:false deficit:3 -> 4
+[09:34:02] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:34:02] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:34:02] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:34:02] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:34:02] Overlay: push 1053 bytes
+[09:34:02] strike chain: swing 3 24005902 -> 29000D95 gap:0.78s (next)
+[09:34:03] take hits: 29000D95 whipping mask:1 level:0 fresh:false count:1
+[09:34:03] [hook] ModActorValue victim:29000D95 damage:-3.65 skipped (in HandleHealthDamage:false internal:true)
+[09:34:03] [hook] HandleHealthDamage victim:29000D95 damage:-3.65 internal, passed
+[09:34:03] strike chain: swing 4 24005902 -> 29000D95 gap:0.75s (next)
+[09:34:03] scan effects 29000D95
+[09:34:03] take health 29000D95 points:1 health:146.5 -> 145.5 (max 150.0, floor 15.0)
+[09:34:03] torture: Nia The Nerd (24005902) ➤ Coralyn (29000D95) | whipping back point:0+1 level:undamaged amount:0.0 health:97% actual:146.5/150.0 skipped:3
+[09:34:03] hit 29000D95 whipping part:back level:0 types:whipping:1 fresh:false deficit:4 -> 5
+[09:34:03] take health 29000D95 points:1 health:145.5 -> 144.6 (max 150.0, floor 15.0)
+[09:34:03] hit 29000D95 whipping part:back level:1 types:whipping:2 fresh:false deficit:5 -> 6
+[09:34:03] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:34:03] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:34:03] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:34:03] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:34:03] Overlay: push 1053 bytes
+[09:34:03] Torture:direct:Start Nia The Nerd hits Coralyn with a biting leather lash, The bite is clean and hot, an electric burst that rattles Coralyn's nerves and makes Coralyn flinch, leaving a pulsing throb behind as Coralyn's body scrambles to react.
+[09:34:04] strike chain: swing 5 24005902 -> 29000D95 gap:0.77s (next)
+[09:34:04] [hook] ModActorValue victim:29000D95 damage:-0.10 skipped (in HandleHealthDamage:false internal:true)
+[09:34:04] [hook] HandleHealthDamage victim:29000D95 damage:-0.10 internal, passed
+[09:34:04] take health 29000D95 points:1 health:144.5 -> 143.6 (max 150.0, floor 15.0)
+[09:34:04] hit 29000D95 whipping part:right arm level:0 types:whipping:1 fresh:false deficit:6 -> 7
+[09:34:04] take health 29000D95 points:1 health:143.6 -> 142.7 (max 150.0, floor 15.0)
+[09:34:04] hit 29000D95 whipping part:right arm level:1 types:whipping:2 fresh:false deficit:7 -> 8
+[09:34:04] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:34:04] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:34:04] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:34:04] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:34:04] Overlay: push 1053 bytes
+[09:34:04] strike chain: swing 6 24005902 -> 29000D95 gap:0.75s (next)
+[09:34:05] take health 29000D95 points:1 health:144.4 -> 143.5 (max 150.0, floor 15.0)
+[09:34:05] torture: Nia The Nerd (24005902) ➤ Coralyn (29000D95) | whipping right leg point:0+1 level:undamaged amount:0.0 health:95.7% actual:144.4/150.0 skipped:3
+[09:34:05] hit 29000D95 whipping part:right leg level:0 types:whipping:1 fresh:false deficit:8 -> 9
+[09:34:05] take health 29000D95 points:1 health:143.5 -> 142.6 (max 150.0, floor 15.0)
+[09:34:05] hit 29000D95 whipping part:right leg level:1 types:whipping:2 fresh:false deficit:9 -> 10
+[09:34:05] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:34:05] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:34:05] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:34:05] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:34:05] Overlay: push 1053 bytes
+[09:34:05] Torture:Short:Update Nia The Nerd hits Coralyn with a biting leather lash hitting Coralyn's face, a sudden, sharp slap of raw shock. The bite is clean and hot, an electric burst that rattles Coralyn's nerves and makes Coralyn flinch, leaving a pulsing throb behind as Coralyn's body scrambles to react.
+[09:34:05] strike chain: swing 7 24005902 -> 29000D95 gap:0.75s (next)
+[09:34:05] [hook] ModActorValue victim:29000D95 damage:-1.72 skipped (in HandleHealthDamage:false internal:true)
+[09:34:05] [hook] HandleHealthDamage victim:29000D95 damage:-1.72 internal, passed
+[09:34:05] scan effects 29000D95
+[09:34:05] take hits: 29000D95 whipping mask:32 level:0 fresh:false count:3
+[09:34:06] Torture:Short:Start Nia The Nerd hits Coralyn again and again with a biting leather lash, the last one hitting Coralyn's right leg, a sudden, sharp slap of raw shock. The bite is clean and hot, an electric burst that rattles Coralyn's nerves and makes Coralyn flinch, leaving a pulsing throb behind as Coralyn's body scrambles to react.
+[09:34:06] strike chain: swing 8 24005902 -> 29000D95 gap:0.72s (next)
+[09:34:06] strike chain: swing 9 24005902 -> 29000D95 gap:0.73s (next)
+[09:34:07] take health 29000D95 points:1 health:147.4 -> 146.4 (max 150.0, floor 15.0)
+[09:34:07] torture: Nia The Nerd (24005902) ➤ Coralyn (29000D95) | whipping left arm point:2+1 level:light amount:0.0 health:97.6% actual:147.4/150.0 skipped:1
+[09:34:07] hit 29000D95 whipping part:left arm level:1 types:whipping:3 fresh:false deficit:10 -> 11
+[09:34:07] take health 29000D95 points:1 health:146.4 -> 145.5 (max 150.0, floor 15.0)
+[09:34:07] hit 29000D95 whipping part:left arm level:1 types:whipping:4 fresh:false deficit:11 -> 12
+[09:34:07] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:34:07] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:34:07] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:34:07] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:34:07] Overlay: push 1053 bytes
+[09:34:07] take hits: 29000D95 whipping mask:2 level:1 fresh:false count:1
+[09:34:08] take health 29000D95 points:1 health:145.5 -> 144.6 (max 150.0, floor 15.0)
+[09:34:08] hit 29000D95 whipping part:left arm level:2 types:whipping:5 fresh:false deficit:12 -> 13
+[09:34:08] take health 29000D95 points:1 health:144.6 -> 143.7 (max 150.0, floor 15.0)
+[09:34:08] hit 29000D95 whipping part:left arm level:2 types:whipping:6 fresh:false deficit:13 -> 14
+[09:34:08] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:34:08] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:34:08] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:34:08] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:34:08] Overlay: push 1053 bytes
+[09:34:08] Torture:Short:Update Nia The Nerd hits Coralyn with a biting leather lash hitting Coralyn's left arm across skin that is already tender. The dull ache spikes into a searing, white-hot flash as the lash digs into swollen, inflamed flesh, driving the breath from Coralyn's lungs and turning a sore spot into radiating fire.
+[09:34:08] take hits: 29000D95 whipping mask:2 level:2 fresh:false count:1
+[09:34:09] strike chain: swing 10 24005902 -> 29000D95 gap:2.25s (stall)
+[09:34:09] take health 29000D95 points:1 health:143.7 -> 142.8 (max 150.0, floor 15.0)
+[09:34:09] torture: Nia The Nerd (24005902) ➤ Coralyn (29000D95) | whipping right leg point:2+1 level:light amount:0.0 health:95.2% actual:143.7/150.0 skipped:3
+[09:34:09] hit 29000D95 whipping part:right leg level:1 types:whipping:3 fresh:false deficit:14 -> 15
+[09:34:09] take health 29000D95 points:1 health:142.8 -> 141.9 (max 150.0, floor 15.0)
+[09:34:09] hit 29000D95 whipping part:right leg level:1 types:whipping:4 fresh:false deficit:15 -> 16
+[09:34:09] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:34:09] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:34:09] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:34:09] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:34:09] Overlay: push 1053 bytes
+[09:34:09] Torture:Short:Update Nia The Nerd hits Coralyn with a biting leather lash hitting Coralyn's left arm, and the blow tears open knitting skin and crushes half-healed muscle. The steady throb becomes a blinding, nauseating jolt that drops straight into Coralyn's gut, breaking Coralyn's composure and forcing an involuntary gasp or moan from Coralyn. The smell of sweat and blood rises from Coralyn.
+[09:34:09] take health 29000D95 points:1 health:141.9 -> 141.0 (max 150.0, floor 15.0)
+[09:34:09] hit 29000D95 whipping part:left arm level:2 types:whipping:7 fresh:false deficit:16 -> 17
+[09:34:09] take health 29000D95 points:1 health:141.0 -> 140.1 (max 150.0, floor 15.0)
+[09:34:09] hit 29000D95 whipping part:left arm level:2 types:whipping:8 fresh:false deficit:17 -> 18
+[09:34:09] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:34:09] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:34:09] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:34:09] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:34:09] Overlay: push 1053 bytes
+[09:34:09] [hook] AddTarget victim:29000D95 effect:FE05C810 item:FE05C811 caster:24005902 added:true torture source:-1
+[09:34:09] [hook] AddTarget victim:29000D95 effect:FE05C819 item:FE05C811 caster:24005902 added:true torture source:-1
+[09:34:09] [hook] ProcessHitData seq:3 victim:29000D95 attacker:24005902 weapon:FE05C803 damage:1.00
+[09:34:09] classify 29000D95: melee hit weapon FE05C803 attacker 24005902 -> ignore
+[09:34:09] [hook] ProcessHitData padded whip victim:29000D95 attacker:24005902 damage:1.00 -> 0
+[09:34:09] hit event target:29000D95 source:FE05C803 cause:24005902 projectile:00000000 bash:false torture:none whip:true torture weapon:false
+[09:34:09] convert 29000D95 excess:6.60 budget:1.21 credit:0.00 spent:0.91 source:false full_speed:false points left:17
+[09:34:09] [hook] ModActorValue victim:29000D95 damage:-5.69 skipped (in HandleHealthDamage:false internal:true)
+[09:34:09] [hook] HandleHealthDamage victim:29000D95 damage:-5.69 internal, passed
+[09:34:09] Overlay: push 1053 bytes
+[09:34:09] scan effects 29000D95
+[09:34:10] strike chain: swing 11 24005902 -> 29000D95 gap:0.83s (next)
+[09:34:10] take hits: 29000D95 whipping mask:2 level:2 fresh:false count:1
+[09:34:10] strike chain: swing 12 24005902 -> 29000D95 gap:0.73s (next)
+[09:34:11] Torture:Short:Update Nia The Nerd hits Coralyn with a biting leather lash hitting Coralyn's left arm, and the blow tears open knitting skin and crushes half-healed muscle. The steady throb becomes a blinding, nauseating jolt that drops straight into Coralyn's gut, breaking Coralyn's composure and forcing an involuntary gasp or moan from Coralyn. The smell of sweat and blood rises from Coralyn.
+[09:34:11] strike chain: swing 13 24005902 -> 29000D95 gap:0.73s (next)
+[09:34:11] take health 29000D95 points:1 health:141.9 -> 141.0 (max 150.0, floor 15.0)
+[09:34:11] torture: Nia The Nerd (24005902) ➤ Coralyn (29000D95) | whipping back point:2+1 level:light amount:0.0 health:94% actual:141.9/150.0 skipped:3
+[09:34:11] hit 29000D95 whipping part:back level:1 types:whipping:3 fresh:false deficit:17 -> 18
+[09:34:11] take health 29000D95 points:1 health:141.0 -> 140.1 (max 150.0, floor 15.0)
+[09:34:11] hit 29000D95 whipping part:back level:1 types:whipping:4 fresh:false deficit:18 -> 19
+[09:34:11] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:34:11] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:34:11] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:34:11] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:34:11] Overlay: push 1053 bytes
+[09:34:11] convert 29000D95 excess:7.39 budget:1.03 credit:0.00 spent:0.91 source:false full_speed:false points left:18
+[09:34:11] [hook] ModActorValue victim:29000D95 damage:-6.47 skipped (in HandleHealthDamage:false internal:true)
+[09:34:11] [hook] HandleHealthDamage victim:29000D95 damage:-6.47 internal, passed
+[09:34:11] Overlay: push 1053 bytes
+[09:34:11] scan effects 29000D95
+[09:34:12] take health 29000D95 points:1 health:133.6 -> 132.7 (max 150.0, floor 15.0)
+[09:34:12] hit 29000D95 whipping part:right leg level:2 types:whipping:5 fresh:false deficit:18 -> 19
+[09:34:12] take health 29000D95 points:1 health:132.7 -> 131.8 (max 150.0, floor 15.0)
+[09:34:12] hit 29000D95 whipping part:right leg level:2 types:whipping:6 fresh:false deficit:19 -> 20
+[09:34:12] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:34:12] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:34:12] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:34:12] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:34:12] Overlay: push 1053 bytes
+[09:34:12] strike chain: swing 14 24005902 -> 29000D95 gap:0.77s (next)
+[09:34:12] take hits: 29000D95 whipping mask:32 level:2 fresh:false count:3
+[09:34:13] strike chain: swing 15 24005902 -> 29000D95 gap:0.75s (next)
+[09:34:13] [hook] ModActorValue victim:29000D95 damage:-3.02 skipped (in HandleHealthDamage:false internal:true)
+[09:34:13] [hook] HandleHealthDamage victim:29000D95 damage:-3.02 internal, passed
+[09:34:13] scan effects 29000D95
+[09:34:13] take health 29000D95 points:1 health:131.8 -> 130.8 (max 150.0, floor 15.0)
+[09:34:13] torture: Nia The Nerd (24005902) ➤ Coralyn (29000D95) | whipping right arm point:1+1 level:light amount:0.0 health:87.2% actual:131.8/150.0 skipped:3
+[09:34:13] hit 29000D95 whipping part:right arm level:1 types:whipping:2 fresh:false deficit:20 -> 21
+[09:34:13] take health 29000D95 points:1 health:130.8 -> 129.9 (max 150.0, floor 15.0)
+[09:34:13] hit 29000D95 whipping part:right arm level:1 types:whipping:3 fresh:false deficit:21 -> 22
+[09:34:13] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:34:13] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:34:13] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:34:13] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:34:13] Overlay: push 1053 bytes
+[09:34:13] strike chain: swing 16 24005902 -> 29000D95 gap:0.72s (next)
+[09:34:14] take health 29000D95 points:1 health:129.9 -> 129.0 (max 150.0, floor 15.0)
+[09:34:14] hit 29000D95 whipping part:left leg level:0 types:whipping:1 fresh:false deficit:22 -> 23
+[09:34:14] take health 29000D95 points:1 health:129.0 -> 128.1 (max 150.0, floor 15.0)
+[09:34:14] hit 29000D95 whipping part:left leg level:1 types:whipping:2 fresh:false deficit:23 -> 24
+[09:34:14] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:34:14] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:34:14] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:34:14] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:34:14] Overlay: push 1053 bytes
+[09:34:14] scan effects 29000D95
+[09:34:14] Torture:Short:Update Nia The Nerd hits Coralyn again and again with a biting leather lash, the last one hitting Coralyn's right leg, and the blow tears open knitting skin and crushes half-healed muscle. The steady throb becomes a blinding, nauseating jolt that drops straight into Coralyn's gut, breaking Coralyn's composure and forcing an involuntary gasp or moan from Coralyn. The smell of sweat and blood rises from Coralyn.
+[09:34:14] strike chain: swing 17 24005902 -> 29000D95 gap:0.77s (next)
+[09:34:15] take health 29000D95 points:1 health:128.1 -> 127.2 (max 150.0, floor 15.0)
+[09:34:15] torture: Nia The Nerd (24005902) ➤ Coralyn (29000D95) | whipping face point:1+1 level:light amount:0.0 health:84.8% actual:128.1/150.0 skipped:3
+[09:34:15] hit 29000D95 whipping part:face level:1 types:whipping:2 fresh:false deficit:24 -> 25
+[09:34:15] take health 29000D95 points:1 health:127.2 -> 126.3 (max 150.0, floor 15.0)
+[09:34:15] hit 29000D95 whipping part:face level:1 types:whipping:3 fresh:false deficit:25 -> 26
+[09:34:15] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:34:15] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:34:15] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:34:15] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:34:15] Overlay: push 1053 bytes
+[09:34:15] take health 29000D95 points:1 health:126.3 -> 125.4 (max 150.0, floor 15.0)
+[09:34:15] hit 29000D95 whipping part:right leg level:2 types:whipping:7 fresh:false deficit:26 -> 27
+[09:34:15] take health 29000D95 points:1 health:125.4 -> 124.5 (max 150.0, floor 15.0)
+[09:34:15] hit 29000D95 whipping part:right leg level:2 types:whipping:8 fresh:false deficit:27 -> 28
+[09:34:15] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:34:15] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:34:15] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:34:15] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:34:15] Overlay: push 1053 bytes
+[09:34:15] scan effects 29000D95
+[09:34:15] take hits: 29000D95 whipping mask:1 level:1 fresh:false count:3
+[09:34:16] [hook] ModActorValue victim:29000D95 damage:-0.12 skipped (in HandleHealthDamage:false internal:true)
+[09:34:16] [hook] HandleHealthDamage victim:29000D95 damage:-0.12 internal, passed
+[09:34:16] strike chain: swing 18 24005902 -> 29000D95 gap:1.88s (next)
+[09:34:16] take health 29000D95 points:1 health:124.5 -> 123.5 (max 150.0, floor 15.0)
+[09:34:16] torture: Nia The Nerd (24005902) ➤ Coralyn (29000D95) | whipping right arm point:3+1 level:light amount:0.0 health:82.4% actual:124.5/150.0 skipped:3
+[09:34:16] hit 29000D95 whipping part:right arm level:1 types:whipping:4 fresh:false deficit:28 -> 29
+[09:34:16] take health 29000D95 points:1 health:123.5 -> 122.6 (max 150.0, floor 15.0)
+[09:34:16] hit 29000D95 whipping part:right arm level:2 types:whipping:5 fresh:false deficit:29 -> 30
+[09:34:16] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:34:16] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:34:16] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:34:16] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:34:16] Overlay: push 1053 bytes
+[09:34:17] take health 29000D95 points:1 health:122.6 -> 121.7 (max 150.0, floor 15.0)
+[09:34:17] hit 29000D95 whipping part:left arm level:2 types:whipping:9 fresh:false deficit:30 -> 31
+[09:34:17] take health 29000D95 points:1 health:121.7 -> 120.8 (max 150.0, floor 15.0)
+[09:34:17] hit 29000D95 whipping part:left arm level:2 types:whipping:10 fresh:false deficit:31 -> 32
+[09:34:17] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:34:17] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:34:17] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:34:17] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:34:17] Overlay: push 1054 bytes
+[09:34:17] strike chain: swing 19 24005902 -> 29000D95 gap:0.73s (next)
+[09:34:17] [hook] AddTarget victim:29000D95 effect:FE05C810 item:FE05C811 caster:24005902 added:true torture source:-1
+[09:34:17] [hook] AddTarget victim:29000D95 effect:FE05C819 item:FE05C811 caster:24005902 added:true torture source:-1
+[09:34:17] [hook] ProcessHitData seq:4 victim:29000D95 attacker:24005902 weapon:FE05C803 damage:1.00
+[09:34:17] classify 29000D95: melee hit weapon FE05C803 attacker 24005902 -> ignore
+[09:34:17] [hook] ProcessHitData padded whip victim:29000D95 attacker:24005902 damage:1.00 -> 0
+[09:34:17] hit event target:29000D95 source:FE05C803 cause:24005902 projectile:00000000 bash:false torture:none whip:true torture weapon:false
+[09:34:17] Torture:Short:Start Nia The Nerd hits Coralyn again and again with a biting leather lash, the last one hitting Coralyn's face across skin that is already tender. The dull ache spikes into a searing, white-hot flash as the lash digs into swollen, inflamed flesh, driving the breath from Coralyn's lungs and turning a sore spot into radiating fire.
+[09:34:17] strike chain: swing 20 24005902 -> 29000D95 gap:0.80s (next)
+[09:34:17] take health 29000D95 points:1 health:123.4 -> 122.5 (max 150.0, floor 15.0)
+[09:34:17] torture: Nia The Nerd (24005902) ➤ Coralyn (29000D95) | whipping left leg point:2+1 level:light amount:0.0 health:81.6% actual:123.4/150.0 skipped:3
+[09:34:17] hit 29000D95 whipping part:left leg level:1 types:whipping:3 fresh:false deficit:32 -> 33
+[09:34:17] take health 29000D95 points:1 health:122.5 -> 121.6 (max 150.0, floor 15.0)
+[09:34:17] hit 29000D95 whipping part:left leg level:1 types:whipping:4 fresh:false deficit:33 -> 34
+[09:34:17] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:34:17] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:34:17] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:34:17] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:34:17] Overlay: push 1054 bytes
+[09:34:18] [hook] ModActorValue victim:29000D95 damage:-2.57 skipped (in HandleHealthDamage:false internal:true)
+[09:34:18] [hook] HandleHealthDamage victim:29000D95 damage:-2.57 internal, passed
+[09:34:18] scan effects 29000D95
+[09:34:18] strike chain: swing 21 24005902 -> 29000D95 gap:0.75s (next)
+[09:34:19] [hook] ModActorValue victim:29000D95 damage:-0.81 skipped (in HandleHealthDamage:false internal:true)
+[09:34:19] [hook] HandleHealthDamage victim:29000D95 damage:-0.81 internal, passed
+[09:34:19] strike chain: swing 22 24005902 -> 29000D95 gap:0.72s (next)
+[09:34:19] take health 29000D95 points:1 health:119.0 -> 118.1 (max 150.0, floor 15.0)
+[09:34:19] torture: Nia The Nerd (24005902) ➤ Coralyn (29000D95) | whipping left arm point:10+1 level:medium amount:0.0 health:78.7% actual:119.0/150.0 skipped:1
+[09:34:19] hit 29000D95 whipping part:left arm level:2 types:whipping:11 fresh:false deficit:34 -> 35
+[09:34:19] take health 29000D95 points:1 health:118.1 -> 117.2 (max 150.0, floor 15.0)
+[09:34:19] hit 29000D95 whipping part:left arm level:3 types:whipping:12 fresh:false deficit:35 -> 36
+[09:34:19] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:34:19] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:34:19] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:34:19] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:34:19] Overlay: push 1054 bytes
+[09:34:19] take health 29000D95 points:1 health:117.2 -> 116.2 (max 150.0, floor 15.0)
+[09:34:19] hit 29000D95 whipping part:left leg level:2 types:whipping:5 fresh:false deficit:36 -> 37
+[09:34:19] take health 29000D95 points:1 health:116.2 -> 115.3 (max 150.0, floor 15.0)
+[09:34:19] hit 29000D95 whipping part:left leg level:2 types:whipping:6 fresh:false deficit:37 -> 38
+[09:34:19] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:34:19] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:34:19] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:34:19] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:34:19] Overlay: push 1054 bytes
+[09:34:19] scan effects 29000D95
+[09:34:19] Torture:direct:Start Nia The Nerd hits Coralyn with a biting leather lash, The dull ache spikes into a searing, white-hot flash as the lash digs into swollen, inflamed flesh, driving the breath from Coralyn's lungs and turning a sore spot into radiating fire.
+[09:34:20] strike chain: swing 23 24005902 -> 29000D95 gap:0.75s (next)
+[09:34:20] [hook] ModActorValue victim:29000D95 damage:-0.41 skipped (in HandleHealthDamage:false internal:true)
+[09:34:20] [hook] HandleHealthDamage victim:29000D95 damage:-0.41 internal, passed
+[09:34:20] take hits: 29000D95 whipping mask:16 level:2 fresh:false count:6
+[09:34:20] [hook] ModActorValue victim:29000D95 damage:-0.50 skipped (in HandleHealthDamage:false internal:true)
+[09:34:20] [hook] HandleHealthDamage victim:29000D95 damage:-0.50 internal, passed
+[09:34:20] strike chain: swing 24 24005902 -> 29000D95 gap:0.72s (next)
+[09:34:20] scan effects 29000D95
+[09:34:21] Torture:Short:Start Nia The Nerd hits Coralyn again and again with a biting leather lash, the last one hitting Coralyn's left leg, and the blow tears open knitting skin and crushes half-healed muscle. The steady throb becomes a blinding, nauseating jolt that drops straight into Coralyn's gut, breaking Coralyn's composure and forcing an involuntary gasp or moan from Coralyn. The smell of sweat and blood rises from Coralyn.
+[09:34:21] strike chain: swing 25 24005902 -> 29000D95 gap:0.72s (next)
+[09:34:21] convert 29000D95 excess:2.22 budget:1.09 credit:0.00 spent:0.91 source:false full_speed:false points left:37
+[09:34:21] [hook] ModActorValue victim:29000D95 damage:-1.31 skipped (in HandleHealthDamage:false internal:true)
+[09:34:21] [hook] HandleHealthDamage victim:29000D95 damage:-1.31 internal, passed
+[09:34:21] Overlay: push 1054 bytes
+[09:34:22] strike chain: swing 26 24005902 -> 29000D95 gap:0.77s (next)
+[09:34:22] [hook] ModActorValue victim:29000D95 damage:-1.46 skipped (in HandleHealthDamage:false internal:true)
+[09:34:22] [hook] HandleHealthDamage victim:29000D95 damage:-1.46 internal, passed
+[09:34:22] scan effects 29000D95
+[09:34:23] strike chain: swing 27 24005902 -> 29000D95 gap:0.70s (next)
+[09:34:23] [hook] ModActorValue victim:29000D95 damage:-0.71 skipped (in HandleHealthDamage:false internal:true)
+[09:34:23] [hook] HandleHealthDamage victim:29000D95 damage:-0.71 internal, passed
+[09:34:23] [hook] ModActorValue victim:29000D95 damage:-0.30 skipped (in HandleHealthDamage:false internal:true)
+[09:34:23] [hook] HandleHealthDamage victim:29000D95 damage:-0.30 internal, passed
+[09:34:23] scan effects 29000D95
+[09:34:23] strike chain: swing 28 24005902 -> 29000D95 gap:0.72s (next)
+[09:34:24] [hook] ModActorValue victim:29000D95 damage:-0.51 skipped (in HandleHealthDamage:false internal:true)
+[09:34:24] [hook] HandleHealthDamage victim:29000D95 damage:-0.51 internal, passed
+[09:34:24] strike chain: swing 29 24005902 -> 29000D95 gap:0.72s (next)
+[09:34:24] [hook] ModActorValue victim:29000D95 damage:-0.51 skipped (in HandleHealthDamage:false internal:true)
+[09:34:24] [hook] HandleHealthDamage victim:29000D95 damage:-0.51 internal, passed
+[09:34:24] scan effects 29000D95
+[09:34:25] strike chain: swing 30 24005902 -> 29000D95 gap:0.75s (next)
+[09:34:25] [hook] ModActorValue victim:29000D95 damage:-0.31 skipped (in HandleHealthDamage:false internal:true)
+[09:34:25] [hook] HandleHealthDamage victim:29000D95 damage:-0.31 internal, passed
+[09:34:42] strike chain: swing 31 24005902 -> 29000D95 gap:17.17s (stall)
+[09:34:42] strike chain 24005902: stop after 31 swings
+[09:34:43] Torture:direct:Start Nia The Nerd hits Coralyn with a biting leather lash, The steady throb becomes a blinding, nauseating jolt that drops straight into Coralyn's gut, breaking Coralyn's composure and forcing an involuntary gasp or moan from Coralyn. The smell of sweat and blood rises from Coralyn.
+[09:34:43] [hook] ModActorValue victim:29000D95 damage:-1.52 skipped (in HandleHealthDamage:false internal:true)
+[09:34:43] [hook] HandleHealthDamage victim:29000D95 damage:-1.52 internal, passed
+[09:34:43] scan effects 29000D95
+[09:34:43] [hook] AddTarget victim:24005902 effect:00109631 item:0010E307 caster:24005902 added:true torture source:-1
+[09:34:43] [hook] AddTarget victim:24005902 effect:00109630 item:0010E307 caster:24005902 added:true torture source:-1
+[09:34:43] [hook] ModActorValue victim:29000D95 damage:-0.77 skipped (in HandleHealthDamage:false internal:true)
+[09:34:43] [hook] HandleHealthDamage victim:29000D95 damage:-0.77 internal, passed
+[09:34:43] Torture:Short:Start Bob orders Nia The Nerd to slap Coralyn.
+[09:34:44] [hook] ModActorValue victim:29000D95 damage:-0.71 skipped (in HandleHealthDamage:false internal:true)
+[09:34:44] [hook] HandleHealthDamage victim:29000D95 damage:-0.71 internal, passed
+[09:34:44] scan effects 29000D95
+[09:34:44] convert 29000D95 excess:0.71 budget:0.92 credit:0.00 spent:0.91 source:false full_speed:false points left:36
+[09:34:44] Overlay: push 1054 bytes
+[09:34:45] [hook] ModActorValue victim:29000D95 damage:-1.71 skipped (in HandleHealthDamage:false internal:true)
+[09:34:45] [hook] HandleHealthDamage victim:29000D95 damage:-1.71 internal, passed
+[09:34:45] scan effects 29000D95
+[09:34:45] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:34:45] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:34:46] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:34:46] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:34:46] scan effects 29000D95
+[09:34:47] [hook] ModActorValue victim:29000D95 damage:-0.71 skipped (in HandleHealthDamage:false internal:true)
+[09:34:47] [hook] HandleHealthDamage victim:29000D95 damage:-0.71 internal, passed
+[09:34:47] [hook] ModActorValue victim:29000D95 damage:-0.81 skipped (in HandleHealthDamage:false internal:true)
+[09:34:47] [hook] HandleHealthDamage victim:29000D95 damage:-0.81 internal, passed
+[09:34:48] scan effects 29000D95
+[09:34:48] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:34:48] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:34:49] [hook] ModActorValue victim:29000D95 damage:-1.01 skipped (in HandleHealthDamage:false internal:true)
+[09:34:49] [hook] HandleHealthDamage victim:29000D95 damage:-1.01 internal, passed
+[09:34:49] scan effects 29000D95
+[09:34:49] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:34:49] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:34:50] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:34:50] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:34:50] scan effects 29000D95
+[09:34:50] strike chain 24005902: start whip:false spell:00000000
+[09:34:50] strike chain: swing 1 24005902 -> 29000D95 gap:0.00s (first)
+[09:34:50] hit event target:29000D95 source:16404724 cause:24005902 projectile:00000000 bash:false torture:none whip:false torture weapon:true
+[09:34:50] [hook] AddTarget victim:29000D95 effect:16404726 item:16404728 caster:24005902 added:true torture source:-1
+[09:34:50] [hook] ProcessHitData seq:5 victim:29000D95 attacker:24005902 weapon:16404724 damage:1.00
+[09:34:50] classify 29000D95: melee hit weapon 16404724 attacker 24005902 -> slapping
+[09:34:50] take health 29000D95 skipped: points:0 health:117.2 floor:15.0
+[09:34:50] torture: Nia The Nerd (24005902) ➤ Coralyn (29000D95) | slapping back point:0+1 level:medium amount:1.0 health:78.1% actual:117.2/150.0 skipped:0
+[09:34:50] hit 29000D95 slapping part:back level:2 types:whipping:4 slapping:1 fresh:false deficit:36 -> 36
+[09:34:50] [hook] ProcessHitData torture victim:29000D95 attacker:24005902 source:slapping damage:1.00 -> 0
+[09:34:50] hit event target:29000D95 source:16404724 cause:24005902 projectile:00000000 bash:false torture:none whip:false torture weapon:true
+[09:34:50] [hook] AddTarget victim:29000D95 effect:FE05C819 item:FE05C81A caster:29000D95 added:true torture source:-1
+[09:34:50] quiet marker: victim 29000D95
+[09:34:50] take hits: 29000D95 slapping mask:8 level:2 fresh:false count:1
+[09:34:50] Overlay: push 1053 bytes
+[09:34:51] convert 29000D95 excess:0.91 budget:0.98 credit:0.00 spent:0.91 source:false full_speed:false points left:35
+[09:34:51] strike chain: swing 2 24005902 -> 29000D95 gap:1.00s (next)
+[09:34:51] Torture:Short:Start Nia The Nerd hits Coralyn with a stinging open hand hitting Coralyn's back, and the blow lands squarely on swollen, bruised flesh. The hot ache bursts into a deep, sickening throb that rattles through Coralyn, breaking Coralyn's composure and forcing a cry from Coralyn; Coralyn's ears ring and Coralyn's eyes stream.
+[09:34:51] hit event target:29000D95 source:16404724 cause:24005902 projectile:00000000 bash:false torture:none whip:false torture weapon:true
+[09:34:51] [hook] AddTarget victim:29000D95 effect:16404726 item:16404728 caster:24005902 added:true torture source:-1
+[09:34:51] [hook] ProcessHitData seq:6 victim:29000D95 attacker:24005902 weapon:16404724 damage:1.00
+[09:34:51] classify 29000D95: melee hit weapon 16404724 attacker 24005902 -> slapping
+[09:34:51] take health 29000D95 skipped: points:0 health:122.6 floor:15.0
+[09:34:51] hit 29000D95 slapping part:back level:2 types:whipping:4 slapping:2 fresh:false deficit:35 -> 35
+[09:34:51] [hook] ProcessHitData torture victim:29000D95 attacker:24005902 source:slapping damage:1.00 -> 0
+[09:34:51] hit event target:29000D95 source:16404724 cause:24005902 projectile:00000000 bash:false torture:none whip:false torture weapon:true
+[09:34:51] [hook] ModActorValue victim:29000D95 damage:-4.82 skipped (in HandleHealthDamage:false internal:true)
+[09:34:51] [hook] HandleHealthDamage victim:29000D95 damage:-4.82 internal, passed
+[09:34:51] Overlay: push 1053 bytes
+[09:34:51] scan effects 29000D95
+[09:34:52] take hits: 29000D95 slapping mask:8 level:2 fresh:false count:1
+[09:34:52] strike chain: swing 3 24005902 -> 29000D95 gap:0.93s (next)
+[09:34:52] [hook] ModActorValue victim:29000D95 damage:-1.02 skipped (in HandleHealthDamage:false internal:true)
+[09:34:52] [hook] HandleHealthDamage victim:29000D95 damage:-1.02 internal, passed
+[09:34:52] hit event target:29000D95 source:16404724 cause:24005902 projectile:00000000 bash:false torture:none whip:false torture weapon:true
+[09:34:52] [hook] AddTarget victim:29000D95 effect:16404726 item:16404728 caster:24005902 added:true torture source:-1
+[09:34:52] [hook] ProcessHitData seq:7 victim:29000D95 attacker:24005902 weapon:16404724 damage:1.00
+[09:34:52] classify 29000D95: melee hit weapon 16404724 attacker 24005902 -> slapping
+[09:34:52] take health 29000D95 skipped: points:0 health:118.1 floor:15.0
+[09:34:52] torture: Nia The Nerd (24005902) ➤ Coralyn (29000D95) | slapping back point:2+1 level:medium amount:1.0 health:78.7% actual:118.1/150.0 skipped:1
+[09:34:52] hit 29000D95 slapping part:back level:2 types:whipping:4 slapping:3 fresh:false deficit:35 -> 35
+[09:34:52] [hook] ProcessHitData torture victim:29000D95 attacker:24005902 source:slapping damage:1.00 -> 0
+[09:34:52] hit event target:29000D95 source:16404724 cause:24005902 projectile:00000000 bash:false torture:none whip:false torture weapon:true
+[09:34:52] [hook] AddTarget victim:29000D95 effect:FE05C819 item:FE05C81A caster:29000D95 added:true torture source:-1
+[09:34:52] quiet marker: victim 29000D95
+[09:34:53] Overlay: push 1053 bytes
+[09:34:53] scan effects 29000D95
+[09:34:53] Torture:Short:Update Nia The Nerd hits Coralyn with a stinging open hand hitting Coralyn's back, and the blow lands squarely on swollen, bruised flesh. The hot ache bursts into a deep, sickening throb that rattles through Coralyn, breaking Coralyn's composure and forcing a cry from Coralyn; Coralyn's ears ring and Coralyn's eyes stream.
+[09:34:53] strike chain: swing 4 24005902 -> 29000D95 gap:0.93s (next)
+[09:34:53] [hook] ModActorValue victim:29000D95 damage:-2.05 skipped (in HandleHealthDamage:false internal:true)
+[09:34:53] [hook] HandleHealthDamage victim:29000D95 damage:-2.05 internal, passed
+[09:34:53] hit event target:29000D95 source:16404724 cause:24005902 projectile:00000000 bash:false torture:none whip:false torture weapon:true
+[09:34:53] [hook] AddTarget victim:29000D95 effect:16404726 item:16404728 caster:24005902 added:true torture source:-1
+[09:34:53] [hook] ProcessHitData seq:8 victim:29000D95 attacker:24005902 weapon:16404724 damage:1.00
+[09:34:53] classify 29000D95: melee hit weapon 16404724 attacker 24005902 -> slapping
+[09:34:53] take health 29000D95 skipped: points:0 health:118.1 floor:15.0
+[09:34:53] torture: Nia The Nerd (24005902) ➤ Coralyn (29000D95) | slapping face point:0+1 level:light amount:1.0 health:78.7% actual:118.1/150.0 skipped:0
+[09:34:53] hit 29000D95 slapping part:face level:1 types:whipping:2 slapping:1 fresh:false deficit:35 -> 35
+[09:34:53] [hook] ProcessHitData torture victim:29000D95 attacker:24005902 source:slapping damage:1.00 -> 0
+[09:34:53] hit event target:29000D95 source:16404724 cause:24005902 projectile:00000000 bash:false torture:none whip:false torture weapon:true
+[09:34:53] [hook] AddTarget victim:29000D95 effect:FE05C819 item:FE05C81A caster:29000D95 added:true torture source:-1
+[09:34:53] quiet marker: victim 29000D95
+[09:34:54] take hits: 29000D95 slapping mask:1 level:1 fresh:false count:2
+[09:34:54] Overlay: push 1053 bytes
+[09:34:54] convert 29000D95 excess:2.43 budget:1.10 credit:0.00 spent:0.91 source:false full_speed:false points left:34
+[09:34:54] [hook] ModActorValue victim:29000D95 damage:-1.52 skipped (in HandleHealthDamage:false internal:true)
+[09:34:54] [hook] HandleHealthDamage victim:29000D95 damage:-1.52 internal, passed
+[09:34:54] strike chain: swing 5 24005902 -> 29000D95 gap:0.95s (next)
+[09:34:54] scan effects 29000D95
+[09:34:54] hit event target:29000D95 source:16404724 cause:24005902 projectile:00000000 bash:false torture:none whip:false torture weapon:true
+[09:34:54] [hook] AddTarget victim:29000D95 effect:16404726 item:16404728 caster:24005902 added:true torture source:-1
+[09:34:54] [hook] ProcessHitData seq:9 victim:29000D95 attacker:24005902 weapon:16404724 damage:1.00
+[09:34:54] classify 29000D95: melee hit weapon 16404724 attacker 24005902 -> slapping
+[09:34:54] take health 29000D95 skipped: points:0 health:119.0 floor:15.0
+[09:34:54] hit 29000D95 slapping part:face level:1 types:whipping:2 slapping:2 fresh:false deficit:34 -> 34
+[09:34:54] [hook] ProcessHitData torture victim:29000D95 attacker:24005902 source:slapping damage:1.00 -> 0
+[09:34:54] hit event target:29000D95 source:16404724 cause:24005902 projectile:00000000 bash:false torture:none whip:false torture weapon:true
+[09:34:54] [hook] ModActorValue victim:29000D95 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[09:34:54] [hook] HandleHealthDamage victim:29000D95 damage:-0.61 internal, passed
+[09:34:54] Overlay: push 1053 bytes
+[09:34:55] Torture:Short:Update Nia The Nerd hits Coralyn again and again with a stinging open hand, the last one hitting Coralyn's face on skin already flushed and tender. The stinging warmth flares into a sharp, burning throb as the hand lands on the swollen handprint, and Coralyn gasps despite trying not to.
+[09:34:55] strike chain: swing 6 24005902 -> 29000D95 gap:0.97s (next)
+[09:34:55] [hook] ModActorValue victim:29000D95 damage:-0.98 skipped (in HandleHealthDamage:false internal:true)
+[09:34:55] [hook] HandleHealthDamage victim:29000D95 damage:-0.98 internal, passed
+[09:34:55] scan effects 29000D95
+[09:34:55] hit event target:29000D95 source:16404724 cause:24005902 projectile:00000000 bash:false torture:none whip:false torture weapon:true
+[09:34:55] [hook] AddTarget victim:29000D95 effect:16404726 item:16404728 caster:24005902 added:true torture source:-1
+[09:34:55] [hook] ProcessHitData seq:10 victim:29000D95 attacker:24005902 weapon:16404724 damage:1.00
+[09:34:55] classify 29000D95: melee hit weapon 16404724 attacker 24005902 -> slapping
+[09:34:55] take health 29000D95 points:1 health:119.0 -> 118.1 (max 150.0, floor 15.0)
+[09:34:55] torture: Nia The Nerd (24005902) ➤ Coralyn (29000D95) | slapping face point:2+1 level:light amount:1.0 health:78.7% actual:119.0/150.0 skipped:1
+[09:34:55] hit 29000D95 slapping part:face level:1 types:whipping:2 slapping:3 fresh:false deficit:34 -> 35
+[09:34:55] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:34:55] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:34:55] [hook] ProcessHitData torture victim:29000D95 attacker:24005902 source:slapping damage:1.00 -> 0
+[09:34:55] hit event target:29000D95 source:16404724 cause:24005902 projectile:00000000 bash:false torture:none whip:false torture weapon:true
+[09:34:55] [hook] AddTarget victim:29000D95 effect:FE05C819 item:FE05C81A caster:29000D95 added:true torture source:-1
+[09:34:55] quiet marker: victim 29000D95
+[09:34:56] strike chain: swing 7 24005902 -> 29000D95 gap:0.95s (next)
+[09:34:56] take hits: 29000D95 slapping mask:1 level:1 fresh:false count:2
+[09:34:56] Overlay: push 1053 bytes
+[09:34:56] [hook] ModActorValue victim:29000D95 damage:-1.83 skipped (in HandleHealthDamage:false internal:true)
+[09:34:56] [hook] HandleHealthDamage victim:29000D95 damage:-1.83 internal, passed
+[09:34:56] hit event target:29000D95 source:16404724 cause:24005902 projectile:00000000 bash:false torture:none whip:false torture weapon:true
+[09:34:56] [hook] AddTarget victim:29000D95 effect:16404726 item:16404728 caster:24005902 added:true torture source:-1
+[09:34:56] [hook] ProcessHitData seq:11 victim:29000D95 attacker:24005902 weapon:16404724 damage:1.00
+[09:34:56] classify 29000D95: melee hit weapon 16404724 attacker 24005902 -> slapping
+[09:34:56] take health 29000D95 points:1 health:118.1 -> 117.2 (max 150.0, floor 15.0)
+[09:34:56] hit 29000D95 slapping part:back level:1 types:whipping:3 slapping:4 fresh:false deficit:35 -> 36
+[09:34:56] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:34:56] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:34:56] [hook] ProcessHitData torture victim:29000D95 attacker:24005902 source:slapping damage:1.00 -> 0
+[09:34:56] hit event target:29000D95 source:16404724 cause:24005902 projectile:00000000 bash:false torture:none whip:false torture weapon:true
+[09:34:56] Torture:Short:Update Nia The Nerd hits Coralyn again and again with a stinging open hand, the last one hitting Coralyn's face on skin already flushed and tender. The stinging warmth flares into a sharp, burning throb as the hand lands on the swollen handprint, and Coralyn gasps despite trying not to.
+[09:34:57] Overlay: push 1053 bytes
+[09:34:57] scan effects 29000D95
+[09:34:57] [hook] ModActorValue victim:29000D95 damage:-0.41 skipped (in HandleHealthDamage:false internal:true)
+[09:34:57] [hook] HandleHealthDamage victim:29000D95 damage:-0.41 internal, passed
+[09:34:57] strike chain: swing 8 24005902 -> 29000D95 gap:0.95s (next)
+[09:34:57] take hits: 29000D95 slapping mask:8 level:1 fresh:false count:1
+[09:34:57] Torture:Short:Start Nia The Nerd hits Coralyn with a stinging open hand hitting Coralyn's back on skin already flushed and tender. The stinging warmth flares into a sharp, burning throb as the hand lands on the swollen handprint, and Coralyn gasps despite trying not to.
+[09:34:58] strike chain: swing 9 24005902 -> 29000D95 gap:0.90s (next)
+[09:34:58] convert 29000D95 excess:3.55 budget:0.93 credit:0.00 spent:0.91 source:false full_speed:false points left:35
+[09:34:58] [hook] ModActorValue victim:29000D95 damage:-2.63 skipped (in HandleHealthDamage:false internal:true)
+[09:34:58] [hook] HandleHealthDamage victim:29000D95 damage:-2.63 internal, passed
+[09:34:58] scan effects 29000D95
+[09:34:58] [hook] ModActorValue victim:29000D95 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[09:34:58] [hook] HandleHealthDamage victim:29000D95 damage:-0.61 internal, passed
+[09:34:58] strike chain: swing 10 24005902 -> 29000D95 gap:0.87s (next)
+[09:34:59] Torture:direct:Start Nia The Nerd hits Coralyn with a stinging open hand, The stinging warmth flares into a sharp, burning throb as the hand lands on the swollen handprint, and Coralyn gasps despite trying not to.
+[09:34:59] [hook] ModActorValue victim:29000D95 damage:-1.42 skipped (in HandleHealthDamage:false internal:true)
+[09:34:59] [hook] HandleHealthDamage victim:29000D95 damage:-1.42 internal, passed
+[09:34:59] scan effects 29000D95
+[09:34:59] strike chain: swing 11 24005902 -> 29000D95 gap:0.87s (next)
+[09:35:00] [hook] ModActorValue victim:29000D95 damage:-0.30 skipped (in HandleHealthDamage:false internal:true)
+[09:35:00] [hook] HandleHealthDamage victim:29000D95 damage:-0.30 internal, passed
+[09:35:00] strike chain: swing 12 24005902 -> 29000D95 gap:0.88s (next)
+[09:35:00] [hook] ModActorValue victim:29000D95 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[09:35:00] [hook] HandleHealthDamage victim:29000D95 damage:-0.61 internal, passed
+[09:35:00] scan effects 29000D95
+[09:35:01] [hook] ModActorValue victim:29000D95 damage:-0.30 skipped (in HandleHealthDamage:false internal:true)
+[09:35:01] [hook] HandleHealthDamage victim:29000D95 damage:-0.30 internal, passed
+[09:35:01] strike chain: swing 13 24005902 -> 29000D95 gap:0.85s (next)
+[09:35:02] [hook] ModActorValue victim:29000D95 damage:-1.82 skipped (in HandleHealthDamage:false internal:true)
+[09:35:02] [hook] HandleHealthDamage victim:29000D95 damage:-1.82 internal, passed
+[09:35:02] scan effects 29000D95
+[09:35:02] strike chain: swing 14 24005902 -> 29000D95 gap:0.87s (next)
+[09:35:02] [hook] ModActorValue victim:29000D95 damage:-0.71 skipped (in HandleHealthDamage:false internal:true)
+[09:35:02] [hook] HandleHealthDamage victim:29000D95 damage:-0.71 internal, passed
+[09:35:03] [hook] ModActorValue victim:29000D95 damage:-0.71 skipped (in HandleHealthDamage:false internal:true)
+[09:35:03] [hook] HandleHealthDamage victim:29000D95 damage:-0.71 internal, passed
+[09:35:03] scan effects 29000D95
+[09:35:03] strike chain: swing 15 24005902 -> 29000D95 gap:0.85s (next)
+[09:35:03] [hook] ModActorValue victim:29000D95 damage:-0.71 skipped (in HandleHealthDamage:false internal:true)
+[09:35:03] [hook] HandleHealthDamage victim:29000D95 damage:-0.71 internal, passed
+[09:35:04] strike chain: swing 16 24005902 -> 29000D95 gap:0.87s (next)
+[09:35:04] [hook] ModActorValue victim:29000D95 damage:-0.71 skipped (in HandleHealthDamage:false internal:true)
+[09:35:04] [hook] HandleHealthDamage victim:29000D95 damage:-0.71 internal, passed
+[09:35:04] scan effects 29000D95
+[09:35:04] strike chain: swing 17 24005902 -> 29000D95 gap:0.87s (next)
+[09:35:05] [hook] ModActorValue victim:29000D95 damage:-0.81 skipped (in HandleHealthDamage:false internal:true)
+[09:35:05] [hook] HandleHealthDamage victim:29000D95 damage:-0.81 internal, passed
+[09:35:24] strike chain: swing 18 24005902 -> 29000D95 gap:19.67s (stall)
+[09:35:24] scan effects 29000D95
+[09:35:25] convert 29000D95 excess:0.51 budget:0.93 credit:0.00 spent:0.91 source:false full_speed:false points left:34
+[09:35:25] strike chain 24005902: stop after 18 swings
+[09:35:25] [hook] ModActorValue victim:29000D95 damage:-1.42 skipped (in HandleHealthDamage:false internal:true)
+[09:35:25] [hook] HandleHealthDamage victim:29000D95 damage:-1.42 internal, passed
+[09:35:26] Torture:Short:Start Bob orders Nia The Nerd to punch Coralyn.
+[09:35:26] [hook] ModActorValue victim:29000D95 damage:-0.81 skipped (in HandleHealthDamage:false internal:true)
+[09:35:26] [hook] HandleHealthDamage victim:29000D95 damage:-0.81 internal, passed
+[09:35:26] scan effects 29000D95
+[09:35:26] [hook] ModActorValue victim:29000D95 damage:-0.81 skipped (in HandleHealthDamage:false internal:true)
+[09:35:26] [hook] HandleHealthDamage victim:29000D95 damage:-0.81 internal, passed
+[09:35:27] [hook] ModActorValue victim:29000D95 damage:-0.71 skipped (in HandleHealthDamage:false internal:true)
+[09:35:27] [hook] HandleHealthDamage victim:29000D95 damage:-0.71 internal, passed
+[09:35:27] scan effects 29000D95
+[09:35:27] [hook] ModActorValue victim:29000D95 damage:-0.71 skipped (in HandleHealthDamage:false internal:true)
+[09:35:27] [hook] HandleHealthDamage victim:29000D95 damage:-0.71 internal, passed
+[09:35:28] [hook] ModActorValue victim:29000D95 damage:-0.00 skipped (in HandleHealthDamage:false internal:true)
+[09:35:28] [hook] HandleHealthDamage victim:29000D95 damage:-0.00 internal, passed
+[09:35:28] scan effects 29000D95
+[09:35:28] [hook] ModActorValue victim:29000D95 damage:-0.81 skipped (in HandleHealthDamage:false internal:true)
+[09:35:28] [hook] HandleHealthDamage victim:29000D95 damage:-0.81 internal, passed
+[09:35:29] [hook] ModActorValue victim:29000D95 damage:-0.84 skipped (in HandleHealthDamage:false internal:true)
+[09:35:29] [hook] HandleHealthDamage victim:29000D95 damage:-0.84 internal, passed
+[09:35:29] scan effects 29000D95
+[09:35:30] [hook] ModActorValue victim:29000D95 damage:-0.81 skipped (in HandleHealthDamage:false internal:true)
+[09:35:30] [hook] HandleHealthDamage victim:29000D95 damage:-0.81 internal, passed
+[09:35:30] [hook] ModActorValue victim:29000D95 damage:-0.00 skipped (in HandleHealthDamage:false internal:true)
+[09:35:30] [hook] HandleHealthDamage victim:29000D95 damage:-0.00 internal, passed
+[09:35:30] strike chain 24005902: start whip:false spell:00000000
+[09:35:30] strike chain: swing 1 24005902 -> 29000D95 gap:0.00s (first)
+[09:35:31] [hook] ModActorValue victim:29000D95 damage:-0.81 skipped (in HandleHealthDamage:false internal:true)
+[09:35:31] [hook] HandleHealthDamage victim:29000D95 damage:-0.81 internal, passed
+[09:35:31] scan effects 29000D95
+[09:35:31] [hook] ModActorValue victim:29000D95 damage:-0.00 skipped (in HandleHealthDamage:false internal:true)
+[09:35:31] [hook] HandleHealthDamage victim:29000D95 damage:-0.00 internal, passed
+[09:35:31] [hook] ProcessHitData seq:12 victim:29000D95 attacker:24005902 weapon:000001F4 damage:4.00
+[09:35:31] classify 29000D95: melee hit weapon 000001F4 attacker 24005902 -> punching
+[09:35:31] take health 29000D95 skipped: points:0 health:119.0 floor:15.0
+[09:35:31] torture: Nia The Nerd (24005902) ➤ Coralyn (29000D95) | punching left arm point:0+1 level:severe amount:4.0 health:79.3% actual:119.0/150.0 skipped:0
+[09:35:31] hit 29000D95 punching part:left arm level:3 types:whipping:12 punching:1 fresh:false deficit:34 -> 34
+[09:35:31] take health 29000D95 skipped: points:0 health:119.0 floor:15.0
+[09:35:31] hit 29000D95 punching part:left arm level:3 types:whipping:12 punching:2 fresh:false deficit:34 -> 34
+[09:35:31] take health 29000D95 skipped: points:0 health:119.0 floor:15.0
+[09:35:31] hit 29000D95 punching part:left arm level:3 types:whipping:12 punching:3 fresh:false deficit:34 -> 34
+[09:35:31] take health 29000D95 skipped: points:0 health:119.0 floor:15.0
+[09:35:31] hit 29000D95 punching part:left arm level:3 types:whipping:12 punching:4 fresh:false deficit:34 -> 34
+[09:35:31] [hook] ProcessHitData torture victim:29000D95 attacker:24005902 source:punching damage:4.00 -> 0
+[09:35:31] hit event target:29000D95 source:000001F4 cause:24005902 projectile:00000000 bash:false torture:none whip:false torture weapon:false
+[09:35:31] [hook] AddTarget victim:29000D95 effect:FE05C819 item:FE05C81A caster:29000D95 added:true torture source:-1
+[09:35:31] quiet marker: victim 29000D95
+[09:35:31] calm: victim 29000D95 stops fighting torture attacker 24005902
+[09:35:31] take hits: 29000D95 punching mask:2 level:3 fresh:false count:1
+[09:35:31] Overlay: push 1053 bytes
+[09:35:31] convert 29000D95 excess:31.01 budget:3.90 credit:0.00 spent:3.65 source:false full_speed:false points left:30
+[09:35:31] [hook] ModActorValue victim:29000D95 damage:-27.36 skipped (in HandleHealthDamage:false internal:true)
+[09:35:31] [hook] HandleHealthDamage victim:29000D95 damage:-27.36 internal, passed
+[09:35:31] strike chain: swing 2 24005902 -> 29000D95 gap:1.15s (next)
+[09:35:32] Torture:Short:Start Nia The Nerd hits Coralyn with heavy clenched fists hitting Coralyn's left arm, and it is too much. The blow lands on battered, broken flesh and Coralyn's body simply gives up: Coralyn's legs fold, Coralyn's vision goes grey, blood fills Coralyn's mouth and Coralyn curls up, no longer able to shield any part of Coralyn's body.
+[09:35:32] Torture:direct:Start Nia The Nerd hits Coralyn with heavy clenched fists, The blow lands on battered, broken flesh and Coralyn's body simply gives up: Coralyn's legs fold, Coralyn's vision goes grey, blood fills Coralyn's mouth and Coralyn curls up, no longer able to shield any part of Coralyn's body.
+[09:35:32] [hook] ModActorValue victim:29000D95 damage:-1.62 skipped (in HandleHealthDamage:false internal:true)
+[09:35:32] [hook] HandleHealthDamage victim:29000D95 damage:-1.62 internal, passed
+[09:35:32] scan effects 29000D95
+[09:35:32] strike chain 24005902: stop after 2 swings
+[09:35:33] [hook] ModActorValue victim:29000D95 damage:-2.93 skipped (in HandleHealthDamage:false internal:true)
+[09:35:33] [hook] HandleHealthDamage victim:29000D95 damage:-2.93 internal, passed
+[09:35:34] [hook] ModActorValue victim:29000D95 damage:-0.20 skipped (in HandleHealthDamage:false internal:true)
+[09:35:34] [hook] HandleHealthDamage victim:29000D95 damage:-0.20 internal, passed
+[09:35:34] scan effects 29000D95
+[09:35:34] [hook] ModActorValue victim:29000D95 damage:-0.30 skipped (in HandleHealthDamage:false internal:true)
+[09:35:34] [hook] HandleHealthDamage victim:29000D95 damage:-0.30 internal, passed
+[09:35:35] scan effects 29000D95
+[09:35:35] convert 29000D95 excess:2.94 budget:1.05 credit:0.00 spent:0.91 source:false full_speed:false points left:29
+[09:35:35] [hook] ModActorValue victim:29000D95 damage:-2.03 skipped (in HandleHealthDamage:false internal:true)
+[09:35:35] [hook] HandleHealthDamage victim:29000D95 damage:-2.03 internal, passed
+[09:35:36] [hook] ModActorValue victim:29000D95 damage:-0.71 skipped (in HandleHealthDamage:false internal:true)
+[09:35:36] [hook] HandleHealthDamage victim:29000D95 damage:-0.71 internal, passed
+[09:35:36] scan effects 29000D95
+[09:35:36] [hook] ModActorValue victim:29000D95 damage:-0.00 skipped (in HandleHealthDamage:false internal:true)
+[09:35:36] [hook] HandleHealthDamage victim:29000D95 damage:-0.00 internal, passed
+[09:35:37] [hook] ModActorValue victim:29000D95 damage:-0.85 skipped (in HandleHealthDamage:false internal:true)
+[09:35:37] [hook] HandleHealthDamage victim:29000D95 damage:-0.85 internal, passed
+[09:35:37] scan effects 29000D95
+[09:35:37] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:35:37] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:35:38] [hook] ModActorValue victim:29000D95 damage:-0.71 skipped (in HandleHealthDamage:false internal:true)
+[09:35:38] [hook] HandleHealthDamage victim:29000D95 damage:-0.71 internal, passed
+[09:35:38] strike chain 24005902: start whip:false spell:00000000
+[09:35:38] strike chain: swing 1 24005902 -> 29000D95 gap:0.00s (first)
+[09:35:38] scan effects 29000D95
+[09:35:39] [hook] ModActorValue victim:29000D95 damage:-0.81 skipped (in HandleHealthDamage:false internal:true)
+[09:35:39] [hook] HandleHealthDamage victim:29000D95 damage:-0.81 internal, passed
+[09:35:39] [hook] ProcessHitData seq:13 victim:29000D95 attacker:24005902 weapon:000001F4 damage:4.00
+[09:35:39] classify 29000D95: melee hit weapon 000001F4 attacker 24005902 -> punching
+[09:35:39] take health 29000D95 skipped: points:0 health:123.5 floor:15.0
+[09:35:39] torture: Nia The Nerd (24005902) ➤ Coralyn (29000D95) | punching back point:0+1 level:light amount:4.0 health:82.4% actual:123.5/150.0 skipped:3
+[09:35:39] hit 29000D95 punching part:back level:1 types:whipping:3 punching:1 slapping:3 fresh:false deficit:29 -> 29
+[09:35:39] take health 29000D95 skipped: points:0 health:123.5 floor:15.0
+[09:35:39] hit 29000D95 punching part:back level:1 types:whipping:3 punching:2 slapping:3 fresh:false deficit:29 -> 29
+[09:35:39] take health 29000D95 skipped: points:0 health:123.5 floor:15.0
+[09:35:39] hit 29000D95 punching part:back level:1 types:whipping:3 punching:3 slapping:3 fresh:false deficit:29 -> 29
+[09:35:39] take health 29000D95 points:1 health:123.5 -> 122.6 (max 150.0, floor 15.0)
+[09:35:39] hit 29000D95 punching part:back level:1 types:whipping:3 punching:4 slapping:3 fresh:false deficit:29 -> 30
+[09:35:39] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:35:39] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:35:39] [hook] ProcessHitData torture victim:29000D95 attacker:24005902 source:punching damage:4.00 -> 0
+[09:35:39] hit event target:29000D95 source:000001F4 cause:24005902 projectile:00000000 bash:false torture:none whip:false torture weapon:false
+[09:35:39] [hook] AddTarget victim:29000D95 effect:FE05C819 item:FE05C81A caster:29000D95 added:true torture source:-1
+[09:35:39] quiet marker: victim 29000D95
+[09:35:39] calm: victim 29000D95 stops fighting torture attacker 24005902
+[09:35:39] take hits: 29000D95 punching mask:8 level:1 fresh:false count:1
+[09:35:39] Overlay: push 1053 bytes
+[09:35:39] convert 29000D95 excess:27.36 budget:3.27 credit:0.00 spent:2.74 source:false full_speed:false points left:27
+[09:35:39] [hook] ModActorValue victim:29000D95 damage:-24.63 skipped (in HandleHealthDamage:false internal:true)
+[09:35:39] [hook] HandleHealthDamage victim:29000D95 damage:-24.63 internal, passed
+[09:35:39] strike chain: swing 2 24005902 -> 29000D95 gap:1.13s (next)
+[09:35:39] scan effects 29000D95
+[09:35:40] Torture:Short:Start Nia The Nerd hits Coralyn with heavy clenched fists hitting Coralyn's back where a bruise is already rising. The fist lands on tender, swollen flesh and the ache bursts into a deep, sick throb that knocks the breath out of Coralyn.
+[09:35:40] [hook] ProcessHitData seq:14 victim:29000D95 attacker:24005902 weapon:000001F4 damage:4.00
+[09:35:40] classify 29000D95: melee hit weapon 000001F4 attacker 24005902 -> punching
+[09:35:40] take health 29000D95 points:1 health:127.9 -> 127.0 (max 150.0, floor 15.0)
+[09:35:40] torture: Nia The Nerd (24005902) ➤ Coralyn (29000D95) | punching face point:0+1 level:undamaged amount:4.0 health:84.7% actual:127.9/150.0 skipped:3
+[09:35:40] hit 29000D95 punching part:face level:0 types:whipping:0 punching:1 slapping:0 fresh:false deficit:27 -> 28
+[09:35:40] take health 29000D95 points:1 health:127.0 -> 126.1 (max 150.0, floor 15.0)
+[09:35:40] hit 29000D95 punching part:face level:1 types:whipping:0 punching:2 slapping:0 fresh:false deficit:28 -> 29
+[09:35:40] take health 29000D95 points:1 health:126.1 -> 125.2 (max 150.0, floor 15.0)
+[09:35:40] hit 29000D95 punching part:face level:1 types:whipping:0 punching:3 slapping:0 fresh:false deficit:29 -> 30
+[09:35:40] take health 29000D95 points:1 health:125.2 -> 124.3 (max 150.0, floor 15.0)
+[09:35:40] hit 29000D95 punching part:face level:1 types:whipping:0 punching:4 slapping:0 fresh:false deficit:30 -> 31
+[09:35:40] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:35:40] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:35:40] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:35:40] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:35:40] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:35:40] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:35:40] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:35:40] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:35:40] [hook] ProcessHitData torture victim:29000D95 attacker:24005902 source:punching damage:4.00 -> 0
+[09:35:40] hit event target:29000D95 source:000001F4 cause:24005902 projectile:00000000 bash:false torture:none whip:false torture weapon:false
+[09:35:40] [hook] AddTarget victim:29000D95 effect:FE05C819 item:FE05C81A caster:29000D95 added:true torture source:-1
+[09:35:40] quiet marker: victim 29000D95
+[09:35:40] calm: victim 29000D95 stops fighting torture attacker 24005902
+[09:35:40] take hits: 29000D95 punching mask:1 level:1 fresh:false count:1
+[09:35:40] Overlay: push 1053 bytes
+[09:35:40] convert 29000D95 excess:28.28 budget:3.36 credit:0.00 spent:2.74 source:false full_speed:false points left:28
+[09:35:40] [hook] ModActorValue victim:29000D95 damage:-25.54 skipped (in HandleHealthDamage:false internal:true)
+[09:35:40] [hook] HandleHealthDamage victim:29000D95 damage:-25.54 internal, passed
+[09:35:40] strike chain: swing 3 24005902 -> 29000D95 gap:1.15s (next)
+[09:35:41] [hook] ModActorValue victim:29000D95 damage:-0.00 skipped (in HandleHealthDamage:false internal:true)
+[09:35:41] [hook] HandleHealthDamage victim:29000D95 damage:-0.00 internal, passed
+[09:35:41] scan effects 29000D95
+[09:35:41] Torture:Short:Update Nia The Nerd hits Coralyn with heavy clenched fists hitting Coralyn's face where a bruise is already rising. The fist lands on tender, swollen flesh and the ache bursts into a deep, sick throb that knocks the breath out of Coralyn.
+[09:35:41] [hook] ProcessHitData seq:15 victim:29000D95 attacker:24005902 weapon:000001F4 damage:4.00
+[09:35:41] classify 29000D95: melee hit weapon 000001F4 attacker 24005902 -> punching
+[09:35:41] take health 29000D95 skipped: points:0 health:124.5 floor:15.0
+[09:35:41] torture: Nia The Nerd (24005902) ➤ Coralyn (29000D95) | punching left arm point:4+1 level:severe amount:4.0 health:83% actual:124.5/150.0 skipped:3
+[09:35:41] hit 29000D95 punching part:left arm level:3 types:whipping:11 punching:5 fresh:false deficit:28 -> 28
+[09:35:41] take health 29000D95 skipped: points:0 health:124.5 floor:15.0
+[09:35:41] hit 29000D95 punching part:left arm level:3 types:whipping:11 punching:6 fresh:false deficit:28 -> 28
+[09:35:41] take health 29000D95 skipped: points:0 health:124.5 floor:15.0
+[09:35:41] hit 29000D95 punching part:left arm level:3 types:whipping:11 punching:7 fresh:false deficit:28 -> 28
+[09:35:41] take health 29000D95 skipped: points:0 health:124.5 floor:15.0
+[09:35:41] hit 29000D95 punching part:left arm level:3 types:whipping:11 punching:8 fresh:false deficit:28 -> 28
+[09:35:41] [hook] ProcessHitData torture victim:29000D95 attacker:24005902 source:punching damage:4.00 -> 0
+[09:35:41] hit event target:29000D95 source:000001F4 cause:24005902 projectile:00000000 bash:false torture:none whip:false torture weapon:false
+[09:35:41] [hook] AddTarget victim:29000D95 effect:FE05C819 item:FE05C81A caster:29000D95 added:true torture source:-1
+[09:35:41] quiet marker: victim 29000D95
+[09:35:41] calm: victim 29000D95 stops fighting torture attacker 24005902
+[09:35:41] take hits: 29000D95 punching mask:2 level:3 fresh:false count:1
+[09:35:41] Overlay: push 1053 bytes
+[09:35:42] Torture:Short:Start Nia The Nerd hits Coralyn with heavy clenched fists hitting Coralyn's left arm, and it is too much. The blow lands on battered, broken flesh and Coralyn's body simply gives up: Coralyn's legs fold, Coralyn's vision goes grey, blood fills Coralyn's mouth and Coralyn curls up, no longer able to shield any part of Coralyn's body.
+[09:35:42] strike chain: swing 4 24005902 -> 29000D95 gap:1.12s (next)
+[09:35:42] convert 29000D95 excess:25.54 budget:3.18 credit:0.00 spent:2.74 source:false full_speed:false points left:25
+[09:35:42] [hook] ModActorValue victim:29000D95 damage:-22.80 skipped (in HandleHealthDamage:false internal:true)
+[09:35:42] [hook] HandleHealthDamage victim:29000D95 damage:-22.80 internal, passed
+[09:35:42] Overlay: push 1053 bytes
+[09:35:42] scan effects 29000D95
+[09:35:42] [hook] ProcessHitData seq:16 victim:29000D95 attacker:24005902 weapon:000001F4 damage:4.00
+[09:35:42] classify 29000D95: melee hit weapon 000001F4 attacker 24005902 -> punching
+[09:35:42] take health 29000D95 points:1 health:127.2 -> 126.3 (max 150.0, floor 15.0)
+[09:35:42] torture: Nia The Nerd (24005902) ➤ Coralyn (29000D95) | punching face point:3+1 level:light amount:4.0 health:84.2% actual:127.2/150.0 skipped:3
+[09:35:42] hit 29000D95 punching part:face level:1 types:whipping:0 punching:4 slapping:0 fresh:false deficit:25 -> 26
+[09:35:42] take health 29000D95 points:1 health:126.3 -> 125.4 (max 150.0, floor 15.0)
+[09:35:42] hit 29000D95 punching part:face level:2 types:whipping:0 punching:5 slapping:0 fresh:false deficit:26 -> 27
+[09:35:42] take health 29000D95 points:1 health:125.4 -> 124.5 (max 150.0, floor 15.0)
+[09:35:42] hit 29000D95 punching part:face level:2 types:whipping:0 punching:6 slapping:0 fresh:false deficit:27 -> 28
+[09:35:42] take health 29000D95 points:1 health:124.5 -> 123.5 (max 150.0, floor 15.0)
+[09:35:42] hit 29000D95 punching part:face level:2 types:whipping:0 punching:7 slapping:0 fresh:false deficit:28 -> 29
+[09:35:42] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:35:42] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:35:42] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:35:42] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:35:42] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:35:42] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:35:42] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:35:42] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:35:42] [hook] ProcessHitData torture victim:29000D95 attacker:24005902 source:punching damage:4.00 -> 0
+[09:35:42] hit event target:29000D95 source:000001F4 cause:24005902 projectile:00000000 bash:false torture:none whip:false torture weapon:false
+[09:35:42] [hook] AddTarget victim:29000D95 effect:FE05C819 item:FE05C81A caster:29000D95 added:true torture source:-1
+[09:35:42] quiet marker: victim 29000D95
+[09:35:42] calm: victim 29000D95 stops fighting torture attacker 24005902
+[09:35:42] take hits: 29000D95 punching mask:1 level:2 fresh:false count:1
+[09:35:42] Overlay: push 1053 bytes
+[09:35:43] strike chain: swing 5 24005902 -> 29000D95 gap:1.08s (next)
+[09:35:43] Torture:Short:Update Nia The Nerd hits Coralyn with heavy clenched fists hitting Coralyn's face, and knuckles drive into flesh that is already black and swollen. Something gives under the blow; the pain is huge and nauseating, Coralyn's knees sag and a groan is forced out of Coralyn. The smell of sweat and blood rises from Coralyn.
+[09:35:43] convert 29000D95 excess:26.45 budget:3.09 credit:0.00 spent:2.74 source:false full_speed:false points left:26
+[09:35:43] [hook] ModActorValue victim:29000D95 damage:-23.72 skipped (in HandleHealthDamage:false internal:true)
+[09:35:43] [hook] HandleHealthDamage victim:29000D95 damage:-23.72 internal, passed
+[09:35:43] Overlay: push 1053 bytes
+[09:35:43] scan effects 29000D95
+[09:35:43] [hook] ProcessHitData seq:17 victim:29000D95 attacker:24005902 weapon:000001F4 damage:4.00
+[09:35:43] classify 29000D95: melee hit weapon 000001F4 attacker 24005902 -> punching
+[09:35:43] take health 29000D95 points:1 health:126.3 -> 125.4 (max 150.0, floor 15.0)
+[09:35:43] torture: Nia The Nerd (24005902) ➤ Coralyn (29000D95) | punching back point:3+1 level:light amount:4.0 health:83.6% actual:126.3/150.0 skipped:3
+[09:35:43] hit 29000D95 punching part:back level:1 types:whipping:3 punching:4 slapping:3 fresh:false deficit:26 -> 27
+[09:35:43] take health 29000D95 points:1 health:125.4 -> 124.5 (max 150.0, floor 15.0)
+[09:35:43] hit 29000D95 punching part:back level:2 types:whipping:3 punching:5 slapping:3 fresh:false deficit:27 -> 28
+[09:35:43] take health 29000D95 points:1 health:124.5 -> 123.5 (max 150.0, floor 15.0)
+[09:35:43] hit 29000D95 punching part:back level:2 types:whipping:3 punching:6 slapping:3 fresh:false deficit:28 -> 29
+[09:35:43] take health 29000D95 points:1 health:123.5 -> 122.6 (max 150.0, floor 15.0)
+[09:35:43] hit 29000D95 punching part:back level:2 types:whipping:3 punching:7 slapping:3 fresh:false deficit:29 -> 30
+[09:35:43] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:35:43] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:35:43] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:35:43] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:35:43] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:35:43] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:35:43] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:35:43] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:35:43] [hook] ProcessHitData torture victim:29000D95 attacker:24005902 source:punching damage:4.00 -> 0
+[09:35:43] hit event target:29000D95 source:000001F4 cause:24005902 projectile:00000000 bash:false torture:none whip:false torture weapon:false
+[09:35:43] [hook] AddTarget victim:29000D95 effect:FE05C819 item:FE05C81A caster:29000D95 added:true torture source:-1
+[09:35:43] quiet marker: victim 29000D95
+[09:35:43] take hits: 29000D95 punching mask:8 level:2 fresh:false count:1
+[09:35:43] Overlay: push 1053 bytes
+[09:35:43] convert 29000D95 excess:27.36 budget:3.09 credit:0.00 spent:2.74 source:false full_speed:false points left:27
+[09:35:43] [hook] ModActorValue victim:29000D95 damage:-24.63 skipped (in HandleHealthDamage:false internal:true)
+[09:35:43] [hook] HandleHealthDamage victim:29000D95 damage:-24.63 internal, passed
+[09:35:43] Overlay: push 1053 bytes
+[09:35:44] strike chain: swing 6 24005902 -> 29000D95 gap:1.10s (next)
+[09:35:44] Torture:Short:Start Nia The Nerd hits Coralyn with heavy clenched fists hitting Coralyn's back, and knuckles drive into flesh that is already black and swollen. Something gives under the blow; the pain is huge and nauseating, Coralyn's knees sag and a groan is forced out of Coralyn. The smell of sweat and blood rises from Coralyn.
+[09:35:44] [hook] ModActorValue victim:29000D95 damage:-1.50 skipped (in HandleHealthDamage:false internal:true)
+[09:35:44] [hook] HandleHealthDamage victim:29000D95 damage:-1.50 internal, passed
+[09:35:44] scan effects 29000D95
+[09:35:44] [hook] ProcessHitData seq:18 victim:29000D95 attacker:24005902 weapon:000001F4 damage:4.00
+[09:35:44] classify 29000D95: melee hit weapon 000001F4 attacker 24005902 -> punching
+[09:35:44] take health 29000D95 points:1 health:125.4 -> 124.5 (max 150.0, floor 15.0)
+[09:35:44] torture: Nia The Nerd (24005902) ➤ Coralyn (29000D95) | punching lips point:0+1 level:undamaged amount:4.0 health:83% actual:125.4/150.0 skipped:3
+[09:35:44] hit 29000D95 punching part:lips level:0 types:punching:1 fresh:false deficit:27 -> 28
+[09:35:44] take health 29000D95 points:1 health:124.5 -> 123.5 (max 150.0, floor 15.0)
+[09:35:44] hit 29000D95 punching part:lips level:1 types:punching:2 fresh:false deficit:28 -> 29
+[09:35:44] take health 29000D95 points:1 health:123.5 -> 122.6 (max 150.0, floor 15.0)
+[09:35:44] hit 29000D95 punching part:lips level:2 types:punching:3 fresh:false deficit:29 -> 30
+[09:35:44] take health 29000D95 points:1 health:122.6 -> 121.7 (max 150.0, floor 15.0)
+[09:35:44] hit 29000D95 punching part:lips level:3 types:punching:4 fresh:false deficit:30 -> 31
+[09:35:44] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:35:44] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:35:44] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:35:44] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:35:44] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:35:44] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:35:44] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:35:44] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:35:44] [hook] ProcessHitData torture victim:29000D95 attacker:24005902 source:punching damage:4.00 -> 0
+[09:35:44] hit event target:29000D95 source:000001F4 cause:24005902 projectile:00000000 bash:false torture:none whip:false torture weapon:false
+[09:35:44] [hook] AddTarget victim:29000D95 effect:FE05C819 item:FE05C81A caster:29000D95 added:true torture source:-1
+[09:35:44] quiet marker: victim 29000D95
+[09:35:44] calm: victim 29000D95 stops fighting torture attacker 24005902
+[09:35:45] take hits: 29000D95 punching mask:512 level:3 fresh:false count:1
+[09:35:45] Overlay: push 1053 bytes
+[09:35:45] strike chain: swing 7 24005902 -> 29000D95 gap:1.12s (next)
+[09:35:45] Torture:Short:Update Nia The Nerd hits Coralyn with heavy clenched fists hitting Coralyn's lips, and it is too much. The blow lands on battered, broken flesh and Coralyn's body simply gives up: Coralyn's legs fold, Coralyn's vision goes grey, blood fills Coralyn's mouth and Coralyn curls up, no longer able to shield any part of Coralyn's body.
+[09:35:45] convert 29000D95 excess:28.28 budget:3.33 credit:0.00 spent:2.74 source:false full_speed:false points left:28
+[09:35:45] [hook] ModActorValue victim:29000D95 damage:-25.54 skipped (in HandleHealthDamage:false internal:true)
+[09:35:45] [hook] HandleHealthDamage victim:29000D95 damage:-25.54 internal, passed
+[09:35:45] Overlay: push 1053 bytes
+[09:35:45] scan effects 29000D95
+[09:35:45] [hook] ProcessHitData seq:19 victim:29000D95 attacker:24005902 weapon:000001F4 damage:4.00
+[09:35:45] classify 29000D95: melee hit weapon 000001F4 attacker 24005902 -> punching
+[09:35:45] take health 29000D95 points:1 health:124.5 -> 123.5 (max 150.0, floor 15.0)
+[09:35:45] torture: Nia The Nerd (24005902) ➤ Coralyn (29000D95) | punching left arm point:7+1 level:medium amount:4.0 health:82.4% actual:124.5/150.0 skipped:3
+[09:35:45] hit 29000D95 punching part:left arm level:2 types:whipping:7 punching:8 fresh:false deficit:28 -> 29
+[09:35:45] take health 29000D95 points:1 health:123.5 -> 122.6 (max 150.0, floor 15.0)
+[09:35:45] hit 29000D95 punching part:left arm level:2 types:whipping:7 punching:9 fresh:false deficit:29 -> 30
+[09:35:45] take health 29000D95 points:1 health:122.6 -> 121.7 (max 150.0, floor 15.0)
+[09:35:45] hit 29000D95 punching part:left arm level:2 types:whipping:7 punching:10 fresh:false deficit:30 -> 31
+[09:35:45] take health 29000D95 points:1 health:121.7 -> 120.8 (max 150.0, floor 15.0)
+[09:35:45] hit 29000D95 punching part:left arm level:2 types:whipping:7 punching:11 fresh:false deficit:31 -> 32
+[09:35:45] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:35:45] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:35:45] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:35:45] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:35:45] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:35:45] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:35:45] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:35:45] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:35:45] [hook] ProcessHitData torture victim:29000D95 attacker:24005902 source:punching damage:4.00 -> 0
+[09:35:45] hit event target:29000D95 source:000001F4 cause:24005902 projectile:00000000 bash:false torture:none whip:false torture weapon:false
+[09:35:45] [hook] AddTarget victim:29000D95 effect:FE05C819 item:FE05C81A caster:29000D95 added:true torture source:-1
+[09:35:45] quiet marker: victim 29000D95
+[09:35:45] calm: victim 29000D95 stops fighting torture attacker 24005902
+[09:35:46] convert 29000D95 excess:29.19 budget:3.51 credit:0.00 spent:2.74 source:false full_speed:false points left:29
+[09:35:46] [hook] ModActorValue victim:29000D95 damage:-26.45 skipped (in HandleHealthDamage:false internal:true)
+[09:35:46] [hook] HandleHealthDamage victim:29000D95 damage:-26.45 internal, passed
+[09:35:46] Overlay: push 1054 bytes
+[09:35:46] take hits: 29000D95 punching mask:2 level:2 fresh:false count:1
+[09:35:46] strike chain: swing 8 24005902 -> 29000D95 gap:1.11s (next)
+[09:35:46] Torture:Short:Start Nia The Nerd hits Coralyn with heavy clenched fists hitting Coralyn's left arm, and knuckles drive into flesh that is already black and swollen. Something gives under the blow; the pain is huge and nauseating, Coralyn's knees sag and a groan is forced out of Coralyn. The smell of sweat and blood rises from Coralyn.
+[09:35:47] convert 29000D95 excess:2.74 budget:1.05 credit:0.00 spent:0.91 source:false full_speed:false points left:28
+[09:35:47] [hook] ModActorValue victim:29000D95 damage:-1.83 skipped (in HandleHealthDamage:false internal:true)
+[09:35:47] [hook] HandleHealthDamage victim:29000D95 damage:-1.83 internal, passed
+[09:35:47] scan effects 29000D95
+[09:35:47] strike chain: swing 9 24005902 -> 29000D95 gap:1.04s (next)
+[09:35:47] [hook] ModActorValue victim:29000D95 damage:-1.21 skipped (in HandleHealthDamage:false internal:true)
+[09:35:47] [hook] HandleHealthDamage victim:29000D95 damage:-1.21 internal, passed
+[09:35:48] scan effects 29000D95
+[09:35:48] [hook] ProcessHitData seq:20 victim:29000D95 attacker:24005902 weapon:000001F4 damage:4.00
+[09:35:48] classify 29000D95: melee hit weapon 000001F4 attacker 24005902 -> punching
+[09:35:48] take health 29000D95 points:1 health:124.5 -> 123.5 (max 150.0, floor 15.0)
+[09:35:48] torture: Nia The Nerd (24005902) ➤ Coralyn (29000D95) | punching face point:4+1 level:medium amount:4.0 health:82.4% actual:124.5/150.0 skipped:3
+[09:35:48] hit 29000D95 punching part:face level:2 types:whipping:0 punching:5 slapping:0 fresh:false deficit:28 -> 29
+[09:35:48] take health 29000D95 points:1 health:123.5 -> 122.6 (max 150.0, floor 15.0)
+[09:35:48] hit 29000D95 punching part:face level:2 types:whipping:0 punching:6 slapping:0 fresh:false deficit:29 -> 30
+[09:35:48] take health 29000D95 points:1 health:122.6 -> 121.7 (max 150.0, floor 15.0)
+[09:35:48] hit 29000D95 punching part:face level:2 types:whipping:0 punching:7 slapping:0 fresh:false deficit:30 -> 31
+[09:35:48] take health 29000D95 points:1 health:121.7 -> 120.8 (max 150.0, floor 15.0)
+[09:35:48] hit 29000D95 punching part:face level:2 types:whipping:0 punching:8 slapping:0 fresh:false deficit:31 -> 32
+[09:35:48] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:35:48] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:35:48] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:35:48] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:35:48] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:35:48] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:35:48] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:35:48] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:35:48] [hook] ProcessHitData torture victim:29000D95 attacker:24005902 source:punching damage:4.00 -> 0
+[09:35:48] hit event target:29000D95 source:000001F4 cause:24005902 projectile:00000000 bash:false torture:none whip:false torture weapon:false
+[09:35:48] [hook] AddTarget victim:29000D95 effect:FE05C819 item:FE05C81A caster:29000D95 added:true torture source:-1
+[09:35:48] quiet marker: victim 29000D95
+[09:35:48] calm: victim 29000D95 stops fighting torture attacker 24005902
+[09:35:48] take hits: 29000D95 punching mask:1 level:2 fresh:false count:1
+[09:35:48] Overlay: push 1054 bytes
+[09:35:48] strike chain: swing 10 24005902 -> 29000D95 gap:1.12s (next)
+[09:35:48] Torture:Short:Update Nia The Nerd hits Coralyn with heavy clenched fists hitting Coralyn's face, and knuckles drive into flesh that is already black and swollen. Something gives under the blow; the pain is huge and nauseating, Coralyn's knees sag and a groan is forced out of Coralyn. The smell of sweat and blood rises from Coralyn.
+[09:35:49] convert 29000D95 excess:29.19 budget:3.18 credit:0.00 spent:2.74 source:false full_speed:false points left:29
+[09:35:49] [hook] ModActorValue victim:29000D95 damage:-26.45 skipped (in HandleHealthDamage:false internal:true)
+[09:35:49] [hook] HandleHealthDamage victim:29000D95 damage:-26.45 internal, passed
+[09:35:49] Torture:direct:Start Nia The Nerd hits Coralyn with heavy clenched fists, Something gives under the blow; the pain is huge and nauseating, Coralyn's knees sag and a groan is forced out of Coralyn. The smell of sweat and blood rises from Coralyn.
+[09:35:49] scan effects 29000D95
+[09:35:49] strike chain 24005902: stop after 10 swings
+[09:35:49] [hook] ModActorValue victim:29000D95 damage:-1.21 skipped (in HandleHealthDamage:false internal:true)
+[09:35:49] [hook] HandleHealthDamage victim:29000D95 damage:-1.21 internal, passed
+[09:35:50] [hook] ModActorValue victim:29000D95 damage:-0.71 skipped (in HandleHealthDamage:false internal:true)
+[09:35:50] [hook] HandleHealthDamage victim:29000D95 damage:-0.71 internal, passed
+[09:35:50] scan effects 29000D95
+[09:35:50] [hook] ModActorValue victim:29000D95 damage:-0.00 skipped (in HandleHealthDamage:false internal:true)
+[09:35:50] [hook] HandleHealthDamage victim:29000D95 damage:-0.00 internal, passed
+[09:35:51] [hook] ModActorValue victim:29000D95 damage:-0.81 skipped (in HandleHealthDamage:false internal:true)
+[09:35:51] [hook] HandleHealthDamage victim:29000D95 damage:-0.81 internal, passed
+[09:35:51] scan effects 29000D95
+[09:35:51] [hook] ModActorValue victim:29000D95 damage:-0.76 skipped (in HandleHealthDamage:false internal:true)
+[09:35:51] [hook] HandleHealthDamage victim:29000D95 damage:-0.76 internal, passed
+[09:35:52] [hook] ModActorValue victim:29000D95 damage:-0.81 skipped (in HandleHealthDamage:false internal:true)
+[09:35:52] [hook] HandleHealthDamage victim:29000D95 damage:-0.81 internal, passed
+[09:35:52] scan effects 29000D95
+[09:35:53] convert 29000D95 excess:0.81 budget:0.95 credit:0.00 spent:0.91 source:false full_speed:false points left:28
+[09:35:53] [hook] ModActorValue victim:29000D95 damage:-1.72 skipped (in HandleHealthDamage:false internal:true)
+[09:35:53] [hook] HandleHealthDamage victim:29000D95 damage:-1.72 internal, passed
+[09:35:54] [hook] ModActorValue victim:29000D95 damage:-0.71 skipped (in HandleHealthDamage:false internal:true)
+[09:35:54] [hook] HandleHealthDamage victim:29000D95 damage:-0.71 internal, passed
+[09:35:54] scan effects 29000D95
+[09:35:54] [hook] ModActorValue victim:29000D95 damage:-0.71 skipped (in HandleHealthDamage:false internal:true)
+[09:35:54] [hook] HandleHealthDamage victim:29000D95 damage:-0.71 internal, passed
+[09:35:54] strike chain 24005902: start whip:false spell:00000000
+[09:35:54] strike chain: swing 1 24005902 -> 29000D95 gap:0.00s (first)
+[09:35:55] [hook] ProcessHitData seq:21 victim:29000D95 attacker:24005902 weapon:000001F4 damage:4.00
+[09:35:55] classify 29000D95: melee hit weapon 000001F4 attacker 24005902 -> punching
+[09:35:55] take health 29000D95 points:1 health:124.9 -> 124.0 (max 150.0, floor 15.0)
+[09:35:55] torture: Nia The Nerd (24005902) ➤ Coralyn (29000D95) | punching right arm point:0+1 level:undamaged amount:4.0 health:82.6% actual:124.9/150.0 skipped:3
+[09:35:55] hit 29000D95 punching part:right arm level:0 types:whipping:0 punching:1 fresh:false deficit:28 -> 29
+[09:35:55] take health 29000D95 points:1 health:124.0 -> 123.0 (max 150.0, floor 15.0)
+[09:35:55] hit 29000D95 punching part:right arm level:1 types:whipping:0 punching:2 fresh:false deficit:29 -> 30
+[09:35:55] take health 29000D95 points:1 health:123.0 -> 122.1 (max 150.0, floor 15.0)
+[09:35:55] hit 29000D95 punching part:right arm level:1 types:whipping:0 punching:3 fresh:false deficit:30 -> 31
+[09:35:55] take health 29000D95 points:1 health:122.1 -> 121.2 (max 150.0, floor 15.0)
+[09:35:55] hit 29000D95 punching part:right arm level:1 types:whipping:0 punching:4 fresh:false deficit:31 -> 32
+[09:35:55] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:35:55] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:35:55] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:35:55] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:35:55] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:35:55] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:35:55] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:35:55] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:35:55] [hook] ProcessHitData torture victim:29000D95 attacker:24005902 source:punching damage:4.00 -> 0
+[09:35:55] hit event target:29000D95 source:000001F4 cause:24005902 projectile:00000000 bash:false torture:none whip:false torture weapon:false
+[09:35:55] [hook] AddTarget victim:29000D95 effect:FE05C819 item:FE05C81A caster:29000D95 added:true torture source:-1
+[09:35:55] quiet marker: victim 29000D95
+[09:35:55] calm: victim 29000D95 stops fighting torture attacker 24005902
+[09:35:55] take hits: 29000D95 punching mask:4 level:1 fresh:false count:1
+[09:35:55] Overlay: push 1054 bytes
+[09:35:55] convert 29000D95 excess:29.19 budget:3.27 credit:0.00 spent:2.74 source:false full_speed:false points left:29
+[09:35:55] [hook] ModActorValue victim:29000D95 damage:-26.45 skipped (in HandleHealthDamage:false internal:true)
+[09:35:55] [hook] HandleHealthDamage victim:29000D95 damage:-26.45 internal, passed
+[09:35:55] Overlay: push 1054 bytes
+[09:35:55] scan effects 29000D95
+[09:35:55] strike chain: swing 2 24005902 -> 29000D95 gap:1.17s (next)
+[09:35:55] Torture:Short:Start Nia The Nerd hits Coralyn with heavy clenched fists hitting Coralyn's right arm where a bruise is already rising. The fist lands on tender, swollen flesh and the ache bursts into a deep, sick throb that knocks the breath out of Coralyn.
+[09:35:56] [hook] ProcessHitData seq:22 victim:29000D95 attacker:24005902 weapon:000001F4 damage:4.00
+[09:35:56] classify 29000D95: melee hit weapon 000001F4 attacker 24005902 -> punching
+[09:35:56] take health 29000D95 points:1 health:126.2 -> 125.3 (max 150.0, floor 15.0)
+[09:35:56] torture: Nia The Nerd (24005902) ➤ Coralyn (29000D95) | punching face point:6+1 level:medium amount:4.0 health:83.5% actual:126.2/150.0 skipped:3
+[09:35:56] hit 29000D95 punching part:face level:2 types:whipping:0 punching:7 slapping:0 fresh:false deficit:29 -> 30
+[09:35:56] take health 29000D95 points:1 health:125.3 -> 124.4 (max 150.0, floor 15.0)
+[09:35:56] hit 29000D95 punching part:face level:2 types:whipping:0 punching:8 slapping:0 fresh:false deficit:30 -> 31
+[09:35:56] take health 29000D95 points:1 health:124.4 -> 123.5 (max 150.0, floor 15.0)
+[09:35:56] hit 29000D95 punching part:face level:2 types:whipping:0 punching:9 slapping:0 fresh:false deficit:31 -> 32
+[09:35:56] take health 29000D95 points:1 health:123.5 -> 122.6 (max 150.0, floor 15.0)
+[09:35:56] hit 29000D95 punching part:face level:2 types:whipping:0 punching:10 slapping:0 fresh:false deficit:32 -> 33
+[09:35:56] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:35:56] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:35:56] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:35:56] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:35:56] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:35:56] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:35:56] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:35:56] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:35:56] [hook] ProcessHitData torture victim:29000D95 attacker:24005902 source:punching damage:4.00 -> 0
+[09:35:56] hit event target:29000D95 source:000001F4 cause:24005902 projectile:00000000 bash:false torture:none whip:false torture weapon:false
+[09:35:56] [hook] AddTarget victim:29000D95 effect:FE05C819 item:FE05C81A caster:29000D95 added:true torture source:-1
+[09:35:56] quiet marker: victim 29000D95
+[09:35:56] calm: victim 29000D95 stops fighting torture attacker 24005902
+[09:35:56] convert 29000D95 excess:30.10 budget:3.54 credit:0.00 spent:2.74 source:false full_speed:false points left:30
+[09:35:56] [hook] ModActorValue victim:29000D95 damage:-27.36 skipped (in HandleHealthDamage:false internal:true)
+[09:35:56] [hook] HandleHealthDamage victim:29000D95 damage:-27.36 internal, passed
+[09:35:56] Overlay: push 1053 bytes
+[09:35:56] scan effects 29000D95
+[09:35:56] take hits: 29000D95 punching mask:1 level:2 fresh:false count:1
+[09:35:56] [hook] ModActorValue victim:29000D95 damage:-0.00 skipped (in HandleHealthDamage:false internal:true)
+[09:35:56] [hook] HandleHealthDamage victim:29000D95 damage:-0.00 internal, passed
+[09:35:56] strike chain: swing 3 24005902 -> 29000D95 gap:1.09s (next)
+[09:35:57] [hook] ProcessHitData seq:23 victim:29000D95 attacker:24005902 weapon:000001F4 damage:4.00
+[09:35:57] classify 29000D95: melee hit weapon 000001F4 attacker 24005902 -> punching
+[09:35:57] take health 29000D95 points:1 health:123.4 -> 122.5 (max 150.0, floor 15.0)
+[09:35:57] torture: Nia The Nerd (24005902) ➤ Coralyn (29000D95) | punching left arm point:9+1 level:medium amount:4.0 health:81.7% actual:123.4/150.0 skipped:3
+[09:35:57] hit 29000D95 punching part:left arm level:2 types:whipping:7 punching:10 fresh:false deficit:30 -> 31
+[09:35:57] take health 29000D95 points:1 health:122.5 -> 121.6 (max 150.0, floor 15.0)
+[09:35:57] hit 29000D95 punching part:left arm level:2 types:whipping:7 punching:11 fresh:false deficit:31 -> 32
+[09:35:57] take health 29000D95 points:1 health:121.6 -> 120.7 (max 150.0, floor 15.0)
+[09:35:57] hit 29000D95 punching part:left arm level:3 types:whipping:7 punching:12 fresh:false deficit:32 -> 33
+[09:35:57] take health 29000D95 points:1 health:120.7 -> 119.8 (max 150.0, floor 15.0)
+[09:35:57] hit 29000D95 punching part:left arm level:3 types:whipping:7 punching:13 fresh:false deficit:33 -> 34
+[09:35:57] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:35:57] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:35:57] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:35:57] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:35:57] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:35:57] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:35:57] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:35:57] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:35:57] [hook] ProcessHitData torture victim:29000D95 attacker:24005902 source:punching damage:4.00 -> 0
+[09:35:57] hit event target:29000D95 source:000001F4 cause:24005902 projectile:00000000 bash:false torture:none whip:false torture weapon:false
+[09:35:57] Torture:Short:Update Nia The Nerd hits Coralyn with heavy clenched fists hitting Coralyn's face, and knuckles drive into flesh that is already black and swollen. Something gives under the blow; the pain is huge and nauseating, Coralyn's knees sag and a groan is forced out of Coralyn. The smell of sweat and blood rises from Coralyn.
+[09:35:57] [hook] AddTarget victim:29000D95 effect:FE05C819 item:FE05C81A caster:29000D95 added:true torture source:-1
+[09:35:57] quiet marker: victim 29000D95
+[09:35:57] calm: victim 29000D95 stops fighting torture attacker 24005902
+[09:35:57] convert 29000D95 excess:31.01 budget:3.91 credit:0.00 spent:3.65 source:false full_speed:false points left:30
+[09:35:57] [hook] ModActorValue victim:29000D95 damage:-27.36 skipped (in HandleHealthDamage:false internal:true)
+[09:35:57] [hook] HandleHealthDamage victim:29000D95 damage:-27.36 internal, passed
+[09:35:57] Overlay: push 1054 bytes
+[09:35:57] scan effects 29000D95
+[09:35:58] strike chain: swing 4 24005902 -> 29000D95 gap:1.13s (next)
+[09:35:58] [hook] ModActorValue victim:29000D95 damage:-0.10 skipped (in HandleHealthDamage:false internal:true)
+[09:35:58] [hook] HandleHealthDamage victim:29000D95 damage:-0.10 internal, passed
+[09:35:58] take hits: 29000D95 punching mask:2 level:3 fresh:false count:1
+[09:35:58] [hook] ProcessHitData seq:24 victim:29000D95 attacker:24005902 weapon:000001F4 damage:4.00
+[09:35:58] classify 29000D95: melee hit weapon 000001F4 attacker 24005902 -> punching
+[09:35:58] take health 29000D95 skipped: points:0 health:122.6 floor:15.0
+[09:35:58] torture: Nia The Nerd (24005902) ➤ Coralyn (29000D95) | punching right leg point:0+1 level:light amount:4.0 health:81.8% actual:122.6/150.0 skipped:3
+[09:35:58] hit 29000D95 punching part:right leg level:1 types:whipping:1 punching:1 fresh:false deficit:30 -> 30
+[09:35:58] take health 29000D95 points:1 health:122.6 -> 121.7 (max 150.0, floor 15.0)
+[09:35:58] hit 29000D95 punching part:right leg level:1 types:whipping:1 punching:2 fresh:false deficit:30 -> 31
+[09:35:58] take health 29000D95 points:1 health:121.7 -> 120.8 (max 150.0, floor 15.0)
+[09:35:58] hit 29000D95 punching part:right leg level:1 types:whipping:1 punching:3 fresh:false deficit:31 -> 32
+[09:35:58] take health 29000D95 points:1 health:120.8 -> 119.9 (max 150.0, floor 15.0)
+[09:35:58] hit 29000D95 punching part:right leg level:1 types:whipping:1 punching:4 fresh:false deficit:32 -> 33
+[09:35:58] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:35:58] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:35:58] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:35:58] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:35:58] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:35:58] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:35:58] [hook] ProcessHitData torture victim:29000D95 attacker:24005902 source:punching damage:4.00 -> 0
+[09:35:58] hit event target:29000D95 source:000001F4 cause:24005902 projectile:00000000 bash:false torture:none whip:false torture weapon:false
+[09:35:58] [hook] AddTarget victim:29000D95 effect:FE05C819 item:FE05C81A caster:29000D95 added:true torture source:-1
+[09:35:58] quiet marker: victim 29000D95
+[09:35:58] calm: victim 29000D95 stops fighting torture attacker 24005902
+[09:35:59] convert 29000D95 excess:30.10 budget:3.28 credit:0.00 spent:2.74 source:false full_speed:false points left:30
+[09:35:59] [hook] ModActorValue victim:29000D95 damage:-27.36 skipped (in HandleHealthDamage:false internal:true)
+[09:35:59] [hook] HandleHealthDamage victim:29000D95 damage:-27.36 internal, passed
+[09:35:59] Overlay: push 1054 bytes
+[09:35:59] scan effects 29000D95
+[09:35:59] strike chain: swing 5 24005902 -> 29000D95 gap:1.12s (next)
+[09:35:59] [hook] ModActorValue victim:29000D95 damage:-0.00 skipped (in HandleHealthDamage:false internal:true)
+[09:35:59] [hook] HandleHealthDamage victim:29000D95 damage:-0.00 internal, passed
+[09:35:59] Torture:Short:Update Nia The Nerd hits Coralyn with heavy clenched fists hitting Coralyn's left arm, and it is too much. The blow lands on battered, broken flesh and Coralyn's body simply gives up: Coralyn's legs fold, Coralyn's vision goes grey, blood fills Coralyn's mouth and Coralyn curls up, no longer able to shield any part of Coralyn's body.
+[09:35:59] [hook] ProcessHitData seq:25 victim:29000D95 attacker:24005902 weapon:000001F4 damage:4.00
+[09:35:59] classify 29000D95: melee hit weapon 000001F4 attacker 24005902 -> punching
+[09:35:59] take health 29000D95 points:1 health:122.6 -> 121.7 (max 150.0, floor 15.0)
+[09:35:59] torture: Nia The Nerd (24005902) ➤ Coralyn (29000D95) | punching back point:2+1 level:light amount:4.0 health:81.1% actual:122.6/150.0 skipped:3
+[09:35:59] hit 29000D95 punching part:back level:1 types:whipping:2 punching:3 slapping:2 fresh:false deficit:30 -> 31
+[09:35:59] take health 29000D95 points:1 health:121.7 -> 120.8 (max 150.0, floor 15.0)
+[09:35:59] hit 29000D95 punching part:back level:1 types:whipping:2 punching:4 slapping:2 fresh:false deficit:31 -> 32
+[09:35:59] take health 29000D95 points:1 health:120.8 -> 119.9 (max 150.0, floor 15.0)
+[09:35:59] hit 29000D95 punching part:back level:2 types:whipping:2 punching:5 slapping:2 fresh:false deficit:32 -> 33
+[09:35:59] take health 29000D95 points:1 health:119.9 -> 119.0 (max 150.0, floor 15.0)
+[09:35:59] hit 29000D95 punching part:back level:2 types:whipping:2 punching:6 slapping:2 fresh:false deficit:33 -> 34
+[09:35:59] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:35:59] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:35:59] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:35:59] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:35:59] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:35:59] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:35:59] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:35:59] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:35:59] [hook] ProcessHitData torture victim:29000D95 attacker:24005902 source:punching damage:4.00 -> 0
+[09:35:59] hit event target:29000D95 source:000001F4 cause:24005902 projectile:00000000 bash:false torture:none whip:false torture weapon:false
+[09:35:59] [hook] AddTarget victim:29000D95 effect:FE05C819 item:FE05C81A caster:29000D95 added:true torture source:-1
+[09:35:59] quiet marker: victim 29000D95
+[09:35:59] calm: victim 29000D95 stops fighting torture attacker 24005902
+[09:35:59] convert 29000D95 excess:31.01 budget:3.65 credit:0.00 spent:2.74 source:false full_speed:false points left:31
+[09:35:59] [hook] ModActorValue victim:29000D95 damage:-28.28 skipped (in HandleHealthDamage:false internal:true)
+[09:35:59] [hook] HandleHealthDamage victim:29000D95 damage:-28.28 internal, passed
+[09:35:59] Overlay: push 1054 bytes
+[09:35:59] strike chain 24005902: stop after 5 swings
+[09:35:59] take hits: 29000D95 punching mask:8 level:2 fresh:false count:2
+[09:36:00] Torture:Short:Start Nia The Nerd hits Coralyn again and again with heavy clenched fists, the last one hitting Coralyn's back, and knuckles drive into flesh that is already black and swollen. Something gives under the blow; the pain is huge and nauseating, Coralyn's knees sag and a groan is forced out of Coralyn. The smell of sweat and blood rises from Coralyn.
+[09:36:00] convert 29000D95 excess:3.65 budget:1.27 credit:0.00 spent:0.91 source:false full_speed:false points left:30
+[09:36:00] [hook] ModActorValue victim:29000D95 damage:-2.73 skipped (in HandleHealthDamage:false internal:true)
+[09:36:00] [hook] HandleHealthDamage victim:29000D95 damage:-2.73 internal, passed
+[09:36:00] Overlay: push 1054 bytes
+[09:36:00] scan effects 29000D95
+[09:36:01] [hook] ModActorValue victim:29000D95 damage:-0.00 skipped (in HandleHealthDamage:false internal:true)
+[09:36:01] [hook] HandleHealthDamage victim:29000D95 damage:-0.00 internal, passed
+[09:36:01] [hook] ModActorValue victim:29000D95 damage:-1.62 skipped (in HandleHealthDamage:false internal:true)
+[09:36:01] [hook] HandleHealthDamage victim:29000D95 damage:-1.62 internal, passed
+[09:36:01] scan effects 29000D95
+[09:36:02] [hook] ModActorValue victim:29000D95 damage:-1.01 skipped (in HandleHealthDamage:false internal:true)
+[09:36:02] [hook] HandleHealthDamage victim:29000D95 damage:-1.01 internal, passed
+[09:36:08] Torture:direct:Start Nia The Nerd hits Coralyn with heavy clenched fists, Something gives under the blow; the pain is huge and nauseating, Coralyn's knees sag and a groan is forced out of Coralyn. The smell of sweat and blood rises from Coralyn.
+[09:36:09] convert 29000D95 excess:3.33 budget:0.96 credit:0.00 spent:0.91 source:false full_speed:false points left:29
+[09:36:09] [hook] ModActorValue victim:29000D95 damage:-2.42 skipped (in HandleHealthDamage:false internal:true)
+[09:36:09] [hook] HandleHealthDamage victim:29000D95 damage:-2.42 internal, passed
+[09:36:09] Overlay: push 1054 bytes
+[09:36:09] scan effects 29000D95
+[09:36:09] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:36:09] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:36:12] scan effects 29000D95
+[09:36:12] [hook] ModActorValue victim:29000D95 damage:-1.01 skipped (in HandleHealthDamage:false internal:true)
+[09:36:12] [hook] HandleHealthDamage victim:29000D95 damage:-1.01 internal, passed
+[09:36:13] [hook] ModActorValue victim:29000D95 damage:-0.71 skipped (in HandleHealthDamage:false internal:true)
+[09:36:13] [hook] HandleHealthDamage victim:29000D95 damage:-0.71 internal, passed
+[09:36:13] scan effects 29000D95
+[09:36:14] [hook] ModActorValue victim:29000D95 damage:-0.71 skipped (in HandleHealthDamage:false internal:true)
+[09:36:14] [hook] HandleHealthDamage victim:29000D95 damage:-0.71 internal, passed
+[09:36:14] [hook] ModActorValue victim:29000D95 damage:-0.71 skipped (in HandleHealthDamage:false internal:true)
+[09:36:14] [hook] HandleHealthDamage victim:29000D95 damage:-0.71 internal, passed
+[09:36:14] scan effects 29000D95
+[09:36:25] [hook] ModActorValue victim:29000D95 damage:-0.81 skipped (in HandleHealthDamage:false internal:true)
+[09:36:25] [hook] HandleHealthDamage victim:29000D95 damage:-0.81 internal, passed
+[09:36:25] scan effects 29000D95
+[09:36:26] [hook] ModActorValue victim:29000D95 damage:-0.71 skipped (in HandleHealthDamage:false internal:true)
+[09:36:26] [hook] HandleHealthDamage victim:29000D95 damage:-0.71 internal, passed
+[09:36:26] Torture:Short:Start Bob orders Nia The Nerd to burn Coralyn with flames.
+[09:36:26] [hook] ModActorValue victim:29000D95 damage:-0.81 skipped (in HandleHealthDamage:false internal:true)
+[09:36:26] [hook] HandleHealthDamage victim:29000D95 damage:-0.81 internal, passed
+[09:36:26] scan effects 29000D95
+[09:36:27] [hook] ModActorValue victim:29000D95 damage:-0.83 skipped (in HandleHealthDamage:false internal:true)
+[09:36:27] [hook] HandleHealthDamage victim:29000D95 damage:-0.83 internal, passed
+[09:36:28] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:36:28] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:36:28] scan effects 29000D95
+[09:36:28] convert 29000D95 excess:0.71 budget:0.93 credit:0.00 spent:0.91 source:false full_speed:false points left:28
+[09:36:28] Overlay: push 1054 bytes
+[09:36:28] [hook] ModActorValue victim:29000D95 damage:-1.78 skipped (in HandleHealthDamage:false internal:true)
+[09:36:28] [hook] HandleHealthDamage victim:29000D95 damage:-1.78 internal, passed
+[09:36:29] scan effects 29000D95
+[09:36:29] [hook] ModActorValue victim:29000D95 damage:-0.90 skipped (in HandleHealthDamage:false internal:true)
+[09:36:29] [hook] HandleHealthDamage victim:29000D95 damage:-0.90 internal, passed
+[09:36:30] [hook] ModActorValue victim:29000D95 damage:-0.81 skipped (in HandleHealthDamage:false internal:true)
+[09:36:30] [hook] HandleHealthDamage victim:29000D95 damage:-0.81 internal, passed
+[09:36:30] scan effects 29000D95
+[09:36:30] [hook] ModActorValue victim:29000D95 damage:-0.81 skipped (in HandleHealthDamage:false internal:true)
+[09:36:30] [hook] HandleHealthDamage victim:29000D95 damage:-0.81 internal, passed
+[09:36:31] [hook] ModActorValue victim:29000D95 damage:-0.71 skipped (in HandleHealthDamage:false internal:true)
+[09:36:31] [hook] HandleHealthDamage victim:29000D95 damage:-0.71 internal, passed
+[09:36:31] scan effects 29000D95
+[09:36:32] [hook] ModActorValue victim:29000D95 damage:-0.71 skipped (in HandleHealthDamage:false internal:true)
+[09:36:32] [hook] HandleHealthDamage victim:29000D95 damage:-0.71 internal, passed
+[09:36:32] [hook] ModActorValue victim:29000D95 damage:-0.81 skipped (in HandleHealthDamage:false internal:true)
+[09:36:32] [hook] HandleHealthDamage victim:29000D95 damage:-0.81 internal, passed
+[09:36:32] scan effects 29000D95
+[09:36:33] [hook] ModActorValue victim:29000D95 damage:-0.81 skipped (in HandleHealthDamage:false internal:true)
+[09:36:33] [hook] HandleHealthDamage victim:29000D95 damage:-0.81 internal, passed
+[09:36:33] [hook] ModActorValue victim:29000D95 damage:-0.71 skipped (in HandleHealthDamage:false internal:true)
+[09:36:33] [hook] HandleHealthDamage victim:29000D95 damage:-0.71 internal, passed
+[09:36:34] scan effects 29000D95
+[09:36:34] [hook] ModActorValue victim:29000D95 damage:-0.81 skipped (in HandleHealthDamage:false internal:true)
+[09:36:34] [hook] HandleHealthDamage victim:29000D95 damage:-0.81 internal, passed
+[09:36:35] convert 29000D95 excess:0.71 budget:0.97 credit:0.00 spent:0.91 source:false full_speed:false points left:27
+[09:36:35] Overlay: push 1054 bytes
+[09:36:35] [hook] ModActorValue victim:29000D95 damage:-1.60 skipped (in HandleHealthDamage:false internal:true)
+[09:36:35] [hook] HandleHealthDamage victim:29000D95 damage:-1.60 internal, passed
+[09:36:35] scan effects 29000D95
+[09:36:36] [hook] ModActorValue victim:29000D95 damage:-1.01 skipped (in HandleHealthDamage:false internal:true)
+[09:36:36] [hook] HandleHealthDamage victim:29000D95 damage:-1.01 internal, passed
+[09:36:36] [hook] ModActorValue victim:29000D95 damage:-0.81 skipped (in HandleHealthDamage:false internal:true)
+[09:36:36] [hook] HandleHealthDamage victim:29000D95 damage:-0.81 internal, passed
+[09:36:36] scan effects 29000D95
+[09:36:37] [hook] ModActorValue victim:29000D95 damage:-0.71 skipped (in HandleHealthDamage:false internal:true)
+[09:36:37] [hook] HandleHealthDamage victim:29000D95 damage:-0.71 internal, passed
+[09:36:37] [hook] ModActorValue victim:29000D95 damage:-0.81 skipped (in HandleHealthDamage:false internal:true)
+[09:36:37] [hook] HandleHealthDamage victim:29000D95 damage:-0.81 internal, passed
+[09:36:37] scan effects 29000D95
+[09:36:38] [hook] ModActorValue victim:29000D95 damage:-0.81 skipped (in HandleHealthDamage:false internal:true)
+[09:36:38] [hook] HandleHealthDamage victim:29000D95 damage:-0.81 internal, passed
+[09:36:38] strike chain 24005902: start whip:false spell:FE05C816
+[09:36:38] strike chain 24005902: cast FE05C816 on 29000D95 magicka:278/278 cost:2.1/s
+[09:36:39] [hook] ModActorValue victim:29000D95 damage:-0.81 skipped (in HandleHealthDamage:false internal:true)
+[09:36:39] [hook] HandleHealthDamage victim:29000D95 damage:-0.81 internal, passed
+[09:36:39] scan effects 29000D95
+[09:36:39] [hook] ModActorValue victim:29000D95 damage:-0.71 skipped (in HandleHealthDamage:false internal:true)
+[09:36:39] [hook] HandleHealthDamage victim:29000D95 damage:-0.71 internal, passed
+[09:36:40] [hook] ModActorValue victim:29000D95 damage:-0.00 skipped (in HandleHealthDamage:false internal:true)
+[09:36:40] [hook] HandleHealthDamage victim:29000D95 damage:-0.00 internal, passed
+[09:36:40] scan effects 29000D95
+[09:36:40] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:36:40] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:36:41] convert 29000D95 excess:0.71 budget:0.95 credit:0.00 spent:0.91 source:false full_speed:false points left:26
+[09:36:41] Overlay: push 1053 bytes
+[09:36:41] [hook] ModActorValue victim:29000D95 damage:-1.72 skipped (in HandleHealthDamage:false internal:true)
+[09:36:41] [hook] HandleHealthDamage victim:29000D95 damage:-1.72 internal, passed
+[09:36:41] scan effects 29000D95
+[09:36:42] [hook] ModActorValue victim:29000D95 damage:-1.08 skipped (in HandleHealthDamage:false internal:true)
+[09:36:42] [hook] HandleHealthDamage victim:29000D95 damage:-1.08 internal, passed
+[09:36:42] [hook] ModActorValue victim:29000D95 damage:-0.71 skipped (in HandleHealthDamage:false internal:true)
+[09:36:42] [hook] HandleHealthDamage victim:29000D95 damage:-0.71 internal, passed
+[09:36:42] scan effects 29000D95
+[09:36:43] [hook] ModActorValue victim:29000D95 damage:-0.71 skipped (in HandleHealthDamage:false internal:true)
+[09:36:43] [hook] HandleHealthDamage victim:29000D95 damage:-0.71 internal, passed
+[09:36:44] [hook] ModActorValue victim:29000D95 damage:-0.71 skipped (in HandleHealthDamage:false internal:true)
+[09:36:44] [hook] HandleHealthDamage victim:29000D95 damage:-0.71 internal, passed
+[09:36:44] scan effects 29000D95
+[09:36:44] [hook] ModActorValue victim:29000D95 damage:-0.81 skipped (in HandleHealthDamage:false internal:true)
+[09:36:44] [hook] HandleHealthDamage victim:29000D95 damage:-0.81 internal, passed
+[09:36:45] scan effects 29000D95
+[09:36:45] [hook] ModActorValue victim:29000D95 damage:-1.11 skipped (in HandleHealthDamage:false internal:true)
+[09:36:45] [hook] HandleHealthDamage victim:29000D95 damage:-1.11 internal, passed
+[09:36:46] [hook] ModActorValue victim:29000D95 damage:-0.71 skipped (in HandleHealthDamage:false internal:true)
+[09:36:46] [hook] HandleHealthDamage victim:29000D95 damage:-0.71 internal, passed
+[09:36:46] scan effects 29000D95
+[09:36:46] [hook] ModActorValue victim:29000D95 damage:-0.71 skipped (in HandleHealthDamage:false internal:true)
+[09:36:46] [hook] HandleHealthDamage victim:29000D95 damage:-0.71 internal, passed
+[09:36:47] convert 29000D95 excess:0.71 budget:0.93 credit:0.00 spent:0.91 source:false full_speed:false points left:25
+[09:36:47] Overlay: push 1053 bytes
+[09:36:47] [hook] ModActorValue victim:29000D95 damage:-1.63 skipped (in HandleHealthDamage:false internal:true)
+[09:36:47] [hook] HandleHealthDamage victim:29000D95 damage:-1.63 internal, passed
+[09:36:47] scan effects 29000D95
+[09:36:48] [hook] ModActorValue victim:29000D95 damage:-1.14 skipped (in HandleHealthDamage:false internal:true)
+[09:36:48] [hook] HandleHealthDamage victim:29000D95 damage:-1.14 internal, passed
+[09:36:48] [hook] ModActorValue victim:29000D95 damage:-0.00 skipped (in HandleHealthDamage:false internal:true)
+[09:36:48] [hook] HandleHealthDamage victim:29000D95 damage:-0.00 internal, passed
+[09:36:48] scan effects 29000D95
+[09:36:49] [hook] ModActorValue victim:29000D95 damage:-0.81 skipped (in HandleHealthDamage:false internal:true)
+[09:36:49] [hook] HandleHealthDamage victim:29000D95 damage:-0.81 internal, passed
+[09:36:49] [hook] ModActorValue victim:29000D95 damage:-0.00 skipped (in HandleHealthDamage:false internal:true)
+[09:36:49] [hook] HandleHealthDamage victim:29000D95 damage:-0.00 internal, passed
+[09:36:50] [hook] ModActorValue victim:29000D95 damage:-0.81 skipped (in HandleHealthDamage:false internal:true)
+[09:36:50] [hook] HandleHealthDamage victim:29000D95 damage:-0.81 internal, passed
+[09:36:50] scan effects 29000D95
+[09:36:52] [hook] ModActorValue victim:29000D95 damage:-0.82 skipped (in HandleHealthDamage:false internal:true)
+[09:36:52] [hook] HandleHealthDamage victim:29000D95 damage:-0.82 internal, passed
+[09:36:52] scan effects 29000D95
+[09:36:53] [hook] ModActorValue victim:29000D95 damage:-0.91 skipped (in HandleHealthDamage:false internal:true)
+[09:36:53] [hook] HandleHealthDamage victim:29000D95 damage:-0.91 internal, passed
+[09:36:53] [hook] ModActorValue victim:29000D95 damage:-0.71 skipped (in HandleHealthDamage:false internal:true)
+[09:36:53] [hook] HandleHealthDamage victim:29000D95 damage:-0.71 internal, passed
+[09:36:53] scan effects 29000D95
+[09:36:54] [hook] ModActorValue victim:29000D95 damage:-0.71 skipped (in HandleHealthDamage:false internal:true)
+[09:36:54] [hook] HandleHealthDamage victim:29000D95 damage:-0.71 internal, passed
+[09:36:55] [hook] ModActorValue victim:29000D95 damage:-0.71 skipped (in HandleHealthDamage:false internal:true)
+[09:36:55] [hook] HandleHealthDamage victim:29000D95 damage:-0.71 internal, passed
+[09:36:55] scan effects 29000D95
+[09:36:55] convert 29000D95 excess:0.81 budget:0.93 credit:0.00 spent:0.91 source:false full_speed:false points left:24
+[09:36:55] Overlay: push 1053 bytes
+[09:36:56] [hook] ModActorValue victim:29000D95 damage:-1.74 skipped (in HandleHealthDamage:false internal:true)
+[09:36:56] [hook] HandleHealthDamage victim:29000D95 damage:-1.74 internal, passed
+[09:36:56] [hook] ModActorValue victim:29000D95 damage:-0.00 skipped (in HandleHealthDamage:false internal:true)
+[09:36:56] [hook] HandleHealthDamage victim:29000D95 damage:-0.00 internal, passed
+[09:36:56] scan effects 29000D95
+[09:43:12] [hook] ModActorValue victim:29000D95 damage:-0.92 skipped (in HandleHealthDamage:false internal:true)
+[09:43:12] [hook] HandleHealthDamage victim:29000D95 damage:-0.92 internal, passed
+[09:43:12] scan effects 29000D95

@@ -2,6 +2,7 @@
 
 #include "Classifier.h"
 #include "InjuryConfig.h"
+#include "PrecisionBridge.h"
 
 #include <spdlog/spdlog.h>
 
@@ -11,6 +12,7 @@
 #include <bit>
 #include <cctype>
 #include <chrono>
+#include <climits>
 #include <cmath>
 #include <format>
 #include <mutex>
@@ -880,6 +882,89 @@ namespace InjuryEngine
             return count > 0 ? WeightedPart(open, count, weight) : -1;
         }
 
+        // Graph spill (body.json "links"): the open part nearest to `from` by link count. At that distance a small
+        // part sitting on `from` (body.json "within") wins, then a part on `side` (1 left, 2 right; 0 none), then a `prefer` part (real damage: a tortured part it can replace),
+        // then a weighted pick. -1 without a graph or when no open part is linked to `from`.
+        int NearestOpen(int from, int side, const std::array<bool, kMaxParts>& open, const std::array<bool, kMaxParts>* prefer,
+            const std::array<float, kMaxParts>& weight)
+        {
+            const auto& body = GetBody();
+            if (!body.hasGraph || from < 0 || from >= body.partCount) {
+                return -1;
+            }
+            int best = INT_MAX;
+            for (int i = 0; i < body.partCount; ++i) {
+                if (open[i] && body.dist[from][i] > 0) {
+                    best = std::min(best, static_cast<int>(body.dist[from][i]));
+                }
+            }
+            if (best == INT_MAX) {
+                return -1;
+            }
+            std::array<int, kMaxParts> ring{};
+            int count = 0;
+            for (int i = 0; i < body.partCount; ++i) {
+                if (open[i] && body.dist[from][i] == best) {
+                    ring[count++] = i;
+                }
+            }
+            // narrow by same side, then by prefer, each only when it leaves someone
+            const auto narrow = [&](auto&& keep) {
+                std::array<int, kMaxParts> kept{};
+                int n = 0;
+                for (int k = 0; k < count; ++k) {
+                    if (keep(ring[k])) {
+                        kept[n++] = ring[k];
+                    }
+                }
+                if (n > 0) {
+                    ring = kept;
+                    count = n;
+                }
+            };
+            narrow([&](int i) { return body.within[i] == from; });  // from's own small parts first (back -> nipples, face -> lips)
+            if (side != 0) {
+                narrow([&](int i) { return body.side[i] == side; });
+            }
+            if (prefer) {
+                narrow([&](int i) { return (*prefer)[i]; });
+            }
+            return WeightedPart(ring, count, weight);
+        }
+
+        // The side an attack started on: the part's own side, else the side it carried in.
+        int SideOf(int part, int carried)
+        {
+            const auto& body = GetBody();
+            return part >= 0 && part < body.partCount && body.side[part] != 0 ? body.side[part] : carried;
+        }
+
+        // A real attack whose part `from` is full moves on: the nearest open part in the graph (the same filters as
+        // PickPart; a tortured part it can replace wins a tie after distance and side), else PickPart's random choice.
+        int SpillPart(const State& st, bool female, const std::array<float, kMaxParts>& weight, bool canReplace,
+            const std::array<int, kMaxParts>& caps, int from, int side, RE::FormID id, std::string_view sourceId)
+        {
+            const auto& body = GetBody();
+            if (body.hasGraph && from >= 0) {
+                std::array<bool, kMaxParts> open{};
+                std::array<bool, kMaxParts> tortured{};
+                for (int i = 0; i < body.partCount; ++i) {
+                    if (weight[i] > 0.0f && PartActive(i, female)) {
+                        const bool replace = canReplace && TortureOpen(st, i);
+                        open[i] = replace || !PartFullReal(st, i, caps);
+                        tortured[i] = open[i] && TortureOpen(st, i);
+                    }
+                }
+                const int to = NearestOpen(from, side, open, &tortured, weight);
+                if (to >= 0) {
+                    SKSE::log::debug("spill {:08X} {}: {} full -> {} (dist {}, {})", id, sourceId, body.partName[from], body.partName[to],
+                        body.dist[from][to], body.within[to] == from ? "subpart" : side != 0 && body.side[to] == side ? "same side" : "any");
+                    return to;
+                }
+            }
+            return PickPart(st, female, weight, canReplace, caps);
+        }
+
         // One real point healed on a random (source, part) that has damage. False when nothing is left.
         bool HealRealPoint(State& st)
         {
@@ -1639,13 +1724,14 @@ namespace InjuryEngine
             const std::string sentence = InjuryConfig::Render(SceneStr(source, "clause", "{attackers} {what}"), vars);
             const std::string feeling = InjuryConfig::Render(
                 InjuryConfig::Str(source, "narration.hit.levels." + std::to_string(std::clamp(level, 0, 3))), NarrationVars(victim));
-            if (sceneStart && !again) {
-                return sentence + ", " + LevelSensationTail(feeling);
-            }
             const std::string tail = InjuryConfig::Render(
                 InjuryConfig::SessionStr(std::string("inline.") + phase,
                     again ? ", the last one hitting {target}'s {parts}" : " hitting {target}'s {parts}"),
                 vars);
+            // scene start: name the part, drop the level text's lead clause and start its next sentence on its own
+            if (sceneStart && !again && feeling.find(". ") != std::string::npos) {
+                return sentence + tail + ". " + LevelSensationTail(feeling);
+            }
             return sentence + tail + feeling;
         }
 
@@ -1674,7 +1760,10 @@ namespace InjuryEngine
             return generic >= 0 ? generic : whip;
         }
 
-        std::int32_t TortureHit(RE::Actor* actor, RE::Actor* attacker, State& st, int source, int part, double now, int& index, float amount)
+        // part: the aimed part (-1 = roll one). side: in, the side the attack started on (0 none); out, the side this
+        // point used (pass it to the next point of the same attack so a spill keeps preferring that side).
+        std::int32_t TortureHit(RE::Actor* actor, RE::Actor* attacker, State& st, int source, int part, double now, int& index, float amount,
+            int* side = nullptr)
         {
             const auto& body = GetBody();
             const RE::FormID id = actor->GetFormID();
@@ -1703,7 +1792,47 @@ namespace InjuryEngine
             }
             // A requested part the actor can't take (sexual parts off, other sex) falls back to random.
             const bool wanted = part >= 0 && part < ActiveParts() && PartFits(female, part);
-            index = wanted ? part : WeightedPart(candidates, count, *weight);
+            if (body.hasGraph) {
+                // With a part graph the attack is aimed at any part the type reaches (full or not); a full one spills
+                // to its nearest open neighbour, so its share stays near where it was aimed.
+                int aimed = part;
+                if (!wanted) {
+                    std::array<int, kMaxParts> all{};
+                    int n = 0;
+                    for (int i = 0; i < ActiveParts(); ++i) {
+                        if (reach[i]) {
+                            all[n++] = i;
+                        }
+                    }
+                    aimed = n > 0 ? WeightedPart(all, n, *weight) : -1;
+                }
+                const int useSide = SideOf(aimed, side ? *side : 0);
+                index = aimed;
+                // full, or a part this type does not reach (a whip that struck the face): the nearest open part it reaches
+                if (aimed >= 0 && (PartFullTorture(st, aimed) || !reach[aimed])) {
+                    std::array<bool, kMaxParts> open{};
+                    for (int k = 0; k < count; ++k) {
+                        open[candidates[k]] = !PartFullTorture(st, candidates[k]);
+                    }
+                    const int to = NearestOpen(aimed, useSide, open, nullptr, *weight);
+                    if (to >= 0) {
+                        SKSE::log::debug("spill {:08X} {}: {} full -> {} (dist {}, {})", id, conf ? conf->id : "?", body.partName[aimed],
+                            body.partName[to], body.dist[aimed][to],
+                            body.within[to] == aimed ? "subpart" : useSide != 0 && body.side[to] == useSide ? "same side" : "any");
+                        index = to;
+                    } else if (!wanted) {
+                        index = WeightedPart(candidates, count, *weight);  // nothing linked is open: the old random pick
+                    }
+                }
+                if (index < 0) {
+                    index = WeightedPart(candidates, count, *weight);
+                }
+                if (side) {
+                    *side = useSide;
+                }
+            } else {
+                index = wanted ? part : WeightedPart(candidates, count, *weight);
+            }
 
             const int top = PartTorture(st, index);
             // The part's state before the hit (any torture type): 0 undamaged .. 3 severe.
@@ -1826,6 +1955,8 @@ namespace InjuryEngine
 
     namespace
     {
+        constexpr double kPrecisionLashAge = 0.5;  // a lash comes this long at most after its weapon hit
+
         std::int32_t HitPoints(RE::Actor* actor, RE::Actor* attacker, std::string_view sourceId, int part, bool configPoints)
         {
             const int source = InjuryConfig::IndexOf(sourceId);
@@ -1839,17 +1970,23 @@ namespace InjuryEngine
                 return -1;
             }
             part = TranslatePart(part);
+            if (part < 0 && configPoints) {
+                // Hit() from a whip lash: the padded whip's weapon hit (ProcessHitData) came just before the ENCH /
+                // HitFrame lash; Precision's struck part (this victim's group index) aims it
+                part = PrecisionBridge::TakePart(actor, attacker, kPrecisionLashAge);
+            }
             HealthBatch batch;  // applied after the unlock (declared first, destroyed last)
             std::lock_guard lock(g_lock);
             const double now = NowHours();
             State* existing = Current(actor, now);
             State& st = Track(actor, existing);
             int index = -1;
-            const std::int32_t code = TortureHit(actor, attacker, st, source, part, now, index, 0.0f);
-            // hook.points_per_hit: the rest of the points land on the part the first one picked
+            int side = 0;
+            const std::int32_t code = TortureHit(actor, attacker, st, source, part, now, index, 0.0f, &side);
+            // hook.points_per_hit: the rest of the points land on the part the first one picked (spilling once full)
             const auto* conf = InjuryConfig::Find(source);
             for (int p = 1; configPoints && conf && p < conf->pointsPerHit; ++p) {
-                TortureHit(actor, attacker, st, source, index, now, index, 0.0f);
+                TortureHit(actor, attacker, st, source, index, now, index, 0.0f, &side);
             }
             return code;
         }
@@ -1894,7 +2031,7 @@ namespace InjuryEngine
         // of it. A melee hit is hook.points_per_hit points on one part; spell damage lands hook.points_per_second
         // points per real second whatever the spell's own damage.
         float OnTortureDamage(RE::Actor* victim, RE::Actor* attacker, float amount, const InjuryConfig::Source& conf, int source,
-            bool physicalMelee)
+            bool physicalMelee, int preferredPart)
         {
             auto* av = victim->AsActorValueOwner();
             const float maxHealth = av->GetPermanentActorValue(RE::ActorValue::kHealth);
@@ -1944,13 +2081,15 @@ namespace InjuryEngine
                 bool fresh = false;
                 for (int i = 0; i < hits; ++i) {
                     int index = -1;
-                    std::int32_t code = TortureHit(victim, attacker, st, source, -1, now, index, amount);
+                    int side = 0;
+                    // a Precision body part aims every point of the hit (a full part spills to the nearest open one)
+                    std::int32_t code = TortureHit(victim, attacker, st, source, preferredPart, now, index, amount, &side);
                     if (i == 0) {
                         fresh = code >= 100000000;
                     }
-                    // a melee hit is several points on the same part
+                    // a melee hit is several points on the same part (spilling once full)
                     for (int p = 1; physicalMelee && p < conf.pointsPerHit; ++p) {
-                        const std::int32_t more = TortureHit(victim, attacker, st, source, index, now, index, amount);
+                        const std::int32_t more = TortureHit(victim, attacker, st, source, index, now, index, amount, &side);
                         level = std::max(level, static_cast<int>(more % 10));
                     }
                     lastPart = index;
@@ -1978,7 +2117,7 @@ namespace InjuryEngine
     }
 
     float OnDamage(RE::Actor* victim, RE::Actor* attacker, float amount, int source, bool physicalMelee, bool unarmedForm, bool applied,
-        bool narrate)
+        bool narrate, int preferredPart)
     {
         if (!victim || amount <= 0.0f || !InjuryConfig::Find(source) || victim->IsDead()) {
             return amount;
@@ -1994,7 +2133,7 @@ namespace InjuryEngine
             return conf->IsTorture() ? 0.0f : amount;
         }
         if (conf->IsTorture()) {
-            return OnTortureDamage(victim, attacker, amount, *conf, source, physicalMelee);
+            return OnTortureDamage(victim, attacker, amount, *conf, source, physicalMelee, preferredPart);
         }
         if (conf->model != "health") {
             return amount;
@@ -2043,8 +2182,21 @@ namespace InjuryEngine
             // of its real max as the body has lost health after this hit (RealCaps).
             const float missing = MissingPercent(victim, maxHealth, applied ? 0.0f : amount);
             const auto caps = RealCaps(missing);
-            int part = PickPart(st, female, conf->partWeight, amount >= ratioT - 1e-3f, caps);
+            const bool canReplaceFirst = amount >= ratioT - 1e-3f;
+            int part = -1;
+            if (preferredPart >= 0 && preferredPart < GetBody().partCount) {
+                // the struck part (Precision): used while it can take this attack, else (full, or a part this source
+                // does not reach) the graph spill from it
+                const bool open = conf->partWeight[preferredPart] > 0.0f && PartActive(preferredPart, female) &&
+                                  ((canReplaceFirst && TortureOpen(st, preferredPart)) || !PartFullReal(st, preferredPart, caps));
+                part = open ? preferredPart
+                            : SpillPart(st, female, conf->partWeight, canReplaceFirst, caps, preferredPart, SideOf(preferredPart, 0), id, conf->id);
+            } else {
+                part = PickPart(st, female, conf->partWeight, canReplaceFirst, caps);
+            }
             const int firstPart = part;
+            // a spill prefers the side the attack started on (the struck part's, else the first part's)
+            const int attackSide = SideOf(preferredPart >= 0 && preferredPart < GetBody().partCount ? preferredPart : firstPart, 0);
             if (firstPart < 0) {
                 SKSE::log::debug("health {:08X} {}: no part can take a point (amount:{:.1f} missing:{:.1f}%)", id, conf->id, amount, missing);
             }
@@ -2078,12 +2230,13 @@ namespace InjuryEngine
                     left -= take;
                     st.carry += take;
                 } else {
-                    part = PickPart(st, female, conf->partWeight, left >= ratioT - 1e-3f, caps);
+                    part = SpillPart(st, female, conf->partWeight, left >= ratioT - 1e-3f, caps, part, attackSide, id, conf->id);
                     continue;
                 }
                 while (st.carry >= ratioR - 1e-4f) {
                     if (PartFullReal(st, part, caps)) {
-                        part = PickPart(st, female, conf->partWeight, false, caps);  // a real point needs room below the cap
+                        // a real point needs room below the cap
+                        part = SpillPart(st, female, conf->partWeight, false, caps, part, attackSide, id, conf->id);
                         if (part < 0) {
                             break;
                         }
@@ -2468,6 +2621,49 @@ namespace InjuryEngine
         }
     }
 
+    bool IsDowned(RE::Actor* actor)
+    {
+        if (!actor) {
+            return false;
+        }
+        {
+            std::lock_guard lock(g_lock);
+            if (g_downed.contains(actor->GetFormID())) {
+                return true;
+            }
+        }
+        if (actor->IsBleedingOut()) {
+            return true;
+        }
+        bool down = false;
+        return actor->GetGraphVariableBool("IsBleedingOut", down) && down;
+    }
+
+    float TortureProgress(RE::Actor* actor)
+    {
+        if (!actor || actor->IsDead()) {
+            return 0.0f;
+        }
+        InjuryConfig::GroupScope scope(GroupFor(actor));  // GroupFor takes g_lock itself
+        std::lock_guard lock(g_lock);
+        const auto it = g_actors.find(actor->GetFormID());
+        if (it == g_actors.end() || !HasTorture(it->second)) {
+            return 0.0f;
+        }
+        auto* av = actor->AsActorValueOwner();
+        const float maxHealth = av->GetPermanentActorValue(RE::ActorValue::kHealth);
+        if (maxHealth <= 0.0f) {
+            return 0.0f;
+        }
+        // the same health the torture bleedout reads (UpdateBleedout): full = 0, the collapse line = 1
+        const float health = av->GetActorValue(RE::ActorValue::kHealth) + PendingHealth(actor->GetFormID());
+        const float span = 1.0f - GetBody().bleedoutBelow;
+        if (span <= 0.0f) {
+            return 0.0f;
+        }
+        return std::clamp((1.0f - health / maxHealth) / span, 0.0f, 1.0f);
+    }
+
     void SetTortureBleedout(bool enabled)
     {
         g_bleedoutEnabled.store(enabled);
@@ -2632,6 +2828,60 @@ namespace InjuryEngine
     {
         InjuryConfig::GroupScope groupScope(GroupFor(actor));
         return PartName(part);
+    }
+
+    int PartForNode(RE::Actor* victim, const RE::NiAVObject* node, bool fromBehind, std::string* matched)
+    {
+        if (!victim || !node) {
+            return -1;
+        }
+        InjuryConfig::GroupScope groupScope(GroupFor(victim));
+        const auto& body = GetBody();
+        const bool female = IsFemale(victim);
+        const int facing = fromBehind ? 2 : 1;
+        const auto lists = [&](int part, std::string_view name) {
+            for (const auto& prefix : body.nodes[part]) {
+                if (name.size() >= prefix.size() && _strnicmp(name.data(), prefix.c_str(), prefix.size()) == 0) {
+                    return true;
+                }
+            }
+            return false;
+        };
+        // a few levels up: some hit bodies sit on helper nodes under the bone a part lists
+        int depth = 0;
+        for (const RE::NiAVObject* at = node; at && depth < 8; at = at->parent, ++depth) {
+            const std::string_view name = at->name.c_str() ? at->name.c_str() : "";
+            if (name.empty()) {
+                continue;
+            }
+            std::array<int, kMaxParts> found{};
+            int count = 0;
+            for (int i = 0; i < ActiveParts(); ++i) {
+                if (PartFits(female, i) && (body.facing[i] == 0 || body.facing[i] == facing) && lists(i, name)) {
+                    found[count++] = i;
+                }
+            }
+            if (count == 0) {
+                continue;
+            }
+            if (matched) {
+                *matched = std::string(name);
+            }
+            // small parts (share below 1) roll first, in body order; then the first part that always takes its bone
+            for (int k = 0; k < count; ++k) {
+                const int i = found[k];
+                if (body.nodeShare[i] < 1.0f && body.nodeShare[i] > 0.0f && RandomFloat(0.0f, 1.0f) < body.nodeShare[i]) {
+                    return i;
+                }
+            }
+            for (int k = 0; k < count; ++k) {
+                if (body.nodeShare[found[k]] >= 1.0f) {
+                    return found[k];
+                }
+            }
+            // only small parts list this node and none rolled: keep looking up (the core part on the parent bone)
+        }
+        return -1;
     }
 
     std::string SourceId(int source)

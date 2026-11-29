@@ -72,6 +72,12 @@
     "ass hole": 0
   },
   "action": {
+    "hint": "slap them with an open hand",
+    "command": "{speaker} to slap {target}.",
+    "stop_command": "{speaker} to stop slapping {target}.",
+    "begin": "{speaker} steps up to {target} and begins slapping {target}.",
+    "end": "{speaker} lowers a hand and stops slapping {target}.",
+    "end_collapsed": "{target} collapses under the slaps, and {speaker} lowers a hand and stops slapping {target}.",
     "alias": "slap",
     "order": 3,
     "verb": "slaps",

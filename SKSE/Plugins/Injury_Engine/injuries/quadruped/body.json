@@ -18,14 +18,22 @@
   },
   "regions": ["head", "body", "leg", "tail", "lungs"],
   "parts": [
-    { "name": "head", "region": "head", "weight": 0.8 },
-    { "name": "back", "region": "body" },
+    { "name": "head", "nodes": ["Canine_Head"], "region": "head", "weight": 0.8 },
+    { "name": "back", "nodes": ["Canine_Spine"], "region": "body" },
     { "name": "left foreleg", "region": "leg", "weight": 0.8 },
     { "name": "right foreleg", "region": "leg", "weight": 0.8 },
-    { "name": "left hind leg", "region": "leg", "weight": 0.8 },
-    { "name": "right hind leg", "region": "leg", "weight": 0.8 },
+    { "name": "left hind leg", "nodes": ["Canine_LBackLeg"], "region": "leg", "weight": 0.8 },
+    { "name": "right hind leg", "nodes": ["Canine_RBackLeg"], "region": "leg", "weight": 0.8 },
     { "name": "tail", "region": "tail", "max": 8, "real_max": 30, "weight": 0.3 },
     { "name": "lungs", "region": "lungs", "lungs": true }
+  ],
+  "links": [
+    ["head", "back"],
+    ["back", "left foreleg"],
+    ["back", "right foreleg"],
+    ["back", "left hind leg"],
+    ["back", "right hind leg"],
+    ["back", "tail"]
   ],
   "overlay_order": ["head", "back", "right foreleg", "left foreleg", "right hind leg", "left hind leg", "tail"],
   "disabled_sources": []

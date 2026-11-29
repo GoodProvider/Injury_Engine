@@ -1,0 +1,123 @@
+{
+  "FormKey": "000826:Injury_Engine.esp",
+  "EditorID": "Injury_Engine_Torture",
+  "VirtualMachineAdapter": {
+    "Scripts": [
+      {
+        "Name": "Injury_Engine_Torture"
+      }
+    ],
+    "FileName": "",
+    "Aliases": [
+      {
+        "Property": {
+          "Name": "",
+          "Object": "000826:Injury_Engine.esp",
+          "Alias": 0
+        },
+        "Scripts": [
+          {
+            "Name": "Injury_Engine_TortureSlot"
+          }
+        ]
+      },
+      {
+        "Property": {
+          "Name": "",
+          "Object": "000826:Injury_Engine.esp",
+          "Alias": 1
+        },
+        "Scripts": [
+          {
+            "Name": "Injury_Engine_TortureSlot"
+          }
+        ]
+      },
+      {
+        "Property": {
+          "Name": "",
+          "Object": "000826:Injury_Engine.esp",
+          "Alias": 2
+        },
+        "Scripts": [
+          {
+            "Name": "Injury_Engine_TortureSlot"
+          }
+        ]
+      },
+      {
+        "Property": {
+          "Name": "",
+          "Object": "000826:Injury_Engine.esp",
+          "Alias": 3
+        },
+        "Scripts": [
+          {
+            "Name": "Injury_Engine_TortureSlot"
+          }
+        ]
+      },
+      {
+        "Property": {
+          "Name": "",
+          "Object": "000826:Injury_Engine.esp",
+          "Alias": 4
+        },
+        "Scripts": [
+          {
+            "Name": "Injury_Engine_TortureSlot"
+          }
+        ]
+      }
+    ]
+  },
+  "Name": {
+    "TargetLanguage": "English",
+    "Value": "Injury Engine Torture"
+  },
+  "Flags": [
+    "StartGameEnabled"
+  ],
+  "NextAliasID": 5,
+  "Aliases": [
+    {
+      "Name": "Torturer0",
+      "Flags": [
+        "Optional"
+      ],
+      "VoiceTypes": "Null"
+    },
+    {
+      "ID": 1,
+      "Name": "Torturer1",
+      "Flags": [
+        "Optional"
+      ],
+      "VoiceTypes": "Null"
+    },
+    {
+      "ID": 2,
+      "Name": "Torturer2",
+      "Flags": [
+        "Optional"
+      ],
+      "VoiceTypes": "Null"
+    },
+    {
+      "ID": 3,
+      "Name": "Torturer3",
+      "Flags": [
+        "Optional"
+      ],
+      "VoiceTypes": "Null"
+    },
+    {
+      "ID": 4,
+      "Name": "Torturer4",
+      "Flags": [
+        "Optional"
+      ],
+      "VoiceTypes": "Null"
+    }
+  ]
+}

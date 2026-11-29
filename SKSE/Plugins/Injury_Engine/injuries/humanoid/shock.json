@@ -62,6 +62,12 @@
     "points_per_second": 8
   },
   "action": {
+    "hint": "jolt them with the Torture Sparks spell",
+    "command": "{speaker} to shock {target} with sparks.",
+    "stop_command": "{speaker} to stop shocking {target}.",
+    "begin": "{speaker} raises a hand crackling with sparks and begins shocking {target}.",
+    "end": "{speaker} lets the sparks die and stops shocking {target}.",
+    "end_collapsed": "{target} collapses under the sparks, and {speaker} lets them die and stops shocking {target}.",
     "verb": "shocks",
     "animation": ""
   },

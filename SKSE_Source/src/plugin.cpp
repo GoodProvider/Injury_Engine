@@ -4,6 +4,9 @@
 #include "InjuryConfig.h"
 #include "InjuryEngine.h"
 #include "Overlay.h"
+#include "PrecisionBridge.h"
+#include "StrikeChain.h"
+#include "TortureMethods.h"
 #include "TruceDecision.h"
 
 bool Register_Engine_Functions(RE::BSScript::IVirtualMachine* a_vm);
@@ -64,18 +67,26 @@ namespace
             InjuryEngine::InitDeaths();
             InjuryEngine::InitSceneFactions();
             TruceDecision::Init();
+            TortureMethods::Init();
             Overlay::Init();
+            StrikeChain::Init();
+            PrecisionBridge::Init();
             break;
         case SKSE::MessagingInterface::kPreLoadGame:
             // a later truce, a calm window or a friend-hit flag must not outlive loading an earlier save
             Classifier::ResetSession();
+            StrikeChain::Reset();
+            PrecisionBridge::Reset();
             break;
         case SKSE::MessagingInterface::kNewGame:
             Classifier::ResetSession();
+            StrikeChain::Reset();
+            PrecisionBridge::Reset();
             [[fallthrough]];
         case SKSE::MessagingInterface::kPostLoadGame:
             Overlay::Reset();
             TruceDecision::Reset();
+            TortureMethods::Reset();
             break;
         case SKSE::MessagingInterface::kSaveGame:
             Classifier::ReleaseFriendHits(true);  // the temporary whip flag is never saved

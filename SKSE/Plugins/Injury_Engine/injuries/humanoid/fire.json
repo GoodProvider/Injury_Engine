@@ -62,6 +62,12 @@
     "points_per_second": 8
   },
   "action": {
+    "hint": "burn them with the Torture Flames spell",
+    "command": "{speaker} to burn {target} with flames.",
+    "stop_command": "{speaker} to stop burning {target}.",
+    "begin": "{speaker} raises a hand wreathed in flames and begins burning {target}.",
+    "end": "{speaker} lets the flames die and stops burning {target}.",
+    "end_collapsed": "{target} collapses in the flames, and {speaker} lets them die and stops burning {target}.",
     "verb": "scorches",
     "animation": ""
   },

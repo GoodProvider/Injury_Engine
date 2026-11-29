@@ -1,3 +1,50 @@
+## Unreleased
+
+### Body parts
+- When a body part can take no more, the rest of the attack moves to the nearest part (a full right arm spills to the body, then to the right leg before the left side), instead of a random one.
+- With Precision, a hit wounds the body part it actually struck (people, humanoid beast forms, trolls, and the head, body and hind legs of wolves and dogs; other creatures still pick at random).
+- With Precision and Accurate Projectile Collision, arrows and spells also wound the body part they struck.
+- Fix: pausing the game during a Torture spell no longer scatters its last hits over random body parts.
+- With sexual parts on, a full body spills to the nipples, privates or ass first, and a full face to the lips, before other body parts.
+
+### Torture
+- With Precision, the torturer now aims swings down at a cowering victim, and a punch or slap that keeps missing still lands (this also fixes torture between followers under Precision).
+- When the whip keeps missing, the torturer steps in closer; the torturer also stands a little closer from the start, and aims lower at a victim who is crouching or covering up.
+- The victim cowers at first, and once the torture has taken them halfway to collapse they try to cover themselves instead (needs Diary of Mine).
+- Fix: a torture now ends when the victim collapses, and the victim stays down instead of getting up to cower again.
+- NPCs can now torture someone until it is stopped: the LLM can start it (the speaker tortures someone, or gets tortured) and stop it (the torturer stops, or the victim's torturer relents).
+- With SkyrimNet_SexLab, its target menu hotkey has a new **Torture** option: choose who gives the order, the torturer, the method and the victim. On someone already torturing or being tortured, it offers **stop**.
+- Fix: opening the Torture option on someone already torturing now makes them the torturer and selects **stop**.
+- In the Torture option, someone being tortured is shown greyed out as a torturer, and someone torturing is shown greyed out as a victim, instead of offering a start that is then refused.
+- Fire, frost and shock torture can be used by NPCs who know Flames, Frostbite or Sparks.
+- New setting "Torture time limit (seconds)" (default 180).
+- NPCs are only offered torture methods they can actually use; in the torture panel the others are greyed out (the whip without a padded whip, fire / frost / shock without the spell).
+- The torturer really attacks: whip swings, slaps with Diary of Mine's slap, punches, or casts the torture spell. Pinching and hair pulling have no attack animation, so NPCs no longer choose them (other mods can still use them). Slapping needs Diary of Mine. The torturer's own weapons and spells come back when the torture ends.
+- "NPC must already carry a whip" is now off by default (an earlier saved setting is kept).
+- Fix: more than one torture can run at the same time.
+- Fix: a torturer standing too far from the victim no longer just puts the whip away and wanders off; they walk over first.
+- The torturer draws the weapon at once, keeps it out for the whole torture, and strikes again and again without pauses until the torture is stopped.
+- A torturer who gets stuck on the way to the victim is moved next to them.
+- Fix: fire, frost and shock torture now work: the torturer holds the spell until out of magicka, then waits until it is half full again.
+- Fix: whip strikes now land when the swing actually hits, instead of the hit being heard and narrated with no visible swing.
+- Fix: no extra strike lands after the torture is stopped.
+- Fix: the torturer walks straight to the victim instead of circling around them.
+- Fix: when a hit pushes the victim back, the torturer steps forward and keeps hitting instead of swinging at the air.
+- The tortured person now stands still and cowers until the torture stops or they collapse, instead of walking away.
+- Fix: punches ordered by the LLM (Torture_Target) now actually swing and land.
+- Fix: a Diary of Mine slave who isn't allowed to hold weapons no longer equips and unequips the whip over and over. Such a slave punches (or uses a torture spell they know) instead; whip and slap are greyed out for them in the torture panel.
+- Fix: fire, frost and shock torture now actually burn, freeze and shock the victim.
+- Fix: the torturer stands still while hitting and takes a short straight step forward when the victim gets out of reach, instead of walking in a half circle.
+- Fix: fire, frost and shock hit the victim in the chest instead of going past them.
+- The torture menu opened without a target shows the torture that is running.
+- Fix: a punch no longer ends the torture by starting a short fight.
+- New settings "Torture begins" and "Torture ends": a narration (or event, or nothing) when a torture starts and when it is stopped or time runs out.
+- The torture panel keeps the running torturer and victim selected, and never picks you as the victim by default.
+- The torture action now asks for a few hits or many: a few hits is a short punishment that ends by itself (new setting "Strikes in a short torture", default 3, replaces "Maximum lashes per action"), many goes on until stopped. The separate short torture action is gone.
+- The torture action now asks for 3 hits, 9 hits or many (until stopped); "Strikes in a short torture" is only used by older prompts. The SexLab torture panel has a new **hits** choice: 3, 9 or 12+ (until stopped).
+- With Injury Engine loaded, SkyrimNet_SexLab's "Whip" actions are no longer offered; NPCs use Injury Engine's torture instead.
+- The victim cowers while being tortured. A victim who collapses from the torture ends it and stays down; the collapse is narrated. A collapsed victim can't be tortured again until back on their feet.
+
 ## 0.2.3
 
 ### Settings

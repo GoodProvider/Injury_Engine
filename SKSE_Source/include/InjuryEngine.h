@@ -93,8 +93,10 @@ namespace InjuryEngine
     // after this call (ModActorValue, RealHit). Real points are capped by the health missing after the hit.
     // narrate: false queues no hit for narration (External_Damage narrate False); the wound and the killing-blow
     // record still land.
+    // preferredPart: the part the hit struck (Precision's bone, this victim's group index), -1 = roll one. It is the
+    // part the attack is aimed at; a full or unreachable one spills through the body.json part graph.
     float OnDamage(RE::Actor* victim, RE::Actor* attacker, float amount, int source, bool physicalMelee, bool unarmedForm = false,
-        bool applied = true, bool narrate = true);
+        bool applied = true, bool narrate = true, int preferredPart = -1);
 
     // True if the actor has any damage left (any source).
     bool HasOpenWounds(RE::Actor* actor);
@@ -145,6 +147,10 @@ namespace InjuryEngine
     std::string PartName(int part);
     // Part name in the actor's group (tracked group, else its race's); "" out of range.
     std::string PartNameFor(RE::Actor* actor, int part);
+    // The victim's part (its group's index) that a hit on this skeleton node lands on: the node and then its parents
+    // are matched against body.json "nodes"; small parts roll their node_share first, "facing" picks front / back.
+    // -1 when no part lists the node or none is active for this victim. matched: the node name that matched.
+    int PartForNode(RE::Actor* victim, const RE::NiAVObject* node, bool fromBehind, std::string* matched = nullptr);
     std::string SourceId(int source);
     int SourceCount();
 
@@ -194,6 +200,13 @@ namespace InjuryEngine
     // Setting injury_engine.body.torture_bleedout: torture at or below body.bleedout_below of max health holds the
     // actor in the bleedout idle until health is above it again; off lets every downed actor get up.
     void SetTortureBleedout(bool enabled);
+    // True while the actor is down: held in torture bleedout by the engine (only the BleedOutStart graph event, so
+    // Papyrus Actor.IsBleedingOut, a life-state test, stays false), in the game's own bleedout, or with graph bool
+    // IsBleedingOut set.
+    bool IsDowned(RE::Actor* actor);
+    // How far torture has taken the actor toward the torture bleedout: 0 = full health or no torture, 1 = at or below
+    // body.bleedout_below of max health (the collapse line).
+    float TortureProgress(RE::Actor* actor);
     void SetHoursPerPoint(float hours);
     // Percent of natural regeneration that heals torture wounds (the rest of the regen is taken back).
     void SetRegenRate(float percent);

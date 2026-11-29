@@ -26,6 +26,13 @@
     { "name": "left leg", "region": "leg" },
     { "name": "right leg", "region": "leg" }
   ],
+  "links": [
+    ["face", "back"],
+    ["back", "left arm"],
+    ["back", "right arm"],
+    ["back", "left leg"],
+    ["back", "right leg"]
+  ],
   "overlay_order": [
     "face",
     "back",

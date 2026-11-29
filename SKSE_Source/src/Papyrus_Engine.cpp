@@ -2,6 +2,7 @@
 #include "InjuryConfig.h"
 #include "InjuryEngine.h"
 #include "Overlay.h"
+#include "StrikeChain.h"
 #include "TruceDecision.h"
 
 #include <algorithm>
@@ -370,6 +371,16 @@ namespace
         InjuryEngine::SetTortureBleedout(enabled);
     }
 
+    bool IsDowned(RE::StaticFunctionTag*, RE::Actor* actor)
+    {
+        return InjuryEngine::IsDowned(actor);
+    }
+
+    float TortureProgress(RE::StaticFunctionTag*, RE::Actor* actor)
+    {
+        return InjuryEngine::TortureProgress(actor);
+    }
+
     void SetIncludeSexualParts(RE::StaticFunctionTag*, bool enabled)
     {
         InjuryEngine::SetIncludeSexualParts(enabled);
@@ -467,6 +478,32 @@ namespace
         InjuryEngine::Forget(actor);
         Overlay::Notify();
     }
+
+    // Running tortures: the strike chain (StrikeChain.h)
+    void StartStrikes(RE::StaticFunctionTag*, RE::Actor* attacker, RE::Actor* victim, bool whip, RE::SpellItem* spell, float reach, std::int32_t maxSwings)
+    {
+        StrikeChain::Start(attacker, victim, whip, spell, reach, maxSwings);
+    }
+
+    void StopStrikes(RE::StaticFunctionTag*, RE::Actor* attacker)
+    {
+        StrikeChain::Stop(attacker);
+    }
+
+    bool IsStriking(RE::StaticFunctionTag*, RE::Actor* attacker)
+    {
+        return StrikeChain::IsStriking(attacker);
+    }
+
+    std::int32_t SwingCount(RE::StaticFunctionTag*, RE::Actor* attacker)
+    {
+        return StrikeChain::SwingCount(attacker);
+    }
+
+    std::vector<RE::Actor*> TakeLashes(RE::StaticFunctionTag*)
+    {
+        return StrikeChain::TakeLashes();
+    }
 }
 
 bool Register_Engine_Functions(RE::BSScript::IVirtualMachine* a_vm)
@@ -536,7 +573,14 @@ bool Register_Engine_Functions(RE::BSScript::IVirtualMachine* a_vm)
     a_vm->RegisterFunction("SetOverlayEnabled", s, SetOverlayEnabled);
     a_vm->RegisterFunction("SetIncludeSexualParts", s, SetIncludeSexualParts);
     a_vm->RegisterFunction("SetTortureBleedout", s, SetTortureBleedout);
+    a_vm->RegisterFunction("IsDowned", s, IsDowned);
+    a_vm->RegisterFunction("TortureProgress", s, TortureProgress);
     a_vm->RegisterFunction("SetVerboseLogging", s, SetVerboseLogging);
     a_vm->RegisterFunction("Forget", s, Forget);
+    a_vm->RegisterFunction("StartStrikes", s, StartStrikes);
+    a_vm->RegisterFunction("StopStrikes", s, StopStrikes);
+    a_vm->RegisterFunction("IsStriking", s, IsStriking);
+    a_vm->RegisterFunction("SwingCount", s, SwingCount);
+    a_vm->RegisterFunction("TakeLashes", s, TakeLashes);
     return true;
 }

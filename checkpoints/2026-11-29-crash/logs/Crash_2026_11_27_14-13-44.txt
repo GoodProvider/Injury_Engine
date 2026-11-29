@@ -1,0 +1,548 @@
+Unhandled managed exception (InvalidOperationException) occurred at Void DoAction(IntPtr, Int32)!
+
+FrameworkName: NetScriptFramework
+FrameworkVersion: 15
+FrameworkArchitecture: x64
+GameLibrary: SkyrimSE
+GameLibraryVersion: 18
+ApplicationName: SkyrimSE.exe
+ApplicationVersion: 1.5.97.0
+VersionInfo: Successfully loaded
+Time: 27 Nov 2026 14:13:44.091
+
+Exception (InvalidOperationException): Trying to invoke missing hook (0x7FFBCD034B04)!
+{
+  Callstack
+  {
+    в NetScriptFramework.Memory.DoAction(IntPtr cpu_address, Int32 pass) в C:\Games\SkyrimMods\NetScriptFramework\NetScriptFramework\Framework\Memory.cs:строка 2762
+  }
+}
+
+Extra
+{
+  Currently executing .NET event (CalculateMagicCost) in unknown plugins.
+}
+
+Modules
+{
+  SkyrimSE.exe:                                     0x7FF691660000
+  ntdll.dll:                                        0x7FFC87470000
+  KERNEL32.DLL:                                     0x7FFC87350000
+  KERNELBASE.dll:                                   0x7FFC84E00000
+  apphelp.dll:                                      0x7FFC80DB0000
+  USER32.dll:                                       0x7FFC86440000
+  win32u.dll:                                       0x7FFC85230000
+  GDI32.dll:                                        0x7FFC87320000
+  gdi32full.dll:                                    0x7FFC84B00000
+  msvcp_win.dll:                                    0x7FFC85360000
+  ucrtbase.dll:                                     0x7FFC85260000
+  ADVAPI32.dll:                                     0x7FFC86080000
+  msvcrt.dll:                                       0x7FFC85D70000
+  sechost.dll:                                      0x7FFC86260000
+  RPCRT4.dll:                                       0x7FFC86B50000
+  bcrypt.dll:                                       0x7FFC85100000
+  SHELL32.dll:                                      0x7FFC85600000
+  ole32.dll:                                        0x7FFC85E10000
+  combase.dll:                                      0x7FFC86FC0000
+  WS2_32.dll:                                       0x7FFC86300000
+  SETUPAPI.dll:                                     0x7FFC86620000
+  cfgmgr32.dll:                                     0x7FFC85130000
+  OLEAUT32.dll:                                     0x7FFC86370000
+  XINPUT1_3.dll:                                    0x7FFC54D20000
+  X3DAudio1_7.dll:                                  0x6C410000
+  WINHTTP.dll:                                      0x7FFC7E0C0000
+  IPHLPAPI.DLL:                                     0x7FFC83F20000
+  MSVCP140.dll:                                     0x7FFC5F3D0000
+  WSOCK32.dll:                                      0x7FFC6E230000
+  VCRUNTIME140.dll:                                 0x7FFC5F3A0000
+  d3dx9_42.dll:                                     0x7FFC54D00000
+  SHLWAPI.dll:                                      0x7FFC86AF0000
+  binkw64.dll:                                      0x180000000
+  HID.DLL:                                          0x7FFC83320000
+  WINMM.dll:                                        0x7FFC7B1F0000
+  dxgi.dll:                                         0x7FFC83360000
+  VCRUNTIME140_1.dll:                               0x7FFC5FA50000
+  DINPUT8.dll:                                      0x7FFC54CB0000
+  steam_api64.dll:                                  0x7FFC54BC0000
+  PSAPI.DLL:                                        0x7FFC87420000
+  d3d11.dll:                                        0x22FD6180000
+  D3DCOMPILER_43.dll:                               0x7FFBCF8B0000
+  d3dx11_43.dll:                                    0x7FFC493D0000
+  IMM32.DLL:                                        0x7FFC86C70000
+  windows.storage.dll:                              0x7FFC82B70000
+  Wldp.dll:                                         0x7FFC84530000
+  SHCORE.dll:                                       0x7FFC85F40000
+  skse64_steam_loader.dll:                          0x7FFC49390000
+  VERSION.dll:                                      0x7FFC7DAD0000
+  profapi.dll:                                      0x7FFC84A30000
+  usvfs_x64.dll:                                    0x7FFC47990000
+  NetScriptFramework.Runtime.dll:                   0x7FFC4DCE0000
+  dbghelp.dll:                                      0x7FFC798D0000
+  mscoree.dll:                                      0x7FFC53D90000
+  mscoreei.dll:                                     0x7FFC53CF0000
+  kernel.appcore.dll:                               0x7FFC82970000
+  clr.dll:                                          0x7FFC53250000
+  VCRUNTIME140_1_CLR0400.dll:                       0x7FFC706E0000
+  VCRUNTIME140_CLR0400.dll:                         0x7FFC6A1B0000
+  ucrtbase_clr0400.dll:                             0x7FFC53180000
+  mscorlib.ni.dll:                                  0x22FE8EB0000
+  clrjit.dll:                                       0x7FFC1CAF0000
+  bcryptPrimitives.dll:                             0x7FFC85400000
+  amsi.dll:                                         0x7FFC7B140000
+  USERENV.dll:                                      0x7FFC849F0000
+  MpOav.dll:                                        0x7FFC79620000
+  MPCLIENT.DLL:                                     0x7FFC6C060000
+  WINTRUST.dll:                                     0x7FFC84C20000
+  CRYPT32.dll:                                      0x7FFC84CA0000
+  MSASN1.dll:                                       0x7FFC846C0000
+  gpapi.dll:                                        0x7FFC83330000
+  System.ni.dll:                                    0x7FFBF2B30000
+  System.Core.ni.dll:                               0x7FFBCEE20000
+  urlmon.dll:                                       0x7FFC6F060000
+  iertutil.dll:                                     0x7FFC77490000
+  srvcli.dll:                                       0x7FFC70970000
+  netutils.dll:                                     0x7FFC83F60000
+  SspiCli.dll:                                      0x7FFC849B0000
+  PROPSYS.dll:                                      0x7FFC81B60000
+  virtdisk.dll:                                     0x7FFC482F0000
+  FLTLIB.DLL:                                       0x7FFC6E290000
+  NetScriptFramework.SkyrimSE.dll:                  0x7FFBE5BE0000
+  CRYPTSP.dll:                                      0x7FFC84480000
+  rsaenh.dll:                                       0x7FFC83AD0000
+  CRYPTBASE.dll:                                    0x7FFC844A0000
+  EngineFixes.dll:                                  0x7FFBE5820000
+  tbb.dll:                                          0x7FFBE5B70000
+  tbbmalloc.dll:                                    0x7FFBE5B00000
+  SKSEMenuFramework.dll:                            0x7FFBCEB80000
+  D3DCOMPILER_47.dll:                               0x7FFC7ED60000
+  skse64_1_5_97.dll:                                0x7FFBE3DC0000
+  ActorBasePerkFix.dll:                             0x7FFC482B0000
+  AHZmoreHUDInventory.dll:                          0x22FEABF0000
+  AnimationMotionRevolution.dll:                    0x7FFBCEA10000
+  ArcheryLocationalDamage.dll:                      0x7FFBCE990000
+  BackportedESLSupport.dll:                         0x7FFBCE8B0000
+  BattleSummaries.dll:                              0x7FFBCE7A0000
+  BetterJumpingSE.dll:                              0x7FFBE4FA0000
+  BugFixesSSE.dll:                                  0x7FFBCE740000
+  CastingBar.dll:                                   0x7FFBCE5C0000
+  ClassicSprinting.dll:                             0x7FFBCE570000
+  CombatMusicFix.dll:                               0x7FFBCE4D0000
+  ConfigurableChargeTime.dll:                       0x7FFBCE0B0000
+  CopyPaste.dll:                                    0x7FFBCE050000
+  DisableFollowerCollision.dll:                     0x7FFBCDFF0000
+  DisplayEnemyLevel.dll:                            0x7FFBCDF90000
+  EnchantmentReloadFixSE.dll:                       0x7FFC46AB0000
+  EquipmentDurability.dll:                          0x7FFBCDF20000
+  EVLaS.dll:                                        0x7FFC49320000
+  FaceGenFixes.dll:                                 0x7FFBCDE90000
+  FightWithMe.dll:                                  0x7FFBCDB00000
+  MSVCP140_CODECVT_IDS.dll:                         0x7FFC6A190000
+  MSVCP140_ATOMIC_WAIT.dll:                         0x7FFC54BA0000
+  fiss.dll:                                         0x7FFC22D20000
+  FloatingDamage.dll:                               0x7FFBCDA90000
+  FloatingDamageV2.dll:                             0x7FFBCDA20000
+  hdtSMP64.dll:                                     0x7FFBCD220000
+  HookDamage.dll:                                   0x7FFBCD1C0000
+  hudextension.dll:                                 0x7FFC1D550000
+  Injury_Engine.dll:                                0x7FFBCCFF0000
+  InkAndQuill.dll:                                  0x7FFBCCEB0000
+  InsertAttackData.dll:                             0x7FFBCCE50000
+  InstantlySkipDialogueNG.dll:                      0x7FFBCCDA0000
+  IrvingAI.dll:                                     0x7FFBCCD10000
+  IrvingGuardian.dll:                               0x7FFBCCCA0000
+  IrvingMenu.dll:                                   0x7FFBCCC00000
+  clbcatq.dll:                                      0x7FFC86F10000
+  wbemprox.dll:                                     0x7FFC7CC50000
+  wbemcomn.dll:                                     0x7FFC7C800000
+  wbemsvc.dll:                                      0x7FFC7B850000
+  fastprox.dll:                                     0x7FFC7B6B0000
+  NSI.dll:                                          0x7FFC86070000
+  dhcpcsvc6.DLL:                                    0x7FFC80D90000
+  dhcpcsvc.DLL:                                     0x7FFC80B20000
+  DNSAPI.dll:                                       0x7FFC83F70000
+  JContainers64.dll:                                0x7FFBCC6B0000
+  KeyboardShortcutsFix.dll:                         0x7FFC1B1A0000
+  KiLoaderSatelliteSKSE.dll:                        0x7FFBCC640000
+  imagehlp.dll:                                     0x7FFC865F0000
+  KiLoader.dll:                                     0x7FFBCC5A0000
+  ENBHelperSE.dll:                                  0x7FFBCC530000
+  KiHalloc.dll:                                     0x7FFC69C40000
+  KiENBExtender.dll:                                0x7FFBCC400000
+  loki_DynamicAnimationCasting.dll:                 0x7FFBCC320000
+  Magelight.dll:                                    0x7FFBCC030000
+  DWrite.dll:                                       0x7FFC58560000
+  Magelight1Core.dll:                               0x7FFBCBCA0000
+  MgWCore.dll:                                      0x7FFBC8C60000
+  MSVCP140_2.dll:                                   0x7FFC6C270000
+  Magelight1.dll:                                   0x7FFBC8AA0000
+  MagelightGPU.dll:                                 0x7FFBC89F0000
+  MCMHelper.dll:                                    0x7FFBC88D0000
+  MediaKeysFix.dll:                                 0x7FFBC8830000
+  MenuMaid2.dll:                                    0x7FFBC8720000
+  MoreInformativeConsole.dll:                       0x7FFBC8650000
+  OpenAnimationReplacer.dll:                        0x7FFBC82F0000
+  OSLAroused.dll:                                   0x7FFBC8200000
+  PAPER.dll:                                        0x7FFBC8180000
+  PapyrusTweaks.dll:                                0x7FFBC8080000
+  PapyrusUtil.dll:                                  0x7FFBC7EF0000
+  PartyCombatParameters.dll:                        0x22FA3B80000
+  PayloadInterpreter.dll:                           0x7FFBC7D90000
+  Phantasm.dll:                                     0x7FFBC7AB0000
+  PhysicalLetters.dll:                              0x7FFBC77C0000
+  po3_BaseObjectSwapper.dll:                        0x7FFBC7680000
+  po3_EssentialFavorites.dll:                       0x7FFBC75E0000
+  po3_FavoriteMiscItems.dll:                        0x7FFBC7540000
+  po3_PapyrusExtender.dll:                          0x7FFBC7240000
+  po3_SalesOverflowSolved.dll:                      0x7FFBC71F0000
+  po3_SeasonsOfSkyrim.dll:                          0x7FFBC70C0000
+  po3_SpellPerkItemDistributor.dll:                 0x7FFBC6FC0000
+  po3_Tweaks.dll:                                   0x7FFBC6E80000
+  PriorityMod.dll:                                  0x7FFC1CAC0000
+  PrismaUI.dll:                                     0x7FFBC6C80000
+  COMCTL32.dll:                                     0x7FFC6ECB0000
+  UltralightCore.dll:                               0x7FFBC69B0000
+  WebCore.dll:                                      0x7FFBC3EC0000
+  Ultralight.dll:                                   0x7FFBC3E30000
+  AppCore.dll:                                      0x7FFBC3DD0000
+  QUI.dll:                                          0x7FFBC3C20000
+  QuickLootEE.dll:                                  0x7FFBC3B40000
+  SchlongsOfSkyrim.dll:                             0x7FFBC3AB0000
+  ScrambledBugs.dll:                                0x7FFBC3A50000
+  SeverActionsNative.dll:                           0x7FFBC2F70000
+  SeversHearthNative.dll:                           0x7FFBC2E40000
+  SexLabUtil.dll:                                   0x7FFBC2D70000
+  SimpleBleedoutKO.dll:                             0x22FB0090000
+  skee64-memleak-patch.dll:                         0x7FFBC2B70000
+  skee64.dll:                                       0x7FFBC2640000
+  SkyrimNet.dll:                                    0x7FFBBDF70000
+  ncrypt.dll:                                       0x7FFC845A0000
+  Secur32.dll:                                      0x7FFC71E30000
+  VCOMP140.DLL:                                     0x7FFBE77E0000
+  NTASN1.dll:                                       0x7FFC84560000
+  DEVOBJ.dll:                                       0x7FFC84890000
+  SkyrimNet_SexLab.dll:                             0x7FFBBDE50000
+  SkyrimOutfitSystemSE.dll:                         0x7FFBBD990000
+  SkyrimSoulsRE.dll:                                0x7FFBBD8F0000
+  SSEDisplayTweaks.dll:                             0x7FFBBD7C0000
+  StayAtSystemPageSE.dll:                           0x7FFBBD730000
+  STFU.dll:                                         0x7FFBBCDA0000
+  StoryRelay.dll:                                   0x7FFBBCCD0000
+  tesnative.dll:                                    0x7FFBBCB20000
+  TrueDirectionalMovement.dll:                      0x7FFBBCA50000
+  TrueHUD.dll:                                      0x7FFBBD680000
+  UltimateCombat.dll:                               0x7FFBBD640000
+  Wayfarer.dll:                                     0x7FFBBD360000
+  YesImSure.dll:                                    0x7FFBBD2B0000
+  mswsock.dll:                                      0x7FFC84290000
+  fwpuclnt.dll:                                     0x7FFC7C5E0000
+  rasadhlp.dll:                                     0x7FFC7CC40000
+  avutil-60.dll:                                    0x7FFBBD0C0000
+  uxtheme.dll:                                      0x7FFC823E0000
+  swresample-6.dll:                                 0x7FFC17C80000
+  avcodec-62.dll:                                   0x7FFBBB6B0000
+  avformat-62.dll:                                  0x7FFBBB440000
+  avfilter-11.dll:                                  0x7FFBBB070000
+  MSCTF.dll:                                        0x7FFC86140000
+  textinputframework.dll:                           0x7FFC6B640000
+  CoreUIComponents.dll:                             0x7FFC80130000
+  CoreMessaging.dll:                                0x7FFC80540000
+  ntmarta.dll:                                      0x7FFC83D90000
+  wintypes.dll:                                     0x7FFC81D10000
+  d3dcompiler_46e.dll:                              0x7FFBBACB0000
+  KiLoaderSatelliteENB.dllplugin:                   0x7FFBBD070000
+  d3d11.dll:                                        0x7FFC7F780000
+  nvldumdx.dll:                                     0x7FFC77DA0000
+  cryptnet.dll:                                     0x7FFC7DA90000
+  drvstore.dll:                                     0x7FFC7D7B0000
+  nvgpucomp64.dll:                                  0x7FFC62740000
+  NvMessageBus.dll:                                 0x7FFC77A30000
+  NvCamera64.dll:                                   0x7FFBBA420000
+  XINPUT9_1_0.dll:                                  0x7FFC5E550000
+  WindowsCodecs.dll:                                0x7FFC82190000
+  NvMemMapStoragex.dll:                             0x7FFC77750000
+  POWRPROF.dll:                                     0x7FFC84090000
+  UMPDC.dll:                                        0x7FFC83F00000
+  nvwgf2umx.dll:                                    0x7FFC71E80000
+  nvspcap64.dll:                                    0x7FFC1C950000
+  dxcore.dll:                                       0x7FFC77E70000
+  nvppex.dll:                                       0x7FFBEF660000
+  d3dcompiler_47_64.dll:                            0x7FFBB9F90000
+  nvapi64.dll:                                      0x7FFC78CC0000
+  nvapi64_impl.dll:                                 0x7FFC78720000
+  nvcuda64.dll:                                     0x7FFBB9440000
+  nvdxgdmal64.dll:                                  0x7FFBBCC20000
+  nvdiagclt64.dll:                                  0x7FFBB9360000
+  nvobjectloader64.dll:                             0x7FFBB6200000
+  dcomp.dll:                                        0x7FFC7FB60000
+  dwmapi.dll:                                       0x7FFC82790000
+  xinput1_4.dll:                                    0x7FFC5F9C0000
+  inputhost.dll:                                    0x7FFC5EE00000
+  DINPUT8.dll:                                      0x7FFC48530000
+  XAudio2_7.dll:                                    0x7FFBB92D0000
+  MMDevApi.dll:                                     0x7FFC7D3B0000
+  resourcepolicyclient.dll:                         0x7FFC82550000
+  AUDIOSES.DLL:                                     0x7FFC6AB90000
+  Windows.UI.dll:                                   0x7FFC6E660000
+  WindowManagementAPI.dll:                          0x7FFC7BBB0000
+  twinapi.appcore.dll:                              0x7FFC7DDC0000
+  avrt.dll:                                         0x7FFC80FD0000
+  DSOUND.DLL:                                       0x7FFC487C0000
+  winmmbase.dll:                                    0x7FFC6E200000
+  onnxruntime_providers_shared.dll:                 0x7FFC81790000
+  onnxruntime_fateless.dll:                         0x7FFBB4E50000
+  MSVCP140_1.dll:                                   0x7FFC82040000
+  Windows.Globalization.dll:                        0x7FFC59F20000
+  Bcp47Langs.dll:                                   0x7FFC6BF20000
+  bcp47mrm.dll:                                     0x7FFC6A140000
+  mtf.dll:                                          0x7FFC4B8D0000
+  webio.dll:                                        0x7FFC7AF60000
+  WINNSI.DLL:                                       0x7FFC80E70000
+  schannel.DLL:                                     0x7FFC839E0000
+  mskeyprotect.dll:                                 0x7FFC71D30000
+  ncryptsslp.dll:                                   0x7FFC71DE0000
+  DPAPI.DLL:                                        0x7FFC848F0000
+}
+
+Plugins (9)
+{
+  actor_limit
+  {
+    Name: "Actor Limit Plugin"
+    Version: 2
+    Assembly: ActorLimitPlugin, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+  }
+
+  arcanecurse
+  {
+    Name: "Arcane Curse"
+    Version: 1
+    Author: "newrite"
+    Assembly: ArcaneCurse, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+  }
+
+  better_telekinesis
+  {
+    Name: "Better Telekinesis"
+    Version: 3
+    Author: "meh321"
+    Assembly: BetterTelekinesis, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+  }
+
+  bloodmagick
+  {
+    Name: "Blood Magick"
+    Version: 1
+    Author: "newrite"
+    Assembly: BloodMagick, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+  }
+
+  custom_skills
+  {
+    Name: "Custom Skills"
+    Version: 1
+    Author: "meh321"
+    Assembly: CustomSkills, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+  }
+
+  gameplaytweaks
+  {
+    Name: "Gameplay Tweaks"
+    Version: 6
+    Author: "meh321"
+    Assembly: GamePlayTweaks, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+  }
+
+  resourcemanager
+  {
+    Name: "Resource Manager"
+    Version: 1
+    Author: "newrite"
+    Assembly: ResourceManager, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+  }
+
+  spellfury
+  {
+    Name: "Spell Fury"
+    Version: 1
+    Author: "newrite"
+    Assembly: SpellFury, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+  }
+
+  supporterplugin
+  {
+    Name: "Supporter"
+    Version: 1
+    Author: "newrite"
+    Assembly: Supporter, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+  }
+}
+
+Game plugins (166)
+{
+  [00] Skyrim.esm
+  [01] Update.esm
+  [02] Dawnguard.esm
+  [03] HearthFires.esm
+  [04] Dragonborn.esm
+  [05] Unofficial Skyrim Special Edition Patch.esp
+  [06] Skyrim Project Optimization - Full Version.esm
+  [07] Requiem Records Fix.esp
+  [08] SexLab.esm
+  [09] SexLabAroused.esm
+  [0A] Schlongs of Skyrim - Core.esm
+  [0B] FISS.esp
+  [0C] SkyUI_SE.esp
+  [0D] UIExtensions.esp
+  [0E] Extended UI.esp
+  [0F] AMatterOfTime.esp
+  [10] WM_WidgetMod.esp
+  [11] STB_ResistsWidget.esp
+  [12] RaceMenu.esp
+  [13] RaceMenuPlugin.esp
+  [14] SkyrimOutfitSystem.esp
+  [15] Dead Body Collision.esp
+  [16] Dual Wield Parrying_SKSE.esp
+  [17] Nyghtfall Music Mod - No Vanilla Music.esp
+  [18] ArtifactsOfBoethiah.esp
+  [19] IceBladeOfTheMonarch.esp
+  [1A] tbmchrysamere.esp
+  [1B] DeadlyDragons.esp
+  [1C] The Path of Transcendence.esp
+  [1D] hz_NonExploitableCrossbowReload.esp
+  [1E] Apocalypse - The Spell Package.esp
+  [1F] Triumvirate - Mage Archetypes.esp
+  [20] UltimateCombat.esp
+  [21] Alternate Start - Live Another Life.esp
+  [22] Heimfeigr.esp
+  [23] Requiem.esp
+  [24] SimpleHorse.esp
+  [25] Requiem - Deadly Dragons.esp
+  [26] More Silver Weapons.esp
+  [27] FromArcana.esp
+  [28] Fozars_Dragonborn_-_Requiem_Patch.esp
+  [29] Requiem for a Dream - Races.esp
+  [2A] Requiem for a Dream - StandingStones.esp
+  [2B] Apocalypse - Requiem Compatibility Patch.esp
+  [2C] Requiem - Breaking Bad.esp
+  [2D] Requiem for a Dream - DivineBlessings.esp
+  [2E] Requiem for a Dream - Triumvirate Patch.esp
+  [2F] Requiem for a Dream - Kelpie.esp
+  [30] Requiem for a Dream - Kelpie - Addon.esp
+  [31] Requiem for a Dream - Mephala.esp
+  [32] Requiem For A Dream - Reward.esp
+  [33] Requiem for a Dream - Lichdom patch.esp
+  [34] Requiem for a Dream - Vampirism.esp
+  [35] Bound Armory Requiem.esp
+  [36] Requiem for a Dream - Animated Armoury.esp
+  [37] Requiem for a Dream - Blood Magick.esp
+  [38] Requiem for a Dream - IceBladeOfTheMonarch.esp
+  [39] Requiem for a Dream - ArtifactsOfBoethiah.esp
+  [3A] Lock&Loot.esp
+  [3B] BetterContainerControls.esp
+  [3C] Requiem - LeazerBoundArmor.esp
+  [3D] UniqueReplacer.esp
+  [3E] Requiem for a Dream - ECP Remesh for Requiem.esp
+  [3F] spelleraser.esp
+  [40] No More Glowing Edges.esp
+  [41] Missives.esp
+  [42] Requiem - NECR.esp
+  [43] CFTO.esp
+  [44] CFTO-CoveredCarriages.esp
+  [45] VioLens.esp
+  [46] Requiem - VioLens.esp
+  [47] Requiem - EnhancedUndeadSummon.esp
+  [48] Requiem for a Dream - Spellfury.esp
+  [49] [RfaD] Pickpocket Rebalance.esp
+  [4A] [RfaD]Merchants_Overhauls.esp
+  [4B] Requiem for a Dream - ArcaneCurse.esp
+  [4C] Requiem - Beware The Dead.esp
+  [4D] PathOfRevenant.esp
+  [4E] Requiem for a Dream - Enchanting.esp
+  [4F] Requiem for a Dream - Alchemy.esp
+  [50] RFAD_Smithing.esp
+  [51] Requiem for a Dream - Shout.esp
+  [52] Requiem for a Dream - Magick.esp
+  [53] Requiem - Beware The Dead Additions.esp
+  [54] Newrite_NETScriptLibs.esp
+  [55] Requiem for a Dream - Resource Manager.esp
+  [56] Requiem for a Dream - Experience.esp
+  [57] HH_SXP_Training.esp
+  [58] Requiem for a Dream.esp
+  [59] RfaD_FIXs.esp
+  [5A] HonedMetal.esp
+  [5B] Requiem - REUS - RfaD.esp
+  [5C] Requiem - Live Another Life.esp
+  [5D] Port_Fixes.esp
+  [5E] Blessed and Damned.esp
+  [5F] Chih_Anarchet_rework.esp
+  [60] BeltedMasks.esp
+  [61] Requiem for a Dream - CustomSkillsIntegration.esp
+  [62] AltCloak.esp
+  [63] Fireball Totem.esp
+  [64] Requiem for the Indifferent.esp
+  [65] SkyrimNet.esp
+  [66] AI Overhaul.esp
+  [67] XPMSE.esp
+  [68] SexLabMatchMaker.esp
+  [69] SOS - Smurf Average Addon.esp
+  [6A] Schlongs of Skyrim.esp
+  [6B] SOS - Shop.esp
+  [6C] SOS - VectorPlexus Muscular Addon.esp
+  [6D] RaceMenuMorphsCBBE.esp
+  [6E] SOS - VectorPlexus Regular Addon.esp
+  [6F] Fabled Forests.esp
+  [70] Aspens Ablaze.esp
+  [71] HappyLittleTrees.esp
+  [72] Folkvangr - Grass and Landscape Overhaul.esp
+  [73] NAT-ENB.esp
+  [74] SLAL_AnimationsByLeito.esp
+  [75] FanDedRalofa.esp
+  [76] FNIS.esp
+  [77] FNISspells.esp
+  [78] NibblesAnimObjects.esp
+  [79] SLALAnimObj.esp
+  [7A] SLAnimLoader.esp
+  [7B] SeverActions.esp
+  [7C] windyridge.esp
+  [7D] RimronAdaelFollower.esp
+  [FE 000] NoMoreMoonSprinting.esl
+  [FE 001] MCMHelper.esp
+  [FE 002] metaSkillMenu.esp
+  [FE 003] AHZmoreHUDInventory.esp
+  [FE 004] TrueHUD.esp
+  [FE 005] MenuMaid2.esp
+  [FE 006] QuickLootEE.esp
+  [FE 007] BookOfPerkPoints.esp
+  [FE 008] TESL-LoadingScreens.esp
+  [FE 009] Dragon Claws Auto-Unlock.esp
+  [FE 00A] ArcheryLocationalDamage.esp
+  [FE 00B] TrueDirectionalMovement.esp
+  [FE 00C] Proving Honor Companions Quest Progression Fix.esp
+  [FE 00D] BetterTelekinesis.esp
+  [FE 00E] SkyrimNet_SexLab.esp
+  [FE 00F] CBBE.esp
+  [FE 010] SnowOverSkyrim.esp
+  [FE 011] Shrubs of Snow.esp
+  [FE 012] Turn of the Seasons.esp
+  [FE 013] TOTS - Icy Waterways.esp
+  [FE 014] TOTS - Happy Little Trees.esp
+  [FE 015] Aspen Realism.esp
+  [FE 016] TOTS - Aspen Realism.esp
+  [FE 017] OSLAroused.esp
+  [FE 018] OAroused.esp
+  [FE 019] PaarthurnaxQuestExpansion.esp
+  [FE 01A] STFU.esp
+  [FE 01B] Wayfarer.esp
+  [FE 01C] NPC Has Something To Say.esp
+  [FE 01D] InkAndQuill.esp
+  [FE 01E] Physical Letters.esp
+  [FE 01F] SLALAnimObjBillyy.esp
+  [FE 020] AIO-SeverActions-Patch.esp
+  [FE 021] SeversHearth.esp
+  [FE 022] MawAssets.esp
+  [FE 023] AwMaleVampiresPack.esp
+  [FE 024] Smelters_Riften & Solitude.esp
+  [FE 025] ODeadlySkyrim.esp
+  [FE 026] Injury_Engine.esp
+  [FE 027] SimpleBleedoutKO_001.esp
+}

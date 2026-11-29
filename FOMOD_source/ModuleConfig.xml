@@ -11,7 +11,7 @@
 				<group name="Options" type="SelectAny">
 					<plugins order="Explicit">
 						<plugin name="Add fight/stop/yield actions">
-							<description> LLM actions Start_Fighting, Stop_Fighting and Stop_Fighting_by_Yielding: NPCs can start a fight, offer a truce, or surrender. Unchecked: these actions are not installed (Torture_Target is always installed).</description>
+							<description> LLM actions Start_Fighting, Stop_Fighting and Stop_Fighting_by_Yielding: NPCs can start a fight, offer a truce, or surrender. Unchecked: these actions are not installed (the torture actions are always installed).</description>
 							<image path="images\injury-engine.jpg"/>
 							<files>
 								<folder source="fight_actions" destination="" priority="0"/>

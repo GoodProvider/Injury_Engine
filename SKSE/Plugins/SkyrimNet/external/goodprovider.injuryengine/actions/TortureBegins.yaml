@@ -1,0 +1,25 @@
+customCategory: injury_engine_torture_begins
+name: TortureBegins
+description: "Category: a torture starts: the speaker starts torturing someone present, or someone present starts torturing the speaker (whipping, slapping, punching, or torture spells of fire, frost or shock), either a set number of strikes that end by themselves or until it is stopped. Only when it really starts in this line; threats and talk about punishment are words."
+enabled: true
+eligibilityRules:
+  - conditions:
+      - decoratorName: is_in_combat
+        arguments:
+          - currentActor
+        comparisonOperator: "=="
+        expectedValue: false
+      - decoratorName: is_in_faction
+        arguments:
+          - currentActor
+          - Injury_Engine_TorturerFaction
+        comparisonOperator: "=="
+        expectedValue: false
+      - decoratorName: is_in_faction
+        arguments:
+          - currentActor
+          - Injury_Engine_TorturedFaction
+        comparisonOperator: "=="
+        expectedValue: false
+    logicalOperator: AND
+    required: true

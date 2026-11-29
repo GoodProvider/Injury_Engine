@@ -70,6 +70,21 @@ namespace InjuryConfig
         // body.json disabled_sources (file ids): a torture source there is ignored on this group (no wound, no
         // health lost); a health source passes through untracked.
         std::vector<std::string> disabledSources;
+        // Part graph (body.json "links": two-way [a, b] name pairs). An attack whose part is full spills to the
+        // nearest open part by link distance; at equal distance a part on the same side as the part first hit wins.
+        // dist[a][b]: links between the parts, -1 unreachable (lungs are never linked). Without links: random spill.
+        bool hasGraph = false;
+        std::array<std::array<std::int8_t, kMaxParts>, kMaxParts> dist{};
+        std::array<std::int8_t, kMaxParts> side{};  // 0 none, 1 left, 2 right (body.json "side", else the name's "left " / "right ")
+        // body.json "within": the larger part a small part sits on (nipples on the back, lips on the face), -1 none.
+        // Always linked; a full part spills to its own small parts before any other part at the same distance.
+        std::array<std::int8_t, kMaxParts> within = [] { std::array<std::int8_t, kMaxParts> a{}; a.fill(-1); return a; }();
+        // Precision body parts: skeleton node name prefixes per part (body.json "nodes", case-insensitive), the side
+        // of the body the hit must come from ("facing": 0 any, 1 front, 2 back) and the chance a matching hit lands
+        // here ("node_share", default 1; small parts below 1 so they don't take every hit on their bone).
+        std::array<std::vector<std::string>, kMaxParts> nodes{};
+        std::array<std::int8_t, kMaxParts> facing{};
+        std::array<float, kMaxParts> nodeShare{};
 
         bool IsSexual(int part) const { return part >= coreCount && part < coreCount + sexualCount; }
     };

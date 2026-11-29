@@ -1,5 +1,7 @@
 #pragma once
 
+#include <functional>
+#include <string>
 #include <vector>
 
 // Stop_Fighting / Stop_Fighting_by_Yielding: asks SkyrimNet's decision model (template injury_engine/accept_truce,
@@ -27,4 +29,7 @@ namespace TruceDecision
     void Ask(RE::Actor* speaker, RE::Actor* target, bool yield);
     // Answers since the last call, oldest first.
     std::vector<Answer> Take();
+    // After Init: registers a SkyrimNet decorator (PublicRegisterDecorator, API v5+; PublicAPI.h lives in
+    // TruceDecision.cpp only). False without the API, in a Debug build (std::string ABI), or on a name clash.
+    bool RegisterDecorator(const char* name, const char* description, std::function<std::string(RE::Actor*)> callback);
 }

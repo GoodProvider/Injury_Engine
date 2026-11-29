@@ -1,0 +1,1253 @@
+[09:31:53.467] [35548] [I] SkyrimNet_SexLab v0-37-0-0
+[09:31:53.467] [35548] [I] [SexLabNet::InitSkyrimNetAPI] SkyrimNet PublicAPI loaded (version=15)
+[09:31:53.467] [35548] [I] [AnimSpeed::Install] AnimSpeed: UpdateAnimation hooks installed
+[09:31:53.467] [35548] [I] [`anonymous-namespace'::SKSEPlugin_Load] SkyrimNet_SexLab: Trying to load WebUI plugin...
+[09:31:53.467] [35548] [I] [`anonymous-namespace'::SKSEPlugin_Load] WebUI Papyrus functions registered
+[09:31:53.467] [35548] [I] [`anonymous-namespace'::SKSEPlugin_Load] Utilities Papyrus functions registered
+[09:31:53.467] [35548] [I] [`anonymous-namespace'::SKSEPlugin_Load] API Papyrus functions registered
+[09:31:53.467] [35548] [I] [`anonymous-namespace'::SKSEPlugin_Load] AnimationDB Papyrus functions registered
+[09:31:53.467] [35548] [I] [`anonymous-namespace'::SKSEPlugin_Load] Json Papyrus functions registered
+[09:31:53.467] [35548] [I] [`anonymous-namespace'::SKSEPlugin_Load] OrgasmEngine Papyrus functions registered
+[09:31:53.467] [35548] [I] [`anonymous-namespace'::SKSEPlugin_Load] ActorLocker Papyrus functions registered
+[09:31:53.467] [35548] [I] [`anonymous-namespace'::SKSEPlugin_Load] AnimEngine Papyrus functions registered
+[09:31:53.467] [35548] [I] [`anonymous-namespace'::SKSEPlugin_Load] Registry Papyrus functions registered
+[09:31:53.467] [35548] [I] [`anonymous-namespace'::SKSEPlugin_Load] Decorators Papyrus functions registered
+[09:32:13.810] [16208] [I] [PapyrusBindings_WebUI::Register_WebUI_Functions] Successfully registered Papyrus functions for SkyrimNet_SexLab_WebUI
+[09:32:13.810] [16208] [I] [PapyrusBindings_Utilities::Register_Utilities_Functions] Successfully registered Papyrus functions for SkyrimNet_SexLab_Utilities
+[09:32:13.810] [16208] [I] [PapyrusBindings_API::Register_API_Functions] Successfully registered Papyrus functions for SkyrimNet_SexLab_API
+[09:32:13.810] [16208] [I] [PapyrusBindings_AnimationDB::Register_AnimationDB_Functions] Successfully registered Papyrus functions for SkyrimNet_SexLab_AnimDb
+[09:32:13.810] [16208] [I] [PapyrusBindings_Json::Register_Json_Functions] Successfully registered Papyrus functions for SNSL_JValue/JMap/JArray/JFormMap
+[09:32:13.810] [16208] [I] [PapyrusBindings_OrgasmEngine::Register_OrgasmEngine_Functions] Successfully registered Papyrus functions for SkyrimNet_SexLab_OrgasmEngine
+[09:32:28.088] [35748] [I] [AnimationDB::`anonymous-namespace'::EnsureColumn] AnimationDB: adding column animations.pos_any_sex
+[09:32:28.111] [35748] [I] [AnimationDB::Open] AnimationDB: opened C:\Skyrim\dev\skyrim\data\SKSE\Plugins\SkyrimNet_SexLab\animationdb.sql (754 rows)
+[09:32:28.112] [35748] [I] [AnimationDB::`anonymous-namespace'::LoadSynonymsFile] AnimationDB: synonyms synonyms-strict.json clusters=38 tags=92
+[09:32:28.112] [35748] [I] [AnimationDB::`anonymous-namespace'::LoadSynonymsFile] AnimationDB: synonyms synonyms-broad.json clusters=56 tags=166
+[09:32:28.112] [35748] [I] [AnimationDB::`anonymous-namespace'::LoadDerivedTagsFile] AnimationDB: sex_tags.json n=21
+[09:32:28.113] [35748] [I] [AnimationDB::`anonymous-namespace'::LoadDerivedTagsFile] AnimationDB: restraint_tags.json n=9
+[09:32:28.113] [35748] [I] [AnimationDB::`anonymous-namespace'::LoadDerivedTagsFile] AnimationDB: rape_tags.json n=8
+[09:32:28.113] [35748] [I] [AnimationDB::`anonymous-namespace'::LoadDerivedTagsFile] AnimationDB: necro_tags.json n=4
+[09:32:28.114] [35748] [I] [AnimationDB::LoadSynonyms] AnimationDB: derived tags added to 0 rows
+[09:32:28.115] [35748] [I] [AnimationDB::`anonymous-namespace'::ReinferMutualRowsLocked] AnimationDB: position 1 orgasm re-inferred on 0 mutual rows
+[09:32:28.115] [35748] [I] [] UiEngine: Magelight host v10903 selected.
+[09:32:28.115] [35748] [I] [] UI engine selected: Magelight
+[09:32:28.115] [35748] [I] [ActionCatalog::Load] ActionCatalog loading from C:\Skyrim\dev\skyrim\data\SKSE\Plugins\SkyrimNet_SexLab\webui
+[09:32:28.137] [35748] [I] [ActionCatalog::`anonymous-namespace'::LoadSceneSettings] ActionCatalog loaded 14 scene settings from C:\Skyrim\dev\skyrim\data\SKSE\Plugins\SkyrimNet_SexLab\scenes
+[09:32:28.139] [35748] [I] [ActionCatalog::`anonymous-namespace'::LoadControlModes] ActionCatalog loaded 1 ControlPanel modes; current=sexlab
+[09:32:28.139] [35748] [I] [ActionCatalog::Load] ActionCatalog loaded 42 actions, 23 actor options, 6 scene options, 8 main panels, 14 scene settings
+[09:32:28.139] [35748] [I] [UiEngine::BindVrChord] UiEngine: not VR, controller chord skipped.
+[09:32:28.139] [35748] [I] [KeyHandler::RegisterSink] KeyHandler sink registered (prepended).
+[09:32:28.139] [35748] [I] [] Hud: view created
+[09:32:28.140] [35748] [I] [SexLabNet::Config::ApplyLogLevel] ApplyLogLevel: verbose=true level=debug
+[09:32:28.140] [35748] [I] [SexLabNet::`anonymous-namespace'::SetGlobalByEditorId] Config: set skyrimnet_sexlab_public_sex_accepted = 0
+[09:32:28.140] [35748] [I] [SexLabNet::`anonymous-namespace'::SetGlobalByEditorId] Config: set skyrimnet_sexlab_hide_hermaphrodites = 0
+[09:32:28.140] [35748] [I] [SexLabNet::`anonymous-namespace'::SetGlobalByEditorId] Config: set skyrimnet_sexlab_ostim_player = 0
+[09:32:28.140] [35748] [I] [SexLabNet::Config::ApplyMenuHotkey] ApplyMenuHotkey: enabled=true vk=220 dx=0x2b
+[09:32:28.140] [35748] [I] [WebUI_SetMenuHotkey] WebUI menu hotkey registered dx=0x2b.
+[09:32:28.141] [35748] [I] [UiEngine::BindVrChord] UiEngine: not VR, controller chord skipped.
+[09:32:28.149] [35748] [I] [OrgasmEngine::ReloadConfig] OrgasmEngine: config minigame=true role mults=0.4/0.45/0.3 jitter=0.95-1.1 dom scale=0.2/0.2 arouse=2.4 calm=3.2 cost=8/8 edge=4s random=10 group_join=85 group_join_final=90 stage_spike=5 gate=true gate_lead=5
+[09:32:28.149] [35748] [I] [OrgasmEngine::ReloadConfig] OrgasmEngine: config engine_off=false mode=minigame bonus scale=0.5 clamp=0.75 together_k=2 minigame_bonus=1 npc press=5-10x/1s gap=0.1s rest=2s step=4-8 mutual_target=87 passive_share=0.3 budget=true defaults=arouse_all/arouse_self/passive stage_by_enjoyment=true punish_after=15s hold_max=60s stall_end=30s afterglow=10s max_serial_punish_rejects=3
+[09:32:28.153] [35748] [I] [Hud::ApplyConfig] Hud: config enjoyment=true controls=true minigame=true mouse=true
+[09:32:28.154] [35748] [I] [SexLabNet::Config::WriteHotkeyMap] WriteHotkeyMap: wrote Data/SKSE/Plugins/SkyrimNet_SexLab/hotkey-map.json
+[09:32:28.155] [35748] [I] [] RegisterDecorators: registered sexlab_npc_stop_allowed
+[09:32:28.155] [35748] [I] [] RegisterDecorators: registered sexlab_verbose
+[09:32:28.155] [35748] [I] [] RegisterDecorators: registered sexlab_cum_in_prompt
+[09:32:28.155] [35748] [I] [] RegisterDecorators: registered sexlab_get_threads
+[09:32:28.155] [35748] [I] [] RegisterDecorators: registered sexlab_activities
+[09:32:28.155] [35748] [I] [] RegisterDecorators: registered sexlab_scene_actor_count
+[09:32:28.155] [35748] [I] [] RegisterDecorators: registered sexlab_cum
+[09:32:28.155] [35748] [I] [] RegisterDecorators: registered sexlab_has_cum
+[09:32:28.155] [35748] [I] [] RegisterDecorators: registered sexlab_cum_count
+[09:32:28.155] [35748] [I] [] RegisterDecorators: registered sexlab_has_stripped_items
+[09:32:28.155] [35748] [I] [] OrgasmEngine: tick installed (250 ms)
+[09:32:28.155] [35748] [I] [StrategyDecision::Install] StrategyDecision: installed (3 dialogue event types, thoughts on)
+[09:32:28.155] [35748] [I] [NarrationTiming::Install] NarrationTiming: listening for SkyrimNet_SpeechStarted
+[09:32:28.155] [35748] [I] [] AnimEngine: tick installed (100 ms)
+[09:32:28.155] [35748] [I] [`anonymous-namespace'::JsonStore_SelfTest] JsonStore self-test passed: {"_mode":"creator","count":2,"items":["a","b"]}
+[09:32:28.155] [35748] [I] [`anonymous-namespace'::JsonStore_SelfTest] JsonStore slots=3 live=0 roots=0 free=2 session=16 reparentCopies=0
+[09:32:30.654] [35548] [I] [KeyHandler::ProcessEvent] KeyHandler: key dx=0x1c has no binding
+[09:32:36.323] [35548] [I] [OrgasmEngine::Load] OrgasmEngine: co-save read 0 scene(s), 0 actor(s), not restored (SexLab ends scenes on load) auto_play=false
+[09:32:36.323] [35548] [I] [ActorLocker::Load] ActorLocker: released 0 stale lock(s) on load
+[09:32:36.323] [35548] [I] [Decorators::Load] loaded cum state for 1 actor(s)
+[09:32:36.323] [35548] [I] [Decorators::LoadStripped] loaded stripped items state for 0 actor(s)
+[09:32:36.342] [35548] [I] [TargetMenuRegistry::Clear] TargetMenuRegistry cleared
+[09:32:36.342] [35548] [I] [AnimationDB::`anonymous-namespace'::LoadSynonymsFile] AnimationDB: synonyms synonyms-strict.json clusters=38 tags=92
+[09:32:36.343] [35548] [I] [AnimationDB::`anonymous-namespace'::LoadSynonymsFile] AnimationDB: synonyms synonyms-broad.json clusters=56 tags=166
+[09:32:36.343] [35548] [I] [AnimationDB::`anonymous-namespace'::LoadDerivedTagsFile] AnimationDB: sex_tags.json n=21
+[09:32:36.343] [35548] [I] [AnimationDB::`anonymous-namespace'::LoadDerivedTagsFile] AnimationDB: restraint_tags.json n=9
+[09:32:36.343] [35548] [I] [AnimationDB::`anonymous-namespace'::LoadDerivedTagsFile] AnimationDB: rape_tags.json n=8
+[09:32:36.343] [35548] [I] [AnimationDB::`anonymous-namespace'::LoadDerivedTagsFile] AnimationDB: necro_tags.json n=4
+[09:32:36.345] [35548] [I] [AnimationDB::LoadSynonyms] AnimationDB: derived tags added to 0 rows
+[09:32:36.346] [35548] [I] [ActionCatalog::Load] ActionCatalog loading from C:\Skyrim\dev\skyrim\data\SKSE\Plugins\SkyrimNet_SexLab\webui
+[09:32:36.372] [35548] [I] [ActionCatalog::`anonymous-namespace'::LoadSceneSettings] ActionCatalog loaded 14 scene settings from C:\Skyrim\dev\skyrim\data\SKSE\Plugins\SkyrimNet_SexLab\scenes
+[09:32:36.375] [35548] [I] [ActionCatalog::`anonymous-namespace'::LoadControlModes] ActionCatalog loaded 1 ControlPanel modes; current=sexlab
+[09:32:36.375] [35548] [I] [ActionCatalog::Load] ActionCatalog loaded 42 actions, 23 actor options, 6 scene options, 8 main panels, 14 scene settings
+[09:32:36.375] [35548] [I] [WebUI_SetGameReady] Game ready — WebUI input enabled; ActionCatalog reloaded.
+[09:32:36.376] [35548] [I] [SexLabNet::`anonymous-namespace'::SetGlobalByEditorId] Config: set skyrimnet_sexlab_public_sex_accepted = 0
+[09:32:36.376] [35548] [I] [SexLabNet::`anonymous-namespace'::SetGlobalByEditorId] Config: set skyrimnet_sexlab_hide_hermaphrodites = 0
+[09:32:36.376] [35548] [I] [SexLabNet::`anonymous-namespace'::SetGlobalByEditorId] Config: set skyrimnet_sexlab_ostim_player = 0
+[09:32:36.376] [35548] [I] [SexLabNet::Config::ApplyMenuHotkey] ApplyMenuHotkey: enabled=true vk=220 dx=0x2b
+[09:32:36.376] [35548] [I] [WebUI_SetMenuHotkey] WebUI menu hotkey registered dx=0x2b.
+[09:32:36.377] [35548] [I] [UiEngine::BindVrChord] UiEngine: not VR, controller chord skipped.
+[09:32:36.385] [35548] [I] [OrgasmEngine::ReloadConfig] OrgasmEngine: config minigame=true role mults=0.4/0.45/0.3 jitter=0.95-1.1 dom scale=0.2/0.2 arouse=2.4 calm=3.2 cost=8/8 edge=4s random=10 group_join=85 group_join_final=90 stage_spike=5 gate=true gate_lead=5
+[09:32:36.385] [35548] [I] [OrgasmEngine::ReloadConfig] OrgasmEngine: config engine_off=false mode=minigame bonus scale=0.5 clamp=0.75 together_k=2 minigame_bonus=1 npc press=5-10x/1s gap=0.1s rest=2s step=4-8 mutual_target=87 passive_share=0.3 budget=true defaults=arouse_all/arouse_self/passive stage_by_enjoyment=true punish_after=15s hold_max=60s stall_end=30s afterglow=10s max_serial_punish_rejects=3
+[09:32:36.392] [35548] [I] [Hud::ApplyConfig] Hud: config enjoyment=true controls=true minigame=true mouse=true
+[09:32:36.393] [35548] [I] [SexLabNet::Config::WriteHotkeyMap] WriteHotkeyMap: wrote Data/SKSE/Plugins/SkyrimNet_SexLab/hotkey-map.json
+[09:32:36.393] [35548] [I] [SexLabNet::Json::OnNewSession] JsonStore: new session 17 (loaded save session 19), freed 0 nodes
+[09:32:36.548] [3820 ] [I] [SkyrimNet_SexLab_Main.Setup] 
+[09:32:36.548] [3820 ] [I] [skyrimnet_sexlab_actions.Setup] Found Ostim.esp, OStimActorCountFaction set to [Faction < (FE056ECA)>]
+[09:32:36.548] [3820 ] [I] [SkyrimNet_SexLab_MCM.Setup] leashed_found: TRUE
+[09:32:36.549] [37808] [I] [SkyrimNet_SexLab_Handler_UDNG_PlayerRef.OnPlayerLoadGame] Initializing UDNG handler for player reference
+[09:32:37.137] [35548] [I] [InitWebUI::<lambda_1>::] WebUI DomReady.
+[09:32:37.137] [35548] [I] [FlushPendingInvokes] Flushed 1 queued WebUI Invoke(s) after DomReady.
+[09:32:37.153] [35548] [I] [Hud::Init::<lambda_1>::] Hud: DomReady
+[09:32:37.411] [35548] [I] [OrgasmEngine::ReloadConfig] OrgasmEngine: config minigame=true role mults=0.4/0.45/0.3 jitter=0.95-1.1 dom scale=0.2/0.2 arouse=2.4 calm=3.2 cost=8/8 edge=4s random=10 group_join=85 group_join_final=90 stage_spike=5 gate=true gate_lead=5
+[09:32:37.411] [35548] [I] [OrgasmEngine::ReloadConfig] OrgasmEngine: config engine_off=false mode=minigame bonus scale=0.5 clamp=0.75 together_k=2 minigame_bonus=1 npc press=5-10x/1s gap=0.1s rest=2s step=4-8 mutual_target=87 passive_share=0.3 budget=true defaults=arouse_all/arouse_self/passive stage_by_enjoyment=true punish_after=15s hold_max=60s stall_end=30s afterglow=10s max_serial_punish_rejects=3
+[09:32:37.416] [35548] [I] [Hud::ApplyConfig] Hud: config enjoyment=true controls=true minigame=true mouse=true
+[09:32:37.417] [35548] [I] [SexLabNet::Config::WriteHotkeyMap] WriteHotkeyMap: wrote Data/SKSE/Plugins/SkyrimNet_SexLab/hotkey-map.json
+[09:32:37.503] [35548] [I] [PapyrusBindings_WebUI::WebUI_SetHotkey] WebUI_SetHotkey dx=0x2b enabled=true
+[09:32:37.504] [35548] [I] [WebUI_SetMenuHotkey] WebUI menu hotkey registered dx=0x2b.
+[09:32:37.504] [35548] [I] [SkyrimNet_SexLab_MCM.ApplyHotkey] --- webui enabled:TRUE vk:220 dx:43
+[09:32:37.504] [35548] [I] [SkyrimNet_SexLab_MCM.ApplyPluginConfig] rape_allowed:TRUE cool_off:20.000000 hotkey:43 enabled:TRUE
+[09:32:37.521] [35548] [W] [CorpsePatch::Recheck] CorpsePatch: sslActorAlias.pex sha256 89bb7b17c557371261ca94d183c0eb8869c9f247dc8b9b539a9b790236dad540 (want 6a4100567332be8a2eabdca93dbd86b95e5add6cbcc7e021905c4d252aaffe5a)
+[09:32:37.538] [35548] [I] [SkyrimNet_SexLab_MCM.Setup] complete hotkey enabled=TRUE dx=43
+[09:32:37.588] [35548] [I] [SkyrimNet_SexLab_Scene_Manager.Setup] 
+[09:32:37.588] [35548] [I] [SkyrimNet_SexLab_Scene_Manager.Setup] Sexlab version:16601 plugin:1 P+:False P+ supported:False SLSO:False
+[09:32:37.588] [35548] [I] [SkyrimNet_SexLab_Scene_Manager.RebuildScenePool] rebuilding sl_scenes from GetFormFromFile
+[09:32:37.589] [35548] [I] [SkyrimNet_SexLab_Scene_Manager.RebuildScenePool] rebuilding sl_scene_generic from GetFormFromFile
+[09:32:37.589] [35548] [I] [SkyrimNet_SexLab_Scene_Manager.Setup] Found Ostim.esp, OStimActorCountFaction set to [Faction < (FE056ECA)>]
+[09:32:37.589] [35548] [I] [SkyrimNet_SexLab_Scene_Manager.Initialize] empty == cancel: False
+[09:32:37.854] [35548] [I] [SkyrimNet_SexLab_Scene_Manager.RegisterEventsActions] 
+[09:32:37.903] [35548] [I] [SkyrimNet_SexLab_Scene_Manager.RegisterSexlabEvents] 
+[09:32:37.988] [35548] [I] [KeyHandler::ProcessEvent] KeyHandler: key dx=0xcd has no binding
+[09:32:38.373] [35548] [I] [SkyrimNet_SexLab_Scene_Manager.PushDomThreads] dom threads:0 kept:0
+[09:32:38.373] [35548] [I] [skyrimnet_sexlab_handler_dom.Setup] success
+[09:32:38.387] [35548] [I] [skyrimnet_sexlab_handler_dom.Setup] --- registered DOMOnBehaviourChange
+[09:32:38.387] [35548] [I] [SkyrimNet_SexLab_Main.Setup] Found TT_OstimNet.esp found
+[09:32:39.472] [37808] [I] [SkyrimNet_SexLab_AnimDb.IsAligned] db_count=754 registered=754
+[09:32:39.674] [29620] [I] [] Call_ProcessHotkey: dispatched key=43
+[09:32:39.755] [24168] [I] [skyrimnet_sexlab_menu.ProcessHotkey] Target: Bob preferExplicit:False
+[09:32:39.788] [37356] [I] [SkyrimNet_SexLab_Scene_Manager.GetThread] actor:Bob
+[09:32:39.791] [4236 ] [I] [skyrimnet_sexlab_scene.GetThread] sid:0 Thread is None |  actors: [] victims: [] assailants: [] style:normally
+[09:32:39.791] [4236 ] [I] [skyrimnet_sexlab_scene.GetThread] sid:1 Thread is None |  actors: [] victims: [] assailants: [] style:normally
+[09:32:39.791] [4236 ] [I] [skyrimnet_sexlab_scene.GetThread] sid:2 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:32:39.791] [4236 ] [I] [skyrimnet_sexlab_scene.GetThread] sid:3 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:32:39.791] [4236 ] [I] [skyrimnet_sexlab_scene.GetThread] sid:4 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:32:39.805] [37808] [I] [skyrimnet_sexlab_scene.GetThread] sid:5 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:32:39.805] [37808] [I] [skyrimnet_sexlab_scene.GetThread] sid:6 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:32:39.805] [37808] [I] [skyrimnet_sexlab_scene.GetThread] sid:7 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:32:39.805] [37808] [I] [skyrimnet_sexlab_scene.GetThread] sid:8 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:32:39.805] [37808] [I] [skyrimnet_sexlab_scene.GetThread] sid:9 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:32:39.838] [37808] [I] [SkyrimNet_SexLab_Scene_Manager.GetSceneByActor] --- no scene for Bob (thread not animating/prepare)
+[09:32:39.923] [37356] [I] [skyrimnet_sexlab_menu.Open_WebUI_Target] Bob hasStripped:False editTagsPlayer:TRUE editTagsNonPlayer:False
+[09:32:39.972] [37356] [I] [WebUI_Visibility_HideImpl] WebUI Unfocus + Hide. anyFocus=false
+[09:32:39.972] [37356] [I] [PapyrusBindings_WebUI::Target_Menu_Open] Target_Menu_Open triggered. Target: Bob hasStrippedItems=false editTagsPlayer=true editTagsNonPlayer=false
+[09:32:39.974] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=dress
+[09:32:39.974] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=Clean Cum
+[09:32:39.974] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=order
+[09:32:39.974] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=praise
+[09:32:39.974] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=praise all
+[09:32:39.974] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=scold
+[09:32:39.974] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=scold all
+[09:32:39.975] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=insult all
+[09:32:39.975] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=flatter all
+[09:32:39.975] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=threaten
+[09:32:39.975] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=threaten all
+[09:32:39.975] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=comfort
+[09:32:39.975] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=promise
+[09:32:39.975] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=promise all (freedom)
+[09:32:39.975] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=look at me
+[09:32:39.975] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=turn around
+[09:32:39.975] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=come here
+[09:32:39.975] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=follow actor
+[09:32:39.975] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=drink
+[09:32:39.975] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=mark
+[09:32:39.975] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=brand
+[09:32:39.975] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=punish
+[09:32:39.975] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=training
+[09:32:39.975] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=restrain
+[09:32:39.975] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=clothes
+[09:32:39.975] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=management
+[09:32:39.975] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=trainees
+[09:32:39.977] [37356] [I] [PapyrusBindings_WebUI::PopulateNearbyActors] PopulateNearbyActors: radius=1600 considered=23 listed=3 distSkip=21 [Faendal@8625, Chicken@8626, Wolf@6222, Rabbit@7516, Wolf@9090, Hod@7507, Gerdur@8108, Alvor@7671]
+[09:32:39.978] [37356] [I] [WebUI_ShowNow] WebUI Show + Focus. anyFocus=false ourFocus=false
+[09:32:39.978] [37356] [I] [UiEngine::LogViewLayout] [UI layout] show engine=Magelight host=10903 vr=0 display=3840x2160 view=8
+[09:32:39.978] [37356] [I] [UiEngine::LogViewLayout] [UI layout] show view fullscreen=true rect=0,0 3840x2160 anchor=0 uiScale=1 layer=1 visible=true
+[09:32:39.981] [4236 ] [I] [] DispatchHandlerBondageClosed: dispatched
+[09:32:39.981] [4236 ] [I] [] DispatchMenuNoArg: WebUI_SeedSceneInfos
+[09:32:39.990] [3820 ] [I] [SkyrimNet_SexLab_Handler_UDNG.TM_BondageOnWebUIClosed] --- release session
+[09:32:40.042] [35548] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a1 actor_count=2 gender_match=true orgasm=0 creatures=- has_description=0 results=125 total=754
+[09:32:40.045] [35548] [I] [InitWebUI::<lambda_1>::] onControlActorChange payload
+[09:32:40.047] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=dress
+[09:32:40.047] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=follow
+[09:32:40.047] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=follow: tight
+[09:32:40.047] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=follow: close
+[09:32:40.047] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=follow: short
+[09:32:40.047] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=follow all
+[09:32:40.047] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=stand all
+[09:32:40.047] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=wait all
+[09:32:40.047] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=all in bag
+[09:32:40.047] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=open bags
+[09:32:40.047] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=gather bags
+[09:32:40.048] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=pose all
+[09:32:40.048] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=praise all
+[09:32:40.048] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=scold all
+[09:32:40.048] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=insult all
+[09:32:40.048] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=flatter all
+[09:32:40.048] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=threaten all
+[09:32:40.048] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=promise all (freedom)
+[09:32:40.048] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit empty pulldown label=follow actor
+[09:32:40.049] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=shower
+[09:32:40.049] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=bath me
+[09:32:40.049] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=bath you
+[09:32:40.049] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=hug
+[09:32:40.049] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=feed
+[09:32:40.049] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=walk on 4
+[09:32:40.049] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=attention all
+[09:32:40.049] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=kneel all
+[09:32:40.049] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=masturbate
+[09:32:40.049] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=masturbate all
+[09:32:40.049] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=tie all
+[09:32:40.050] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=be naked all
+[09:32:40.050] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=wear clothes all
+[09:32:40.050] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=strip all slaves
+[09:32:40.050] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=strip entirely all
+[09:32:40.050] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=equip inventory all
+[09:32:40.050] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=no weapons all
+[09:32:40.050] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=no armor all
+[09:32:40.050] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=management
+[09:32:40.050] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=trainees
+[09:32:40.050] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=services
+[09:32:40.052] [35548] [I] [] DispatchManagerMethodStrOnly: WebUI_OnResolveActorMeta
+[09:32:40.053] [35548] [I] [] HandleResolveDeviousTags id=d1 actors=2 tags= worn=false
+[09:32:40.053] [35548] [I] [] Call_ControlActorFocus: dispatched
+[09:32:40.082] [35548] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a2 actor_count=2 gender_match=true orgasm=0 creatures=- has_description=0 results=125 total=754
+[09:32:40.089] [35548] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a3 actor_count=2 gender_match=true orgasm=0 creatures=- has_description=0 results=125 total=754
+[09:32:40.097] [35548] [I] [skyrimnet_sexlab_menu.WebUI_OnControlActorFocus] Coralyn hasStripped:False
+[09:32:40.120] [35548] [I] [PapyrusBindings_WebUI::Target_Menu_Refresh] Target_Menu_Refresh hasStrippedItems=false
+[09:32:40.122] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=dress
+[09:32:40.123] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=follow
+[09:32:40.123] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=follow: tight
+[09:32:40.123] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=follow: close
+[09:32:40.123] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=follow: short
+[09:32:40.123] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=follow all
+[09:32:40.123] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=stand all
+[09:32:40.123] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=wait all
+[09:32:40.123] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=all in bag
+[09:32:40.123] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=open bags
+[09:32:40.123] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=gather bags
+[09:32:40.123] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=pose all
+[09:32:40.124] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=praise all
+[09:32:40.124] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=scold all
+[09:32:40.124] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=insult all
+[09:32:40.124] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=flatter all
+[09:32:40.124] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=threaten all
+[09:32:40.124] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=promise all (freedom)
+[09:32:40.124] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit empty pulldown label=follow actor
+[09:32:40.124] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=shower
+[09:32:40.124] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=bath me
+[09:32:40.124] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=bath you
+[09:32:40.124] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=hug
+[09:32:40.125] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=feed
+[09:32:40.125] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=walk on 4
+[09:32:40.125] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=attention all
+[09:32:40.125] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=kneel all
+[09:32:40.125] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=masturbate
+[09:32:40.125] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=masturbate all
+[09:32:40.125] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=tie all
+[09:32:40.126] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=be naked all
+[09:32:40.126] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=wear clothes all
+[09:32:40.126] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=strip all slaves
+[09:32:40.126] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=strip entirely all
+[09:32:40.126] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=equip inventory all
+[09:32:40.126] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=no weapons all
+[09:32:40.126] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=no armor all
+[09:32:40.126] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=management
+[09:32:40.126] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=trainees
+[09:32:40.126] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=services
+[09:32:40.603] [35548] [I] [InitWebUI::<lambda_1>::] [UI layout] [verbose on,scale] viewport=3840x2160 dpr=1 zoom=1.7 ui_scale=1 baseline=1.700 engine=Magelight | #left-column=320x1016@226,127 | #control-panel=320x262@226,127 | #main-panel-host=1469x1016@564,127
+[09:32:41.031] [35548] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a4 actor_count=-1 gender_match=false orgasm=0 creatures=- has_description=0 results=125 total=754
+[09:32:41.078] [35548] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a5 actor_count=-1 gender_match=false orgasm=0 creatures=- has_description=0 results=125 total=754
+[09:32:49.355] [35548] [I] [InitWebUI::<lambda_1>::] onMainPanelChange key=settings_panel
+[09:32:49.355] [35548] [I] [ActionCatalog::SwitchMainPanel] SwitchMainPanel: selected 'settings_panel'
+[09:32:49.987] [35548] [I] [InitWebUI::<lambda_1>::] [UI layout] [panel settings_panel,scale] viewport=3840x2160 dpr=1 zoom=1.7 ui_scale=1 baseline=1.700 engine=Magelight | #left-column=320x1016@226,127 | #control-panel=320x262@226,127 | #main-panel-host=1469x1016@564,127 | #main-panel-close=37x44@1968,145 | #settings-panel=1469x1016@564,127
+[09:32:56.954] [35548] [I] [InitWebUI::<lambda_1>::] onSettingsRebuild
+[09:32:56.954] [35548] [I] [WebUI_Visibility_HideImpl] WebUI Unfocus + Hide. anyFocus=true
+[09:32:56.954] [35548] [I] [] DispatchHandlerBondageClosed: dispatched
+[09:32:56.955] [35548] [I] [] Call_RebuildAnimDb: dispatched
+[09:32:56.955] [35548] [I] [SkyrimNet_SexLab_Handler_UDNG.TM_BondageOnWebUIClosed] --- release session
+[09:32:56.976] [29620] [I] [InitWebUI::<lambda_1>::] onMainPanelChange key=
+[09:32:57.034] [4236 ] [I] [AnimationDB::BeginSync] AnimationDB: BeginSync gen=1 force=true
+[09:32:57.035] [3820 ] [I] [SkyrimNet_SexLab_AnimDb.BeginWalk] SkyrimNet SexLab loading
+[09:32:57.342] [37356] [W] [AnimationDB::`anonymous-namespace'::LoadAnimJson] AnimationDB: using display-name anidata 'Missionary.json' for registry 'sexlabmissionary' (prefer registrar filename)
+[09:32:57.352] [37356] [W] [AnimationDB::`anonymous-namespace'::LoadAnimJson] AnimationDB: using display-name anidata 'Rough Missionary.json' for registry 'sexlabaggrmissionary' (prefer registrar filename)
+[09:32:57.365] [37356] [W] [AnimationDB::`anonymous-namespace'::LoadAnimJson] AnimationDB: using display-name anidata 'Arrok Leg Up Fuck.json' for registry 'arroklegup' (prefer registrar filename)
+[09:32:57.372] [37356] [W] [AnimationDB::`anonymous-namespace'::LoadAnimJson] AnimationDB: using display-name anidata 'Zyn Missionary.json' for registry 'zynmissionary' (prefer registrar filename)
+[09:32:57.389] [37356] [W] [AnimationDB::`anonymous-namespace'::LoadAnimJson] AnimationDB: using display-name anidata '4uDIK Missionary.json' for registry 'fdbedmissionary' (prefer registrar filename)
+[09:32:57.407] [37356] [W] [AnimationDB::`anonymous-namespace'::LoadAnimJson] AnimationDB: using display-name anidata 'Rough Behind.json' for registry 'sexlabaggrbehind' (prefer registrar filename)
+[09:32:57.415] [37356] [W] [AnimationDB::`anonymous-namespace'::LoadAnimJson] AnimationDB: using display-name anidata 'Rough Doggy Style.json' for registry 'sexlabaggrdoggystyle' (prefer registrar filename)
+[09:32:57.423] [37356] [W] [AnimationDB::`anonymous-namespace'::ResolveAnimFilePath] AnimationDB: anidata conflict for registry 'arrokrape' file 'arrokrape.json' (2 packs); using C:\Skyrim\dev\skyrim\data\SKSE\Plugins\SkyrimNet_SexLab\animations\_local_\arrokrape.json
+[09:32:57.432] [37356] [W] [AnimationDB::`anonymous-namespace'::LoadAnimJson] AnimationDB: using display-name anidata 'DI DoggyStyle.json' for registry 'darkinvestigationsdoggystyle' (prefer registrar filename)
+[09:32:57.438] [37356] [W] [AnimationDB::`anonymous-namespace'::LoadAnimJson] AnimationDB: using display-name anidata '3jiou DoggyStyle.json' for registry 'zjdoggy' (prefer registrar filename)
+[09:32:57.449] [37356] [W] [AnimationDB::`anonymous-namespace'::ResolveAnimFilePath] AnimationDB: anidata conflict for registry 'fddoggystyle' file '4uDIK DoggyStyle.json' (2 packs); using C:\Skyrim\dev\skyrim\data\SKSE\Plugins\SkyrimNet_SexLab\animations\Token\4uDIK DoggyStyle.json
+[09:32:57.449] [37356] [W] [AnimationDB::`anonymous-namespace'::LoadAnimJson] AnimationDB: using display-name anidata '4uDIK DoggyStyle.json' for registry 'fddoggystyle' (prefer registrar filename)
+[09:32:57.458] [37356] [W] [AnimationDB::`anonymous-namespace'::LoadAnimJson] AnimationDB: using display-name anidata 'Reverse Cowgirl.json' for registry 'sexlabreversecowgirl' (prefer registrar filename)
+[09:32:57.470] [37356] [W] [AnimationDB::`anonymous-namespace'::LoadAnimJson] AnimationDB: using display-name anidata '3jiou Cowgirl.json' for registry 'zjcowgirl' (prefer registrar filename)
+[09:32:57.479] [37356] [W] [AnimationDB::`anonymous-namespace'::LoadAnimJson] AnimationDB: using display-name anidata 'Leito Reverse Cowgirl.json' for registry 'leitorcowgirl' (prefer registrar filename)
+[09:32:57.486] [37356] [W] [AnimationDB::`anonymous-namespace'::LoadAnimJson] AnimationDB: using display-name anidata '4uDIK Cowgirl.json' for registry 'fdcowgirl' (prefer registrar filename)
+[09:32:57.491] [37356] [E] [AnimationDB::`anonymous-namespace'::LowerKeyObject] AnimationDB: fatal case-conflicting keys in fdcowgirl (key 'stage 1')
+[09:32:57.493] [37356] [W] [AnimationDB::`anonymous-namespace'::LoadAnimJson] AnimationDB: using display-name anidata '4uDIK Reverse Cowgirl.json' for registry 'fdrcowgirl' (prefer registrar filename)
+[09:32:57.511] [37356] [W] [AnimationDB::`anonymous-namespace'::LoadAnimJson] AnimationDB: using display-name anidata 'Hugging Fuck.json' for registry 'sexlabhuggingsex' (prefer registrar filename)
+[09:32:57.520] [37356] [W] [AnimationDB::`anonymous-namespace'::ResolveAnimFilePath] AnimationDB: anidata conflict for registry 'arrokhugfuck' file 'arrokhugfuck.json' (2 packs); using C:\Skyrim\dev\skyrim\data\SKSE\Plugins\SkyrimNet_SexLab\animations\_local_\arrokhugfuck.json
+[09:32:57.534] [37356] [W] [AnimationDB::`anonymous-namespace'::LoadAnimJson] AnimationDB: using display-name anidata '3jiou Standing.json' for registry 'zjstanding' (prefer registrar filename)
+[09:32:57.546] [37356] [W] [AnimationDB::`anonymous-namespace'::LoadAnimJson] AnimationDB: using display-name anidata 'Leito Standing.json' for registry 'leitostanding' (prefer registrar filename)
+[09:32:57.553] [37356] [W] [AnimationDB::`anonymous-namespace'::LoadAnimJson] AnimationDB: using display-name anidata 'Mitos Standing.json' for registry 'mitosstanding' (prefer registrar filename)
+[09:32:57.560] [37356] [W] [AnimationDB::`anonymous-namespace'::LoadAnimJson] AnimationDB: using display-name anidata 'AP Standing.json' for registry 'apstanding' (prefer registrar filename)
+[09:32:57.568] [37356] [W] [AnimationDB::`anonymous-namespace'::LoadAnimJson] AnimationDB: using display-name anidata '3jiou Anal.json' for registry 'zjanal' (prefer registrar filename)
+[09:32:57.575] [37356] [W] [AnimationDB::`anonymous-namespace'::LoadAnimJson] AnimationDB: using display-name anidata 'Leito DoggyStyle Anal.json' for registry 'leitodoggyanal' (prefer registrar filename)
+[09:32:57.582] [37356] [W] [AnimationDB::`anonymous-namespace'::LoadAnimJson] AnimationDB: using display-name anidata 'Mitos Hugging Behind.json' for registry 'mitoshugbehind' (prefer registrar filename)
+[09:32:57.607] [37356] [W] [AnimationDB::`anonymous-namespace'::LoadAnimJson] AnimationDB: using display-name anidata 'DI Blowjob.json' for registry 'darkinvestigationsblowjob' (prefer registrar filename)
+[09:32:57.615] [37356] [W] [AnimationDB::`anonymous-namespace'::LoadAnimJson] AnimationDB: using display-name anidata 'Leito Blowjob.json' for registry 'leitoblowjob' (prefer registrar filename)
+[09:32:57.829] [37356] [W] [AnimationDB::`anonymous-namespace'::LoadAnimJson] AnimationDB: using display-name anidata 'Mitos Female Facedom.json' for registry 'mitosfacefemdom' (prefer registrar filename)
+[09:32:57.851] [37356] [W] [AnimationDB::`anonymous-namespace'::LoadAnimJson] AnimationDB: using display-name anidata 'AP Skull Fuck.json' for registry 'apskullfuck' (prefer registrar filename)
+[09:32:57.868] [37356] [W] [AnimationDB::`anonymous-namespace'::LoadAnimJson] AnimationDB: using display-name anidata '3jiou Ero Massage.json' for registry 'zjeromassage' (prefer registrar filename)
+[09:32:57.880] [37356] [W] [AnimationDB::`anonymous-namespace'::LoadAnimJson] AnimationDB: using display-name anidata 'Leito Kissing.json' for registry 'leitokissing' (prefer registrar filename)
+[09:32:57.887] [37356] [W] [AnimationDB::`anonymous-namespace'::LoadAnimJson] AnimationDB: using display-name anidata 'Leito Spooning.json' for registry 'leitospoon' (prefer registrar filename)
+[09:32:57.900] [37356] [W] [AnimationDB::`anonymous-namespace'::LoadAnimJson] AnimationDB: using display-name anidata 'Arrok Lesbian.json' for registry 'arroklesbian' (prefer registrar filename)
+[09:32:57.927] [37356] [W] [AnimationDB::`anonymous-namespace'::LoadAnimJson] AnimationDB: using display-name anidata 'Mitos Teasing.json' for registry 'mitostease' (prefer registrar filename)
+[09:32:57.952] [37356] [W] [AnimationDB::`anonymous-namespace'::ResolveAnimFilePath] AnimationDB: anidata conflict for registry 'bleaghfemalesolo' file 'Bleagh Female Masturbation.json' (2 packs); using C:\Skyrim\dev\skyrim\data\SKSE\Plugins\SkyrimNet_SexLab\animations\Token\Bleagh Female Masturbation.json
+[09:32:57.952] [37356] [W] [AnimationDB::`anonymous-namespace'::LoadAnimJson] AnimationDB: using display-name anidata 'Bleagh Female Masturbation.json' for registry 'bleaghfemalesolo' (prefer registrar filename)
+[09:32:57.959] [37356] [W] [AnimationDB::`anonymous-namespace'::ResolveAnimFilePath] AnimationDB: anidata conflict for registry 'leitofemalesolo' file 'Leito Female Masturbation.json' (2 packs); using C:\Skyrim\dev\skyrim\data\SKSE\Plugins\SkyrimNet_SexLab\animations\Token\Leito Female Masturbation.json
+[09:32:57.959] [37356] [W] [AnimationDB::`anonymous-namespace'::LoadAnimJson] AnimationDB: using display-name anidata 'Leito Female Masturbation.json' for registry 'leitofemalesolo' (prefer registrar filename)
+[09:32:57.975] [37356] [W] [AnimationDB::`anonymous-namespace'::LoadAnimJson] AnimationDB: using display-name anidata 'AP Female Masturbation.json' for registry 'apfemalesolo' (prefer registrar filename)
+[09:32:57.984] [37356] [W] [AnimationDB::`anonymous-namespace'::LoadAnimJson] AnimationDB: using display-name anidata 'Arrok Tricycle.json' for registry 'arroktricycle' (prefer registrar filename)
+[09:32:58.006] [37356] [W] [AnimationDB::`anonymous-namespace'::LoadAnimJson] AnimationDB: using display-name anidata 'Zyn Double Penetration.json' for registry 'zyndoublepenetration' (prefer registrar filename)
+[09:32:58.013] [37356] [W] [AnimationDB::`anonymous-namespace'::LoadAnimJson] AnimationDB: using display-name anidata 'Zyn FemDom.json' for registry 'zynfemdom' (prefer registrar filename)
+[09:32:58.034] [37356] [W] [AnimationDB::`anonymous-namespace'::ResolveAnimFilePath] AnimationDB: anidata conflict for registry 'ace_cuddlefrombehind' file 'ace_cuddlefrombehind.json' (2 packs); using C:\Skyrim\dev\skyrim\data\SKSE\Plugins\SkyrimNet_SexLab\animations\_local_\ace_cuddlefrombehind.json
+[09:32:58.071] [37356] [W] [AnimationDB::`anonymous-namespace'::ResolveAnimFilePath] AnimationDB: anidata conflict for registry 'ace_lappillow' file 'ace_lappillow.json' (2 packs); using C:\Skyrim\dev\skyrim\data\SKSE\Plugins\SkyrimNet_SexLab\animations\_local_\ace_lappillow.json
+[09:32:58.111] [37356] [W] [AnimationDB::`anonymous-namespace'::ResolveAnimFilePath] AnimationDB: anidata conflict for registry 'ace_standingholding' file 'ace_standingholding.json' (2 packs); using C:\Skyrim\dev\skyrim\data\SKSE\Plugins\SkyrimNet_SexLab\animations\_local_\ace_standingholding.json
+[09:32:58.999] [3820 ] [W] [AnimationDB::`anonymous-namespace'::LoadAnimJson] AnimationDB: using display-name anidata 'Billyy Armbinder Rev Cowgirl.json' for registry 'b_b_arcg' (prefer registrar filename)
+[09:32:59.004] [3820 ] [E] [AnimationDB::`anonymous-namespace'::ApplyAnimJsonToRow] AnimationDB: anidata missing version for 'b_b_arcg' (treating as 3.0)
+[09:32:59.066] [3820 ] [W] [AnimationDB::`anonymous-namespace'::ResolveAnimFilePath] AnimationDB: anidata conflict for registry 'b_b_cg2squatt2' file 'b_b_cg2squatt2.json' (2 packs); using C:\Skyrim\dev\skyrim\data\SKSE\Plugins\SkyrimNet_SexLab\animations\_local_\b_b_cg2squatt2.json
+[09:32:59.206] [3820 ] [W] [AnimationDB::`anonymous-namespace'::ResolveAnimFilePath] AnimationDB: anidata conflict for registry 'b_b_dogff' file 'b_b_dogff.json' (2 packs); using C:\Skyrim\dev\skyrim\data\SKSE\Plugins\SkyrimNet_SexLab\animations\Token\b_b_dogff.json
+[09:32:59.231] [3820 ] [W] [AnimationDB::`anonymous-namespace'::ResolveAnimFilePath] AnimationDB: anidata conflict for registry 'b_b_doggyarm' file 'b_b_doggyarm.json' (2 packs); using C:\Skyrim\dev\skyrim\data\SKSE\Plugins\SkyrimNet_SexLab\animations\YamahaFJR1300\b_b_doggyarm.json
+[09:32:59.681] [24168] [W] [AnimationDB::`anonymous-namespace'::ResolveAnimFilePath] AnimationDB: anidata conflict for registry 'b_b_kneff' file 'b_b_kneff.json' (2 packs); using C:\Skyrim\dev\skyrim\data\SKSE\Plugins\SkyrimNet_SexLab\animations\Token\b_b_kneff.json
+[09:32:59.997] [37356] [W] [AnimationDB::`anonymous-namespace'::ResolveAnimFilePath] AnimationDB: anidata conflict for registry 'b_b_lay693mt' file 'b_b_lay693mt.json' (2 packs); using C:\Skyrim\dev\skyrim\data\SKSE\Plugins\SkyrimNet_SexLab\animations\YamahaFJR1300\b_b_lay693mt.json
+[09:33:00.027] [37356] [W] [AnimationDB::`anonymous-namespace'::ResolveAnimFilePath] AnimationDB: anidata conflict for registry 'b_b_laybff' file 'b_b_laybff.json' (2 packs); using C:\Skyrim\dev\skyrim\data\SKSE\Plugins\SkyrimNet_SexLab\animations\Token\b_b_laybff.json
+[09:33:00.070] [37356] [W] [AnimationDB::`anonymous-namespace'::ResolveAnimFilePath] AnimationDB: anidata conflict for registry 'b_b_laytitf' file 'b_b_laytitf.json' (2 packs); using C:\Skyrim\dev\skyrim\data\SKSE\Plugins\SkyrimNet_SexLab\animations\YamahaFJR1300\b_b_laytitf.json
+[09:33:00.699] [4236 ] [W] [AnimationDB::`anonymous-namespace'::ResolveAnimFilePath] AnimationDB: anidata conflict for registry 'b_b_spoona' file 'b_b_spoona.json' (2 packs); using C:\Skyrim\dev\skyrim\data\SKSE\Plugins\SkyrimNet_SexLab\animations\YamahaFJR1300\b_b_spoona.json
+[09:33:00.830] [4236 ] [W] [AnimationDB::`anonymous-namespace'::ResolveAnimFilePath] AnimationDB: anidata conflict for registry 'b_b_ystanda' file 'b_b_ystanda.json' (2 packs); using C:\Skyrim\dev\skyrim\data\SKSE\Plugins\SkyrimNet_SexLab\animations\GoodProvider\b_b_ystanda.json
+[09:33:00.840] [4236 ] [W] [AnimationDB::`anonymous-namespace'::ResolveAnimFilePath] AnimationDB: anidata conflict for registry 'b_billyy_alchemyworkbenchfuck' file 'b_billyy_alchemyworkbenchfuck.json' (2 packs); using C:\Skyrim\dev\skyrim\data\SKSE\Plugins\SkyrimNet_SexLab\animations\_local_\b_billyy_alchemyworkbenchfuck.json
+[09:33:02.024] [4236 ] [W] [AnimationDB::`anonymous-namespace'::ResolveAnimFilePath] AnimationDB: anidata conflict for registry 'fb_molag_bj_vengance' file 'fb_molag_bj_vengance.json' (2 packs); using C:\Skyrim\dev\skyrim\data\SKSE\Plugins\SkyrimNet_SexLab\animations\_local_\fb_molag_bj_vengance.json
+[09:33:02.114] [4236 ] [W] [AnimationDB::`anonymous-namespace'::ResolveAnimFilePath] AnimationDB: anidata conflict for registry 'fb_molagtablethroating' file 'fb_molagtablethroating.json' (2 packs); using C:\Skyrim\dev\skyrim\data\SKSE\Plugins\SkyrimNet_SexLab\animations\Token\fb_molagtablethroating.json
+[09:33:03.025] [37356] [I] [AnimationDB::EndSync] AnimationDB: EndSync gen=1 rows=754 duplicate_registries=0 upsert_failures=0
+[09:33:03.026] [37356] [I] [AnimationDB::`anonymous-namespace'::LoadSynonymsFile] AnimationDB: synonyms synonyms-strict.json clusters=38 tags=92
+[09:33:03.026] [37356] [I] [AnimationDB::`anonymous-namespace'::LoadSynonymsFile] AnimationDB: synonyms synonyms-broad.json clusters=56 tags=166
+[09:33:03.026] [37356] [I] [AnimationDB::`anonymous-namespace'::LoadDerivedTagsFile] AnimationDB: sex_tags.json n=21
+[09:33:03.026] [37356] [I] [AnimationDB::`anonymous-namespace'::LoadDerivedTagsFile] AnimationDB: restraint_tags.json n=9
+[09:33:03.027] [37356] [I] [AnimationDB::`anonymous-namespace'::LoadDerivedTagsFile] AnimationDB: rape_tags.json n=8
+[09:33:03.027] [37356] [I] [AnimationDB::`anonymous-namespace'::LoadDerivedTagsFile] AnimationDB: necro_tags.json n=4
+[09:33:03.028] [37356] [I] [AnimationDB::LoadSynonyms] AnimationDB: derived tags added to 0 rows
+[09:33:03.033] [24168] [I] [SkyrimNet_SexLab_AnimDb.FinishSourceOrDone] total_pushed=754 slots=754 db_rows=754 skip_null=0 skip_unregistered=0 skip_empty_registry=0 not_stored=0 elapsed_s=4.964001
+[09:33:03.033] [24168] [I] [SkyrimNet_SexLab_AnimDb.FinishSourceOrDone] SkyrimNet_SexLab is ready
+[09:33:03.074] [4236 ] [I] [SkyrimNet_SexLab_AnimDb.IsAligned] db_count=754 registered=754
+[09:33:03.693] [24168] [I] [InitWebUI::<lambda_1>::] [UI layout] [scale] viewport=3840x2160 dpr=1 zoom=1.7 ui_scale=1 baseline=1.700 engine=Magelight | #left-column=320x262@226,127 | #control-panel=320x262@226,127 | #main-panel-host=1469x1016@564,127
+[09:33:09.027] [24168] [I] [] Call_ProcessHotkey: dispatched key=43
+[09:33:09.124] [3820 ] [I] [skyrimnet_sexlab_menu.ProcessHotkey] Target: Bob preferExplicit:False
+[09:33:09.157] [37356] [I] [SkyrimNet_SexLab_Scene_Manager.GetThread] actor:Bob
+[09:33:09.160] [24168] [I] [skyrimnet_sexlab_scene.GetThread] sid:0 Thread is None |  actors: [] victims: [] assailants: [] style:normally
+[09:33:09.160] [24168] [I] [skyrimnet_sexlab_scene.GetThread] sid:1 Thread is None |  actors: [] victims: [] assailants: [] style:normally
+[09:33:09.160] [24168] [I] [skyrimnet_sexlab_scene.GetThread] sid:2 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:33:09.160] [24168] [I] [skyrimnet_sexlab_scene.GetThread] sid:3 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:33:09.160] [24168] [I] [skyrimnet_sexlab_scene.GetThread] sid:4 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:33:09.174] [3820 ] [I] [skyrimnet_sexlab_scene.GetThread] sid:5 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:33:09.174] [3820 ] [I] [skyrimnet_sexlab_scene.GetThread] sid:6 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:33:09.174] [3820 ] [I] [skyrimnet_sexlab_scene.GetThread] sid:7 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:33:09.174] [3820 ] [I] [skyrimnet_sexlab_scene.GetThread] sid:8 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:33:09.174] [3820 ] [I] [skyrimnet_sexlab_scene.GetThread] sid:9 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:33:09.191] [4236 ] [I] [SkyrimNet_SexLab_Scene_Manager.GetSceneByActor] --- no scene for Bob (thread not animating/prepare)
+[09:33:09.274] [24168] [I] [skyrimnet_sexlab_menu.Open_WebUI_Target] Bob hasStripped:False editTagsPlayer:TRUE editTagsNonPlayer:False
+[09:33:09.324] [37356] [I] [WebUI_Visibility_HideImpl] WebUI Unfocus + Hide. anyFocus=false
+[09:33:09.324] [37356] [I] [PapyrusBindings_WebUI::Target_Menu_Open] Target_Menu_Open triggered. Target: Bob hasStrippedItems=false editTagsPlayer=true editTagsNonPlayer=false
+[09:33:09.326] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=dress
+[09:33:09.326] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=Clean Cum
+[09:33:09.326] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=order
+[09:33:09.326] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=praise
+[09:33:09.326] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=praise all
+[09:33:09.326] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=scold
+[09:33:09.326] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=scold all
+[09:33:09.326] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=insult all
+[09:33:09.326] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=flatter all
+[09:33:09.326] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=threaten
+[09:33:09.326] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=threaten all
+[09:33:09.326] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=comfort
+[09:33:09.326] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=promise
+[09:33:09.326] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=promise all (freedom)
+[09:33:09.327] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=look at me
+[09:33:09.327] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=turn around
+[09:33:09.327] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=come here
+[09:33:09.327] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=follow actor
+[09:33:09.327] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=drink
+[09:33:09.327] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=mark
+[09:33:09.327] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=brand
+[09:33:09.327] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=punish
+[09:33:09.327] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=training
+[09:33:09.327] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=restrain
+[09:33:09.327] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=clothes
+[09:33:09.327] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=management
+[09:33:09.327] [37356] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=trainees
+[09:33:09.329] [37356] [I] [PapyrusBindings_WebUI::PopulateNearbyActors] PopulateNearbyActors: radius=1600 considered=23 listed=3 distSkip=21 [Faendal@8661, Chicken@8436, Wolf@6222, Rabbit@7516, Wolf@9096, Hod@7507, Gerdur@8596, Alvor@7671]
+[09:33:09.329] [37356] [I] [WebUI_ShowNow] WebUI Show + Focus. anyFocus=false ourFocus=false
+[09:33:09.330] [37356] [I] [UiEngine::LogViewLayout] [UI layout] show engine=Magelight host=10903 vr=0 display=3840x2160 view=8
+[09:33:09.330] [37356] [I] [UiEngine::LogViewLayout] [UI layout] show view fullscreen=true rect=0,0 3840x2160 anchor=0 uiScale=1 layer=1 visible=true
+[09:33:09.332] [37356] [I] [] DispatchHandlerBondageClosed: dispatched
+[09:33:09.332] [37356] [I] [] DispatchMenuNoArg: WebUI_SeedSceneInfos
+[09:33:09.341] [29620] [I] [SkyrimNet_SexLab_Handler_UDNG.TM_BondageOnWebUIClosed] --- release session
+[09:33:09.377] [35548] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a6 actor_count=2 gender_match=true orgasm=0 creatures=- has_description=0 results=125 total=754
+[09:33:09.380] [35548] [I] [InitWebUI::<lambda_1>::] onControlActorChange payload
+[09:33:09.382] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=dress
+[09:33:09.382] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=follow
+[09:33:09.382] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=follow: tight
+[09:33:09.382] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=follow: close
+[09:33:09.382] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=follow: short
+[09:33:09.382] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=follow all
+[09:33:09.382] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=stand all
+[09:33:09.382] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=wait all
+[09:33:09.382] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=all in bag
+[09:33:09.382] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=open bags
+[09:33:09.382] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=gather bags
+[09:33:09.383] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=pose all
+[09:33:09.383] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=praise all
+[09:33:09.383] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=scold all
+[09:33:09.383] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=insult all
+[09:33:09.383] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=flatter all
+[09:33:09.383] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=threaten all
+[09:33:09.383] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=promise all (freedom)
+[09:33:09.383] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit empty pulldown label=follow actor
+[09:33:09.384] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=shower
+[09:33:09.384] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=bath me
+[09:33:09.384] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=bath you
+[09:33:09.384] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=hug
+[09:33:09.384] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=feed
+[09:33:09.384] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=walk on 4
+[09:33:09.384] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=attention all
+[09:33:09.384] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=kneel all
+[09:33:09.384] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=masturbate
+[09:33:09.384] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=masturbate all
+[09:33:09.384] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=tie all
+[09:33:09.385] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=be naked all
+[09:33:09.385] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=wear clothes all
+[09:33:09.385] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=strip all slaves
+[09:33:09.385] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=strip entirely all
+[09:33:09.385] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=equip inventory all
+[09:33:09.385] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=no weapons all
+[09:33:09.385] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=no armor all
+[09:33:09.385] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=management
+[09:33:09.385] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=trainees
+[09:33:09.385] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=services
+[09:33:09.387] [35548] [I] [] DispatchManagerMethodStrOnly: WebUI_OnResolveActorMeta
+[09:33:09.388] [35548] [I] [] HandleResolveDeviousTags id=d2 actors=2 tags= worn=false
+[09:33:09.388] [35548] [I] [] Call_ControlActorFocus: dispatched
+[09:33:09.414] [35548] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a7 actor_count=2 gender_match=true orgasm=0 creatures=- has_description=0 results=125 total=754
+[09:33:09.421] [35548] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a8 actor_count=2 gender_match=true orgasm=0 creatures=- has_description=0 results=125 total=754
+[09:33:09.427] [35548] [I] [skyrimnet_sexlab_menu.WebUI_OnControlActorFocus] Coralyn hasStripped:False
+[09:33:09.455] [35548] [I] [PapyrusBindings_WebUI::Target_Menu_Refresh] Target_Menu_Refresh hasStrippedItems=false
+[09:33:09.458] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=dress
+[09:33:09.458] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=follow
+[09:33:09.458] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=follow: tight
+[09:33:09.458] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=follow: close
+[09:33:09.458] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=follow: short
+[09:33:09.458] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=follow all
+[09:33:09.458] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=stand all
+[09:33:09.458] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=wait all
+[09:33:09.458] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=all in bag
+[09:33:09.458] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=open bags
+[09:33:09.458] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=gather bags
+[09:33:09.458] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=pose all
+[09:33:09.459] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=praise all
+[09:33:09.459] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=scold all
+[09:33:09.459] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=insult all
+[09:33:09.459] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=flatter all
+[09:33:09.459] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=threaten all
+[09:33:09.459] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=promise all (freedom)
+[09:33:09.459] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit empty pulldown label=follow actor
+[09:33:09.460] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=shower
+[09:33:09.460] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=bath me
+[09:33:09.460] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=bath you
+[09:33:09.460] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=hug
+[09:33:09.460] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=feed
+[09:33:09.460] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=walk on 4
+[09:33:09.460] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=attention all
+[09:33:09.460] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=kneel all
+[09:33:09.460] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=masturbate
+[09:33:09.460] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=masturbate all
+[09:33:09.460] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=tie all
+[09:33:09.461] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=be naked all
+[09:33:09.461] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=wear clothes all
+[09:33:09.461] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=strip all slaves
+[09:33:09.461] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=strip entirely all
+[09:33:09.461] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=equip inventory all
+[09:33:09.461] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=no weapons all
+[09:33:09.461] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=no armor all
+[09:33:09.461] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=management
+[09:33:09.461] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=trainees
+[09:33:09.461] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=services
+[09:33:09.972] [35548] [I] [InitWebUI::<lambda_1>::] [UI layout] [scale,verbose on] viewport=3840x2160 dpr=1 zoom=1.7 ui_scale=1 baseline=1.700 engine=Magelight | #left-column=320x1016@226,127 | #control-panel=320x262@226,127 | #main-panel-host=1469x1016@564,127
+[09:33:10.349] [35548] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a9 actor_count=-1 gender_match=false orgasm=0 creatures=- has_description=0 results=125 total=754
+[09:33:10.380] [35548] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a10 actor_count=-1 gender_match=false orgasm=0 creatures=- has_description=0 results=125 total=754
+[09:33:20.024] [35548] [I] [InitWebUI::<lambda_1>::] onMainPanelChange key=scene_panel
+[09:33:20.024] [35548] [I] [ActionCatalog::`anonymous-namespace'::OpenMainPanelEntry] scene_panel -> scene_creator_panel
+[09:33:20.024] [35548] [I] [ActionCatalog::SwitchMainPanel] SwitchMainPanel: selected 'scene_panel'
+[09:33:20.024] [35548] [I] [ActionCatalog::SetShowScenePanel] show_scene_panel=true
+[09:33:20.097] [35548] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a11 actor_count=2 gender_match=true orgasm=0 creatures=- has_description=0 results=125 total=754
+[09:33:20.100] [35548] [I] [] DispatchManagerMethodStrOnly: WebUI_OnResolveActorMeta
+[09:33:20.100] [35548] [I] [] HandleResolveDeviousTags id=d3 actors=2 tags= worn=false
+[09:33:20.131] [35548] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a12 actor_count=2 gender_match=true orgasm=0 creatures=- has_description=0 results=125 total=754
+[09:33:20.134] [35548] [I] [] DispatchManagerMethodStrOnly: WebUI_OnResolveActorMeta
+[09:33:20.134] [35548] [I] [] HandleResolveDeviousTags id=d4 actors=2 tags= worn=false
+[09:33:20.134] [35548] [I] [] DispatchManagerMethodStrOnly: WebUI_OnSceneConnectionsRefresh
+[09:33:20.134] [35548] [I] [] DispatchManagerMethodStrOnly: WebUI_OnSceneConnectionsRefresh
+[09:33:20.139] [35548] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a13 actor_count=2 gender_match=true orgasm=0 creatures=- has_description=0 results=125 total=754
+[09:33:20.573] [35548] [I] [InitWebUI::<lambda_1>::] [UI layout] [panel scene_panel] viewport=3840x2160 dpr=1 zoom=1.7 ui_scale=1 baseline=1.700 engine=Magelight | #left-column=320x1016@226,127 | #control-panel=320x262@226,127 | #main-panel-host=1469x1016@564,127 | #main-panel-close=37x44@1968,145 | #scene-creator-panel=1469x1016@564,127
+[09:33:21.228] [35548] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a14 actor_count=2 gender_match=true orgasm=0 creatures=- has_description=0 results=125 total=754
+[09:33:21.728] [35548] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a15 actor_count=2 gender_match=true orgasm=0 creatures=- has_description=0 results=125 total=754
+[09:33:26.491] [35548] [I] [InitWebUI::<lambda_1>::] onMainPanelChange key=log_panel
+[09:33:26.500] [35548] [I] [ActionCatalog::SwitchMainPanel] SwitchMainPanel: selected 'log_panel'
+[09:33:27.040] [35548] [I] [InitWebUI::<lambda_1>::] [UI layout] [panel log_panel] viewport=3840x2160 dpr=1 zoom=1.7 ui_scale=1 baseline=1.700 engine=Magelight | #left-column=320x1016@226,127 | #control-panel=320x262@226,127 | #main-panel-host=1469x1016@564,127 | #main-panel-close=37x44@1968,145 | #log-panel=1469x1016@564,127
+[09:33:33.107] [35548] [I] [InitWebUI::<lambda_1>::] onMainPanelChange key=settings_panel
+[09:33:33.108] [35548] [I] [ActionCatalog::SwitchMainPanel] SwitchMainPanel: selected 'settings_panel'
+[09:33:33.741] [35548] [I] [InitWebUI::<lambda_1>::] [UI layout] [panel settings_panel,scale] viewport=3840x2160 dpr=1 zoom=1.7 ui_scale=1 baseline=1.700 engine=Magelight | #left-column=320x1016@226,127 | #control-panel=320x262@226,127 | #main-panel-host=1469x1016@564,127 | #main-panel-close=37x44@1968,145 | #settings-panel=1469x1016@564,127
+[09:33:40.574] [35548] [I] [InitWebUI::<lambda_1>::] onWebUIHide commit=true endSession=true
+[09:33:40.574] [35548] [I] [WebUI_Visibility_HideImpl] WebUI Unfocus + Hide. anyFocus=true
+[09:33:40.574] [35548] [I] [] DispatchHandlerBondageClosed: dispatched
+[09:33:40.575] [35548] [I] [SkyrimNet_SexLab_Handler_UDNG.TM_BondageOnWebUIClosed] --- release session
+[09:33:41.578] [29620] [I] [] Call_ProcessHotkey: dispatched key=43
+[09:33:41.660] [29620] [I] [skyrimnet_sexlab_menu.ProcessHotkey] Target: Bob preferExplicit:False
+[09:33:41.693] [37356] [I] [SkyrimNet_SexLab_Scene_Manager.GetThread] actor:Bob
+[09:33:41.696] [4236 ] [I] [skyrimnet_sexlab_scene.GetThread] sid:0 Thread is None |  actors: [] victims: [] assailants: [] style:normally
+[09:33:41.696] [4236 ] [I] [skyrimnet_sexlab_scene.GetThread] sid:1 Thread is None |  actors: [] victims: [] assailants: [] style:normally
+[09:33:41.696] [4236 ] [I] [skyrimnet_sexlab_scene.GetThread] sid:2 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:33:41.696] [4236 ] [I] [skyrimnet_sexlab_scene.GetThread] sid:3 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:33:41.696] [4236 ] [I] [skyrimnet_sexlab_scene.GetThread] sid:4 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:33:41.710] [4236 ] [I] [skyrimnet_sexlab_scene.GetThread] sid:5 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:33:41.710] [4236 ] [I] [skyrimnet_sexlab_scene.GetThread] sid:6 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:33:41.710] [4236 ] [I] [skyrimnet_sexlab_scene.GetThread] sid:7 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:33:41.710] [4236 ] [I] [skyrimnet_sexlab_scene.GetThread] sid:8 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:33:41.710] [4236 ] [I] [skyrimnet_sexlab_scene.GetThread] sid:9 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:33:41.726] [37356] [I] [SkyrimNet_SexLab_Scene_Manager.GetSceneByActor] --- no scene for Bob (thread not animating/prepare)
+[09:33:41.810] [29620] [I] [skyrimnet_sexlab_menu.Open_WebUI_Target] Bob hasStripped:False editTagsPlayer:TRUE editTagsNonPlayer:False
+[09:33:41.860] [3820 ] [I] [WebUI_Visibility_HideImpl] WebUI Unfocus + Hide. anyFocus=false
+[09:33:41.860] [3820 ] [I] [PapyrusBindings_WebUI::Target_Menu_Open] Target_Menu_Open triggered. Target: Bob hasStrippedItems=false editTagsPlayer=true editTagsNonPlayer=false
+[09:33:41.862] [3820 ] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=dress
+[09:33:41.862] [3820 ] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=Clean Cum
+[09:33:41.862] [3820 ] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=order
+[09:33:41.862] [3820 ] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=praise
+[09:33:41.862] [3820 ] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=praise all
+[09:33:41.862] [3820 ] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=scold
+[09:33:41.862] [3820 ] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=scold all
+[09:33:41.862] [3820 ] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=insult all
+[09:33:41.862] [3820 ] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=flatter all
+[09:33:41.862] [3820 ] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=threaten
+[09:33:41.863] [3820 ] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=threaten all
+[09:33:41.863] [3820 ] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=comfort
+[09:33:41.863] [3820 ] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=promise
+[09:33:41.863] [3820 ] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=promise all (freedom)
+[09:33:41.863] [3820 ] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=look at me
+[09:33:41.863] [3820 ] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=turn around
+[09:33:41.863] [3820 ] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=come here
+[09:33:41.863] [3820 ] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=follow actor
+[09:33:41.863] [3820 ] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=drink
+[09:33:41.863] [3820 ] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=mark
+[09:33:41.863] [3820 ] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=brand
+[09:33:41.863] [3820 ] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=punish
+[09:33:41.863] [3820 ] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=training
+[09:33:41.863] [3820 ] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=restrain
+[09:33:41.863] [3820 ] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=clothes
+[09:33:41.863] [3820 ] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=management
+[09:33:41.863] [3820 ] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=trainees
+[09:33:41.865] [3820 ] [I] [PapyrusBindings_WebUI::PopulateNearbyActors] PopulateNearbyActors: radius=1600 considered=23 listed=3 distSkip=21 [Faendal@8706, Chicken@8436, Wolf@6222, Rabbit@7516, Wolf@9129, Hod@7507, Gerdur@8663, Alvor@7671]
+[09:33:41.865] [3820 ] [I] [WebUI_ShowNow] WebUI Show + Focus. anyFocus=false ourFocus=false
+[09:33:41.866] [3820 ] [I] [UiEngine::LogViewLayout] [UI layout] show engine=Magelight host=10903 vr=0 display=3840x2160 view=8
+[09:33:41.866] [3820 ] [I] [UiEngine::LogViewLayout] [UI layout] show view fullscreen=true rect=0,0 3840x2160 anchor=0 uiScale=1 layer=1 visible=true
+[09:33:41.868] [24168] [I] [] DispatchHandlerBondageClosed: dispatched
+[09:33:41.868] [24168] [I] [] DispatchMenuNoArg: WebUI_SeedSceneInfos
+[09:33:41.877] [3820 ] [I] [SkyrimNet_SexLab_Handler_UDNG.TM_BondageOnWebUIClosed] --- release session
+[09:33:41.883] [29620] [I] [InitWebUI::<lambda_1>::] onMainPanelChange key=
+[09:33:41.927] [35548] [I] [InitWebUI::<lambda_1>::] onControlActorChange payload
+[09:33:41.929] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=dress
+[09:33:41.930] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=follow
+[09:33:41.930] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=follow: tight
+[09:33:41.930] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=follow: close
+[09:33:41.930] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=follow: short
+[09:33:41.930] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=follow all
+[09:33:41.930] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=stand all
+[09:33:41.930] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=wait all
+[09:33:41.930] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=all in bag
+[09:33:41.930] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=open bags
+[09:33:41.930] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=gather bags
+[09:33:41.930] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=pose all
+[09:33:41.930] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=praise all
+[09:33:41.930] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=scold all
+[09:33:41.930] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=insult all
+[09:33:41.930] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=flatter all
+[09:33:41.930] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=threaten all
+[09:33:41.931] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=promise all (freedom)
+[09:33:41.931] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit empty pulldown label=follow actor
+[09:33:41.931] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=shower
+[09:33:41.931] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=bath me
+[09:33:41.931] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=bath you
+[09:33:41.931] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=hug
+[09:33:41.931] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=feed
+[09:33:41.931] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=walk on 4
+[09:33:41.931] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=attention all
+[09:33:41.931] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=kneel all
+[09:33:41.932] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=masturbate
+[09:33:41.932] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=masturbate all
+[09:33:41.932] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=tie all
+[09:33:41.932] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=be naked all
+[09:33:41.932] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=wear clothes all
+[09:33:41.932] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=strip all slaves
+[09:33:41.932] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=strip entirely all
+[09:33:41.932] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=equip inventory all
+[09:33:41.932] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=no weapons all
+[09:33:41.932] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=no armor all
+[09:33:41.932] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=management
+[09:33:41.932] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=trainees
+[09:33:41.933] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=services
+[09:33:41.935] [35548] [I] [] Call_ControlActorFocus: dispatched
+[09:33:41.992] [35548] [I] [skyrimnet_sexlab_menu.WebUI_OnControlActorFocus] Coralyn hasStripped:False
+[09:33:42.009] [35548] [I] [PapyrusBindings_WebUI::Target_Menu_Refresh] Target_Menu_Refresh hasStrippedItems=false
+[09:33:42.011] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=dress
+[09:33:42.011] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=follow
+[09:33:42.011] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=follow: tight
+[09:33:42.011] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=follow: close
+[09:33:42.011] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=follow: short
+[09:33:42.011] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=follow all
+[09:33:42.011] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=stand all
+[09:33:42.011] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=wait all
+[09:33:42.011] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=all in bag
+[09:33:42.011] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=open bags
+[09:33:42.011] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=gather bags
+[09:33:42.012] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=pose all
+[09:33:42.012] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=praise all
+[09:33:42.012] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=scold all
+[09:33:42.012] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=insult all
+[09:33:42.012] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=flatter all
+[09:33:42.012] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=threaten all
+[09:33:42.012] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=promise all (freedom)
+[09:33:42.012] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit empty pulldown label=follow actor
+[09:33:42.013] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=shower
+[09:33:42.013] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=bath me
+[09:33:42.013] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=bath you
+[09:33:42.013] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=hug
+[09:33:42.013] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=feed
+[09:33:42.013] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=walk on 4
+[09:33:42.013] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=attention all
+[09:33:42.013] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=kneel all
+[09:33:42.013] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=masturbate
+[09:33:42.013] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=masturbate all
+[09:33:42.014] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=tie all
+[09:33:42.014] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=be naked all
+[09:33:42.014] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=wear clothes all
+[09:33:42.014] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=strip all slaves
+[09:33:42.014] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=strip entirely all
+[09:33:42.014] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=equip inventory all
+[09:33:42.014] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=no weapons all
+[09:33:42.014] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=no armor all
+[09:33:42.014] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=management
+[09:33:42.014] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=trainees
+[09:33:42.014] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=services
+[09:33:42.041] [35548] [I] [PapyrusBindings_WebUI::WebUI_MaybeRestoreScenePanel] WebUI_MaybeRestoreScenePanel: show_scene_panel -> Scene
+[09:33:42.041] [35548] [I] [ActionCatalog::`anonymous-namespace'::OpenMainPanelEntry] scene_panel -> scene_creator_panel
+[09:33:42.041] [35548] [I] [ActionCatalog::SwitchMainPanel] SwitchMainPanel: selected 'scene_panel'
+[09:33:42.091] [35548] [I] [] DispatchManagerMethodStrOnly: WebUI_OnResolveActorMeta
+[09:33:42.092] [35548] [I] [] HandleResolveDeviousTags id=d5 actors=2 tags= worn=false
+[09:33:42.113] [35548] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a16 actor_count=2 gender_match=true orgasm=0 creatures=- has_description=0 results=125 total=754
+[09:33:42.120] [35548] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a17 actor_count=2 gender_match=true orgasm=0 creatures=- has_description=0 results=125 total=754
+[09:33:42.123] [35548] [I] [] DispatchManagerMethodStrOnly: WebUI_OnResolveActorMeta
+[09:33:42.123] [35548] [I] [] HandleResolveDeviousTags id=d6 actors=2 tags= worn=false
+[09:33:42.123] [35548] [I] [] DispatchManagerMethodStrOnly: WebUI_OnSceneConnectionsRefresh
+[09:33:42.123] [35548] [I] [] DispatchManagerMethodStrOnly: WebUI_OnSceneConnectionsRefresh
+[09:33:42.200] [35548] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a18 actor_count=2 gender_match=true orgasm=0 creatures=- has_description=0 results=125 total=754
+[09:33:42.591] [35548] [I] [InitWebUI::<lambda_1>::] [UI layout] [scale,verbose on,panel scene_panel] viewport=3840x2160 dpr=1 zoom=1.7 ui_scale=1 baseline=1.700 engine=Magelight | #left-column=320x1016@226,127 | #control-panel=320x262@226,127 | #main-panel-host=1469x1016@564,127 | #main-panel-close=37x44@1968,145 | #scene-creator-panel=1469x1016@564,127
+[09:33:43.213] [35548] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a19 actor_count=2 gender_match=true orgasm=0 creatures=- has_description=0 results=125 total=754
+[09:33:43.797] [35548] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a20 actor_count=2 gender_match=true orgasm=0 creatures=- has_description=0 results=125 total=754
+[09:33:52.709] [35548] [I] [InitWebUI::<lambda_1>::] onAction papyrus label=Torture
+[09:33:52.709] [35548] [I] [WebUI_Visibility_HideImpl] WebUI Unfocus + Hide. anyFocus=true
+[09:33:52.709] [35548] [I] [] ExecutePapyrusOption: dispatched Injury_Engine_Actions::TM_StartTorture (4 args) for Torture
+[09:33:52.709] [35548] [I] [] DispatchHandlerBondageClosed: dispatched
+[09:33:52.709] [35548] [I] [SkyrimNet_SexLab_Handler_UDNG.TM_BondageOnWebUIClosed] --- release session
+[09:33:53.847] [3820 ] [I] [KeyHandler::ProcessEvent] KeyHandler: key dx=0x1f has no binding
+[09:33:54.097] [37808] [I] [KeyHandler::ProcessEvent] KeyHandler: key dx=0x1e has no binding
+[09:33:55.080] [29620] [I] [KeyHandler::ProcessEvent] KeyHandler: key dx=0x20 has no binding
+[09:34:04.530] [3820 ] [I] [SkyrimNet_SexLab_Utilities.DirectNarration_Optional] type:direct msg:Coralyn stands with hands clasped behind their back, eyes lowered respectfully. source:Coralyn
+[09:34:07.432] [37356] [I] [KeyHandler::ProcessEvent] KeyHandler: key dx=0x3b has no binding
+[09:34:07.574] [11244] [D] [Decorators::GetThreads] speaker:Bob json:{"counter":"1","threads":[]}
+[09:34:07.627] [11244] [D] [Decorators::GetThreads] speaker:Nia The Nerd json:{"counter":"2","threads":[]}
+[09:34:07.743] [11244] [D] [Decorators::GetThreads] speaker:Coralyn json:{"counter":"3","threads":[]}
+[09:34:14.685] [37212] [D] [Decorators::GetThreads] speaker:Bob json:{"counter":"4","threads":[]}
+[09:34:14.719] [37212] [D] [Decorators::GetThreads] speaker:Nia The Nerd json:{"counter":"5","threads":[]}
+[09:34:14.760] [37212] [D] [Decorators::GetThreads] speaker:Coralyn json:{"counter":"6","threads":[]}
+[09:34:24.965] [3820 ] [I] [] Call_ProcessHotkey: dispatched key=43
+[09:34:25.046] [29620] [I] [skyrimnet_sexlab_menu.ProcessHotkey] Target: Nia The Nerd preferExplicit:TRUE
+[09:34:25.080] [37808] [I] [SkyrimNet_SexLab_Scene_Manager.GetThread] actor:Nia The Nerd
+[09:34:25.082] [37356] [I] [skyrimnet_sexlab_scene.GetThread] sid:0 Thread is None |  actors: [] victims: [] assailants: [] style:normally
+[09:34:25.082] [37356] [I] [skyrimnet_sexlab_scene.GetThread] sid:1 Thread is None |  actors: [] victims: [] assailants: [] style:normally
+[09:34:25.082] [37356] [I] [skyrimnet_sexlab_scene.GetThread] sid:2 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:34:25.082] [37356] [I] [skyrimnet_sexlab_scene.GetThread] sid:3 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:34:25.082] [37356] [I] [skyrimnet_sexlab_scene.GetThread] sid:4 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:34:25.096] [3820 ] [I] [skyrimnet_sexlab_scene.GetThread] sid:5 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:34:25.096] [3820 ] [I] [skyrimnet_sexlab_scene.GetThread] sid:6 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:34:25.096] [3820 ] [I] [skyrimnet_sexlab_scene.GetThread] sid:7 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:34:25.096] [3820 ] [I] [skyrimnet_sexlab_scene.GetThread] sid:8 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:34:25.096] [3820 ] [I] [skyrimnet_sexlab_scene.GetThread] sid:9 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:34:25.113] [37356] [I] [SkyrimNet_SexLab_Scene_Manager.GetSceneByActor] --- no scene for Nia The Nerd (thread not animating/prepare)
+[09:34:25.197] [4236 ] [I] [skyrimnet_sexlab_menu.Open_WebUI_Target] Nia The Nerd hasStripped:False editTagsPlayer:TRUE editTagsNonPlayer:False
+[09:34:25.263] [24168] [I] [WebUI_Visibility_HideImpl] WebUI Unfocus + Hide. anyFocus=false
+[09:34:25.263] [24168] [I] [PapyrusBindings_WebUI::Target_Menu_Open] Target_Menu_Open triggered. Target: Nia The Nerd hasStrippedItems=false editTagsPlayer=true editTagsNonPlayer=false
+[09:34:25.265] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=dress
+[09:34:25.265] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=Clean Cum
+[09:34:25.265] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=order
+[09:34:25.266] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=praise
+[09:34:25.266] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=praise all
+[09:34:25.266] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=scold
+[09:34:25.266] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=scold all
+[09:34:25.266] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=insult all
+[09:34:25.266] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=flatter all
+[09:34:25.266] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=threaten
+[09:34:25.266] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=threaten all
+[09:34:25.266] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=comfort
+[09:34:25.266] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=promise
+[09:34:25.266] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=promise all (freedom)
+[09:34:25.266] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=look at me
+[09:34:25.266] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=turn around
+[09:34:25.266] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=come here
+[09:34:25.266] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=follow actor
+[09:34:25.266] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=drink
+[09:34:25.266] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=mark
+[09:34:25.266] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=brand
+[09:34:25.266] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=punish
+[09:34:25.266] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=training
+[09:34:25.266] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=restrain
+[09:34:25.266] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=clothes
+[09:34:25.266] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=management
+[09:34:25.266] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=trainees
+[09:34:25.269] [24168] [I] [PapyrusBindings_WebUI::PopulateNearbyActors] PopulateNearbyActors: radius=1600 considered=23 listed=3 distSkip=21 [Faendal@8806, Chicken@8428, Wolf@6282, Rabbit@7554, Wolf@9210, Hod@7486, Gerdur@8296, Alvor@7678]
+[09:34:25.269] [24168] [I] [WebUI_ShowNow] WebUI Show + Focus. anyFocus=false ourFocus=false
+[09:34:25.269] [24168] [I] [UiEngine::LogViewLayout] [UI layout] show engine=Magelight host=10903 vr=0 display=3840x2160 view=8
+[09:34:25.269] [24168] [I] [UiEngine::LogViewLayout] [UI layout] show view fullscreen=true rect=0,0 3840x2160 anchor=0 uiScale=1 layer=1 visible=true
+[09:34:25.272] [37356] [I] [] DispatchHandlerBondageClosed: dispatched
+[09:34:25.272] [37356] [I] [] DispatchMenuNoArg: WebUI_SeedSceneInfos
+[09:34:25.280] [3820 ] [I] [SkyrimNet_SexLab_Handler_UDNG.TM_BondageOnWebUIClosed] --- release session
+[09:34:25.328] [35548] [I] [InitWebUI::<lambda_1>::] onControlActorChange payload
+[09:34:25.330] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=dress
+[09:34:25.330] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=Clean Cum
+[09:34:25.330] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=order
+[09:34:25.331] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=praise
+[09:34:25.331] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=praise all
+[09:34:25.331] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=scold
+[09:34:25.331] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=scold all
+[09:34:25.331] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=insult all
+[09:34:25.331] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=flatter all
+[09:34:25.331] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=threaten
+[09:34:25.331] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=threaten all
+[09:34:25.331] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=comfort
+[09:34:25.331] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=promise
+[09:34:25.331] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=promise all (freedom)
+[09:34:25.331] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=look at me
+[09:34:25.331] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=turn around
+[09:34:25.331] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=come here
+[09:34:25.331] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=follow actor
+[09:34:25.331] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=drink
+[09:34:25.331] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=mark
+[09:34:25.331] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=brand
+[09:34:25.331] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=punish
+[09:34:25.331] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=training
+[09:34:25.331] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=restrain
+[09:34:25.331] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=clothes
+[09:34:25.331] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=management
+[09:34:25.331] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=trainees
+[09:34:25.333] [35548] [I] [] Call_ControlActorFocus: dispatched
+[09:34:25.383] [35548] [I] [skyrimnet_sexlab_menu.WebUI_OnControlActorFocus] Nia The Nerd hasStripped:False
+[09:34:25.412] [35548] [I] [PapyrusBindings_WebUI::Target_Menu_Refresh] Target_Menu_Refresh hasStrippedItems=false
+[09:34:25.415] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=dress
+[09:34:25.415] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=Clean Cum
+[09:34:25.415] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=order
+[09:34:25.415] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=praise
+[09:34:25.415] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=praise all
+[09:34:25.415] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=scold
+[09:34:25.415] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=scold all
+[09:34:25.415] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=insult all
+[09:34:25.415] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=flatter all
+[09:34:25.415] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=threaten
+[09:34:25.415] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=threaten all
+[09:34:25.415] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=comfort
+[09:34:25.415] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=promise
+[09:34:25.415] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=promise all (freedom)
+[09:34:25.415] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=look at me
+[09:34:25.415] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=turn around
+[09:34:25.415] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=come here
+[09:34:25.415] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=follow actor
+[09:34:25.415] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=drink
+[09:34:25.415] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=mark
+[09:34:25.415] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=brand
+[09:34:25.415] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=punish
+[09:34:25.416] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=training
+[09:34:25.416] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=restrain
+[09:34:25.416] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=clothes
+[09:34:25.416] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=management
+[09:34:25.416] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=trainees
+[09:34:25.429] [35548] [I] [PapyrusBindings_WebUI::WebUI_MaybeRestoreScenePanel] WebUI_MaybeRestoreScenePanel: show_scene_panel -> Scene
+[09:34:25.429] [35548] [I] [ActionCatalog::`anonymous-namespace'::OpenMainPanelEntry] scene_panel -> scene_creator_panel
+[09:34:25.429] [35548] [I] [ActionCatalog::SwitchMainPanel] SwitchMainPanel: selected 'scene_panel'
+[09:34:25.480] [35548] [I] [] DispatchManagerMethodStrOnly: WebUI_OnResolveActorMeta
+[09:34:25.480] [35548] [I] [] HandleResolveDeviousTags id=d7 actors=2 tags= worn=false
+[09:34:25.485] [35548] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a21 actor_count=2 gender_match=true orgasm=0 creatures=- has_description=0 results=125 total=754
+[09:34:25.492] [35548] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a22 actor_count=2 gender_match=true orgasm=0 creatures=- has_description=0 results=125 total=754
+[09:34:25.495] [35548] [I] [] DispatchManagerMethodStrOnly: WebUI_OnResolveActorMeta
+[09:34:25.495] [35548] [I] [] HandleResolveDeviousTags id=d8 actors=2 tags= worn=false
+[09:34:25.495] [35548] [I] [] DispatchManagerMethodStrOnly: WebUI_OnSceneConnectionsRefresh
+[09:34:25.495] [35548] [I] [] DispatchManagerMethodStrOnly: WebUI_OnSceneConnectionsRefresh
+[09:34:25.566] [35548] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a23 actor_count=2 gender_match=true orgasm=0 creatures=- has_description=0 results=125 total=754
+[09:34:26.012] [35548] [I] [InitWebUI::<lambda_1>::] [UI layout] [scale,verbose on,panel scene_panel] viewport=3840x2160 dpr=1 zoom=1.7 ui_scale=1 baseline=1.700 engine=Magelight | #left-column=320x1016@226,127 | #control-panel=320x262@226,127 | #main-panel-host=1469x1016@564,127 | #main-panel-close=37x44@1968,145 | #scene-creator-panel=1469x1016@564,127
+[09:34:26.800] [35548] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a24 actor_count=2 gender_match=true orgasm=0 creatures=- has_description=0 results=125 total=754
+[09:34:27.289] [35548] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a25 actor_count=2 gender_match=true orgasm=0 creatures=- has_description=0 results=125 total=754
+[09:34:42.295] [35548] [I] [InitWebUI::<lambda_1>::] onAction papyrus label=Torture
+[09:34:42.296] [35548] [I] [WebUI_Visibility_HideImpl] WebUI Unfocus + Hide. anyFocus=true
+[09:34:42.296] [35548] [I] [] ExecutePapyrusOption: dispatched Injury_Engine_Actions::TM_StartTorture (4 args) for Torture
+[09:34:42.296] [35548] [I] [] DispatchHandlerBondageClosed: dispatched
+[09:34:42.296] [35548] [I] [SkyrimNet_SexLab_Handler_UDNG.TM_BondageOnWebUIClosed] --- release session
+[09:34:48.182] [37808] [I] [SkyrimNet_SexLab_Utilities.DirectNarration_Optional] type:direct msg:Punishing a shamed Coralyn with 12 strokes for moaning source:Coralyn
+[09:34:48.548] [3820 ] [I] [SkyrimNet_SexLab_Utilities.DirectNarration_Optional] type:dropped msg:Coralyn was warned against moaning source:Coralyn
+[09:34:55.216] [4236 ] [I] [SkyrimNet_SexLab_Utilities.DirectNarration_Optional] type:Event msg:Coralyn tries to cover their naked body in shame. source:Coralyn
+[09:35:04.720] [29620] [I] [] Call_ProcessHotkey: dispatched key=43
+[09:35:04.799] [37808] [I] [skyrimnet_sexlab_menu.ProcessHotkey] Target: Bob preferExplicit:False
+[09:35:04.832] [24168] [I] [SkyrimNet_SexLab_Scene_Manager.GetThread] actor:Bob
+[09:35:04.836] [4236 ] [I] [skyrimnet_sexlab_scene.GetThread] sid:0 Thread is None |  actors: [] victims: [] assailants: [] style:normally
+[09:35:04.836] [4236 ] [I] [skyrimnet_sexlab_scene.GetThread] sid:1 Thread is None |  actors: [] victims: [] assailants: [] style:normally
+[09:35:04.836] [4236 ] [I] [skyrimnet_sexlab_scene.GetThread] sid:2 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:35:04.836] [4236 ] [I] [skyrimnet_sexlab_scene.GetThread] sid:3 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:35:04.836] [4236 ] [I] [skyrimnet_sexlab_scene.GetThread] sid:4 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:35:04.849] [24168] [I] [skyrimnet_sexlab_scene.GetThread] sid:5 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:35:04.849] [24168] [I] [skyrimnet_sexlab_scene.GetThread] sid:6 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:35:04.849] [24168] [I] [skyrimnet_sexlab_scene.GetThread] sid:7 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:35:04.849] [24168] [I] [skyrimnet_sexlab_scene.GetThread] sid:8 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:35:04.849] [24168] [I] [skyrimnet_sexlab_scene.GetThread] sid:9 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:35:04.866] [37356] [I] [SkyrimNet_SexLab_Scene_Manager.GetSceneByActor] --- no scene for Bob (thread not animating/prepare)
+[09:35:04.949] [24168] [I] [skyrimnet_sexlab_menu.Open_WebUI_Target] Bob hasStripped:False editTagsPlayer:TRUE editTagsNonPlayer:False
+[09:35:05.000] [37808] [I] [WebUI_Visibility_HideImpl] WebUI Unfocus + Hide. anyFocus=false
+[09:35:05.000] [37808] [I] [PapyrusBindings_WebUI::Target_Menu_Open] Target_Menu_Open triggered. Target: Bob hasStrippedItems=false editTagsPlayer=true editTagsNonPlayer=false
+[09:35:05.002] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=dress
+[09:35:05.002] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=Clean Cum
+[09:35:05.002] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=order
+[09:35:05.002] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=praise
+[09:35:05.002] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=praise all
+[09:35:05.002] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=scold
+[09:35:05.002] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=scold all
+[09:35:05.002] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=insult all
+[09:35:05.002] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=flatter all
+[09:35:05.002] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=threaten
+[09:35:05.002] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=threaten all
+[09:35:05.002] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=comfort
+[09:35:05.002] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=promise
+[09:35:05.002] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=promise all (freedom)
+[09:35:05.003] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=look at me
+[09:35:05.003] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=turn around
+[09:35:05.003] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=come here
+[09:35:05.003] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=follow actor
+[09:35:05.003] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=drink
+[09:35:05.003] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=mark
+[09:35:05.003] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=brand
+[09:35:05.003] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=punish
+[09:35:05.003] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=training
+[09:35:05.003] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=restrain
+[09:35:05.003] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=clothes
+[09:35:05.003] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=management
+[09:35:05.003] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=trainees
+[09:35:05.005] [37808] [I] [PapyrusBindings_WebUI::PopulateNearbyActors] PopulateNearbyActors: radius=1600 considered=23 listed=3 distSkip=21 [Faendal@8598, Chicken@8589, Wolf@6282, Rabbit@7554, Wolf@9216, Hod@7486, Gerdur@8689, Alvor@7678]
+[09:35:05.005] [37808] [I] [WebUI_ShowNow] WebUI Show + Focus. anyFocus=false ourFocus=false
+[09:35:05.006] [37808] [I] [UiEngine::LogViewLayout] [UI layout] show engine=Magelight host=10903 vr=0 display=3840x2160 view=8
+[09:35:05.006] [37808] [I] [UiEngine::LogViewLayout] [UI layout] show view fullscreen=true rect=0,0 3840x2160 anchor=0 uiScale=1 layer=1 visible=true
+[09:35:05.008] [3820 ] [I] [] DispatchHandlerBondageClosed: dispatched
+[09:35:05.008] [3820 ] [I] [] DispatchMenuNoArg: WebUI_SeedSceneInfos
+[09:35:05.033] [24168] [I] [SkyrimNet_SexLab_Handler_UDNG.TM_BondageOnWebUIClosed] --- release session
+[09:35:05.067] [35548] [I] [InitWebUI::<lambda_1>::] onControlActorChange payload
+[09:35:05.069] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=dress
+[09:35:05.069] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=Clean Cum
+[09:35:05.069] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=order
+[09:35:05.069] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=praise
+[09:35:05.069] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=praise all
+[09:35:05.069] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=scold
+[09:35:05.069] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=scold all
+[09:35:05.069] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=insult all
+[09:35:05.069] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=flatter all
+[09:35:05.069] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=threaten
+[09:35:05.069] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=threaten all
+[09:35:05.069] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=comfort
+[09:35:05.070] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=promise
+[09:35:05.070] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=promise all (freedom)
+[09:35:05.070] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=look at me
+[09:35:05.070] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=turn around
+[09:35:05.070] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=come here
+[09:35:05.070] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=follow actor
+[09:35:05.070] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=drink
+[09:35:05.070] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=mark
+[09:35:05.070] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=brand
+[09:35:05.070] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=punish
+[09:35:05.070] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=training
+[09:35:05.070] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=restrain
+[09:35:05.070] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=clothes
+[09:35:05.070] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=management
+[09:35:05.070] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=trainees
+[09:35:05.072] [35548] [I] [] Call_ControlActorFocus: dispatched
+[09:35:05.131] [35548] [I] [skyrimnet_sexlab_menu.WebUI_OnControlActorFocus] Nia The Nerd hasStripped:False
+[09:35:05.148] [35548] [I] [PapyrusBindings_WebUI::Target_Menu_Refresh] Target_Menu_Refresh hasStrippedItems=false
+[09:35:05.150] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=dress
+[09:35:05.150] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=Clean Cum
+[09:35:05.150] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=order
+[09:35:05.151] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=praise
+[09:35:05.151] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=praise all
+[09:35:05.151] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=scold
+[09:35:05.151] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=scold all
+[09:35:05.151] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=insult all
+[09:35:05.151] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=flatter all
+[09:35:05.151] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=threaten
+[09:35:05.151] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=threaten all
+[09:35:05.151] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=comfort
+[09:35:05.151] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=promise
+[09:35:05.151] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=promise all (freedom)
+[09:35:05.151] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=look at me
+[09:35:05.151] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=turn around
+[09:35:05.151] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=come here
+[09:35:05.151] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=follow actor
+[09:35:05.151] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=drink
+[09:35:05.151] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=mark
+[09:35:05.151] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=brand
+[09:35:05.151] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=punish
+[09:35:05.151] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=training
+[09:35:05.151] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=restrain
+[09:35:05.151] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=clothes
+[09:35:05.152] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=management
+[09:35:05.152] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=trainees
+[09:35:05.181] [35548] [I] [PapyrusBindings_WebUI::WebUI_MaybeRestoreScenePanel] WebUI_MaybeRestoreScenePanel: show_scene_panel -> Scene
+[09:35:05.181] [35548] [I] [ActionCatalog::`anonymous-namespace'::OpenMainPanelEntry] scene_panel -> scene_creator_panel
+[09:35:05.181] [35548] [I] [ActionCatalog::SwitchMainPanel] SwitchMainPanel: selected 'scene_panel'
+[09:35:05.231] [35548] [I] [] DispatchManagerMethodStrOnly: WebUI_OnResolveActorMeta
+[09:35:05.231] [35548] [I] [] HandleResolveDeviousTags id=d9 actors=2 tags= worn=false
+[09:35:05.253] [35548] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a26 actor_count=2 gender_match=true orgasm=0 creatures=- has_description=0 results=125 total=754
+[09:35:05.260] [35548] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a27 actor_count=2 gender_match=true orgasm=0 creatures=- has_description=0 results=125 total=754
+[09:35:05.263] [35548] [I] [] DispatchManagerMethodStrOnly: WebUI_OnResolveActorMeta
+[09:35:05.263] [35548] [I] [] HandleResolveDeviousTags id=d10 actors=2 tags= worn=false
+[09:35:05.263] [35548] [I] [] DispatchManagerMethodStrOnly: WebUI_OnSceneConnectionsRefresh
+[09:35:05.263] [35548] [I] [] DispatchManagerMethodStrOnly: WebUI_OnSceneConnectionsRefresh
+[09:35:05.353] [35548] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a28 actor_count=2 gender_match=true orgasm=0 creatures=- has_description=0 results=125 total=754
+[09:35:05.731] [35548] [I] [InitWebUI::<lambda_1>::] [UI layout] [scale,verbose on,panel scene_panel] viewport=3840x2160 dpr=1 zoom=1.7 ui_scale=1 baseline=1.700 engine=Magelight | #left-column=320x1016@226,127 | #control-panel=320x262@226,127 | #main-panel-host=1469x1016@564,127 | #main-panel-close=37x44@1968,145 | #scene-creator-panel=1469x1016@564,127
+[09:35:06.325] [35548] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a29 actor_count=2 gender_match=true orgasm=0 creatures=- has_description=0 results=125 total=754
+[09:35:06.886] [35548] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a30 actor_count=2 gender_match=true orgasm=0 creatures=- has_description=0 results=125 total=754
+[09:35:24.616] [35548] [I] [InitWebUI::<lambda_1>::] onAction papyrus label=Torture
+[09:35:24.616] [35548] [I] [WebUI_Visibility_HideImpl] WebUI Unfocus + Hide. anyFocus=true
+[09:35:24.616] [35548] [I] [] ExecutePapyrusOption: dispatched Injury_Engine_Actions::TM_StartTorture (4 args) for Torture
+[09:35:24.616] [35548] [I] [] DispatchHandlerBondageClosed: dispatched
+[09:35:24.616] [35548] [I] [SkyrimNet_SexLab_Handler_UDNG.TM_BondageOnWebUIClosed] --- release session
+[09:35:28.268] [3820 ] [I] [NarrationTiming::`anonymous-namespace'::ExpireStale] NarrationTiming: missed, no speech within 60s "Coralyn stands with hands clasped behind their back, eyes lo..." | missed 1
+[09:35:28.318] [4236 ] [I] [SkyrimNet_SexLab_Utilities.DirectNarration_Optional] type:direct msg:Punishing a shamed Coralyn with 19 strokes for undefined020 source:Coralyn
+[09:35:34.018] [37356] [I] [SkyrimNet_SexLab_Utilities.DirectNarration_Optional] type:Event msg:Coralyn tries to cover their naked body in shame. source:Coralyn
+[09:35:58.036] [37356] [I] [SkyrimNet_SexLab_Utilities.DirectNarration_Optional] type:direct msg:Coralyn stands with hands clasped behind their back, eyes lowered respectfully. source:Coralyn
+[09:36:02.812] [13348] [D] [Decorators::GetThreads] speaker:Bob json:{"counter":"7","threads":[]}
+[09:36:02.850] [13348] [D] [Decorators::GetThreads] speaker:Nia The Nerd json:{"counter":"8","threads":[]}
+[09:36:02.942] [13348] [D] [Decorators::GetThreads] speaker:Coralyn json:{"counter":"9","threads":[]}
+[09:36:09.909] [8148 ] [D] [Decorators::GetThreads] speaker:Bob json:{"counter":"10","threads":[]}
+[09:36:09.945] [8148 ] [D] [Decorators::GetThreads] speaker:Nia The Nerd json:{"counter":"11","threads":[]}
+[09:36:09.983] [8148 ] [D] [Decorators::GetThreads] speaker:Coralyn json:{"counter":"12","threads":[]}
+[09:36:14.757] [3820 ] [I] [] Call_ProcessHotkey: dispatched key=43
+[09:36:14.838] [3820 ] [I] [skyrimnet_sexlab_menu.ProcessHotkey] Target: Bob preferExplicit:False
+[09:36:14.871] [37356] [I] [SkyrimNet_SexLab_Scene_Manager.GetThread] actor:Bob
+[09:36:14.874] [29620] [I] [skyrimnet_sexlab_scene.GetThread] sid:0 Thread is None |  actors: [] victims: [] assailants: [] style:normally
+[09:36:14.874] [29620] [I] [skyrimnet_sexlab_scene.GetThread] sid:1 Thread is None |  actors: [] victims: [] assailants: [] style:normally
+[09:36:14.874] [29620] [I] [skyrimnet_sexlab_scene.GetThread] sid:2 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:36:14.874] [29620] [I] [skyrimnet_sexlab_scene.GetThread] sid:3 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:36:14.874] [29620] [I] [skyrimnet_sexlab_scene.GetThread] sid:4 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:36:14.888] [37356] [I] [skyrimnet_sexlab_scene.GetThread] sid:5 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:36:14.888] [37356] [I] [skyrimnet_sexlab_scene.GetThread] sid:6 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:36:14.888] [37356] [I] [skyrimnet_sexlab_scene.GetThread] sid:7 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:36:14.888] [37356] [I] [skyrimnet_sexlab_scene.GetThread] sid:8 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:36:14.888] [37356] [I] [skyrimnet_sexlab_scene.GetThread] sid:9 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:36:14.904] [4236 ] [I] [SkyrimNet_SexLab_Scene_Manager.GetSceneByActor] --- no scene for Bob (thread not animating/prepare)
+[09:36:14.988] [24168] [I] [skyrimnet_sexlab_menu.Open_WebUI_Target] Bob hasStripped:False editTagsPlayer:TRUE editTagsNonPlayer:False
+[09:36:15.038] [37808] [I] [WebUI_Visibility_HideImpl] WebUI Unfocus + Hide. anyFocus=false
+[09:36:15.038] [37808] [I] [PapyrusBindings_WebUI::Target_Menu_Open] Target_Menu_Open triggered. Target: Bob hasStrippedItems=false editTagsPlayer=true editTagsNonPlayer=false
+[09:36:15.040] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=dress
+[09:36:15.040] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=Clean Cum
+[09:36:15.040] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=order
+[09:36:15.040] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=praise
+[09:36:15.040] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=praise all
+[09:36:15.040] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=scold
+[09:36:15.040] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=scold all
+[09:36:15.040] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=insult all
+[09:36:15.040] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=flatter all
+[09:36:15.040] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=threaten
+[09:36:15.040] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=threaten all
+[09:36:15.040] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=comfort
+[09:36:15.040] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=promise
+[09:36:15.040] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=promise all (freedom)
+[09:36:15.041] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=look at me
+[09:36:15.041] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=turn around
+[09:36:15.041] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=come here
+[09:36:15.041] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=follow actor
+[09:36:15.041] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=drink
+[09:36:15.041] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=mark
+[09:36:15.041] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=brand
+[09:36:15.041] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=punish
+[09:36:15.041] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=training
+[09:36:15.041] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=restrain
+[09:36:15.041] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=clothes
+[09:36:15.041] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=management
+[09:36:15.041] [37808] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=trainees
+[09:36:15.043] [37808] [I] [PapyrusBindings_WebUI::PopulateNearbyActors] PopulateNearbyActors: radius=1600 considered=23 listed=3 distSkip=21 [Faendal@8799, Chicken@8463, Wolf@6282, Rabbit@7554, Wolf@9259, Hod@7486, Gerdur@8179, Alvor@7640]
+[09:36:15.043] [37808] [I] [WebUI_ShowNow] WebUI Show + Focus. anyFocus=false ourFocus=false
+[09:36:15.044] [37808] [I] [UiEngine::LogViewLayout] [UI layout] show engine=Magelight host=10903 vr=0 display=3840x2160 view=8
+[09:36:15.044] [37808] [I] [UiEngine::LogViewLayout] [UI layout] show view fullscreen=true rect=0,0 3840x2160 anchor=0 uiScale=1 layer=1 visible=true
+[09:36:15.046] [4236 ] [I] [] DispatchHandlerBondageClosed: dispatched
+[09:36:15.046] [4236 ] [I] [] DispatchMenuNoArg: WebUI_SeedSceneInfos
+[09:36:15.054] [29620] [I] [SkyrimNet_SexLab_Handler_UDNG.TM_BondageOnWebUIClosed] --- release session
+[09:36:15.086] [35548] [I] [InitWebUI::<lambda_1>::] onControlActorChange payload
+[09:36:15.088] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=dress
+[09:36:15.089] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=follow
+[09:36:15.089] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=follow: tight
+[09:36:15.089] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=follow: close
+[09:36:15.089] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=follow: short
+[09:36:15.089] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=follow all
+[09:36:15.089] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=stand all
+[09:36:15.089] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=wait all
+[09:36:15.089] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=all in bag
+[09:36:15.089] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=open bags
+[09:36:15.089] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=gather bags
+[09:36:15.089] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=pose all
+[09:36:15.089] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=praise all
+[09:36:15.090] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=scold all
+[09:36:15.090] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=insult all
+[09:36:15.090] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=flatter all
+[09:36:15.090] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=threaten all
+[09:36:15.090] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=promise all (freedom)
+[09:36:15.090] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit empty pulldown label=follow actor
+[09:36:15.090] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=shower
+[09:36:15.090] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=bath me
+[09:36:15.090] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=bath you
+[09:36:15.090] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=hug
+[09:36:15.090] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=feed
+[09:36:15.090] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=walk on 4
+[09:36:15.091] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=attention all
+[09:36:15.091] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=kneel all
+[09:36:15.091] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=masturbate
+[09:36:15.091] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=masturbate all
+[09:36:15.091] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=tie all
+[09:36:15.092] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=be naked all
+[09:36:15.092] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=wear clothes all
+[09:36:15.092] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=strip all slaves
+[09:36:15.092] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=strip entirely all
+[09:36:15.092] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=equip inventory all
+[09:36:15.092] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=no weapons all
+[09:36:15.092] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=no armor all
+[09:36:15.092] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=management
+[09:36:15.092] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=trainees
+[09:36:15.092] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=services
+[09:36:15.094] [35548] [I] [] Call_ControlActorFocus: dispatched
+[09:36:15.140] [35548] [I] [skyrimnet_sexlab_menu.WebUI_OnControlActorFocus] Coralyn hasStripped:False
+[09:36:15.169] [35548] [I] [PapyrusBindings_WebUI::Target_Menu_Refresh] Target_Menu_Refresh hasStrippedItems=false
+[09:36:15.172] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=dress
+[09:36:15.172] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=follow
+[09:36:15.172] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=follow: tight
+[09:36:15.172] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=follow: close
+[09:36:15.172] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=follow: short
+[09:36:15.172] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=follow all
+[09:36:15.172] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=stand all
+[09:36:15.172] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=wait all
+[09:36:15.172] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=all in bag
+[09:36:15.172] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=open bags
+[09:36:15.172] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=gather bags
+[09:36:15.172] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=pose all
+[09:36:15.173] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=praise all
+[09:36:15.173] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=scold all
+[09:36:15.173] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=insult all
+[09:36:15.173] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=flatter all
+[09:36:15.173] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=threaten all
+[09:36:15.173] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=promise all (freedom)
+[09:36:15.173] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit empty pulldown label=follow actor
+[09:36:15.174] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=shower
+[09:36:15.174] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=bath me
+[09:36:15.174] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=bath you
+[09:36:15.174] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=hug
+[09:36:15.174] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=feed
+[09:36:15.174] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=walk on 4
+[09:36:15.174] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=attention all
+[09:36:15.174] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=kneel all
+[09:36:15.174] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=masturbate
+[09:36:15.174] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=masturbate all
+[09:36:15.175] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=tie all
+[09:36:15.175] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=be naked all
+[09:36:15.175] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=wear clothes all
+[09:36:15.175] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=strip all slaves
+[09:36:15.175] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=strip entirely all
+[09:36:15.175] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=equip inventory all
+[09:36:15.175] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=no weapons all
+[09:36:15.175] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=no armor all
+[09:36:15.175] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=management
+[09:36:15.175] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=trainees
+[09:36:15.175] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=services
+[09:36:15.186] [35548] [I] [PapyrusBindings_WebUI::WebUI_MaybeRestoreScenePanel] WebUI_MaybeRestoreScenePanel: show_scene_panel -> Scene
+[09:36:15.187] [35548] [I] [ActionCatalog::`anonymous-namespace'::OpenMainPanelEntry] scene_panel -> scene_creator_panel
+[09:36:15.187] [35548] [I] [ActionCatalog::SwitchMainPanel] SwitchMainPanel: selected 'scene_panel'
+[09:36:15.259] [35548] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a31 actor_count=2 gender_match=true orgasm=0 creatures=- has_description=0 results=125 total=754
+[09:36:15.265] [35548] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a32 actor_count=2 gender_match=true orgasm=0 creatures=- has_description=0 results=125 total=754
+[09:36:15.268] [35548] [I] [] DispatchManagerMethodStrOnly: WebUI_OnResolveActorMeta
+[09:36:15.268] [35548] [I] [] HandleResolveDeviousTags id=d11 actors=2 tags= worn=false
+[09:36:15.268] [35548] [I] [] DispatchManagerMethodStrOnly: WebUI_OnResolveActorMeta
+[09:36:15.268] [35548] [I] [] HandleResolveDeviousTags id=d12 actors=2 tags= worn=false
+[09:36:15.268] [35548] [I] [] DispatchManagerMethodStrOnly: WebUI_OnSceneConnectionsRefresh
+[09:36:15.268] [35548] [I] [] DispatchManagerMethodStrOnly: WebUI_OnSceneConnectionsRefresh
+[09:36:15.341] [35548] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a33 actor_count=2 gender_match=true orgasm=0 creatures=- has_description=0 results=125 total=754
+[09:36:15.736] [35548] [I] [InitWebUI::<lambda_1>::] [UI layout] [scale,verbose on,panel scene_panel] viewport=3840x2160 dpr=1 zoom=1.7 ui_scale=1 baseline=1.700 engine=Magelight | #left-column=320x1016@226,127 | #control-panel=320x262@226,127 | #main-panel-host=1469x1016@564,127 | #main-panel-close=37x44@1968,145 | #scene-creator-panel=1469x1016@564,127
+[09:36:16.392] [35548] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a34 actor_count=2 gender_match=true orgasm=0 creatures=- has_description=0 results=125 total=754
+[09:36:16.887] [35548] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a35 actor_count=2 gender_match=true orgasm=0 creatures=- has_description=0 results=125 total=754
+[09:36:25.336] [35548] [I] [InitWebUI::<lambda_1>::] onAction papyrus label=Torture
+[09:36:25.337] [35548] [I] [WebUI_Visibility_HideImpl] WebUI Unfocus + Hide. anyFocus=true
+[09:36:25.337] [35548] [I] [] ExecutePapyrusOption: dispatched Injury_Engine_Actions::TM_StartTorture (4 args) for Torture
+[09:36:25.337] [35548] [I] [] DispatchHandlerBondageClosed: dispatched
+[09:36:25.337] [35548] [I] [SkyrimNet_SexLab_Handler_UDNG.TM_BondageOnWebUIClosed] --- release session
+[09:36:29.905] [37356] [I] [NarrationTiming::`anonymous-namespace'::ExpireStale] NarrationTiming: missed, no speech within 60s "Punishing a shamed Coralyn with 19 strokes for undefined020" | missed 2
+[09:36:29.955] [24168] [I] [SkyrimNet_SexLab_Utilities.DirectNarration_Optional] type:direct msg:Punishing a shamed Coralyn with 14 strokes for refusing to have sex source:Coralyn
+[09:36:50.732] [33268] [D] [Decorators::GetThreads] speaker:Bob json:{"counter":"13","threads":[]}
+[09:36:50.770] [33268] [D] [Decorators::GetThreads] speaker:Nia The Nerd json:{"counter":"14","threads":[]}
+[09:36:50.862] [33268] [D] [Decorators::GetThreads] speaker:Coralyn json:{"counter":"15","threads":[]}
+[09:36:56.562] [4236 ] [I] [] Call_ProcessHotkey: dispatched key=43
+[09:36:56.641] [29620] [I] [skyrimnet_sexlab_menu.ProcessHotkey] Target: Nia The Nerd preferExplicit:TRUE
+[09:36:56.691] [24168] [I] [SkyrimNet_SexLab_Scene_Manager.GetThread] actor:Nia The Nerd
+[09:36:56.696] [4236 ] [I] [skyrimnet_sexlab_scene.GetThread] sid:0 Thread is None |  actors: [] victims: [] assailants: [] style:normally
+[09:36:56.696] [4236 ] [I] [skyrimnet_sexlab_scene.GetThread] sid:1 Thread is None |  actors: [] victims: [] assailants: [] style:normally
+[09:36:56.696] [4236 ] [I] [skyrimnet_sexlab_scene.GetThread] sid:2 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:36:56.696] [4236 ] [I] [skyrimnet_sexlab_scene.GetThread] sid:3 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:36:56.696] [4236 ] [I] [skyrimnet_sexlab_scene.GetThread] sid:4 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:36:56.725] [24168] [I] [skyrimnet_sexlab_scene.GetThread] sid:5 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:36:56.725] [24168] [I] [skyrimnet_sexlab_scene.GetThread] sid:6 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:36:56.725] [24168] [I] [skyrimnet_sexlab_scene.GetThread] sid:7 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:36:56.725] [24168] [I] [skyrimnet_sexlab_scene.GetThread] sid:8 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:36:56.725] [24168] [I] [skyrimnet_sexlab_scene.GetThread] sid:9 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:36:56.741] [37356] [I] [SkyrimNet_SexLab_Scene_Manager.GetSceneByActor] --- no scene for Nia The Nerd (thread not animating/prepare)
+[09:36:56.858] [3820 ] [I] [skyrimnet_sexlab_menu.Open_WebUI_Target] Nia The Nerd hasStripped:False editTagsPlayer:TRUE editTagsNonPlayer:False
+[09:36:56.907] [24168] [I] [WebUI_Visibility_HideImpl] WebUI Unfocus + Hide. anyFocus=false
+[09:36:56.907] [24168] [I] [PapyrusBindings_WebUI::Target_Menu_Open] Target_Menu_Open triggered. Target: Nia The Nerd hasStrippedItems=false editTagsPlayer=true editTagsNonPlayer=false
+[09:36:56.910] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=dress
+[09:36:56.910] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=Clean Cum
+[09:36:56.910] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=order
+[09:36:56.910] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=praise
+[09:36:56.910] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=praise all
+[09:36:56.910] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=scold
+[09:36:56.910] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=scold all
+[09:36:56.910] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=insult all
+[09:36:56.910] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=flatter all
+[09:36:56.910] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=threaten
+[09:36:56.910] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=threaten all
+[09:36:56.910] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=comfort
+[09:36:56.910] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=promise
+[09:36:56.910] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=promise all (freedom)
+[09:36:56.911] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=look at me
+[09:36:56.911] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=turn around
+[09:36:56.911] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=come here
+[09:36:56.911] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=follow actor
+[09:36:56.911] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=drink
+[09:36:56.911] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=mark
+[09:36:56.911] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=brand
+[09:36:56.911] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=punish
+[09:36:56.911] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=training
+[09:36:56.911] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=restrain
+[09:36:56.911] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=clothes
+[09:36:56.911] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=management
+[09:36:56.911] [24168] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=trainees
+[09:36:56.913] [24168] [I] [PapyrusBindings_WebUI::PopulateNearbyActors] PopulateNearbyActors: radius=1600 considered=22 listed=3 distSkip=20 [Faendal@8789, Chicken@8627, Wolf@6282, Rabbit@7554, Wolf@9261, Hod@7486, Alvor@7640, Dorthe@6631]
+[09:36:56.914] [24168] [I] [WebUI_ShowNow] WebUI Show + Focus. anyFocus=false ourFocus=false
+[09:36:56.914] [24168] [I] [UiEngine::LogViewLayout] [UI layout] show engine=Magelight host=10903 vr=0 display=3840x2160 view=8
+[09:36:56.914] [24168] [I] [UiEngine::LogViewLayout] [UI layout] show view fullscreen=true rect=0,0 3840x2160 anchor=0 uiScale=1 layer=1 visible=true
+[09:36:56.917] [29620] [I] [] DispatchHandlerBondageClosed: dispatched
+[09:36:56.917] [29620] [I] [] DispatchMenuNoArg: WebUI_SeedSceneInfos
+[09:36:56.924] [37808] [I] [SkyrimNet_SexLab_Handler_UDNG.TM_BondageOnWebUIClosed] --- release session
+[09:36:56.956] [35548] [I] [InitWebUI::<lambda_1>::] onControlActorChange payload
+[09:36:56.958] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=dress
+[09:36:56.958] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=Clean Cum
+[09:36:56.958] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=order
+[09:36:56.959] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=praise
+[09:36:56.959] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=praise all
+[09:36:56.959] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=scold
+[09:36:56.959] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=scold all
+[09:36:56.959] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=insult all
+[09:36:56.959] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=flatter all
+[09:36:56.959] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=threaten
+[09:36:56.959] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=threaten all
+[09:36:56.959] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=comfort
+[09:36:56.959] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=promise
+[09:36:56.959] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=promise all (freedom)
+[09:36:56.959] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=look at me
+[09:36:56.959] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=turn around
+[09:36:56.959] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=come here
+[09:36:56.959] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=follow actor
+[09:36:56.959] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=drink
+[09:36:56.959] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=mark
+[09:36:56.959] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=brand
+[09:36:56.959] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=punish
+[09:36:56.959] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=training
+[09:36:56.959] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=restrain
+[09:36:56.959] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=clothes
+[09:36:56.959] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=management
+[09:36:56.959] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=trainees
+[09:36:56.961] [35548] [I] [] Call_ControlActorFocus: dispatched
+[09:36:57.011] [35548] [I] [skyrimnet_sexlab_menu.WebUI_OnControlActorFocus] Nia The Nerd hasStripped:False
+[09:36:57.040] [35548] [I] [PapyrusBindings_WebUI::Target_Menu_Refresh] Target_Menu_Refresh hasStrippedItems=false
+[09:36:57.042] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=dress
+[09:36:57.042] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=Clean Cum
+[09:36:57.042] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=order
+[09:36:57.043] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=praise
+[09:36:57.043] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=praise all
+[09:36:57.043] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=scold
+[09:36:57.043] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=scold all
+[09:36:57.043] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=insult all
+[09:36:57.043] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=flatter all
+[09:36:57.043] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=threaten
+[09:36:57.043] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=threaten all
+[09:36:57.043] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=comfort
+[09:36:57.043] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=promise
+[09:36:57.043] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=promise all (freedom)
+[09:36:57.043] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=look at me
+[09:36:57.043] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=turn around
+[09:36:57.043] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=come here
+[09:36:57.043] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=follow actor
+[09:36:57.043] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=drink
+[09:36:57.043] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=mark
+[09:36:57.043] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=brand
+[09:36:57.043] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=punish
+[09:36:57.043] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=training
+[09:36:57.043] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=restrain
+[09:36:57.043] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=clothes
+[09:36:57.043] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=management
+[09:36:57.044] [35548] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=pulldown label=trainees
+[09:36:57.056] [35548] [I] [PapyrusBindings_WebUI::WebUI_MaybeRestoreScenePanel] WebUI_MaybeRestoreScenePanel: show_scene_panel -> Scene
+[09:36:57.056] [35548] [I] [ActionCatalog::`anonymous-namespace'::OpenMainPanelEntry] scene_panel -> scene_creator_panel
+[09:36:57.056] [35548] [I] [ActionCatalog::SwitchMainPanel] SwitchMainPanel: selected 'scene_panel'
+[09:36:57.129] [35548] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a36 actor_count=2 gender_match=true orgasm=0 creatures=- has_description=0 results=125 total=754
+[09:36:57.136] [35548] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a37 actor_count=2 gender_match=true orgasm=0 creatures=- has_description=0 results=125 total=754
+[09:36:57.138] [35548] [I] [] DispatchManagerMethodStrOnly: WebUI_OnResolveActorMeta
+[09:36:57.138] [35548] [I] [] HandleResolveDeviousTags id=d13 actors=2 tags= worn=false
+[09:36:57.138] [35548] [I] [] DispatchManagerMethodStrOnly: WebUI_OnResolveActorMeta
+[09:36:57.139] [35548] [I] [] HandleResolveDeviousTags id=d14 actors=2 tags= worn=false
+[09:36:57.139] [35548] [I] [] DispatchManagerMethodStrOnly: WebUI_OnSceneConnectionsRefresh
+[09:36:57.139] [35548] [I] [] DispatchManagerMethodStrOnly: WebUI_OnSceneConnectionsRefresh
+[09:36:57.211] [35548] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a38 actor_count=2 gender_match=true orgasm=0 creatures=- has_description=0 results=125 total=754
+[09:36:57.606] [35548] [I] [InitWebUI::<lambda_1>::] [UI layout] [scale,verbose on,panel scene_panel] viewport=3840x2160 dpr=1 zoom=1.7 ui_scale=1 baseline=1.700 engine=Magelight | #left-column=320x1016@226,127 | #control-panel=320x262@226,127 | #main-panel-host=1469x1016@564,127 | #main-panel-close=37x44@1968,145 | #scene-creator-panel=1469x1016@564,127
+[09:36:58.228] [35548] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a39 actor_count=2 gender_match=true orgasm=0 creatures=- has_description=0 results=125 total=754
+[09:43:11.605] [35548] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a40 actor_count=2 gender_match=true orgasm=0 creatures=- has_description=0 results=125 total=754
+[09:43:12.316] [35548] [I] [InitWebUI::<lambda_1>::] onWebUIHide commit=true endSession=true
+[09:43:12.316] [35548] [I] [WebUI_Visibility_HideImpl] WebUI Unfocus + Hide. anyFocus=true
+[09:43:12.316] [35548] [I] [] DispatchHandlerBondageClosed: dispatched
+[09:43:12.317] [35548] [I] [SkyrimNet_SexLab_Handler_UDNG.TM_BondageOnWebUIClosed] --- release session
+[09:43:12.857] [37356] [I] [KeyHandler::ProcessEvent] KeyHandler: key dx=0x29 has no binding
+[09:43:13.500] [35548] [I] [KeyHandler::ProcessEvent] KeyHandler: key dx=0x10 has no binding
+[09:43:14.133] [35548] [I] [NarrationQueue::Enqueue] NarrationQueue: queued while paused: Coralyn bursts into tears
+[09:43:14.133] [35548] [I] [SkyrimNet_SexLab_Utilities.SendDirectNarration] queued (game paused): Coralyn bursts into tears
+[09:43:14.167] [35548] [I] [SkyrimNet_SexLab_Utilities.DirectNarration_Optional] type:direct msg:Coralyn bursts into tears source:Coralyn

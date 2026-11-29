@@ -10,15 +10,15 @@ Every folder here is one race **group** (body shape, see "Groups" below); the so
 `injuries/humanoid/`, and `session.json` and this guide stay at the root. One file = one injury **source**.
 `Injury_Engine.dll` loads every `injuries/humanoid/*.json` at game start
 (`InjuryConfig`), tracks damage per source per body part (`InjuryEngine`), and uses the files for all text the LLM
-sees (character bio, "how it feels", hit narration, healing narration), the Torture_Target action text and the
+sees (character bio, "how it feels", hit narration, healing narration), the torture action text and the
 torture overlay. Restart the game to see edits. Look in `Injury_Engine.log` (`injuries: ...` lines) for load errors:
 a file that fails to parse is skipped and named there.
 
 | File | Source | Fed by |
 |------|--------|--------|
-| `whipping.json` | model `torture`: damage then healing over game time, requires a Injury_Engine whip; also holds the body block, setting defaults and overlay | Torture_Target `whip`, real Torture Padded Whip hits |
-| `pinching`, `slapping`, `pulling` | model `torture` | Torture_Target `pinch` / `slap` / `pull`, `External_Torture` |
-| `punching` | model `torture` | Torture_Target `punch`, unarmed NPC / player hits while the attacker is out of combat |
+| `whipping.json` | model `torture`: damage then healing over game time, requires a Injury_Engine whip; also holds the body block, setting defaults and overlay | torture action `whip`, real Torture Padded Whip hits |
+| `pinching`, `slapping`, `pulling` | model `torture` | torture action `slap` (pinch / pull: no attack animation, not offered), `External_Torture` |
+| `punching` | model `torture` | torture action `punch`, unarmed NPC / player hits while the attacker is out of combat |
 | `fire`, `frost`, `shock` | model `torture` | the spells Torture Flames / Frostbite / Sparks (Injury_Engine.esp; vanilla spells are real damage) |
 | `slashing`, `piercing`, `bludgeoning` | model `health`: physical weapon hits | blades / daggers / maces, hammers, staves, fists and bow bashes |
 | `arrow` | model `health`: bow and crossbow shots | arrows and bolts (`narration.session` words the hit as a shot) |
@@ -156,16 +156,24 @@ classify           (optional) how incoming damage picks this source. Highest `pr
 hook.points_per_second  (torture, optional, default 2) points per real second hooked spell damage (fire / frost /
                    shock) adds, whatever the spell's own damage. fire / frost / shock ship 8: the 6-part body (120 points) is full in about 15 s
 hook.points_per_hit     (torture, optional, default 1) points one lash / punch / hand torture adds to the part it hits
-action.alias / action.order   (torture, optional) short name for Torture_Target ("whip", "pinch", ...) and its
+action.alias / action.order   (torture, optional) short name for the torture actions ("whip", "pinch", ...) and its
                    place in the type list. The source id itself is always accepted too.
-action.verb, action.animation   (torture) log verb; animation event the NPC plays per Torture_Target strike ("" = none)
+action.hint        (torture) short prose for the LLM action text, e.g. "pinch and twist their skin"; the decorators
+                   injury_engine_*_hints print it after the method name for every method the actor can use
+action.verb, action.animation   (torture) log verb; animation event for `Main.Torture` ("" = none)
+action.command / action.stop_command   (torture) "{initiator} orders " + this, when someone else orders a running
+                   torture or its end ({speaker} = torturer, {target} = victim)
+action.begin / action.end   (torture) narration when a running torture begins, and when it ends by a stop, the
+                   time limit or the end of a short (counted hits: 3, 9, or the legacy "few") torture. Name both actors, no pronouns. "" = no line
+action.end_collapsed   (torture) narration when the victim collapses into torture bleedout, which ends the
+                   torture ({target} collapses, {speaker} stops). Same rules; "" = no line
 defaults           (whipping only) default values for dashboard settings; manifest.yaml must mirror them
 overlay            (whipping only) title, bar order, colors (hex) incl. "replaced" and "healing" (heal session bar);
                    colors.light / medium / severe are also whipping's bar colors
 overlay_colors     (torture, optional) this type's overlay bar colors (hex) light / medium / severe; the bar shows the
                    type that hit last. Not named "overlay": that key marks the whipping file. Missing: whipping's green
-action             (whipping) no_whip line, impact_nodes list (the Torture_Target description is in the SkyrimNet
-                   plugin's actions/Torture_Target.yaml)
+action             (whipping) no_whip line, impact_nodes list (the action descriptions are in the SkyrimNet
+                   plugin's actions/*.yaml)
 text.looks_heading / looks   what each wounded part looks like  -> character bio ("### Whip Wounds" list)
 text.feels_intro / feels / feels_outro   how it feels  -> final instructions
                    torture: feels.torture.<region> [light, medium, severe] and feels.heal.<region> [high, mid, low]
@@ -274,6 +282,20 @@ body.json          REQUIRED. The group's body (a group without it is not loaded)
                    lands only there; no cap, outside the capacity)}. Loaded order: core, sexual, lungs. Keep the order
                    once shipped: co-saves store points by part index. More than 16 parts: the group is not loaded
                    (the hit code carries a 16-bit part mask).
+                   Optional per part: side: "left" | "right" (default: a name starting "left " / "right "); nodes:
+                   skeleton node name prefixes (case-insensitive, "NPC L Forearm" matches "NPC L ForearmTwist1
+                   [LLt1]") a Precision melee hit on that bone lands on; facing: "front" | "back" (the hit must come
+                   from that side of the victim); node_share: chance 0..1 a matching hit lands here (default 1; small
+                   parts roll first, a miss falls to the share-1 part on the same bone, else the parent bone).
+                   nodes ship for the humanoid family, beast_humanoid and quadruped (canine bones only); fill creature lists from the "precision hit ... node"
+                   lines in Injury_Engine.log (verbose logging), not by guessing; within: the name of the larger part
+                   this small part sits on (nipples on the back, lips on the face). It is always linked, and a full
+                   larger part spills to its own small parts before any other part at the same distance.
+  links            [[part, part], ...] two-way links between parts (lungs never). An attack whose part is full (or a
+                   torture type that does not reach the struck part) spills to the nearest open part by link count;
+                   at equal distance a part on the side the attack started on wins (right arm full, back full: right
+                   leg before the left limbs). Without links a full part spills to a random part. A part with no link
+                   never takes a spill (warned in the log).
   overlay_order    part names, top of the overlay first (others follow in body order)
   disabled_sources source file ids. A torture source listed here is ignored on this group (no wound, no health
                    lost); a health source passes through untracked (the game's damage lands as normal).
@@ -291,7 +313,7 @@ sexual_parts.json  (optional) "text" (same shape as humanoid's: per source id) a
 
 A source whose part_weights give weight only to parts the group lacks (drowning without lungs) is not tracked there:
 its damage passes through. `classify` rules are read from the humanoid files only. Part names from Papyrus
-(`External_Torture`, `Torture_Target`, `HealPart`) resolve by name in the victim's group, else by region
+(`External_Torture`, `HealPart`) resolve by name in the victim's group, else by region
 ("face" -> "muzzle"), else random. The Papyrus log names parts with `PartNameFor(actor, part)` (the victim's group).
 
 `../races.json` order: `actors` (`{file, id, group}`: an actor or actor base form, e.g. one dragon on a shared race),

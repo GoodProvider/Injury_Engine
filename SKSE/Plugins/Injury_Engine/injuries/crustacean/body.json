@@ -25,6 +25,12 @@
     { "name": "right claw", "region": "claw" },
     { "name": "legs", "region": "leg" }
   ],
+  "links": [
+    ["eyes", "shell"],
+    ["shell", "left claw"],
+    ["shell", "right claw"],
+    ["shell", "legs"]
+  ],
   "overlay_order": [
     "eyes",
     "shell",

@@ -32,6 +32,19 @@
     { "name": "right hind leg", "region": "leg", "weight": 0.7 },
     { "name": "tail", "region": "tail", "weight": 0.6 }
   ],
+  "links": [
+    ["head", "neck"],
+    ["neck", "back"],
+    ["neck", "belly"],
+    ["back", "belly"],
+    ["back", "left wing"],
+    ["back", "right wing"],
+    ["belly", "left foreleg"],
+    ["belly", "right foreleg"],
+    ["belly", "left hind leg"],
+    ["belly", "right hind leg"],
+    ["back", "tail"]
+  ],
   "overlay_order": [
     "head",
     "neck",

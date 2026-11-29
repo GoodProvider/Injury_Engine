@@ -19,7 +19,7 @@ Spell Property TortureSparks Auto
 String Property PLUGIN_CONFIG = "Plugin_Injury_Engine" AutoReadOnly
 String Property SOURCE_WHIP = "whipping" AutoReadOnly
 String Property KEY_IN_ACTION = "injury_engine.in_action" AutoReadOnly
-; Real time the in-action flag was last refreshed (each Torture_Target strike). Older than IN_ACTION_STALE, or in the
+; Real time the in-action flag was last refreshed (each torture slot tick). Older than IN_ACTION_STALE, or in the
 ; future (a new game process), the flag is left over from an action a load cut short.
 String Property KEY_IN_ACTION_TIME = "injury_engine.in_action_time" AutoReadOnly
 Float Property IN_ACTION_STALE = 3.0 AutoReadOnly
@@ -66,9 +66,12 @@ Float Property DEATH_WAIT = 1.0 AutoReadOnly
 Float Property UNITS_PER_METER = 70.0 AutoReadOnly
 
 ; Plugin config (dashboard), refreshed by ApplyPluginConfig. Defaults come from injuries/whipping.json "defaults".
-Bool Property require_whip = True Auto Hidden
+Bool Property require_whip = False Auto Hidden
 Bool Property give_gear = True Auto Hidden
-Int Property max_strikes = 10 Auto Hidden
+; TortureBegins hits "few": a short torture ends after this many strikes (spells: this many seconds of casting)
+Int Property few_strikes = 3 Auto Hidden
+; Torture panel / TortureBegins: a running torture ends after this many real seconds (0 = only when stopped)
+Float Property torture_max_seconds = 180.0 Auto Hidden
 Float Property hours_per_point = 1.0 Auto Hidden
 Bool Property give_healing_hands = True Auto Hidden
 Float Property regen_rate = 10.0 Auto Hidden
@@ -82,6 +85,8 @@ int Property injury_mode = 0 Auto Hidden
 int Property healing_mode = 0 Auto Hidden
 int Property death_mode = 0 Auto Hidden
 int Property torture_mode = 0 Auto Hidden
+int Property torture_begin_mode = 0 Auto Hidden ; a running torture begins (Actions.NarrateTorture "begin")
+int Property torture_end_mode = 0 Auto Hidden ; a running torture ends (Actions.NarrateTorture "end")
 ; A pause this long between hits ends the torture (end narration); this often one combined line during it
 Float Property torture_maximum_break = 3.0 Auto Hidden
 Float Property torture_direct_narration_gap = 6.0 Auto Hidden
@@ -266,6 +271,8 @@ Function Setup()
     RegisterForModEvent("SkyrimNet_OnPluginConfigSaved", "OnPluginConfigSaved")
     UnRegisterForModEvent("Injury_Engine_Injury")
     RegisterForModEvent("Injury_Engine_Injury", "OnInjury")
+    UnRegisterForModEvent("Injury_Engine_Lash")
+    RegisterForModEvent("Injury_Engine_Lash", "OnLashQueue")
 
     dll_ok = Injury_Engine_Engine.PartName(0) != "" && Injury_Engine_Engine.SourceCount() > 0
     if Injury_Engine_Engine.PartName(0) == ""
@@ -420,7 +427,8 @@ EndFunction
 Function ApplyPluginConfig()
     require_whip = SkyrimNetApi.GetConfigBool(PLUGIN_CONFIG, "injury_engine.action.require_whip", DefaultBool("require_whip"))
     give_gear = SkyrimNetApi.GetConfigBool(PLUGIN_CONFIG, "injury_engine.action.give_to_player", DefaultBool("give_to_player"))
-    max_strikes = SkyrimNetApi.GetConfigInt(PLUGIN_CONFIG, "injury_engine.action.max_strikes", DefaultNumber("max_strikes", 10.0) as int)
+    few_strikes = SkyrimNetApi.GetConfigInt(PLUGIN_CONFIG, "injury_engine.action.few_strikes", DefaultNumber("few_strikes", 3.0) as int)
+    torture_max_seconds = SkyrimNetApi.GetConfigFloat(PLUGIN_CONFIG, "injury_engine.action.torture_max_seconds", DefaultNumber("torture_max_seconds", 180.0))
     hours_per_point = SkyrimNetApi.GetConfigFloat(PLUGIN_CONFIG, "injury_engine.healing.hours_per_point", DefaultNumber("hours_per_point", 1.0))
     give_healing_hands = SkyrimNetApi.GetConfigBool(PLUGIN_CONFIG, "injury_engine.healing.give_healing_hands", DefaultBool("give_healing_hands"))
     regen_rate = SkyrimNetApi.GetConfigFloat(PLUGIN_CONFIG, "injury_engine.healing.regen_rate", DefaultNumber("regen_rate", 10.0))
@@ -430,6 +438,8 @@ Function ApplyPluginConfig()
     healing_mode = NarrationMode("injury_engine.narration.healing_mode")
     death_mode = NarrationMode("injury_engine.narration.death_mode")
     torture_mode = NarrationMode("injury_engine.narration.torture_mode")
+    torture_begin_mode = NarrationMode("injury_engine.narration.torture_begin_mode")
+    torture_end_mode = NarrationMode("injury_engine.narration.torture_end_mode")
     torture_maximum_break = SkyrimNetApi.GetConfigFloat(PLUGIN_CONFIG, "injury_engine.narration.torture_maximum_break", DefaultNumber("torture_maximum_break", 3.0))
     torture_direct_narration_gap = SkyrimNetApi.GetConfigFloat(PLUGIN_CONFIG, "injury_engine.narration.torture_direct_narration_gap", DefaultNumber("torture_direct_narration_gap", 6.0))
     reply_timeout = SkyrimNetApi.GetConfigFloat(PLUGIN_CONFIG, "injury_engine.narration.reply_timeout", DefaultNumber("reply_timeout", 15.0))
@@ -438,8 +448,8 @@ Function ApplyPluginConfig()
     include_sexual_parts = SkyrimNetApi.GetConfigBool(PLUGIN_CONFIG, "injury_engine.body.include_sexual_parts", DefaultNumber("include_sexual_parts", 0.0) > 0.5)
     Bool show_overlay = SkyrimNetApi.GetConfigBool(PLUGIN_CONFIG, "injury_engine.overlay.enabled", DefaultBool("overlay_enabled"))
     verbose_logging = SkyrimNetApi.GetConfigBool(PLUGIN_CONFIG, "injury_engine.debug.verbose_logging", false)
-    if max_strikes < 1
-        max_strikes = 1
+    if few_strikes < 1
+        few_strikes = 1
     endif
     Injury_Engine_Engine.SetHoursPerPoint(hours_per_point)
     Injury_Engine_Engine.SetRegenRate(regen_rate)
@@ -459,9 +469,9 @@ Function ApplyPluginConfig()
     if require_whip_global
         require_whip_global.SetValue(require_whip as Float)
     endif
-    Trace("ApplyPluginConfig", "require_whip:" + require_whip + " give_gear:" + give_gear + " max_strikes:" + max_strikes + " hours_per_point:" + hours_per_point \
+    Trace("ApplyPluginConfig", "require_whip:" + require_whip + " give_gear:" + give_gear + " few_strikes:" + few_strikes + " torture_max_seconds:" + torture_max_seconds + " hours_per_point:" + hours_per_point \
         + " give_healing_hands:" + give_healing_hands + " regen_rate:" + regen_rate \
-        + " narration:" + narration_enabled + " modes injury/heal/death/torture:" + injury_mode + "/" + healing_mode + "/" + death_mode + "/" + torture_mode + " break:" + torture_maximum_break + " gap:" + torture_direct_narration_gap + " reply_timeout:" + reply_timeout + " max_distance:" + narration_max_distance + " event_ttl:" + event_ttl + " sexual_parts:" + include_sexual_parts + " soil:" + soil_chance + " overlay:" + show_overlay + " verbose:" + verbose_logging)
+        + " narration:" + narration_enabled + " modes injury/heal/death/torture:" + injury_mode + "/" + healing_mode + "/" + death_mode + "/" + torture_mode + " torture begin/end:" + torture_begin_mode + "/" + torture_end_mode + " break:" + torture_maximum_break + " gap:" + torture_direct_narration_gap + " reply_timeout:" + reply_timeout + " max_distance:" + narration_max_distance + " event_ttl:" + event_ttl + " sexual_parts:" + include_sexual_parts + " soil:" + soil_chance + " overlay:" + show_overlay + " verbose:" + verbose_logging)
 EndFunction
 
 ;----------------------------------------------------------------------------------------------------
@@ -1534,6 +1544,22 @@ Function DrainInjuryQueues()
     NarrateRealHits()
     ProcessSyncEventBatch()
 EndFunction
+
+; Whip lashes of running tortures: the DLL strike chain queues one on each swing's HitFrame (Engine.StartStrikes).
+; A lash whose attacker is no longer in its torture (Stop during the swing) is dropped.
+Event OnLashQueue(string eventName, string strArg, float numArg, Form sender)
+    Actor[] pairs = Injury_Engine_Engine.TakeLashes()
+    int i = 0
+    while i + 1 < pairs.Length
+        Actor attacker = pairs[i]
+        Actor victim = pairs[i + 1]
+        if attacker != None && victim != None && StorageUtil.GetIntValue(attacker, KEY_IN_ACTION) == 1
+            StorageUtil.SetFloatValue(attacker, KEY_IN_ACTION_TIME, Utility.GetCurrentRealTime())
+            Lash(attacker, victim)
+        endif
+        i += 2
+    endwhile
+EndEvent
 
 Event OnInjury(string eventName, string strArg, float numArg, Form sender)
     Verbose("OnInjury", "injury/heal queued, draining")

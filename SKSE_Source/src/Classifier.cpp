@@ -1,6 +1,7 @@
 #include "Classifier.h"
 
 #include "InjuryConfig.h"
+#include "StrikeChain.h"
 
 #include <algorithm>
 #include <chrono>
@@ -739,6 +740,11 @@ namespace Classifier
                     SKSE::log::debug("hit event target:{:08X} source:{:08X} cause:{:08X} projectile:{:08X} bash:{} torture:{} whip:{} torture weapon:{}",
                         event->target->GetFormID(), event->source, event->cause ? event->cause->GetFormID() : 0, event->projectile, bash,
                         IdOf(torture), whip, tortureWeapon);
+                    // a running torture's melee swing connected (spells and projectiles do not count)
+                    if (event->cause && torture < 0 && !event->projectile &&
+                        !(event->source && RE::TESForm::LookupByID<RE::MagicItem>(event->source))) {
+                        StrikeChain::NoteMeleeHit(event->cause->GetFormID(), event->target->GetFormID());
+                    }
                     std::lock_guard lock(g_lock);
                     if ((torture >= 0 || whip || tortureWeapon) && event->cause && event->target->Is(RE::FormType::ActorCharacter)) {
                         NoteCalmLocked(event->target->GetFormID(), event->cause->GetFormID(), NowSeconds());

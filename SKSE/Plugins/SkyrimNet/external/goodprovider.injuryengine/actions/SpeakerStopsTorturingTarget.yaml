@@ -1,0 +1,25 @@
+customCategory: injury_engine_torture_stops
+name: SpeakerStopsTorturingTarget
+label: Stop torturing
+description: "[speaker] stops torturing [target]."
+questEditorId: Injury_Engine
+scriptName: Injury_Engine_Actions
+executionFunctionName: SpeakerStopsTorturingTarget
+defaultPriority: 5
+parameterMapping:
+  - type: speaker
+    name: speaker
+    description: Speaker Actor parameter (triggering entity)
+  - type: dynamic
+    name: target
+    description: Actor the speaker was torturing
+eligibilityRules:
+  - conditions:
+      - decoratorName: is_in_faction
+        arguments:
+          - currentActor
+          - Injury_Engine_TorturerFaction
+        comparisonOperator: "=="
+        expectedValue: true
+    logicalOperator: AND
+    required: true
