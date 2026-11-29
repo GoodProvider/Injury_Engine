@@ -63,7 +63,9 @@ The whip, its welt decal, and its sounds come from **PAH Diary Of Mine**. This m
 
 SKSE, Address Library for SKSE Plugins, SkyrimNet (Beta 25+), PapyrusUtil SE, and **Magelight UI** 1.7.1+ (Nexus mod 193303; required: the overlay is built on it). PrismaUI is no longer used.
 
-Optional: **Precision** (ersh1). With it, a melee hit wounds the body part it struck (people and humanoid beast forms), torture swings aim down at a cowering victim, and a punch or slap that keeps missing still lands. That last part also covers Precision's "no teammate attack collision" option, which otherwise stops torture between followers from landing. With **Accurate Projectile Collision** as well, arrows and spells also wound the body part they struck.
+Optional: 
+- **[Precision](https://www.nexusmods.com/skyrimspecialedition/mods/72347)** (ersh1). With it, a melee hit wounds the body part it struck (people and humanoid beast forms), torture swings aim down at a cowering victim, and a punch or slap that keeps missing still lands. That last part also covers Precision's "no teammate attack collision" option, which otherwise stops torture between followers from landing. With 
+- **[Accurate Projectile Collision](https://www.nexusmods.com/skyrimspecialedition/mods/188551)** as well, arrows and spells also wound the body part they struck.
 
 ## Install
 
