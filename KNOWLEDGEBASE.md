@@ -523,3 +523,15 @@ Notes: [notes/SkyrimSE_AccurateProjectileCollision/README.md](notes/SkyrimSE_Acc
   call-site hook, `CallSiteChainable` (`Hooks.cpp`) follows the call through `FF 25 abs64` / `E9` jumps: the game or
   another DLL (an SKSE plugin's trampoline) = chain; anonymous code or a NetScriptFramework module = skip with a
   warning and use the fallback. vfunc hooks are not affected (no return-address lookup).
+
+## A mod event cannot add text to the narration it reports (2026-11-30)
+
+- `Injury_Engine_Torture` is async: SkyrimNet_DOM's `OnInjuryTorture` ran in the same second as `SceneSend: Start`, and its punishment reason (`ApplyTortureReason`) came 2 s later, after the slave already answered "whatever I did". A listener cannot reliably beat the start line.
+- Fix: the narration reason contract (StorageUtil on the victim, docs/developers/papyrus.md). The provider marks likely victims ahead of time (`narration_reason_expected`, DOM refreshes it every 2 s per slave) so the start line waits up to 1.5 s for a decision, and `narration_reason_wait` keeps it waiting while the player picks a reason.
+- Text appended to narration must use names, not pronouns (DOM's own `dom_torture_punish` event says "she"; the appended sentence uses `TortureReasonSentence`).
+
+## StorageUtil writes from two Papyrus threads are not atomic (2026-11-30)
+
+- SkyrimNet_DOM's `NarrationReasonPending` wrote the provisional (random) reason first and the `narration_reason_wait` deadline in a later call. A `SceneTick` reading in between saw a fresh reason with no wait, took it as decided, and sent the start line with "unauthorized orgasm" while the player was still picking "crying" (Papyrus.0.log 09:57:48, `start hold for narration reason:0` before `OpenTortureReasonList`).
+- Rule: when several keys form one state, write the gate key (`_wait`) before the data it gates, and never unset it on the way.
+- Also: `ReasonHeld` compared the deadline with the tick's `now`, taken before the loop's yields; a deadline of now + 30 s set after that stamp read as more than `REASON_WAIT_MAX` ahead. It now reads the clock itself, with 1 s slack.

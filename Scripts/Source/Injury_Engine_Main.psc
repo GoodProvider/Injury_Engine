@@ -35,6 +35,24 @@ String Property KEY_SC_NARR = "injury_engine.sc_narr" AutoReadOnly
 String Property KEY_SC_STATE = "injury_engine.sc_state" AutoReadOnly
 String Property KEY_SC_SWITCH = "injury_engine.sc_switch" AutoReadOnly
 String Property KEY_SC_CAUSE = "injury_engine.sc_cause" AutoReadOnly
+; real time of the pair's first hit / 1 while its start line waits for a narration reason (ReasonHeld)
+String Property KEY_SC_BORN = "injury_engine.sc_born" AutoReadOnly
+String Property KEY_SC_HOLD = "injury_engine.sc_hold" AutoReadOnly
+; Narration reason: StorageUtil keys on the victim, set by another mod (SkyrimNet_DOM: the punishment reason), read only
+; here. The sentence ends torture start / switch lines of pairs whose attacker is KEY_REASON_BY (None: any attacker)
+; while KEY_REASON_TIME is at most REASON_FRESH old ("" = decided, no reason). KEY_REASON_WAIT (deadline) holds start
+; lines while a reason is on its way (at most REASON_WAIT_MAX ahead, 1 s slack; the provider writes it before the
+; provisional reason, which would otherwise count as decided); KEY_REASON_EXPECTED ("until") holds a new pair's start
+; up to REASON_GRACE for a fresh decision, since the provider hears of the hit only through an async mod event.
+; All stamps are Utility.GetCurrentRealTime(); one in the future is from an earlier game process and ignored.
+String Property KEY_REASON = "injury_engine.narration_reason" AutoReadOnly
+String Property KEY_REASON_BY = "injury_engine.narration_reason_by" AutoReadOnly
+String Property KEY_REASON_TIME = "injury_engine.narration_reason_time" AutoReadOnly
+String Property KEY_REASON_WAIT = "injury_engine.narration_reason_wait" AutoReadOnly
+String Property KEY_REASON_EXPECTED = "injury_engine.narration_reason_expected" AutoReadOnly
+Float Property REASON_FRESH = 20.0 AutoReadOnly
+Float Property REASON_GRACE = 1.5 AutoReadOnly
+Float Property REASON_WAIT_MAX = 30.0 AutoReadOnly
 ; KEY_SC_STATE values: not narrated yet / narrated and in sight / out of sight (never narrated) / a start still owed
 ; but out of sight right now (back in sight: pending again, so a look-away pauses the start instead of cancelling it)
 Int Property SC_PENDING = 0 AutoReadOnly
@@ -313,6 +331,8 @@ Function ClearSessions()
     StorageUtil.IntListClear(self, KEY_SC_STATE)
     StorageUtil.IntListClear(self, KEY_SC_SWITCH)
     StorageUtil.StringListClear(self, KEY_SC_CAUSE)
+    StorageUtil.FloatListClear(self, KEY_SC_BORN)
+    StorageUtil.IntListClear(self, KEY_SC_HOLD)
     StorageUtil.FormListClear(self, KEY_HS_TGT)
     StorageUtil.FormListClear(self, KEY_HS_CASTER)
     StorageUtil.FloatListClear(self, KEY_HS_LAST)
@@ -641,6 +661,10 @@ Function NarrateHits(Actor attacker, Actor victim, String source, int part_mask,
     endif
     ; The start / switch line waits for SkyrimNet's reply to the last narration: while the gate is closed the pair
     ; stays pending (or flagged) and SceneTick sends it once the gate opens.
+    if phase == "start" && StorageUtil.IntListGet(self, KEY_SC_HOLD, i) == 1
+        Verbose("NarrateInjury", source + " " + NameOf(victim) + " start held for a narration reason")
+        phase = "" ; SceneTick sends it once the reason is there or the hold ends
+    endif
     if phase != "" && visible && ClaimNarration()
         i = SceneFind(attacker, victim) ; another thread may have changed the lists meanwhile
         if i < 0
@@ -719,6 +743,12 @@ Function SceneAdd(Actor attacker, Actor victim, String source, int mask, int lev
     StorageUtil.IntListAdd(self, KEY_SC_STATE, st, true)
     StorageUtil.IntListAdd(self, KEY_SC_SWITCH, 0, true)
     StorageUtil.StringListAdd(self, KEY_SC_CAUSE, cause, true)
+    StorageUtil.FloatListAdd(self, KEY_SC_BORN, now, true)
+    int hold = 0
+    if ReasonHeld(victim, att, now, now)
+        hold = 1
+    endif
+    StorageUtil.IntListAdd(self, KEY_SC_HOLD, hold, true)
 EndFunction
 
 Function SceneUpdate(int i, String source, int mask, int level, int hits, String cause, Bool visible)
@@ -785,6 +815,83 @@ Function SceneRemove(int i)
     StorageUtil.IntListRemoveAt(self, KEY_SC_STATE, i)
     StorageUtil.IntListRemoveAt(self, KEY_SC_SWITCH, i)
     StorageUtil.StringListRemoveAt(self, KEY_SC_CAUSE, i)
+    StorageUtil.FloatListRemoveAt(self, KEY_SC_BORN, i)
+    StorageUtil.IntListRemoveAt(self, KEY_SC_HOLD, i)
+EndFunction
+
+; A stamp (real time) that is not from an earlier game process.
+Bool Function StampValid(float stamp, float now)
+    return stamp >= 0.0 && stamp <= now + 0.5
+EndFunction
+
+; The narration reason another mod set on the victim for this attacker (att: the attacker form, this quest when none),
+; "" when there is none, it is stale or it belongs to another torturer.
+String Function ReasonFor(Actor victim, Form att, float now)
+    if victim == None
+        return ""
+    endif
+    String reason = StorageUtil.GetStringValue(victim, KEY_REASON, "")
+    if reason == ""
+        return ""
+    endif
+    float stamp = StorageUtil.GetFloatValue(victim, KEY_REASON_TIME, -1.0)
+    if !StampValid(stamp, now) || now - stamp > REASON_FRESH
+        return ""
+    endif
+    Form by = StorageUtil.GetFormValue(victim, KEY_REASON_BY, None)
+    if by != None && by != att
+        return ""
+    endif
+    return reason
+EndFunction
+
+; True while the pair's start line should wait for a narration reason: one is on its way (KEY_REASON_WAIT), or the
+; victim usually gets one (KEY_REASON_EXPECTED) and none was decided for this attacker yet, for REASON_GRACE after
+; the pair's first hit (born).
+Bool Function ReasonHeld(Actor victim, Form att, float born, float now)
+    if victim == None
+        return false
+    endif
+    float wait = StorageUtil.GetFloatValue(victim, KEY_REASON_WAIT, -1.0)
+    float clock = Utility.GetCurrentRealTime() ; not now: the caller's stamp may predate a wait set just now
+    if wait > clock && wait - clock <= REASON_WAIT_MAX + 1.0
+        Form waitBy = StorageUtil.GetFormValue(victim, KEY_REASON_BY, None)
+        if waitBy == None || waitBy == att
+            return true
+        endif
+    endif
+    if now - born >= REASON_GRACE || now < born
+        return false
+    endif
+    float expected = StorageUtil.GetFloatValue(victim, KEY_REASON_EXPECTED, -1.0)
+    if expected <= now || expected - now > 60.0
+        return false
+    endif
+    float stamp = StorageUtil.GetFloatValue(victim, KEY_REASON_TIME, -1.0)
+    if StampValid(stamp, now) && now - stamp <= REASON_FRESH
+        Form by = StorageUtil.GetFormValue(victim, KEY_REASON_BY, None)
+        if by == None || by == att
+            return false ; decided for this torturer (a reason, or "" = none)
+        endif
+    endif
+    return true
+EndFunction
+
+; The reasons of the picked pairs' victims (each once), appended to a start / switch line.
+String Function ReasonsText(Form[] atts, Form[] vics, float now)
+    String text = ""
+    String[] seen = Utility.CreateStringArray(vics.Length)
+    int k = 0
+    while k < vics.Length
+        String reason = ReasonFor(vics[k] as Actor, atts[k], now)
+        if reason != "" && seen.Find(reason) < 0
+            seen[k] = reason
+            String sentence = CauseText(reason) ; ends in a sentence stop and a space
+            text += " " + StringUtil.Substring(sentence, 0, StringUtil.GetLength(sentence) - 1)
+        endif
+        k += 1
+    endwhile
+    return text
 EndFunction
 
 ; Another activity (healing, real damage) took over: drop the victim's torture pairs without a line or memory.
@@ -811,7 +918,7 @@ Bool Function SceneMatches(int i, int mode, float now)
     int st = StorageUtil.IntListGet(self, KEY_SC_STATE, i)
     float sinceHit = now - StorageUtil.FloatListGet(self, KEY_SC_LAST, i)
     if mode == SC_SEL_START
-        return st == SC_PENDING
+        return st == SC_PENDING && StorageUtil.IntListGet(self, KEY_SC_HOLD, i) == 0 ; held: waits for a narration reason
     elseif mode == SC_SEL_SWITCH
         return st == SC_RUNNING && StorageUtil.IntListGet(self, KEY_SC_SWITCH, i) == 1
     endif
@@ -928,6 +1035,13 @@ Function SceneSend(String phase, int[] picked, Bool purge)
         ReleaseNarration()
         return
     endif
+    if phase == "start" || phase == "switch"
+        String reasons = ReasonsText(atts, vics, Utility.GetCurrentRealTime()) ; another mod's narration reason, at the end
+        if reasons != ""
+            msg += reasons
+            Verbose("SceneSend", "narration reason appended:" + reasons)
+        endif
+    endif
     Actor speaker = atts[0] as Actor ; None when the pair has no attacker (stored as this quest)
     Actor target = vics[0] as Actor
     Trace("SceneSend", phase + " pairs:" + picked.Length + " player:" + involved + ": " + msg)
@@ -977,10 +1091,18 @@ Function SceneTick()
         Form attForm = StorageUtil.FormListGet(self, KEY_SC_ATT, i)
         Actor vic = SceneVictim(i)
         Bool visible = vic != None && !vic.IsDead() && PairVisible(attForm as Actor, vic) ; a dead victim gets no torture line
+        int hold = 0
+        if StorageUtil.IntListGet(self, KEY_SC_STATE, i) != SC_RUNNING && ReasonHeld(vic, attForm, StorageUtil.FloatListGet(self, KEY_SC_BORN, i), now)
+            hold = 1
+        endif
         ; IsDead / PairVisible yield: another thread may have removed a pair, so write to wherever this one is now
         int j = SceneIndexOf(attForm, vic, i)
         if j >= 0 && vic != None
             SceneSetVisible(j, StorageUtil.IntListGet(self, KEY_SC_STATE, j), visible)
+            if hold != StorageUtil.IntListGet(self, KEY_SC_HOLD, j)
+                StorageUtil.IntListSet(self, KEY_SC_HOLD, j, hold)
+                Verbose("SceneTick", NameOf(attForm as Actor) + " -> " + NameOf(vic) + " start hold for narration reason:" + hold)
+            endif
         endif
         i += 1
     endwhile
