@@ -5,7 +5,10 @@
 #include "StrikeChain.h"
 #include "TruceDecision.h"
 
+#include <nlohmann/json.hpp>
+
 #include <algorithm>
+#include <cctype>
 #include <string>
 #include <vector>
 
@@ -228,6 +231,32 @@ namespace
     RE::BSFixedString GetStateJson(RE::StaticFunctionTag*, RE::Actor* actor)
     {
         return InjuryEngine::StateJson(actor);
+    }
+
+    // SkyrimNetApi.PatchConfig JSON for one bool setting: "a.b.c", true -> {"a":{"b":{"c":true}}}. Built here because
+    // the Papyrus compiler keeps \" in string literals verbatim and a short "true" literal comes back as "TRUE"
+    // (case-insensitive string interning). Setting keys are lowercase, so the path is lowercased.
+    RE::BSFixedString ConfigPatchBool(RE::StaticFunctionTag*, RE::BSFixedString path, bool value)
+    {
+        std::string text = path.c_str() ? path.c_str() : "";
+        std::ranges::transform(text, text.begin(), [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+        std::vector<std::string> keys;
+        for (std::size_t start = 0; start <= text.size();) {
+            const auto dot = text.find('.', start);
+            const auto end = dot == std::string::npos ? text.size() : dot;
+            if (end > start) {
+                keys.push_back(text.substr(start, end - start));
+            }
+            start = end + 1;
+        }
+        if (keys.empty()) {
+            return "";
+        }
+        nlohmann::json patch = value;
+        for (auto it = keys.rbegin(); it != keys.rend(); ++it) {
+            patch = nlohmann::json{ { *it, std::move(patch) } };
+        }
+        return patch.dump();
     }
 
     RE::BSFixedString PartPointsJson(RE::StaticFunctionTag*, RE::Actor* actor)
@@ -550,6 +579,7 @@ bool Register_Engine_Functions(RE::BSScript::IVirtualMachine* a_vm)
     a_vm->RegisterFunction("ActionAliases", s, ActionAliases);
     a_vm->RegisterFunction("GetStateJson", s, GetStateJson);
     a_vm->RegisterFunction("PartPointsJson", s, PartPointsJson);
+    a_vm->RegisterFunction("ConfigPatchBool", s, ConfigPatchBool);
     a_vm->RegisterFunction("HitText", s, HitText);
     a_vm->RegisterFunction("HitUnarmed", s, HitUnarmed);
     a_vm->RegisterFunction("HitCount", s, HitCount);

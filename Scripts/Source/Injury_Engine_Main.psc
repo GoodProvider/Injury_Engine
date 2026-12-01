@@ -1905,10 +1905,7 @@ EndFunction
 ;   {"sources":[{"id","looks_heading","feels_intro","feels_outro","parts":[{"part","region","stage","look","feel"}]}]}
 ;----------------------------------------------------------------------------------------------------
 String Function Injuries_Decorator(Actor akActor) global
-    if akActor == None
-        return "{\"sources\":[]}"
-    endif
-    return Injury_Engine_Engine.GetStateJson(akActor)
+    return Injury_Engine_Engine.GetStateJson(akActor)  ; None: {"sources":[]}
 EndFunction
 
 ;----------------------------------------------------------------------------------------------------
@@ -2053,14 +2050,12 @@ Function External_SetSexualParts(Bool enabled) global
     if main == None
         return
     endif
-    String value = "false"
-    if enabled
-        value = "true"
-    endif
-    Bool ok = SkyrimNetApi.PatchConfig(main.PLUGIN_CONFIG, "{\"injury_engine\":{\"body\":{\"include_sexual_parts\":" + value + "}}}")
+    ; The patch JSON comes from C++: Papyrus literals keep \" verbatim and "true" can intern as "TRUE".
+    String patch = Injury_Engine_Engine.ConfigPatchBool("injury_engine.body.include_sexual_parts", enabled)
+    Bool ok = SkyrimNetApi.PatchConfig(main.PLUGIN_CONFIG, patch)
     main.include_sexual_parts = enabled
     Injury_Engine_Engine.SetIncludeSexualParts(enabled)
-    Trace("External_SetSexualParts", "enabled:" + enabled + " patched:" + ok)
+    Trace("External_SetSexualParts", "enabled:" + enabled + " patched:" + ok + " patch:" + patch)
 EndFunction
 
 ; External_Damage for a torture type: count hits on part, then NarrateHits with cause (narrate) or nothing.

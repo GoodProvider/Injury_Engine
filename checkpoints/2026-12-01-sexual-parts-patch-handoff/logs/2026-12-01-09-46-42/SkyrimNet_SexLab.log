@@ -1,0 +1,379 @@
+[09:39:53.479] [61112] [I] SkyrimNet_SexLab v0-37-0-0
+[09:39:53.479] [61112] [I] [SexLabNet::InitSkyrimNetAPI] SkyrimNet PublicAPI loaded (version=17)
+[09:39:53.479] [61112] [I] [AnimSpeed::Install] AnimSpeed: UpdateAnimation hooks installed
+[09:39:53.479] [61112] [I] [`anonymous-namespace'::SKSEPlugin_Load] SkyrimNet_SexLab: Trying to load WebUI plugin...
+[09:39:53.480] [61112] [I] [`anonymous-namespace'::SKSEPlugin_Load] WebUI Papyrus functions registered
+[09:39:53.480] [61112] [I] [`anonymous-namespace'::SKSEPlugin_Load] Utilities Papyrus functions registered
+[09:39:53.480] [61112] [I] [`anonymous-namespace'::SKSEPlugin_Load] API Papyrus functions registered
+[09:39:53.480] [61112] [I] [`anonymous-namespace'::SKSEPlugin_Load] AnimationDB Papyrus functions registered
+[09:39:53.480] [61112] [I] [`anonymous-namespace'::SKSEPlugin_Load] Json Papyrus functions registered
+[09:39:53.480] [61112] [I] [`anonymous-namespace'::SKSEPlugin_Load] OrgasmEngine Papyrus functions registered
+[09:39:53.480] [61112] [I] [`anonymous-namespace'::SKSEPlugin_Load] ActorLocker Papyrus functions registered
+[09:39:53.480] [61112] [I] [`anonymous-namespace'::SKSEPlugin_Load] AnimEngine Papyrus functions registered
+[09:39:53.480] [61112] [I] [`anonymous-namespace'::SKSEPlugin_Load] Registry Papyrus functions registered
+[09:39:53.480] [61112] [I] [`anonymous-namespace'::SKSEPlugin_Load] Decorators Papyrus functions registered
+[09:40:19.073] [37756] [I] [PapyrusBindings_WebUI::Register_WebUI_Functions] Successfully registered Papyrus functions for SkyrimNet_SexLab_WebUI
+[09:40:19.073] [37756] [I] [PapyrusBindings_Utilities::Register_Utilities_Functions] Successfully registered Papyrus functions for SkyrimNet_SexLab_Utilities
+[09:40:19.073] [37756] [I] [PapyrusBindings_API::Register_API_Functions] Successfully registered Papyrus functions for SkyrimNet_SexLab_API
+[09:40:19.073] [37756] [I] [PapyrusBindings_AnimationDB::Register_AnimationDB_Functions] Successfully registered Papyrus functions for SkyrimNet_SexLab_AnimDb
+[09:40:19.073] [37756] [I] [PapyrusBindings_Json::Register_Json_Functions] Successfully registered Papyrus functions for SNSL_JValue/JMap/JArray/JFormMap
+[09:40:19.073] [37756] [I] [PapyrusBindings_OrgasmEngine::Register_OrgasmEngine_Functions] Successfully registered Papyrus functions for SkyrimNet_SexLab_OrgasmEngine
+[09:40:34.628] [42712] [I] [AnimationDB::Open] AnimationDB: opened C:\Skyrim\dev\skyrim\data\SKSE\Plugins\SkyrimNet_SexLab\animationdb.sql (996 rows)
+[09:40:34.629] [42712] [I] [AnimationDB::`anonymous-namespace'::LoadSynonymsFile] AnimationDB: synonyms synonyms-strict.json clusters=38 tags=92
+[09:40:34.629] [42712] [I] [AnimationDB::`anonymous-namespace'::LoadSynonymsFile] AnimationDB: synonyms synonyms-broad.json clusters=56 tags=177
+[09:40:34.630] [42712] [I] [AnimationDB::`anonymous-namespace'::LoadDerivedTagsFile] AnimationDB: sex_tags.json n=21
+[09:40:34.630] [42712] [I] [AnimationDB::`anonymous-namespace'::LoadDerivedTagsFile] AnimationDB: restraint_tags.json n=9
+[09:40:34.630] [42712] [I] [AnimationDB::`anonymous-namespace'::LoadDerivedTagsFile] AnimationDB: rape_tags.json n=8
+[09:40:34.631] [42712] [I] [AnimationDB::`anonymous-namespace'::LoadDerivedTagsFile] AnimationDB: necro_tags.json n=4
+[09:40:34.631] [42712] [I] [AnimationDB::`anonymous-namespace'::LoadDerivedTagsFile] AnimationDB: cuddle_tags.json n=10
+[09:40:34.631] [42712] [I] [AnimationDB::`anonymous-namespace'::LoadDerivedTagsFile] AnimationDB: loving_tags.json n=8
+[09:40:34.638] [42712] [I] [AnimationDB::LoadSynonyms] AnimationDB: derived tags added to 0 rows
+[09:40:34.638] [42712] [I] [AnimationDB::`anonymous-namespace'::ReinferMutualRowsLocked] AnimationDB: position 1 orgasm re-inferred on 0 mutual rows
+[09:40:34.638] [42712] [I] [] UiEngine: Magelight host v10903 selected.
+[09:40:34.638] [42712] [I] [] UI engine selected: Magelight
+[09:40:34.639] [42712] [I] [ActionCatalog::Load] ActionCatalog loading from C:\Skyrim\dev\skyrim\data\SKSE\Plugins\SkyrimNet_SexLab\webui
+[09:40:34.655] [42712] [I] [ActionCatalog::`anonymous-namespace'::LoadSceneSettings] ActionCatalog loaded 14 scene settings from C:\Skyrim\dev\skyrim\data\SKSE\Plugins\SkyrimNet_SexLab\scenes
+[09:40:34.656] [42712] [I] [ActionCatalog::`anonymous-namespace'::LoadControlModes] ActionCatalog loaded 1 ControlPanel modes; current=sexlab
+[09:40:34.656] [42712] [I] [ActionCatalog::Load] ActionCatalog loaded 42 actions, 15 actor options, 6 scene options, 8 main panels, 14 scene settings
+[09:40:34.656] [42712] [I] [UiEngine::BindVrChord] UiEngine: not VR, controller chord skipped.
+[09:40:34.656] [42712] [I] [KeyHandler::RegisterSink] KeyHandler sink registered (prepended).
+[09:40:34.656] [42712] [I] [] Hud: view created
+[09:40:34.657] [42712] [I] [SexLabNet::Config::ApplyLogLevel] ApplyLogLevel: verbose=true level=debug
+[09:40:34.657] [42712] [I] [SexLabNet::`anonymous-namespace'::SetGlobalByEditorId] Config: set skyrimnet_sexlab_public_sex_accepted = 0
+[09:40:34.657] [42712] [I] [SexLabNet::`anonymous-namespace'::SetGlobalByEditorId] Config: set skyrimnet_sexlab_hide_hermaphrodites = 0
+[09:40:34.657] [42712] [I] [SexLabNet::`anonymous-namespace'::SetGlobalByEditorId] Config: set skyrimnet_sexlab_ostim_player = 0
+[09:40:34.658] [42712] [I] [SexLabNet::Config::ApplyMenuHotkey] ApplyMenuHotkey: enabled=true vk=220 dx=0x2b
+[09:40:34.658] [42712] [I] [WebUI_SetMenuHotkey] WebUI menu hotkey registered dx=0x2b.
+[09:40:34.658] [42712] [I] [UiEngine::BindVrChord] UiEngine: not VR, controller chord skipped.
+[09:40:34.669] [42712] [I] [OrgasmEngine::ReloadConfig] OrgasmEngine: config minigame=true role mults=0.4/0.45/0.3 jitter=0.95-1.1 seed_max=25 dom scale=0.2/0.2 arouse=2.4 calm=3.2 cost=8/8 edge=4s random=10 group_join=85 group_join_final=90 stage_spike=5 gate=true gate_lead=5
+[09:40:34.669] [42712] [I] [OrgasmEngine::ReloadConfig] OrgasmEngine: config engine_off=false mode=minigame bonus scale=0.5 clamp=0.75 together_k=2 minigame_bonus=1 npc press=5-10x/1s gap=0.1s rest=2s step=4-8 mutual_target=87 passive_share=0.3 budget=true defaults=arouse_all/arouse_self/passive stage_by_enjoyment=true punish_after=15s hold_max=60s stall_end=30s afterglow=10s max_serial_punish_rejects=3
+[09:40:34.674] [42712] [I] [Hud::ApplyConfig] Hud: config enjoyment=true controls=true minigame=true mouse=true
+[09:40:34.675] [42712] [I] [SexLabNet::Config::WriteHotkeyMap] WriteHotkeyMap: wrote Data/SKSE/Plugins/SkyrimNet_SexLab/hotkey-map.json
+[09:40:34.675] [42712] [I] [] RegisterDecorators: registered sexlab_npc_stop_allowed
+[09:40:34.675] [42712] [I] [] RegisterDecorators: registered sexlab_verbose
+[09:40:34.675] [42712] [I] [] RegisterDecorators: registered sexlab_cum_in_prompt
+[09:40:34.675] [42712] [I] [] RegisterDecorators: registered sexlab_get_threads
+[09:40:34.675] [42712] [I] [] RegisterDecorators: registered sexlab_activities
+[09:40:34.675] [42712] [I] [] RegisterDecorators: registered sexlab_scene_actor_count
+[09:40:34.675] [42712] [I] [] RegisterDecorators: registered sexlab_cum
+[09:40:34.675] [42712] [I] [] RegisterDecorators: registered sexlab_has_cum
+[09:40:34.675] [42712] [I] [] RegisterDecorators: registered sexlab_cum_count
+[09:40:34.676] [42712] [I] [] RegisterDecorators: registered sexlab_has_stripped_items
+[09:40:34.676] [42712] [I] [] OrgasmEngine: tick installed (250 ms)
+[09:40:34.676] [42712] [I] [StrategyDecision::Install] StrategyDecision: installed (3 dialogue event types, thoughts on)
+[09:40:34.676] [42712] [I] [NarrationTiming::Install] NarrationTiming: listening for SkyrimNet_SpeechStarted
+[09:40:34.676] [42712] [I] [] AnimEngine: tick installed (100 ms)
+[09:40:34.676] [42712] [I] [`anonymous-namespace'::JsonStore_SelfTest] JsonStore self-test passed: {"_mode":"creator","count":2,"items":["a","b"]}
+[09:40:34.676] [42712] [I] [`anonymous-namespace'::JsonStore_SelfTest] JsonStore slots=3 live=0 roots=0 free=2 session=16 reparentCopies=0
+[09:41:36.767] [61112] [I] [KeyHandler::ProcessEvent] KeyHandler: key dx=0x1c has no binding
+[09:41:43.910] [61112] [I] [OrgasmEngine::Load] OrgasmEngine: co-save read 0 scene(s), 0 actor(s), not restored (SexLab ends scenes on load) auto_play=false
+[09:41:43.910] [61112] [I] [ActorLocker::Load] ActorLocker: released 0 stale lock(s) on load
+[09:41:43.910] [61112] [I] [Decorators::Load] loaded cum state for 1 actor(s)
+[09:41:43.910] [61112] [I] [Decorators::LoadStripped] loaded stripped items state for 0 actor(s)
+[09:41:43.941] [61112] [I] [TargetMenuRegistry::Clear] TargetMenuRegistry cleared
+[09:41:43.941] [61112] [I] [AnimationDB::`anonymous-namespace'::LoadSynonymsFile] AnimationDB: synonyms synonyms-strict.json clusters=38 tags=92
+[09:41:43.941] [61112] [I] [AnimationDB::`anonymous-namespace'::LoadSynonymsFile] AnimationDB: synonyms synonyms-broad.json clusters=56 tags=177
+[09:41:43.942] [61112] [I] [AnimationDB::`anonymous-namespace'::LoadDerivedTagsFile] AnimationDB: sex_tags.json n=21
+[09:41:43.942] [61112] [I] [AnimationDB::`anonymous-namespace'::LoadDerivedTagsFile] AnimationDB: restraint_tags.json n=9
+[09:41:43.942] [61112] [I] [AnimationDB::`anonymous-namespace'::LoadDerivedTagsFile] AnimationDB: rape_tags.json n=8
+[09:41:43.942] [61112] [I] [AnimationDB::`anonymous-namespace'::LoadDerivedTagsFile] AnimationDB: necro_tags.json n=4
+[09:41:43.942] [61112] [I] [AnimationDB::`anonymous-namespace'::LoadDerivedTagsFile] AnimationDB: cuddle_tags.json n=10
+[09:41:43.943] [61112] [I] [AnimationDB::`anonymous-namespace'::LoadDerivedTagsFile] AnimationDB: loving_tags.json n=8
+[09:41:43.947] [61112] [I] [AnimationDB::LoadSynonyms] AnimationDB: derived tags added to 0 rows
+[09:41:43.947] [61112] [I] [ActionCatalog::Load] ActionCatalog loading from C:\Skyrim\dev\skyrim\data\SKSE\Plugins\SkyrimNet_SexLab\webui
+[09:41:43.962] [61112] [I] [ActionCatalog::`anonymous-namespace'::LoadSceneSettings] ActionCatalog loaded 14 scene settings from C:\Skyrim\dev\skyrim\data\SKSE\Plugins\SkyrimNet_SexLab\scenes
+[09:41:43.963] [61112] [I] [ActionCatalog::`anonymous-namespace'::LoadControlModes] ActionCatalog loaded 1 ControlPanel modes; current=sexlab
+[09:41:43.963] [61112] [I] [ActionCatalog::Load] ActionCatalog loaded 42 actions, 15 actor options, 6 scene options, 8 main panels, 14 scene settings
+[09:41:43.963] [61112] [I] [WebUI_SetGameReady] Game ready — WebUI input enabled; ActionCatalog reloaded.
+[09:41:43.964] [61112] [I] [SexLabNet::`anonymous-namespace'::SetGlobalByEditorId] Config: set skyrimnet_sexlab_public_sex_accepted = 0
+[09:41:43.964] [61112] [I] [SexLabNet::`anonymous-namespace'::SetGlobalByEditorId] Config: set skyrimnet_sexlab_hide_hermaphrodites = 0
+[09:41:43.964] [61112] [I] [SexLabNet::`anonymous-namespace'::SetGlobalByEditorId] Config: set skyrimnet_sexlab_ostim_player = 0
+[09:41:43.964] [61112] [I] [SexLabNet::Config::ApplyMenuHotkey] ApplyMenuHotkey: enabled=true vk=220 dx=0x2b
+[09:41:43.964] [61112] [I] [WebUI_SetMenuHotkey] WebUI menu hotkey registered dx=0x2b.
+[09:41:43.965] [61112] [I] [UiEngine::BindVrChord] UiEngine: not VR, controller chord skipped.
+[09:41:43.974] [61112] [I] [OrgasmEngine::ReloadConfig] OrgasmEngine: config minigame=true role mults=0.4/0.45/0.3 jitter=0.95-1.1 seed_max=25 dom scale=0.2/0.2 arouse=2.4 calm=3.2 cost=8/8 edge=4s random=10 group_join=85 group_join_final=90 stage_spike=5 gate=true gate_lead=5
+[09:41:43.974] [61112] [I] [OrgasmEngine::ReloadConfig] OrgasmEngine: config engine_off=false mode=minigame bonus scale=0.5 clamp=0.75 together_k=2 minigame_bonus=1 npc press=5-10x/1s gap=0.1s rest=2s step=4-8 mutual_target=87 passive_share=0.3 budget=true defaults=arouse_all/arouse_self/passive stage_by_enjoyment=true punish_after=15s hold_max=60s stall_end=30s afterglow=10s max_serial_punish_rejects=3
+[09:41:43.979] [61112] [I] [Hud::ApplyConfig] Hud: config enjoyment=true controls=true minigame=true mouse=true
+[09:41:43.980] [61112] [I] [SexLabNet::Config::WriteHotkeyMap] WriteHotkeyMap: wrote Data/SKSE/Plugins/SkyrimNet_SexLab/hotkey-map.json
+[09:41:43.980] [61112] [I] [SexLabNet::Json::OnNewSession] JsonStore: new session 17 (loaded save session 19), freed 0 nodes
+[09:41:44.152] [63108] [I] [SkyrimNet_SexLab_Main.Setup] 
+[09:41:44.152] [63108] [I] [skyrimnet_sexlab_actions.Setup] Found Ostim.esp, OStimActorCountFaction set to [Faction < (FE056ECA)>]
+[09:41:44.152] [63108] [I] [SkyrimNet_SexLab_MCM.Setup] leashed_found: TRUE
+[09:41:44.156] [44448] [I] [SkyrimNet_SexLab_Handler_UDNG_PlayerRef.OnPlayerLoadGame] Initializing UDNG handler for player reference
+[09:41:44.683] [61112] [I] [InitWebUI::<lambda_1>::] WebUI DomReady.
+[09:41:44.683] [61112] [I] [FlushPendingInvokes] Flushed 1 queued WebUI Invoke(s) after DomReady.
+[09:41:44.699] [61112] [I] [Hud::Init::<lambda_1>::] Hud: DomReady
+[09:41:44.941] [61112] [I] [OrgasmEngine::ReloadConfig] OrgasmEngine: config minigame=true role mults=0.4/0.45/0.3 jitter=0.95-1.1 seed_max=25 dom scale=0.2/0.2 arouse=2.4 calm=3.2 cost=8/8 edge=4s random=10 group_join=85 group_join_final=90 stage_spike=5 gate=true gate_lead=5
+[09:41:44.941] [61112] [I] [OrgasmEngine::ReloadConfig] OrgasmEngine: config engine_off=false mode=minigame bonus scale=0.5 clamp=0.75 together_k=2 minigame_bonus=1 npc press=5-10x/1s gap=0.1s rest=2s step=4-8 mutual_target=87 passive_share=0.3 budget=true defaults=arouse_all/arouse_self/passive stage_by_enjoyment=true punish_after=15s hold_max=60s stall_end=30s afterglow=10s max_serial_punish_rejects=3
+[09:41:44.946] [61112] [I] [Hud::ApplyConfig] Hud: config enjoyment=true controls=true minigame=true mouse=true
+[09:41:44.947] [61112] [I] [SexLabNet::Config::WriteHotkeyMap] WriteHotkeyMap: wrote Data/SKSE/Plugins/SkyrimNet_SexLab/hotkey-map.json
+[09:41:45.016] [61112] [I] [PapyrusBindings_WebUI::WebUI_SetHotkey] WebUI_SetHotkey dx=0x2b enabled=true
+[09:41:45.016] [61112] [I] [WebUI_SetMenuHotkey] WebUI menu hotkey registered dx=0x2b.
+[09:41:45.017] [61112] [I] [SkyrimNet_SexLab_MCM.ApplyHotkey] --- webui enabled:TRUE vk:220 dx:43
+[09:41:45.017] [61112] [I] [SkyrimNet_SexLab_MCM.ApplyPluginConfig] rape_allowed:TRUE cool_off:20.000000 hotkey:43 enabled:TRUE
+[09:41:45.034] [61112] [W] [CorpsePatch::Recheck] CorpsePatch: sslActorAlias.pex sha256 89bb7b17c557371261ca94d183c0eb8869c9f247dc8b9b539a9b790236dad540 (want 6a4100567332be8a2eabdca93dbd86b95e5add6cbcc7e021905c4d252aaffe5a)
+[09:41:45.068] [61112] [I] [SkyrimNet_SexLab_MCM.Setup] complete hotkey enabled=TRUE dx=43
+[09:41:45.117] [61112] [I] [SkyrimNet_SexLab_Scene_Manager.Setup] 
+[09:41:45.117] [61112] [I] [SkyrimNet_SexLab_Scene_Manager.Setup] Sexlab version:16601 plugin:1 P+:False P+ supported:False SLSO:False
+[09:41:45.117] [61112] [I] [SkyrimNet_SexLab_Scene_Manager.RebuildScenePool] rebuilding sl_scenes from GetFormFromFile
+[09:41:45.117] [61112] [I] [SkyrimNet_SexLab_Scene_Manager.RebuildScenePool] rebuilding sl_scene_generic from GetFormFromFile
+[09:41:45.117] [61112] [I] [SkyrimNet_SexLab_Scene_Manager.Setup] Found Ostim.esp, OStimActorCountFaction set to [Faction < (FE056ECA)>]
+[09:41:45.117] [61112] [I] [SkyrimNet_SexLab_Scene_Manager.Initialize] empty == cancel: False
+[09:41:45.367] [61112] [I] [SkyrimNet_SexLab_Scene_Manager.RegisterEventsActions] 
+[09:41:45.433] [61112] [I] [SkyrimNet_SexLab_Scene_Manager.RegisterSexlabEvents] 
+[09:41:45.901] [61112] [I] [SkyrimNet_SexLab_Scene_Manager.PushDomThreads] dom threads:0 kept:0
+[09:41:45.966] [61112] [I] [SkyrimNet_SexLab_Scene_Manager.ReleaseIdlePackageHolds] Nia The Nerd restored:0
+[09:41:46.050] [61112] [I] [SkyrimNet_SexLab_Scene_Manager.ReleaseIdlePackageHolds] Coralyn restored:0
+[09:41:46.050] [61112] [I] [skyrimnet_sexlab_handler_dom.Setup] success
+[09:41:46.075] [61112] [I] [skyrimnet_sexlab_handler_dom.Setup] --- registered DOMOnBehaviourChange
+[09:41:46.075] [61112] [I] [SkyrimNet_SexLab_Main.Setup] Found TT_OstimNet.esp found
+[09:41:48.785] [47668] [I] [SkyrimNet_SexLab_AnimDb.IsAligned] db_count=996 registered=996
+[09:41:50.037] [47720] [I] [] Call_ProcessHotkey: dispatched key=43
+[09:41:50.118] [47668] [I] [skyrimnet_sexlab_menu.ProcessHotkey] Target: Nia The Nerd preferExplicit:TRUE
+[09:41:50.152] [52292] [I] [SkyrimNet_SexLab_Scene_Manager.GetThread] actor:Nia The Nerd
+[09:41:50.154] [47720] [I] [skyrimnet_sexlab_scene.GetThread] sid:0 Thread is None |  actors: [] victims: [] assailants: [] style:normally
+[09:41:50.154] [47720] [I] [skyrimnet_sexlab_scene.GetThread] sid:1 Thread is None |  actors: [] victims: [] assailants: [] style:normally
+[09:41:50.155] [47720] [I] [skyrimnet_sexlab_scene.GetThread] sid:2 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:41:50.155] [47720] [I] [skyrimnet_sexlab_scene.GetThread] sid:3 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:41:50.155] [47720] [I] [skyrimnet_sexlab_scene.GetThread] sid:4 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:41:50.168] [44448] [I] [skyrimnet_sexlab_scene.GetThread] sid:5 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:41:50.168] [44448] [I] [skyrimnet_sexlab_scene.GetThread] sid:6 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:41:50.168] [44448] [I] [skyrimnet_sexlab_scene.GetThread] sid:7 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:41:50.168] [44448] [I] [skyrimnet_sexlab_scene.GetThread] sid:8 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:41:50.168] [44448] [I] [skyrimnet_sexlab_scene.GetThread] sid:9 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:41:50.185] [52292] [I] [SkyrimNet_SexLab_Scene_Manager.GetSceneByActor] --- no scene for Nia The Nerd (thread not animating/prepare)
+[09:41:50.268] [47668] [I] [skyrimnet_sexlab_menu.Open_WebUI_Target] Nia The Nerd hasStripped:False editTagsPlayer:TRUE editTagsNonPlayer:False
+[09:41:50.318] [63108] [I] [WebUI_Visibility_HideImpl] WebUI Unfocus + Hide. anyFocus=false
+[09:41:50.318] [63108] [I] [PapyrusBindings_WebUI::Target_Menu_Open] Target_Menu_Open triggered. Target: Nia The Nerd hasStrippedItems=false editTagsPlayer=true editTagsNonPlayer=false
+[09:41:50.319] [63108] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=dress
+[09:41:50.319] [63108] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=Clean Cum
+[09:41:50.321] [63108] [I] [PapyrusBindings_WebUI::PopulateNearbyActors] PopulateNearbyActors: radius=1600 considered=15 listed=3 distSkip=13 [Stump@8060, Chicken@8553, Faendal@11199, Mudcrab@2234, Chicken@6388, Wolf@6314, Elk@5813, Cow@8706]
+[09:41:50.321] [63108] [I] [WebUI_ShowNow] WebUI Show + Focus. anyFocus=false ourFocus=false
+[09:41:50.322] [63108] [I] [UiEngine::LogViewLayout] [UI layout] show engine=Magelight host=10903 vr=0 display=3840x2160 view=8
+[09:41:50.322] [63108] [I] [UiEngine::LogViewLayout] [UI layout] show view fullscreen=true rect=0,0 3840x2160 anchor=0 uiScale=1 layer=1 visible=true
+[09:41:50.324] [52292] [I] [] DispatchHandlerBondageClosed: dispatched
+[09:41:50.324] [52292] [I] [] DispatchMenuNoArg: WebUI_SeedSceneInfos
+[09:41:50.336] [44448] [I] [SkyrimNet_SexLab_Handler_UDNG.TM_BondageOnWebUIClosed] --- release session
+[09:41:50.378] [61112] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a1 actor_count=2 gender_match=true orgasm=0 creatures=- has_description=0 results=125 total=996
+[09:41:50.382] [61112] [I] [InitWebUI::<lambda_1>::] onControlActorChange payload
+[09:41:50.383] [61112] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=dress
+[09:41:50.383] [61112] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=Clean Cum
+[09:41:50.385] [61112] [I] [] DispatchManagerMethodStrOnly: WebUI_OnResolveActorMeta
+[09:41:50.385] [61112] [I] [] HandleResolveDeviousTags id=d1 actors=2 tags= worn=false
+[09:41:50.385] [61112] [I] [] Call_ControlActorFocus: dispatched
+[09:41:50.416] [61112] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a2 actor_count=2 gender_match=true orgasm=0 creatures=- has_description=0 results=125 total=996
+[09:41:50.428] [61112] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a3 actor_count=2 gender_match=true orgasm=0 creatures=- has_description=0 results=125 total=996
+[09:41:50.436] [61112] [I] [skyrimnet_sexlab_menu.WebUI_OnControlActorFocus] Nia The Nerd hasStripped:False
+[09:41:50.466] [61112] [I] [PapyrusBindings_WebUI::Target_Menu_Refresh] Target_Menu_Refresh hasStrippedItems=false
+[09:41:50.468] [61112] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=dress
+[09:41:50.468] [61112] [I] [ActionCatalog::`anonymous-namespace'::ResolveOptionsArray] eligibility omit type=papyrus label=Clean Cum
+[09:41:50.933] [61112] [I] [InitWebUI::<lambda_1>::] [UI layout] [verbose on,scale] viewport=3840x2160 dpr=1 zoom=1.7 ui_scale=1 baseline=1.700 engine=Magelight | #left-column=320x963@226,127 | #control-panel=320x262@226,127 | #main-panel-host=1469x1016@564,127
+[09:41:51.411] [61112] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a4 actor_count=-1 gender_match=false orgasm=0 creatures=- has_description=0 results=125 total=996
+[09:41:51.462] [61112] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a5 actor_count=-1 gender_match=false orgasm=0 creatures=- has_description=0 results=125 total=996
+[09:41:52.718] [61112] [I] [InitWebUI::<lambda_1>::] onMainPanelChange key=scene_panel
+[09:41:52.718] [61112] [I] [ActionCatalog::`anonymous-namespace'::OpenMainPanelEntry] scene_panel -> scene_creator_panel
+[09:41:52.718] [61112] [I] [ActionCatalog::SwitchMainPanel] SwitchMainPanel: selected 'scene_panel'
+[09:41:52.718] [61112] [I] [ActionCatalog::SetShowScenePanel] show_scene_panel=true
+[09:41:52.811] [61112] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a6 actor_count=2 gender_match=true orgasm=0 creatures=- has_description=0 results=125 total=996
+[09:41:52.815] [61112] [I] [] DispatchManagerMethodStrOnly: WebUI_OnResolveActorMeta
+[09:41:52.815] [61112] [I] [] HandleResolveDeviousTags id=d2 actors=2 tags= worn=false
+[09:41:52.827] [61112] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a7 actor_count=2 gender_match=true orgasm=0 creatures=- has_description=0 results=125 total=996
+[09:41:52.830] [61112] [I] [] DispatchManagerMethodStrOnly: WebUI_OnResolveActorMeta
+[09:41:52.830] [61112] [I] [] HandleResolveDeviousTags id=d3 actors=2 tags= worn=false
+[09:41:52.830] [61112] [I] [] DispatchManagerMethodStrOnly: WebUI_OnSceneConnectionsRefresh
+[09:41:52.830] [61112] [I] [] DispatchManagerMethodStrOnly: WebUI_OnSceneConnectionsRefresh
+[09:41:52.875] [61112] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a8 actor_count=2 gender_match=true orgasm=0 creatures=- has_description=0 results=125 total=996
+[09:41:53.283] [61112] [I] [InitWebUI::<lambda_1>::] [UI layout] [panel scene_panel] viewport=3840x2160 dpr=1 zoom=1.7 ui_scale=1 baseline=1.700 engine=Magelight | #left-column=320x963@226,127 | #control-panel=320x262@226,127 | #main-panel-host=1469x1016@564,127 | #main-panel-close=37x44@1968,145 | #scene-creator-panel=1469x1016@564,127
+[09:41:53.959] [61112] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a9 actor_count=2 gender_match=true orgasm=0 creatures=- has_description=0 results=125 total=996
+[09:41:54.443] [61112] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a10 actor_count=2 gender_match=true orgasm=0 creatures=- has_description=0 results=125 total=996
+[09:41:54.938] [61112] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a11 actor_count=2 gender_match=true orgasm=0 creatures=- has_description=0 results=125 total=996
+[09:41:59.508] [61112] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a12 actor_count=2 gender_match=true orgasm=0 creatures=- has_description=0 results=125 total=996
+[09:42:16.151] [61112] [I] [InitWebUI::<lambda_1>::] onMainPanelChange key=
+[09:42:16.151] [61112] [I] [InitWebUI::<lambda_1>::] onWebUIHide commit=true endSession=false
+[09:42:16.151] [61112] [I] [WebUI_Visibility_HideImpl] WebUI Unfocus + Hide. anyFocus=true
+[09:42:16.151] [61112] [I] [] DispatchHandlerBondageClosed: dispatched
+[09:42:16.152] [61112] [I] [SkyrimNet_SexLab_Handler_UDNG.TM_BondageOnWebUIClosed] --- release session
+[09:42:16.168] [61112] [I] [InitWebUI::<lambda_1>::] onSceneInfoCommit bytes=1176
+[09:42:16.168] [61112] [I] [] DispatchManagerMethodStrOnly: WebUI_OnSceneInfoCommit
+[09:42:16.170] [47720] [I] [SkyrimNet_SexLab_Scene_Manager.WebUI_OnSceneInfoCommit] {"_scenes":[{"_key":"new","_mode":"creator","_scene_sid":-1,"_creator_sid":0,"_from_target_menu":0,"_intent":"","_style":"normally","_initiator_form_id":20,"_method":"","_positions":[{"_name":"Nia The Nerd","_uuid":"5883796160205289627","_form_id":604002562,"_dressed":0,"_no_orgasm":0,"_victim":1,"_speaking":"_pleasure_","_gender":1,"_race_key":""},{"_name":"Bob","_uuid":"4581553741539567915","_form_id":20,"_dressed":0,"_no_orgasm":0,"_victim":0,"_speaking":"_pleasure_","_gender":0,"_race_key":""}],"_position_override":0,"_tags":"sexual,vaginal,rape","_tags_suppress":"necro","_scene_setting":"","_synonyms":"broad","_in_thread_registries":[],"_add_registries":[],"_active_registry":"","_next_registry":"","_reseed_defaults":0,"_change_by":"","_narrate_style":0,"_stage":1,"_stages":[],"_selected_registries":["b_b_crcg"],"_chain_registries":[],"_chain_pos":-1,"_last_stage":"npc","_event_hook":"","_pending_stop":0,"_stop_style":"stop","_stop_narration":"","_stop_speaker_form_id":0,"_pending_create":1,"_clean":{},"_clean_off":0,"_chain_intents":[{"_index":0,"_registry":"b_b_crcg","_act":"sexual","_intent":"sexual activities","_giver":0,"_receiver":0,"_part":""}]}]}
+[09:42:16.224] [52292] [I] [SkyrimNet_SexLab_Scene_Manager.WebUI_OnSceneCreatorResult] no active creator for sid:0 - handoff
+[09:42:16.224] [52292] [I] [SkyrimNet_SexLab_Scene_Manager.WebUI_OnSceneCreatorHandoff] 
+[09:42:16.353] [47720] [I] [SkyrimNet_SexLab_Scene_Manager.CreateCreator] intent:  actors: ["Nia The Nerd","Bob"] speaker: Nia The Nerd target: Bob Tags: sexual,vaginal,rape setting_name: 
+[09:42:16.437] [52292] [I] [skyrimnet_sexlab_scene_creator.LoadSetting] sid:0 loading default
+[09:42:16.537] [44448] [I] [skyrimnet_sexlab_scene_creator.LoadSetting] sid:0 defaults: no_strip:0 no_orgasm:0 speaking_modifier:_pleasure_
+[09:42:16.637] [63108] [I] [skyrimnet_sexlab_scene_creator.Setup] sid:0 intent:  actors: [Nia The Nerd and Bob] victims: [] assailants: [Nia The Nerd and Bob] no_orgasm: [] no_stripping: [] tags:sexual,vaginal,rape suppress_tags: style:normally event_hook: speaking_modifiers: ["_pleasure_", "_pleasure_"]
+[09:42:16.670] [47720] [I] [ActorLocker::TryLock] ActorLocker: locked 24005902
+[09:42:16.703] [44448] [I] [skyrimnet_sexlab_scene.GetThread] sid:0 Thread is None |  actors: [] victims: [] assailants: [] style:normally
+[09:42:16.703] [44448] [I] [skyrimnet_sexlab_scene.GetThread] sid:1 Thread is None |  actors: [] victims: [] assailants: [] style:normally
+[09:42:16.706] [47668] [I] [skyrimnet_sexlab_scene.GetThread] sid:2 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:42:16.706] [47668] [I] [skyrimnet_sexlab_scene.GetThread] sid:3 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:42:16.706] [47668] [I] [skyrimnet_sexlab_scene.GetThread] sid:4 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:42:16.706] [47668] [I] [skyrimnet_sexlab_scene.GetThread] sid:5 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:42:16.706] [47668] [I] [skyrimnet_sexlab_scene.GetThread] sid:6 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:42:16.706] [47668] [I] [skyrimnet_sexlab_scene.GetThread] sid:7 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:42:16.706] [47668] [I] [skyrimnet_sexlab_scene.GetThread] sid:8 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:42:16.706] [47668] [I] [skyrimnet_sexlab_scene.GetThread] sid:9 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:42:16.719] [63108] [I] [skyrimnet_sexlab_scene_creator.LockActorLock] sid:0 Nia The Nerd is locked
+[09:42:16.753] [47668] [I] [ActorLocker::TryLock] ActorLocker: locked 00000014
+[09:42:16.786] [44448] [I] [skyrimnet_sexlab_scene.GetThread] sid:0 Thread is None |  actors: [] victims: [] assailants: [] style:normally
+[09:42:16.787] [44448] [I] [skyrimnet_sexlab_scene.GetThread] sid:1 Thread is None |  actors: [] victims: [] assailants: [] style:normally
+[09:42:16.789] [63108] [I] [skyrimnet_sexlab_scene.GetThread] sid:2 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:42:16.789] [63108] [I] [skyrimnet_sexlab_scene.GetThread] sid:3 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:42:16.789] [63108] [I] [skyrimnet_sexlab_scene.GetThread] sid:4 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:42:16.789] [63108] [I] [skyrimnet_sexlab_scene.GetThread] sid:5 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:42:16.789] [63108] [I] [skyrimnet_sexlab_scene.GetThread] sid:6 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:42:16.789] [63108] [I] [skyrimnet_sexlab_scene.GetThread] sid:7 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:42:16.789] [63108] [I] [skyrimnet_sexlab_scene.GetThread] sid:8 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:42:16.789] [63108] [I] [skyrimnet_sexlab_scene.GetThread] sid:9 Thread is None |  actors: [] victims: [] assailants: [] style:
+[09:42:16.803] [44448] [I] [skyrimnet_sexlab_scene_creator.LockActorLock] sid:0 Bob is locked
+[09:42:16.937] [57288] [I] [skyrimnet_sexlab_scene_creator.ApplyWebUIState] sid:0 initiator:Bob
+[09:42:18.353] [63108] [I] [skyrimnet_sexlab_scene_creator.ApplyMajorityClothed] sid:0 Nia The Nerd clothed_majority:0 candidates:1
+[09:42:18.370] [63108] [I] [skyrimnet_sexlab_scene_creator.ApplyMajorityClothed] sid:0 Bob clothed_majority:0 candidates:1
+[09:42:18.370] [63108] [I] [skyrimnet_sexlab_scene_creator.StartScene] sid:0 intent: actors: [Nia The Nerd and Bob] victims: [Nia The Nerd] assailants: [Bob] no_orgasm: [] no_stripping: [] tag:sexual,vaginal,rape suppressed:necro style:normally event_hook:
+[09:42:18.472] [44448] [I] [SkyrimNet_SexLab_Scene_Manager.HoldScenePackages] Nia The Nerd held:0
+[09:42:19.588] [52292] [I] [skyrimnet_sexlab_scene_creator.StartScene] sid:0 StartThread tid:0 actors:2
+[09:42:20.210] [44448] [I] [skyrimnet_sexlab_scene.SetPosition] sid:0 end index:0 name: Nia The Nerd no_orgasm: 0 speaking_modifiers: ["_pleasure_"]
+[09:42:20.671] [63108] [I] [skyrimnet_sexlab_scene.SetPosition] sid:0 end index:1 name: Bob no_orgasm: 0 speaking_modifiers: ["_pleasure_"]
+[09:42:20.704] [44448] [I] [skyrimnet_sexlab_scene.ApplySexLabVoice] sid:0 Nia The Nerd speaking:_pleasure_ voiced:TRUE
+[09:42:20.737] [52292] [I] [skyrimnet_sexlab_scene.ApplySexLabVoice] sid:0 Bob speaking:_pleasure_ voiced:TRUE
+[09:42:20.837] [47720] [I] [skyrimnet_sexlab_scene.Setup] sid:0 initiator:Bob sender:Bob receiver:Nia The Nerd
+[09:42:20.893] [63108] [I] [skyrimnet_sexlab_scene.SetChain] sid:0 --- 1 animations, pos:0, last stage:NPC
+[09:42:20.893] [63108] [I] [skyrimnet_sexlab_scene.AnimIntent_FromChainJson] sid:0 B_B_CRCG entry:0 act:Sexual intent:sexual activities part:
+[09:42:20.921] [47668] [I] [ActorLocker::Unlock] ActorLocker: unlocked 24005902
+[09:42:20.954] [52292] [I] [ActorLocker::Unlock] ActorLocker: unlocked 00000014
+[09:42:22.890] [57288] [I] [skyrimnet_sexlab_scene.AnimationStart] sid:0 stage:1/6 last:3 state:Prepare anim:B_B_CRCG leadIn:False status:Setup
+[09:42:23.207] [57288] [I] [skyrimnet_sexlab_scene.ApplyStyleLevel] sid:0 style:normally level:1 actors:2
+[09:42:23.222] [47720] [I] [OrgasmEngine::BeginScene] OrgasmEngine: 0x24005902 jitter 0.973 seed 0.0 (sexlab 0.0)
+[09:42:23.222] [47720] [I] [OrgasmEngine::BeginScene] OrgasmEngine: 0x14 jitter 0.995 seed 25.0 (sexlab 48.0)
+[09:42:23.222] [47720] [I] [OrgasmEngine::BeginScene] OrgasmEngine: 0x24005902 default strategy passive target 0x0 stamina=114/114 magicka=278/278
+[09:42:23.222] [47720] [I] [OrgasmEngine::BeginScene] OrgasmEngine: 0x14 default strategy passive target 0x0 stamina=100/100 magicka=100/100
+[09:42:23.222] [47720] [I] [OrgasmEngine::BeginScene] OrgasmEngine: began scene 0 actors=2 player=true
+[09:42:23.289] [47720] [I] [OrgasmEngine::SetDomSlave] OrgasmEngine: 0x24005902 dom slave on (DOM decides)
+[09:42:23.443] [47668] [I] [OrgasmEngine::`anonymous-namespace'::Tick] OrgasmEngine: dom step 0x24005902 steps=0 progress=0.0 daring=0 naivety=0 mini=0 share=0 prepay=true
+[09:42:23.508] [63108] [I] [SkyrimNet_SexLab_Scene_Manager.GetThread] actor:Bob
+[09:42:23.555] [44448] [I] [SkyrimNet_SexLab_Scene_Manager.GetThread] actor:Nia The Nerd
+[09:42:23.672] [57288] [I] [skyrimnet_sexlab_handler_dom.DomSync] Nia The Nerd prepay owed:8.644545 taken:8.644545 debt:0.000000 arousal:107.908646->99.264099
+[09:42:23.853] [52292] [I] [OrgasmEngine::SetSceneActs] OrgasmEngine: scene 0 acts vaginal true anal false oral false
+[09:42:23.938] [47668] [I] [OrgasmEngine::SetDomMeter] OrgasmEngine: dom meter 0x24005902 -> level 55.3 chance 0.054
+[09:42:23.942] [52292] [I] [skyrimnet_sexlab_handler_dom.SyncSceneActs] Nia The Nerd v/a/o TRUE/False/False -> TRUE/False/False
+[09:42:24.139] [52292] [I] [OrgasmEngine::SetBonusInputs] OrgasmEngine: 0x24005902 bonus -0.224 (role 2 ranks -1/-1 act 1 skilled true)
+[09:42:24.288] [63108] [I] [OrgasmEngine::SetBonusInputs] OrgasmEngine: 0x14 bonus 0.750 (role 1 ranks -1/-1 act 1 skilled true)
+[09:42:24.322] [57288] [I] [OrgasmEngine::SetDomStep] OrgasmEngine: dom step bar 0x24005902 -> 99.2641 'orgasm possible, low'
+[09:42:24.339] [47720] [I] [OrgasmEngine::SetFirstTimes] OrgasmEngine: 24005902 first time vaginal false anal true
+[09:42:24.423] [44448] [I] [skyrimnet_sexlab_handler_dom.SetSceneExpected] Nia The Nerd TRUE
+[09:42:24.491] [52292] [I] [SkyrimNet_SexLab_Scene_Manager.GetThread] actor:Nia The Nerd
+[09:42:24.705] [47668] [I] [OrgasmEngine::SetStageInputs] OrgasmEngine: scene 0 stage inputs animation 'ZapDoggy01' femdom=false
+[09:42:24.919] [61112] [I] [skyrimnet_sexlab_scene.Ending_RollTarget] sid:0 Bob (male) target:1
+[09:42:24.985] [61112] [I] [OrgasmEngine::SetEndingTarget] OrgasmEngine: scene 0 ending lead 0x14 target 0
+[09:42:25.035] [61112] [I] [OrgasmEngine::`anonymous-namespace'::CalibrateMiniGame] OrgasmEngine: scene 0 mini-game calibration T=45.0s spikes=10 budget=77.0 passive=0.513/s steps=1.198/s
+[09:42:25.035] [61112] [I] [OrgasmEngine::SetStageTimers] OrgasmEngine: scene 0 stages=4 leadIn=false targetSecs=48.6 baseRate=2.058/s regen=67.9/min
+[09:42:25.319] [61112] [I] [skyrimnet_sexlab_scene.GetThreadActive] sid:0 thread is not animating or prepare `Advancing'
+[09:42:25.502] [61112] [I] [Scenes::Registry::Register] Registry: register sexlab 0 (2 actor(s))
+[09:42:25.702] [61112] [I] [SkyrimNet_SexLab_Scene_Manager.HoldScenePackages] Nia The Nerd held:0
+[09:42:31.212] [47668] [I] [OrgasmEngine::`anonymous-namespace'::Tick] OrgasmEngine: scene 0 stage primary 0x14 femdom=false stage 1/4
+[09:42:31.215] [47668] [D] [StrategyDecision::`anonymous-namespace'::BuildTimeline] StrategyDecision: timeline 30 events, first: {"actors":[5295308616386230207,5883796160205289627,4581553741539567915],"data":{"narration":"Nia The Nerd resisted her orgasm. Coralyn focused on Nia The Nerd's pleasure."},"gameTime":280398.703766,"gameTimeEnd":null,"gameTimeStr":"5:53 AM, Middas, 20th of Last Seed, 4E 201","id":17322,"localTime":1796091405.942083,"localTimeStr":"2026-11-30T18:16:45Z","location":"Riverwood, Hold: Whiterun, Outdoo
+[09:42:31.215] [47668] [I] [StrategyDecision::`anonymous-namespace'::Request] StrategyDecision: send 0x24005902 trigger=scene_start current=passive options=9
+[09:42:31.223] [52292] [I] [skyrimnet_sexlab_scene.StageStart] sid:0 stage:1/4 last:0 state:animating anim:ZapDoggy01 leadIn:False status:Setup
+[09:42:31.233] [63444] [D] [Decorators::GetThreads] speaker:Nia The Nerd json:{"counter":"2","threads":[{"active":0,"actors":[{"arousal":55,"assailant":0,"creature_description":"","dom_slave":1,"dressed":0,"enjoyment":55,"formid":"604002562","has_penis":0,"has_pussy":1,"is_hermaphrodiate":0,"name":"Nia The Nerd","no_orgasm":0,"notice_level":"Nothing","orgasm_expected":1,"orgasm_narrated":0,"sl_mirror_anim":"ZapDoggy01","sl_mirror_pre":0,"sl_mirror_set":-100000,"sl_mirror_stage":1,"sl_mirror_wait":0,"sla_floor_last":-1,"speaking_modifiers":["_pleasure_"],"stamina_regen":100,"strategy":"lets things happen","total_orgasm":0,"uuid":"5883796160205289627","victim":1,"wearing_strapon":0},{"arousal":-1,"assailant":1,"creature_description":"","dom_slave":0,"dressed":0,"enjoyment":25,"formid":"20","has_penis":1,"has_pussy":0,"is_hermaphrodiate":0,"name":"Bob","no_orgasm":0,"notice_level":"Nothing","orgasm_expected":1,"orgasm_narrated":0,"sl_mirror_anim":"B_B_CRCG","sl_mirror_pre":48,"sl_mirror_set":-100000,"sl_mirror_stage":1,"sl_mirror_wait":0,"sla_floor_last":-1,"speaking_modifiers":["_pleasure_"],"stamina_regen":100,"strategy":"","total_orgasm":0,"uuid":"4581553741539567915","victim":0,"wearing_strapon":0}],"description":"Bob is sexually assaulting Nia The Nerd. Nia The Nerd is receiving anal sex from Bob.\n\n","location":"the floor ","names":["Nia The Nerd","Bob"],"speaker_distance":0.0,"speaker_los":1,"speaker_name":"Nia The Nerd","speed":"normal","status":"Setup","style":"normally","victims":["Nia The Nerd"]}]}
+[09:42:31.244] [57288] [I] [skyrimnet_sexlab_scene.ChainSyncPos] sid:0 ZapDoggy01 entry 0 -> -1
+[09:42:31.244] [57288] [I] [skyrimnet_sexlab_scene.AnimIntent_Note] sid:0 ZapDoggy01 intent: clean:
+[09:42:31.278] [63108] [I] [SkyrimNet_SexLab_Scene_Manager.GetThread] actor:Bob
+[09:42:31.323] [44448] [I] [OrgasmEngine::SetSceneIntent] OrgasmEngine: scene 0 intent 'sexual activities'
+[09:42:31.457] [52292] [I] [skyrimnet_sexlab_scene.StageStart_NarrateStart] sid:0 start DN after 10.069008S
+[09:42:31.814] [52292] [I] [StrategyDecision::`anonymous-namespace'::OnAnswer] StrategyDecision: 0x24005902 answer passive p=0.35 (kept)
+[09:42:31.841] [47668] [I] [skyrimnet_sexlab_loversledger.FirstTimes] This is the first time Nia The Nerd has received anal sex.
+[09:42:32.290] [47668] [I] [SkyrimNet_SexLab_Scene_Manager.GetThread] actor:Bob
+[09:42:32.390] [63108] [I] [SkyrimNet_SexLab_Utilities.RegisterEventForce] event_name:sexlab start info msg:This is the first time Nia The Nerd has received anal sex. source:Bob target:Nia The Nerd
+[09:42:32.490] [47668] [I] [skyrimnet_sexlab_loversledger.VirginBloodSentences] This is Nia The Nerd's first time having anal sex; there is some bleeding and their ass is a little sore.
+[09:42:32.607] [52292] [I] [SkyrimNet_SexLab_Utilities.DirectNarration] Bob initiates: Bob is sexually assaulting Nia The Nerd. Nia The Nerd is receiving anal sex from Bob.
+
+ This is Nia The Nerd's first time having anal sex; there is some bleeding and their ass is a little sore. source:Bob target:Nia The Nerd
+[09:42:32.894] [52292] [I] [skyrimnet_sexlab_scene.SyncAnimationDefaults] sid:0 animation ZapDoggy01 first:TRUE, reloading its defaults
+[09:42:33.094] [61096] [D] [Decorators::GetThreads] speaker:Nia The Nerd json:{"counter":"3","threads":[{"active":0,"actors":[{"arousal":55,"assailant":0,"creature_description":"","dom_slave":1,"dressed":0,"enjoyment":55,"formid":"604002562","has_penis":0,"has_pussy":1,"is_hermaphrodiate":0,"name":"Nia The Nerd","no_orgasm":0,"notice_level":"active","orgasm_expected":1,"orgasm_narrated":0,"sl_mirror_anim":"ZapDoggy01","sl_mirror_pre":0,"sl_mirror_set":-100000,"sl_mirror_stage":1,"sl_mirror_wait":0,"sla_floor_last":-1,"speaking_modifiers":["_pleasure_"],"stamina_regen":100,"strategy":"lets things happen","total_orgasm":0,"uuid":"5883796160205289627","victim":1,"wearing_strapon":0},{"arousal":-1,"assailant":1,"creature_description":"","dom_slave":0,"dressed":0,"enjoyment":27,"formid":"20","has_penis":1,"has_pussy":0,"is_hermaphrodiate":0,"name":"Bob","no_orgasm":0,"notice_level":"active","orgasm_expected":1,"orgasm_narrated":0,"sl_mirror_anim":"ZapDoggy01","sl_mirror_pre":26,"sl_mirror_set":27,"sl_mirror_stage":1,"sl_mirror_wait":0,"sla_floor_last":-1,"speaking_modifiers":["_pleasure_"],"stamina_regen":100,"strategy":"","total_orgasm":0,"uuid":"4581553741539567915","victim":0,"wearing_strapon":0}],"description":"Bob is sexually assaulting Nia The Nerd. Nia The Nerd is receiving anal sex from Bob.\n\n","location":"the floor ","names":["Nia The Nerd","Bob"],"speaker_distance":0.0,"speaker_los":1,"speaker_name":"Nia The Nerd","speed":"normal","status":"Setup","style":"normally","victims":["Nia The Nerd"]}]}
+[09:42:33.290] [52292] [I] [SkyrimNet_SexLab_Scene_Manager.GetThread] actor:Bob
+[09:42:33.509] [52292] [I] [skyrimnet_sexlab_scene.SetPosition] sid:0 end index:0 name: Nia The Nerd no_orgasm: 0 speaking_modifiers: ["_pleasure_"]
+[09:42:33.806] [57288] [I] [SkyrimNet_SexLab_Scene_Manager.GetThread] actor:Nia The Nerd
+[09:42:34.090] [47720] [I] [skyrimnet_sexlab_scene.SetPosition] sid:0 end index:1 name: Bob no_orgasm: 0 speaking_modifiers: ["_pleasure_"]
+[09:42:34.107] [63108] [I] [skyrimnet_sexlab_scene.ApplyDressedToActor] sid:0 Nia The Nerd clothed:False stage:1
+[09:42:34.195] [44448] [D] [NarrationTiming::`anonymous-namespace'::OnSpeechStarted] NarrationTiming: started 24005902 seq=1 open=1 lastDone=0
+[09:42:34.195] [44448] [I] [NarrationTiming::`anonymous-namespace'::OnSpeechStarted] NarrationTiming: DN->speech 1.66s speaker=Nia The Nerd(24005902) busy=0 extra=0 "Bob initiates: Bob is sexually assaulting Nia The Nerd. Nia ..." | clean n=1 mean 1.66 median 1.66 p90 1.66 min 1.66 max 1.66 | busy 0 overlapped 0 missed 0
+[09:42:34.233] [57288] [D] [NarrationTiming::`anonymous-namespace'::OnSpeechStarted] NarrationTiming: started 24005902 seq=2 open=1 lastDone=0
+[09:42:34.325] [57288] [I] [SkyrimNet_SexLab_Scene_Manager.GetThread] actor:Bob
+[09:42:34.463] [47720] [D] [NarrationTiming::`anonymous-namespace'::OnSpeechStarted] NarrationTiming: started 24005902 seq=3 open=1 lastDone=0
+[09:42:34.484] [52292] [D] [StrategyDecision::`anonymous-namespace'::BuildTimeline] StrategyDecision: timeline 30 events, first: {"actors":[4581553741539567915,5883796160205289627,5295308616386230207],"data":{"listener":"Coralyn","narration":"Bob punishes Nia The Nerd by slapping Nia The Nerd's nipples 10 times, because Nia The Nerd appears to be just letting things happen. Bob hits Nia The Nerd again and again with a stinging open hand, the last one hitting Nia The Nerd's back and nipples, and it is too much. The slap land
+[09:42:34.484] [52292] [I] [StrategyDecision::`anonymous-namespace'::Request] StrategyDecision: send 0x24005902 trigger=dialogue current=passive options=9
+[09:42:34.484] [52292] [D] [NarrationTiming::`anonymous-namespace'::OnSpeechStarted] NarrationTiming: started 24005902 seq=4 open=1 lastDone=0
+[09:42:34.484] [52292] [D] [NarrationTiming::`anonymous-namespace'::OnSpeechComplete] NarrationTiming: complete 24005902 seq=4 lastDone=1 lastDoneEnd=4
+[09:42:34.484] [52292] [I] [NarrationTiming::`anonymous-namespace'::OnSpeechComplete] NarrationTiming: response 1 complete speaker=24005902
+[09:42:34.740] [52292] [I] [StrategyDecision::`anonymous-namespace'::OnAnswer] StrategyDecision: 0x24005902 answer passive p=0.33 (kept)
+[09:42:34.817] [47668] [I] [SkyrimNet_SexLab_Utilities.RegisterEvent] event_name:Reason to Punish msg:Nia The Nerd was struggling against Bob. Nia The Nerd knows this will be punished. source:Nia The Nerd target:Bob
+[09:42:35.297] [63108] [I] [SkyrimNet_SexLab_Scene_Manager.GetThread] actor:Bob
+[09:42:35.447] [57288] [I] [skyrimnet_sexlab_scene.ApplyDressedToActor] sid:0 Bob clothed:False stage:1
+[09:42:36.307] [52292] [I] [SkyrimNet_SexLab_Scene_Manager.GetThread] actor:Bob
+[09:42:36.807] [63108] [I] [OrgasmEngine::BeginScene] OrgasmEngine: resumed scene 0 actors=2 player=true
+[09:42:37.042] [47720] [I] [SkyrimNet_SexLab_Scene_Manager.GetThread] actor:Nia The Nerd
+[09:42:37.490] [47668] [I] [OrgasmEngine::SetSceneActs] OrgasmEngine: scene 0 acts vaginal false anal true oral false
+[09:42:37.540] [47668] [I] [SkyrimNet_SexLab_Scene_Manager.GetThread] actor:Bob
+[09:42:37.573] [47720] [I] [skyrimnet_sexlab_handler_dom.SyncSceneActs] Nia The Nerd v/a/o TRUE/False/False -> TRUE/TRUE/False
+[09:42:37.740] [63108] [I] [OrgasmEngine::SetBonusInputs] OrgasmEngine: 0x24005902 bonus -0.374 (role 2 ranks -1/-1 act 2 skilled true)
+[09:42:37.907] [63108] [I] [OrgasmEngine::SetBonusInputs] OrgasmEngine: 0x14 bonus 0.307 (role 1 ranks -1/-1 act 2 skilled true)
+[09:42:38.123] [52292] [I] [skyrimnet_sexlab_handler_dom.SetSceneExpected] Nia The Nerd TRUE
+[09:42:38.473] [44448] [I] [OrgasmEngine::SetEndingTarget] OrgasmEngine: scene 0 ending lead 0x14 target 1
+[09:42:38.574] [52292] [I] [SkyrimNet_SexLab_Scene_Manager.GetThread] actor:Bob
+[09:42:38.707] [47720] [I] [skyrimnet_sexlab_scene.Victim_Hold] sid:0 holding stage:1/4 by_enjoyment:TRUE no_primary:False gate:False
+[09:42:38.757] [52292] [I] [skyrimnet_sexlab_scene.ApplySexLabVoice] sid:0 Nia The Nerd speaking:_pleasure_ voiced:TRUE
+[09:42:38.807] [47720] [I] [skyrimnet_sexlab_scene.ApplySexLabVoice] sid:0 Bob speaking:_pleasure_ voiced:TRUE
+[09:42:39.243] [44448] [I] [OrgasmEngine::`anonymous-namespace'::StageFollowPrimary] OrgasmEngine: scene 0 stage follows 0x14 enjoyment=33.4 dom=false chance=0.000 arousal=0.0 lead=0.0 band=2 floor=0: 1 -> 2/4
+[09:42:39.257] [52292] [I] [skyrimnet_sexlab_scene.Engine_MoveStage] sid:0 stage 1 -> 2/4
+[09:42:39.257] [52292] [I] [skyrimnet_sexlab_scene.Victim_Drop] sid:0 --- stage follows enjoyment, dropping the victim hold
+[09:42:39.807] [44448] [I] [SkyrimNet_SexLab_Scene_Manager.GetThread] actor:Bob
+[09:42:39.824] [52292] [I] [SkyrimNet_SexLab_Scene_Manager.FindSceneByActorInThreadScene] --- Bob sid:0 tid:0
+[09:42:39.840] [44448] [I] [skyrimnet_sexlab_scene.OnUpdate] sid:0 --- orgasm window empty, skip
+[09:42:40.074] [47720] [I] [SkyrimNet_SexLab_Scene_Manager.GetThread] actor:Nia The Nerd
+[09:42:40.090] [63108] [I] [SkyrimNet_SexLab_Scene_Manager.FindSceneByActorInThreadScene] --- Nia The Nerd sid:0 tid:0
+[09:42:40.824] [52292] [I] [SkyrimNet_SexLab_Scene_Manager.GetThread] actor:Bob
+[09:42:40.875] [44448] [I] [skyrimnet_sexlab_scene.StageStart] sid:0 stage:2/4 last:2 state:animating anim:ZapDoggy01 leadIn:False status:active
+[09:42:41.277] [44448] [I] [OrgasmEngine::BeginScene] OrgasmEngine: resumed scene 0 actors=2 player=true
+[09:42:42.074] [63108] [I] [OrgasmEngine::SetSceneActs] OrgasmEngine: scene 0 acts vaginal false anal true oral false
+[09:42:42.157] [63108] [I] [skyrimnet_sexlab_handler_dom.SyncSceneActs] Nia The Nerd v/a/o TRUE/TRUE/False -> TRUE/TRUE/False
+[09:42:42.244] [63108] [I] [OrgasmEngine::`anonymous-namespace'::StageFollowPrimary] OrgasmEngine: scene 0 stage follows 0x14 enjoyment=35.6 dom=false chance=0.000 arousal=0.0 lead=0.0 band=2 floor=0: 1 -> 2/4
+[09:42:42.324] [57288] [I] [SkyrimNet_SexLab_Scene_Manager.GetThread] actor:Bob
+[09:42:42.457] [52292] [I] [OrgasmEngine::SetBonusInputs] OrgasmEngine: 0x24005902 bonus -0.374 (role 2 ranks -1/-1 act 2 skilled true)
+[09:42:42.625] [57288] [I] [OrgasmEngine::SetBonusInputs] OrgasmEngine: 0x14 bonus 0.307 (role 1 ranks -1/-1 act 2 skilled true)
+[09:42:42.778] [57288] [I] [skyrimnet_sexlab_handler_dom.SetSceneExpected] Nia The Nerd TRUE
+[09:42:43.191] [47720] [I] [OrgasmEngine::SetStage] OrgasmEngine: scene 0 stage 2/4 stage spike +5
+[09:42:43.224] [47668] [I] [skyrimnet_sexlab_scene.Victim_Hold] sid:0 holding stage:2/4 by_enjoyment:TRUE no_primary:False gate:False
+[09:42:43.259] [47720] [I] [OrgasmEngine::`anonymous-namespace'::Tick] OrgasmEngine: dom step 0x24005902 steps=1 progress=10.4 daring=2 naivety=2 mini=0 share=0.1 prepay=false
+[09:42:43.294] [52292] [I] [skyrimnet_sexlab_scene.ApplySexLabVoice] sid:0 Nia The Nerd speaking:_pleasure_ voiced:TRUE
+[09:42:43.341] [52292] [I] [SkyrimNet_SexLab_Scene_Manager.GetThread] actor:Bob
+[09:42:43.391] [47720] [I] [SkyrimNet_SexLab_Scene_Manager.GetThread] actor:Nia The Nerd
+[09:42:43.407] [47668] [I] [skyrimnet_sexlab_scene.ApplySexLabVoice] sid:0 Bob speaking:_pleasure_ voiced:TRUE
+[09:42:43.779] [63108] [I] [skyrimnet_sexlab_handler_dom.StepRoll] Nia The Nerd base:0.381472 share:0.100000 arousal:99.756325 aroused_for:26 player:TRUE
+[09:42:44.407] [52292] [I] [OrgasmEngine::SetDomStep] OrgasmEngine: dom step bar 0x24005902 -> 99.756325 'orgasm possible, low'
+[09:42:44.407] [52292] [I] [OrgasmEngine::SetDomStep] OrgasmEngine: dom passive gain 0x24005902 -> 0.86 per step
+[09:42:44.410] [47668] [I] [InjuryEngine::Installed] InjuryEngine: installed=true
+[09:42:44.493] [52292] [I] [PapyrusBindings_WebUI::PopulateNearbyActors] PopulateNearbyActors: radius=1600 considered=15 listed=3 distSkip=13 [Stump@8196, Chicken@8526, Faendal@11283, Mudcrab@2290, Chicken@6429, Wolf@6210, Elk@3384, Cow@8738]
+[09:42:44.493] [52292] [I] [WebUI_ShowNow] WebUI Show + Focus. anyFocus=false ourFocus=false
+[09:42:44.494] [52292] [I] [UiEngine::LogViewLayout] [UI layout] show engine=Magelight host=10903 vr=0 display=3840x2160 view=8
+[09:42:44.494] [52292] [I] [UiEngine::LogViewLayout] [UI layout] show view fullscreen=true rect=0,0 3840x2160 anchor=0 uiScale=1 layer=1 visible=true
+[09:42:44.494] [52292] [I] [] DispatchMenuNoArg: WebUI_SeedSceneInfos
+[09:42:44.526] [57288] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a13 actor_count=-1 gender_match=false orgasm=0 creatures=- has_description=0 results=125 total=996
+[09:42:44.531] [57288] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a14 actor_count=1 gender_match=true orgasm=0 creatures=- has_description=0 results=22 total=996
+[09:42:44.532] [57288] [I] [] DispatchManagerMethodStrOnly: WebUI_OnResolveActorMeta
+[09:42:44.532] [57288] [I] [] HandleResolveDeviousTags id=d4 actors=1 tags= worn=false
+[09:42:44.537] [61112] [I] [skyrimnet_sexlab_scene.WebUI_TakeCancelSnapshot] sid:0 anim:ZapDoggy01 stage:2 anims:1 actors:2
+[09:42:44.557] [61112] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a15 actor_count=1 gender_match=true orgasm=0 creatures=- has_description=0 results=22 total=996
+[09:42:45.070] [61112] [I] [InitWebUI::<lambda_1>::] [UI layout] [verbose on,scale] viewport=3840x2160 dpr=1 zoom=1.7 ui_scale=1 baseline=1.700 engine=Magelight
+[09:42:45.238] [61112] [I] [PapyrusBindings_WebUI::HandleAnimDbQuery] HandleAnimDbQuery anims id=a16 actor_count=1 gender_match=true orgasm=0 creatures=- has_description=0 results=22 total=996
+[09:42:45.387] [61112] [I] [skyrimnet_sexlab_scene.BuildWebUISceneMenuState] sid:0 --- sid:0 positions:2 names:[Nia The Nerd, Bob] active:ZapDoggy01 stage:2/4
+[09:42:56.421] [61112] [I] [InjuryEngine::EnableSexualParts] InjuryEngine: enabling sexual parts
+[09:43:02.655] [61112] [I] [WebUI_Visibility_HideImpl] WebUI Unfocus + Hide. anyFocus=true
+[09:43:02.655] [61112] [I] [] DispatchHandlerBondageClosed: dispatched
+[09:43:02.655] [61112] [I] [SkyrimNet_SexLab_Handler_UDNG.TM_BondageOnWebUIClosed] --- release session
+[09:43:02.678] [44448] [I] [InitWebUI::<lambda_1>::] onSceneInfoCommit bytes=86
+[09:43:02.678] [44448] [I] [] DispatchManagerMethodStrOnly: WebUI_OnSceneInfoCommit
+[09:43:02.692] [57288] [I] [SkyrimNet_SexLab_Scene_Manager.WebUI_OnSceneInfoCommit] {"_scenes":[{"_key":"scene:0","_mode":"active","_scene_sid":0,"_restore_snapshot":1}]}
+[09:43:02.693] [57288] [I] [skyrimnet_sexlab_scene.WebUI_RestoreCancelSnapshot] sid:0 nothing to restore valid:TRUE dirty:False
+[09:43:02.859] [44448] [I] [SkyrimNet_SexLab_Scene_Manager.GetThread] actor:Bob
+[09:43:02.965] [63108] [I] [KeyHandler::ProcessEvent] KeyHandler: key dx=0x29 has no binding
+[09:43:03.372] [61112] [I] [KeyHandler::ProcessEvent] KeyHandler: key dx=0x10 has no binding

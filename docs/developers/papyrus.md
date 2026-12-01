@@ -62,7 +62,7 @@ Global functions on `Injury_Engine_Main` for other mods (SkyrimNet_SexLab Force 
 | `Int External_Heal(Actor caster, Actor target, String text, Float health, String part = "", Bool narrate = True)` | Heals `health` worth of torture points on `part` first (each point lowers every torture type on its part), then any part, and raises health to match. Narrates `text`; the heal stages narrate through the usual sync. Returns points healed |
 | `String External_PartPoints(Actor target)` | Torture points per body part as JSON (`{"total","max","parts":[{"name","points","max"}]}`, native `PartPointsJson`); `""` when the target is None. Used by SkyrimNet_SexLab's Aid / Punish torture bar |
 | `Bool External_SexualParts()` | `injury_engine.body.include_sexual_parts` |
-| `External_SetSexualParts(Bool enabled)` | `PatchConfig` of that key and applies it now |
+| `External_SetSexualParts(Bool enabled)` | `PatchConfig` of that key (JSON from native `ConfigPatchBool`; never escaped Papyrus literals, see KNOWLEDGEBASE) and applies it now |
 
 Natives behind them: `Engine.RealHit(actor, attacker, source, points)` / `Engine.HasHealth(source)` (real damage by file id), `Engine.HitPart(actor, source, part)` (a part outside the active set or the actor's sex falls back to random), `Engine.HealPart(actor, part, health)`, `Engine.PartIndex(name)`.
 

@@ -1,0 +1,3 @@
+6746:[2026-12-01 09:42:56.438] [61112] [info] [PapyrusConfigUtils.cpp:83] PatchConfig: Patching config 'Plugin_Injury_Engine' with JSON patch: {\"injury_engine\":{\"body\":{\"include_sexual_parts\":TRUE}}}
+6747:[2026-12-01 09:42:56.438] [61112] [error] [PapyrusConfigUtils.cpp:97] PatchConfig: Exception patching config 'Plugin_Injury_Engine': [json.exception.parse_error.101] parse error at line 1, column 2: syntax error while parsing object key - invalid literal; last read: '{\'; expected string literal
+6748-[2026-12-01 09:42:56.438] [61112] [info] [PapyrusConfigUtils.cpp:98] Json Patch was: {\"injury_engine\":{\"body\":{\"include_sexual_parts\":true}}}

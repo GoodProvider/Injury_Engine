@@ -1,0 +1,36 @@
+injury_engine:
+  action:
+    give_to_player: true
+    max_strikes: 10
+    require_whip: false
+  body:
+    include_sexual_parts: false
+  death:
+    soil_chance: 100
+    soil_scale: 0
+  debug:
+    verbose_logging: true
+  healing:
+    give_healing_hands: true
+    hours_per_point: 1
+    regen_rate: 10
+  narration:
+    cooldown: 8
+    death_mode: Direct Narration
+    enabled: true
+    event_ttl: 30
+    healing_mode: Direct Narration
+    health_narration_cooloff: 6
+    injury_mode: Direct Narration
+    max_distance: 15
+    torture_direct_narration_gap: 6
+    torture_maximum_break: 3
+    torture_mode: Direct Narration
+    torture_narration_window_size: 30
+  overlay:
+    enabled: true
+  ranges:
+    minor_min: 9
+whip:
+  body:
+    include_sexual_parts: true

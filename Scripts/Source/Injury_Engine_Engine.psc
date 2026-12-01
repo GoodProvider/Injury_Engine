@@ -97,6 +97,10 @@ String Function GetStateJson(Actor akActor) global native
 ; {"total","max","parts":[{"name","points","max"}]}
 String Function PartPointsJson(Actor akActor) global native
 
+; SkyrimNetApi.PatchConfig JSON for one bool setting: "a.b.c", True -> {"a":{"b":{"c":true}}}.
+; Never build JSON in Papyrus literals: this compiler keeps \" verbatim and "true" can come back as "TRUE".
+String Function ConfigPatchBool(String path, Bool value) global native
+
 ; Narration text rendered from the JSON files. noCause leaves out narration.hit.by_* (the caller's cause leads instead).
 ; Killing blows (a death within a few seconds of a real hit): the rendered death lines. DeathVictims / DeathAttackers /
 ; DeathSources are parallel to the last result.
