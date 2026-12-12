@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## [0.3.1](https://github.com/GoodProvider/Injury_Engine/releases/tag/0.3.1) — since [0.3.0](https://github.com/GoodProvider/Injury_Engine/releases/tag/0.3.0)
+
+Torture fixes release. Torture bleedout, the DOM weapon buttons, the punishment reason and the sexual parts patch were tested in game; the strike chain fixes were tested in game one by one, but the wait for the last swing before the weapons are given back has not been tested in game yet.
 
 ### Torture / action
 - A torture whose torturer lands no strike gives up after `injury_engine.action.torture_start_seconds` (new setting "Give up if the torture never starts (seconds)", default 15, 0 = never; reason `gave_up`, notification when the player gave the order). New natives `Injury_Engine_Engine.ResetLanded` / `HasLanded`.
@@ -14,6 +16,24 @@
 - Torture panel: a torturer who is already torturing gets "stop" selected and its running victim as tortured, also when the menu was opened on another actor, so switching the method keeps the victim (it had moved Sven from Nina onto Coralyn, the menu's actor).
 - Fix: on a method switch the old victim got a few more strikes with the new weapon. A slot tick that was running during the switch started a chain on the old victim; `TortureSlot.Tick` now stops when a `Finish` / `Begin` happened while it waited (`run_id`).
 - Diagnostics in `Injury_Engine.log` (verbose): each swing's length and whether a `HitFrame` came, `weaponSheathe` / `weaponDraw` graph events during a torture, the running package on each redraw.
+- Fix: torture starts were refused on a Diary of Mine captured slave. DOM stands the slave up with the life state left at bleedout; `IsDowned` now needs `g_downed`, or the life state and the graph bool `IsBleedingOut` together.
+- Torture panel: a method the actor can't use carries its reason (`!<method>:<reason>` from `Actions.MethodsFor`: `slave`, `whip`, `dom`, `spell`) and is greyed out with it. For a Diary of Mine slave, an "Allow weapons" / "Disallow weapons" button beside the method pulldown sets DOM's `should_hold_weapons` (`Actions.AllowWeapons` / `ForbidWeapons` → new script `Injury_Engine_DOM`, compiled against stubs in `Headers_Source/DOM/`; `TortureStatus` 7th field `Actions.DomWeapons`). Disallow is refused while the slave is torturing.
+- `TM_StartTorture`: clearer refusal for a downed victim.
+
+### Narration
+- Torture start and switch lines end with another mod's narration reason for the victim (StorageUtil `injury_engine.narration_reason` / `_by` / `_time` / `_wait` / `_expected`, set by SkyrimNet_DOM to the punishment reason). A start line waits while `_wait` is open, or up to 1.5 s with `_expected`. See [docs/developers/papyrus.md](docs/developers/papyrus.md).
+
+### Wounds / healing
+- Healing defaults: `injury_engine.healing.regen_rate` 75 (was 10) and `hours_per_point` 1.33 (was 1), so torture wounds heal with natural regeneration at three quarters of its speed.
+- Fix: SkyrimNet_SexLab's "enable torture sexual parts" only flipped the DLL flag; SkyrimNet rejected the settings patch, so `injury_engine.body.include_sexual_parts` stayed off. New native `Injury_Engine_Engine.ConfigPatchBool(path, value)` builds the patch JSON in C++.
+
+### SKSE / overlay
+- The overlay bar shows the actor's real damage as a red segment from the left (`real` in the overlay JSON, `RealTotal` share of max health).
+- Verbose `downed ... held:` line every 10 s while an actor is held down.
+
+### Install / settings
+- New setting "Give up if the torture never starts (seconds)" (`injury_engine.action.torture_start_seconds`, 15).
+- README: links to Precision and Accurate Projectile Collision.
 
 ## [0.3.0](https://github.com/GoodProvider/Injury_Engine/releases/tag/0.3.0) — since [0.2.3](https://github.com/GoodProvider/Injury_Engine/releases/tag/0.2.3)
 

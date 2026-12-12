@@ -1,3 +1,21 @@
+## 0.3.1
+
+### Torture
+- Fix: the whip stopped after one lash, or swung over a ducking victim.
+- Fix: after a torture was stopped, the torturer could stab the victim with their own weapon.
+- Fix: torture whip swings that grazed a bystander wounded them.
+- Bards and NPCs in scenes stop their scene while they torture or are tortured.
+- A torturer who never lands a strike gives up (new setting, 15 seconds).
+- Fix: switching the method no longer strikes the old victim or moves to another actor.
+- Fix: Diary of Mine captured slaves can be tortured again.
+- Torture option: greyed-out methods say why; Allow / Disallow weapons for Diary of Mine slaves.
+- With SkyrimNet_DOM, the first torture line says why the victim is being punished.
+
+### Wounds / healing
+- Torture wounds heal faster with natural regeneration (new defaults).
+- Fix: SkyrimNet_SexLab's "torture sexual parts" switch now stays on.
+- The overlay bar shows real damage as a red segment.
+
 ## 0.3.0
 
 ### Torture

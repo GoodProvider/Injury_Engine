@@ -1,3 +1,19 @@
+https://github.com/GoodProvider/Injury_Engine/releases/tag/0.3.1
+
+Torture fixes release. Requires SkyrimNet 0.25.0 (Beta 25) or later, SKSE, Address Library, PapyrusUtil SE and Magelight UI 1.7.1 or later; optional Precision, Accurate Projectile Collision, Diary of Mine and SkyrimNet_SexLab. The wait for the last swing before the weapons are given back is not yet tested in game.
+
+- **Whip keeps striking.** The strike chain's step in now arrives (within 3 units or after 1.5 s); a whip swing counts as a hit only on real contact, and a torturer pushed back past its stop steps in again.
+- **No stab after the stop.** `TortureSlot.Finish` waits for the open swing (new native `IsSwinging`, up to 2 s) before `DisarmTorture`, and stops a torturer / victim fight that starts anyway.
+- **Bystanders.** A running torture's whip contact no longer wounds bystanders; the victim is lashed on each swing's `HitFrame`.
+- **Scenes and bards.** `TortureSlot.StopScenes` stops scenes on both actors; bards get `BardSongsScript.StopAllSongs`, resumed when the torture ends.
+- **Give up.** New setting `injury_engine.action.torture_start_seconds` (15): a torture that lands no strike ends with reason `gave_up` (natives `ResetLanded` / `HasLanded`).
+- **Method switch.** `TortureSlot.Tick` stops when a `Finish` / `Begin` ran while it yielded (`run_id`); the panel keeps a torturer's running victim.
+- **Diary of Mine.** `IsDowned` needs the life state and graph bleedout together, so captured slaves can be tortured; panel buttons "Allow / Disallow weapons" (`Injury_Engine_DOM`); start lines carry DOM's punishment reason (`injury_engine.narration_reason` and friends).
+- **Sexual parts patch.** New native `ConfigPatchBool` builds the settings patch in C++, so SkyrimNet_SexLab's toggle sticks.
+- **Healing defaults.** `regen_rate` 75 and `hours_per_point` 1.33.
+- **Overlay.** Real damage shows as a red segment on the bar.
+
+---
 https://github.com/GoodProvider/Injury_Engine/releases/tag/0.3.0
 
 Torture actions and body part release. Requires SkyrimNet 0.25.0 (Beta 25) or later, SKSE, Address Library, PapyrusUtil SE and Magelight UI 1.7.1 or later; optional Precision, Accurate Projectile Collision, Diary of Mine and SkyrimNet_SexLab. Running tortures and body parts were tested in game during development; the .NET Script Framework crash fix is not yet verified in game.
