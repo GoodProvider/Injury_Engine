@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased
+
+### Torture / action
+- A torture whose torturer lands no strike gives up after `injury_engine.action.torture_start_seconds` (new setting "Give up if the torture never starts (seconds)", default 15, 0 = never; reason `gave_up`, notification when the player gave the order). New natives `Injury_Engine_Engine.ResetLanded` / `HasLanded`.
+- A torture stops any scene its torturer or victim is in, at the start and on every tick (`TortureSlot.StopScenes`). A scene's package beats the hold override: Sven in Riverwood's bard drum scene sheathed the lent whip between swings, cut every swing short and walked off, so no lash landed.
+- A bard torturer (or victim) has its songs stopped with vanilla `BardSongsScript.StopAllSongs` (stopping one song scene started the next, so Sven swapped his knife and fists in a loop); it plays again when the torture ends, but not on a method switch (the songs stay stopped into the new torture).
+- Fix: the whip stopped after one lash. The strike chain's step in never arrived (a 3D distance against an x / y glide) and blocked every later swing; it now arrives within 3 units or after 1.5 s.
+- Fix: most whip swings missed a ducking victim. Each swing pushes the torturer back, and from about 1.25 m the whip passed over the victim while the HitFrame lash still counted as a hit, so no step in came. Now a whip swing counts as a hit only when the whip touches the victim, and a melee torturer pushed back more than 15 units past its stop steps in before the next swing.
+- Fix: torture whip swings that grazed a bystander (Embry at the Sleeping Giant) wounded and narrated them. While a torture runs, the whip's own contact is ignored and the victim is lashed on each swing's HitFrame. Free whipping outside a torture still hurts whoever it hits. The whip enchantment also no longer clears a running torture's in-action flag, which had silently dropped the HitFrame lashes.
+- Fix: after a whip torture was stopped, Sven stabbed Nina with his own dagger and they fought. The last swing was still in the air when the torture gave his weapons back, so it landed with the dagger as a real attack (and punched a bystander on the way). Ending a torture now waits for the open swing (up to 2 s, new native `Injury_Engine_Engine.IsSwinging`) before re-equipping, and stops a fight between torturer and victim that starts anyway.
+- `TortureSlot.KeepHold`: when another package runs on the torturer, the hold override is applied again and the package and scene are traced.
+- Torture panel: a torturer who is already torturing gets "stop" selected and its running victim as tortured, also when the menu was opened on another actor, so switching the method keeps the victim (it had moved Sven from Nina onto Coralyn, the menu's actor).
+- Fix: on a method switch the old victim got a few more strikes with the new weapon. A slot tick that was running during the switch started a chain on the old victim; `TortureSlot.Tick` now stops when a `Finish` / `Begin` happened while it waited (`run_id`).
+- Diagnostics in `Injury_Engine.log` (verbose): each swing's length and whether a `HitFrame` came, `weaponSheathe` / `weaponDraw` graph events during a torture, the running package on each redraw.
+
 ## [0.3.0](https://github.com/GoodProvider/Injury_Engine/releases/tag/0.3.0) — since [0.2.3](https://github.com/GoodProvider/Injury_Engine/releases/tag/0.2.3)
 
 Torture actions and body part release. The running tortures, torture panel and Precision body parts were tested in game during development; the .NET Script Framework crash fix has not been verified in game yet.

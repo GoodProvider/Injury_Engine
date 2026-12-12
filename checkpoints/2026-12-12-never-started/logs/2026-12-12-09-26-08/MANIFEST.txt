@@ -1,0 +1,3 @@
+827094 2026-12-12 09:59:27.543038600 -0800 C:/Users/bhuff/OneDrive/Documents/my games/Skyrim Special Edition/Logs/Script/Papyrus.0.log
+298367 2026-12-12 09:59:27.453235700 -0800 C:/Users/bhuff/OneDrive/Documents/my games/Skyrim Special Edition/SKSE/Injury_Engine.log
+351296 2026-12-12 09:26:08.108262400 -0800 C:/Users/bhuff/OneDrive/Documents/my games/Skyrim Special Edition/Logs/Script/Papyrus.1.log  (the 09:20-09:26 test session; Papyrus.0.log and Injury_Engine.log here are the later 09:30-09:59 session, no torture: the 09:21 Injury_Engine.log was overwritten before the copy)

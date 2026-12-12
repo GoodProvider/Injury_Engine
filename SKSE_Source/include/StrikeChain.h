@@ -40,6 +40,11 @@ namespace StrikeChain
     void Start(RE::Actor* attacker, RE::Actor* victim, bool whip, RE::SpellItem* spell, float reach, std::int32_t maxSwings = 0);
     void Stop(RE::Actor* attacker);
     bool IsStriking(RE::Actor* attacker);
+    // Whether attacker's strikes reached the victim since ResetLanded: a whip HitFrame (a lash), a real melee hit, a
+    // missed punch / slap landed directly, a real or direct spell tick. Kept when the chain stops (a walk-away); the
+    // torture slot gives up when nothing landed within injury_engine.action.torture_start_seconds.
+    void ResetLanded(RE::Actor* attacker);
+    bool HasLanded(RE::Actor* attacker);
     std::int32_t SwingCount(RE::Actor* attacker);
 
     // A real melee hit of attacker on victim (TESHitEvent): the running swing connected. kMissesToClose swings in a

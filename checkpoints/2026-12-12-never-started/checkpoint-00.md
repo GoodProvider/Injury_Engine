@@ -1,0 +1,1 @@
+non dom slave asked to torture. equipped whip. walked to tortured. unequipped whip, walked in circle. requipped whip, unequipped whip, walked in circle. this continued until I quit the game.

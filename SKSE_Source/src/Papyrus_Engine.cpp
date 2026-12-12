@@ -524,6 +524,27 @@ namespace
         return StrikeChain::IsStriking(attacker);
     }
 
+    // True while the actor's attack (any swing, bash or draw-attack) is not over: TortureSlot.Finish waits for it
+    // before swapping the hands back, else the open swing lands with the restored weapon (a real, hostile hit).
+    bool IsSwinging(RE::StaticFunctionTag*, RE::Actor* a)
+    {
+        if (!a) {
+            return false;
+        }
+        const auto* state = a->AsActorState();
+        return state && state->GetAttackState() != RE::ATTACK_STATE_ENUM::kNone;
+    }
+
+    void ResetLanded(RE::StaticFunctionTag*, RE::Actor* attacker)
+    {
+        StrikeChain::ResetLanded(attacker);
+    }
+
+    bool HasLanded(RE::StaticFunctionTag*, RE::Actor* attacker)
+    {
+        return StrikeChain::HasLanded(attacker);
+    }
+
     std::int32_t SwingCount(RE::StaticFunctionTag*, RE::Actor* attacker)
     {
         return StrikeChain::SwingCount(attacker);
@@ -610,7 +631,10 @@ bool Register_Engine_Functions(RE::BSScript::IVirtualMachine* a_vm)
     a_vm->RegisterFunction("StartStrikes", s, StartStrikes);
     a_vm->RegisterFunction("StopStrikes", s, StopStrikes);
     a_vm->RegisterFunction("IsStriking", s, IsStriking);
+    a_vm->RegisterFunction("IsSwinging", s, IsSwinging);
     a_vm->RegisterFunction("SwingCount", s, SwingCount);
+    a_vm->RegisterFunction("ResetLanded", s, ResetLanded);
+    a_vm->RegisterFunction("HasLanded", s, HasLanded);
     a_vm->RegisterFunction("TakeLashes", s, TakeLashes);
     return true;
 }

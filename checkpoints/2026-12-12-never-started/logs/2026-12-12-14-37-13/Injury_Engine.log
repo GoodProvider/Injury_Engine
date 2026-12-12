@@ -1,0 +1,1283 @@
+[14:31:14] Injury_Engine loading
+[14:31:14] MagicTarget::AddTarget hooks installed
+[14:31:14] ActorValueOwner::ModActorValue hooks installed
+[14:31:14] ValueModifierEffect::ModifyActorValue hooks installed (plain, dual and absorb)
+[14:31:14] GetFactionFightReaction hook installed
+[14:31:14] ProcessHitData hook installed
+[14:31:14] Actor::HandleHealthDamage hooks installed
+[14:31:14] Papyrus functions registered
+[14:31:41] injuries: loading from C:\Skyrim\dev\skyrim\data\SKSE\Plugins\Injury_Engine\injuries
+[14:31:41] injuries: loaded whipping.json (whipping, model torture)
+[14:31:41] injuries: loaded arrow.json (arrow, model health)
+[14:31:41] injuries: loaded blood_magic.json (blood_magic, model health)
+[14:31:41] injuries: loaded bludgeoning.json (bludgeoning, model health)
+[14:31:41] injuries: loaded burning.json (burning, model health)
+[14:31:41] injuries: loaded clawing.json (clawing, model health)
+[14:31:41] injuries: loaded draining.json (draining, model health)
+[14:31:41] injuries: loaded drowning.json (drowning, model health)
+[14:31:41] injuries: loaded falling.json (falling, model torture)
+[14:31:41] injuries: loaded falling.json (falling_real, model health)
+[14:31:41] injuries: loaded fire.json (fire, model torture)
+[14:31:41] injuries: loaded freezing.json (freezing, model health)
+[14:31:41] injuries: loaded frost.json (frost, model torture)
+[14:31:41] injuries: loaded generic.json (generic, model health)
+[14:31:41] injuries: loaded mauling.json (mauling, model health)
+[14:31:41] injuries: loaded piercing.json (piercing, model health)
+[14:31:41] injuries: loaded pinching.json (pinching, model torture)
+[14:31:41] injuries: loaded poisoning.json (poisoning, model health)
+[14:31:41] injuries: loaded pulling.json (pulling, model torture)
+[14:31:41] injuries: loaded punching.json (punching, model torture)
+[14:31:41] injuries: loaded shock.json (shock, model torture)
+[14:31:41] injuries: loaded shocking.json (shocking, model health)
+[14:31:41] injuries: loaded slapping.json (slapping, model torture)
+[14:31:41] injuries: loaded slashing.json (slashing, model health)
+[14:31:41] injuries: group humanoid part graph: 10 links
+[14:31:41] injuries: 26 classify rules
+[14:31:41] injuries: group beast_humanoid part graph: 5 links
+[14:31:41] injuries: group beast_humanoid loaded (7 parts: 6 core, 0 sexual, lungs yes; 5 own files; disabled 0)
+[14:31:41] injuries: group bird part graph: 4 links
+[14:31:41] injuries: group bird loaded (6 parts: 5 core, 0 sexual, lungs yes; 5 own files; disabled 0)
+[14:31:41] injuries: group construct part graph: 5 links
+[14:31:41] injuries: group construct loaded (6 parts: 6 core, 0 sexual, lungs no; 5 own files; disabled 0)
+[14:31:41] injuries: group crustacean part graph: 4 links
+[14:31:41] injuries: group crustacean loaded (5 parts: 5 core, 0 sexual, lungs no; 5 own files; disabled 0)
+[14:31:41] injuries: group dragon part graph: 11 links
+[14:31:41] injuries: group dragon loaded (12 parts: 11 core, 0 sexual, lungs yes; 5 own files; disabled 0)
+[14:31:41] injuries: group dragon_skeletal part graph: 11 links
+[14:31:41] injuries: group dragon_skeletal loaded (11 parts: 11 core, 0 sexual, lungs no; 5 own files; disabled 0)
+[14:31:41] injuries: group dragon_undead part graph: 11 links
+[14:31:41] injuries: group dragon_undead loaded (11 parts: 11 core, 0 sexual, lungs no; 5 own files; disabled 0)
+[14:31:41] injuries: group elemental part graph: 4 links
+[14:31:41] injuries: group elemental loaded (5 parts: 5 core, 0 sexual, lungs no; 5 own files; disabled 0)
+[14:31:41] injuries: group fish part graph: 3 links
+[14:31:41] injuries: group fish loaded (4 parts: 4 core, 0 sexual, lungs no; 5 own files; disabled 0)
+[14:31:41] injuries: group humanoid_undead part graph: 10 links
+[14:31:41] injuries: group humanoid_undead loaded (11 parts: 6 core, 5 sexual, lungs no; 5 own files; disabled 0)
+[14:31:41] injuries: group humanoid_vampire part graph: 11 links
+[14:31:41] injuries: group humanoid_vampire loaded (13 parts: 7 core, 5 sexual, lungs yes; 5 own files; disabled 0)
+[14:31:41] injuries: group humanoid_werewolf part graph: 11 links
+[14:31:41] injuries: group humanoid_werewolf loaded (13 parts: 7 core, 5 sexual, lungs yes; 11 own files; disabled 0)
+[14:31:41] injuries: group insectoid part graph: 11 links
+[14:31:41] injuries: group insectoid loaded (12 parts: 7 core, 5 sexual, lungs no; 11 own files; disabled 0)
+[14:31:41] injuries: group plant part graph: 5 links
+[14:31:41] injuries: group plant loaded (6 parts: 6 core, 0 sexual, lungs no; 5 own files; disabled 0)
+[14:31:41] injuries: group quadruped part graph: 6 links
+[14:31:41] injuries: group quadruped loaded (8 parts: 7 core, 0 sexual, lungs yes; 7 own files; disabled 0)
+[14:31:41] injuries: group spectral_dragon part graph: 11 links
+[14:31:41] injuries: group spectral_dragon loaded (11 parts: 11 core, 0 sexual, lungs no; 5 own files; disabled 0)
+[14:31:41] injuries: group spirit part graph: 3 links
+[14:31:41] injuries: group spirit loaded (4 parts: 4 core, 0 sexual, lungs no; 5 own files; disabled 0)
+[14:31:41] injuries: group tentacled part graph: 2 links
+[14:31:41] injuries: group tentacled loaded (3 parts: 3 core, 0 sexual, lungs no; 5 own files; disabled 0)
+[14:31:41] injuries: races.json: 46 races, 1 strip prefixes, 52 race forms, 72 contains rules, 7 keyword rules, 2 actors, default humanoid
+[14:31:41] race dump: Dragonborn.esm 04024038 DLC2BoarRace -> quadruped (contains boar)
+[14:31:41] race dump: Dragonborn.esm 0401A50A DLC2ThirskRieklingRace -> humanoid (default)
+[14:31:41] race dump: Dragonborn.esm 04017F44 DLC2RieklingRace -> humanoid (race)
+[14:31:41] race dump: Dragonborn.esm 040179CF DLC2MountedRieklingRace -> humanoid (default)
+[14:31:41] race dump: Skyrim.esm 000B214B dunMiddenEmptyRace -> humanoid (default)
+[14:31:41] race dump: ccbgssse040-advobgobs.esl FE021800 ccBGSSSE040_GoblinRace -> humanoid (default)
+[14:31:41] race dump: ccbgssse040-advobgobs.esl FE021807 ccBGSSSE040_GoblinRaceDuplicate -> humanoid (default)
+[14:31:41] race dump: Dragonborn.esm 0403C35F DLC2FakeCoffinRace -> humanoid (default)
+[14:31:41] race dump: ccbgssse018-shadowrend.esl FE010824 BGSSSE018_ArgonianRaceDoppelganger -> humanoid (keywords)
+[14:31:41] race dump: Skyrim.esm 00013740 ArgonianRace -> humanoid (race)
+[14:31:41] race dump: Skyrim.esm 0008883A ArgonianRaceVampire -> humanoid (race)
+[14:31:41] race dump: Skyrim.esm 000131E7 BearBrownRace -> quadruped (race_form)
+[14:31:41] race dump: Skyrim.esm 0008883C BretonRaceVampire -> humanoid (race)
+[14:31:41] race dump: Skyrim.esm 00108272 BretonRaceChildVampire -> humanoid (race)
+[14:31:41] race dump: Skyrim.esm 0002C65C BretonRaceChild -> humanoid (keywords)
+[14:31:41] race dump: Skyrim.esm 00097A3D DA13AfflictedRace -> humanoid (keywords)
+[14:31:41] race dump: Skyrim.esm 00013741 BretonRace -> humanoid (race)
+[14:31:41] race dump: Skyrim.esm 000131E8 BearBlackRace -> quadruped (race_form)
+[14:31:41] race dump: Dawnguard.esm 02015136 DLC1_BF_ChaurusRace -> insectoid (contains chaurus)
+[14:31:41] race dump: Skyrim.esm 000A5601 ChaurusReaperRace -> insectoid (race)
+[14:31:41] race dump: Skyrim.esm 000131EB ChaurusRace -> insectoid (race)
+[14:31:41] race dump: Dawnguard.esm 020051FB DLC1ChaurusHunterRace -> insectoid (race_form)
+[14:31:41] race dump: nwsFollowerFramework.esp 2341F943 nwsFollowerContainerRace -> humanoid (default)
+[14:31:41] race dump: ccbgssse025-advdsgs.esm 0C1B6918 ccBGSSSE025_CorruptedSprigganRaceMania -> plant (contains spriggan)
+[14:31:41] race dump: ccbgssse025-advdsgs.esm 0C1B691F ccBGSSSE025_CorruptedSprigganRaceDementia -> plant (contains spriggan)
+[14:31:41] race dump: KuroneFollowers.esp FE04F87F UUU_WoodElfRace_Coco -> humanoid (keywords)
+[14:31:41] race dump: KuroneFollowers.esp FE04F880 GGG_RedguardRace_Ela -> humanoid (keywords)
+[14:31:41] race dump: KuroneFollowers.esp FE04F87C QQQ_HighElfRace_Ina -> humanoid (keywords)
+[14:31:41] race dump: KuroneFollowers.esp FE04F87D VVV_NordRace_Kyrie -> humanoid (keywords)
+[14:31:41] race dump: KuroneFollowers.esp FE04FD61 KKK_DarkElfRace_Lamia -> humanoid (keywords)
+[14:31:41] race dump: KuroneFollowers.esp FE04F881 TTT_NordRace_Lili -> humanoid (keywords)
+[14:31:41] race dump: KuroneFollowers.esp FE04F87B NNN_ImperialRace_Nina -> humanoid (keywords)
+[14:31:41] race dump: KuroneFollowers.esp FE04F87A JJJ_ImperialRace_sasha -> humanoid (keywords)
+[14:31:41] race dump: KuroneFollowers.esp FE04F879 MMM_ImperialRace_saya -> humanoid (keywords)
+[14:31:41] race dump: KuroneFollowers.esp FE04F87E YYY_BretonRace_Yumi -> humanoid (keywords)
+[14:31:41] race dump: Skyrim.esm 00013742 DarkElfRace -> humanoid (race)
+[14:31:41] race dump: Skyrim.esm 0008883D DarkElfRaceVampire -> humanoid (race)
+[14:31:41] race dump: ccbgssse025-advdsgs.esm 0C000817 ccBGSSSE025_DarkSeducerRace -> humanoid (keywords)
+[14:31:41] race dump: Dawnguard.esm 02003D02 DLC1DeathHoundCompanionRace -> quadruped (race_form)
+[14:31:41] race dump: Skyrim.esm 00104F45 WhiteStagRace -> quadruped (race_form)
+[14:31:41] race dump: Dawnguard.esm 0200D0B2 DLC1DeerGlowRace -> quadruped (contains deer)
+[14:31:41] race dump: Skyrim.esm 000CF89B DeerRace -> quadruped (contains deer)
+[14:31:41] race dump: Skyrim.esm 000131ED ElkRace -> quadruped (contains elk)
+[14:31:41] race dump: Skyrim.esm 00000019 DefaultRace -> humanoid (default)
+[14:31:41] race dump: Skyrim.esm 000F905F MG07DogRace -> quadruped (contains dog)
+[14:31:41] race dump: Skyrim.esm 000CD657 DA03BarbasDogRace -> quadruped (contains dog)
+[14:31:41] race dump: Dawnguard.esm 0200C5F0 DLC1DeathHoundRace -> quadruped (contains deathhound)
+[14:31:41] race dump: Dawnguard.esm 02018B36 DLC1HuskyBareRace -> quadruped (contains husky)
+[14:31:41] race dump: Dawnguard.esm 02018B33 DLC1HuskyArmoredRace -> quadruped (race_form)
+[14:31:41] race dump: Skyrim.esm 000F1AC4 DogCompanionRace -> quadruped (contains dog)
+[14:31:41] race dump: Skyrim.esm 000131EE DogRace -> quadruped (contains dog)
+[14:31:41] race dump: Dawnguard.esm 02003D01 DLC1HuskyArmoredCompanionRace -> quadruped (contains husky)
+[14:31:41] race dump: Dawnguard.esm 020122B7 DLC1HuskyBareCompanionRace -> quadruped (contains husky)
+[14:31:41] race dump: Update.esm 01002F93 ccBGSSSE036_BoneWolfCompanionRace -> quadruped (contains wolf)
+[14:31:41] race dump: Skyrim.esm 000EBE18 SkeletonNecroPriestRace -> humanoid_undead (contains skeleton)
+[14:31:41] race dump: Skyrim.esm 000131EF DragonPriestRace -> humanoid_undead (race)
+[14:31:41] race dump: ccvsvsse003-necroarts.esl FE03780C ccVSVSSE003_LichRace -> humanoid_undead (contains lich)
+[14:31:41] race dump: Dragonborn.esm 0403911A DLC2AcolyteDragonPriestRace -> humanoid_undead (race_form)
+[14:31:41] race dump: Skyrim.esm 001052A3 UndeadDragonRace -> dragon_skeletal (race_form)
+[14:31:41] race dump: Dragonborn.esm 0402C88C DLC2DragonBlackRace -> dragon (contains dragon)
+[14:31:41] race dump: Dragonborn.esm 0402C88B DragonBlackRace -> dragon (contains dragon)
+[14:31:41] race dump: Skyrim.esm 00012E82 DragonRace -> dragon (race)
+[14:31:41] race dump: Dawnguard.esm 020117DE DLC1UndeadDragonRace -> dragon_skeletal (race)
+[14:31:41] race dump: Skyrim.esm 000E7713 AlduinRace -> dragon (keywords)
+[14:31:41] race dump: Dragonborn.esm 0402A6FD DLC2HulkingDraugrRace -> humanoid_undead (contains draugr)
+[14:31:41] race dump: Skyrim.esm 00000D53 DraugrRace -> humanoid_undead (race)
+[14:31:41] race dump: Dawnguard.esm 0200894D DLC1SoulCairnSkeletonArmorRace -> humanoid_undead (contains skeleton)
+[14:31:41] race dump: Dragonborn.esm 0401B637 DLC2AshSpawnRace -> humanoid_undead (race_form)
+[14:31:41] race dump: Dawnguard.esm 0200483B testDraugrRace -> humanoid_undead (contains draugr)
+[14:31:41] race dump: Dawnguard.esm 020023E2 SkeletonArmorRace -> humanoid_undead (contains skeleton)
+[14:31:41] race dump: Skyrim.esm 000F71DC DraugrMagicRace -> humanoid_undead (race)
+[14:31:41] race dump: Dawnguard.esm 02007AF3 DLC1SoulCairnKeeperRace -> humanoid (default)
+[14:31:41] race dump: Dragonborn.esm 04035538 DLC2DremoraRace -> humanoid (keywords)
+[14:31:41] race dump: Skyrim.esm 000131F0 DremoraRace -> humanoid (race)
+[14:31:41] race dump: Skyrim.esm 000131F1 DwarvenCenturionRace -> construct (race)
+[14:31:41] race dump: ccbgssse010-petdwarvenarmoredmudcrab.esl FE006800 ccBGSSSE010_PetDwarvenMudcrabRace -> construct (contains dwarven)
+[14:31:41] race dump: Dragonborn.esm 0402B014 DLC2DwarvenBallistaRace -> construct (contains dwarven)
+[14:31:41] race dump: Skyrim.esm 000131F2 DwarvenSphereRace -> construct (race)
+[14:31:41] race dump: ccafdsse001-dwesanctuary.esm 0E000800 ccAARSSE001DwarvenSpherePetRace -> construct (contains dwarven)
+[14:31:41] race dump: ccafdsse001-dwesanctuary.esm 0E000802 ccAARSSE001DwarvenSpiderPetRace -> construct (contains dwarven)
+[14:31:41] race dump: Skyrim.esm 000131F3 DwarvenSpiderRace -> construct (race)
+[14:31:41] race dump: ccbgssse025-advdsgs.esm 0C000A76 ccBGSSSE025_ElytraRace -> insectoid (contains elytra)
+[14:31:41] race dump: ccbgssse025-advdsgs.esm 0C000A52 ccBGSSSE025_ElytraRace_PET -> insectoid (contains elytra)
+[14:31:41] race dump: Skyrim.esm 000B6F95 MagicAnomalyRace -> humanoid (default)
+[14:31:41] race dump: Skyrim.esm 000131F4 FalmerRace -> humanoid (race)
+[14:31:41] race dump: Dawnguard.esm 0201AACC FalmerFrozenVampRace -> humanoid (default)
+[14:31:41] race dump: Skyrim.esm 000131F5 AtronachFlameRace -> elemental (race_form)
+[14:31:41] race dump: ccvsvsse002-pets.esl FE01580E ccVSVSSE002_FoxRace -> quadruped (contains fox)
+[14:31:41] race dump: Skyrim.esm 00109C7C FoxRace -> quadruped (race_form)
+[14:31:41] race dump: Skyrim.esm 000131F6 AtronachFrostRace -> elemental (race_form)
+[14:31:41] race dump: Skyrim.esm 000131F8 FrostbiteSpiderRace -> insectoid (race)
+[14:31:41] race dump: Skyrim.esm 0004E507 FrostbiteSpiderRaceGiant -> insectoid (race)
+[14:31:41] race dump: Dragonborn.esm 04027483 DLC2ExpSpiderPackmuleRace -> insectoid (contains spider)
+[14:31:41] race dump: Skyrim.esm 00053477 FrostbiteSpiderRaceLarge -> insectoid (race)
+[14:31:41] race dump: Dragonborn.esm 04014449 DLC2ExpSpiderBaseRace -> insectoid (contains spider)
+[14:31:41] race dump: ccvsvsse002-pets.esl FE015811 ccVSVSSE002_SpiderRace -> insectoid (contains spider)
+[14:31:41] race dump: Dawnguard.esm 02019D86 DLC1GargoyleVariantGreenRace -> elemental (contains gargoyle)
+[14:31:41] race dump: Dawnguard.esm 02010D00 DLC1GargoyleVariantBossRace -> elemental (race_form)
+[14:31:41] race dump: Dawnguard.esm 0200A2C6 DLC1GargoyleRace -> elemental (contains gargoyle)
+[14:31:41] race dump: Dragonborn.esm 0401CAD8 DLC2GhostFrostGiantRace -> spirit (contains ghost)
+[14:31:41] race dump: ccvsvsse003-necroarts.esl FE03780E ccVSVSSE003_BoneColossusRace -> humanoid_undead (contains bonecolossus)
+[14:31:41] race dump: Skyrim.esm 000CAE13 C00GiantOutsideWhiterunRace -> humanoid (default)
+[14:31:41] race dump: Skyrim.esm 000131F9 GiantRace -> humanoid (race)
+[14:31:41] race dump: ccvsvsse002-pets.esl FE015812 ccVSVSSE002_GoatRace -> quadruped (contains goat)
+[14:31:41] race dump: Skyrim.esm 0006FC4A GoatDomesticsRace -> quadruped (contains goat)
+[14:31:41] race dump: Skyrim.esm 000131FA GoatRace -> quadruped (race_form)
+[14:31:41] race dump: ccbgssse025-advdsgs.esm 0C000816 ccBGSSSE025_GoldenSaintRace -> humanoid (keywords)
+[14:31:41] race dump: Skyrim.esm 000131FB HagravenRace -> humanoid (race)
+[14:31:41] race dump: Skyrim.esm 00013743 HighElfRace -> humanoid (race)
+[14:31:41] race dump: Dawnguard.esm 0200377D SnowElfRace -> humanoid (keywords)
+[14:31:41] race dump: Skyrim.esm 00088840 HighElfRaceVampire -> humanoid (race)
+[14:31:41] race dump: Skyrim.esm 0004E785 CowRace -> quadruped (race_form)
+[14:31:41] race dump: Dragonborn.esm 0401DCB9 DLC2SeekerRace -> tentacled (race_form)
+[14:31:41] race dump: Skyrim.esm 000131FC HorkerRace -> quadruped (race_form)
+[14:31:41] race dump: ccbgssse001-fish.esm 06000BFC ccBGSSSE001_HorkerRaceVampire -> quadruped (contains horker)
+[14:31:41] race dump: Skyrim.esm 000DE505 CartHorseRace -> quadruped (contains horse)
+[14:31:41] race dump: ccvsvsse001-winter.esl FE01ED61 ccVSVSSE001_ReindeerRace -> quadruped (contains deer)
+[14:31:41] race dump: Skyrim.esm 000131FD HorseRace -> quadruped (race_form)
+[14:31:41] race dump: Skyrim.esm 000131FE IceWraithRace -> spirit (race_form)
+[14:31:41] race dump: Dragonborn.esm 04029EE7 DLC2dunKarstaagIceWraithRace -> spirit (contains icewraith)
+[14:31:41] race dump: Skyrim.esm 0002C659 ImperialRaceChild -> humanoid (keywords)
+[14:31:41] race dump: Skyrim.esm 00013744 ImperialRace -> humanoid (race)
+[14:31:41] race dump: Skyrim.esm 00088844 ImperialRaceVampire -> humanoid (race)
+[14:31:41] race dump: Skyrim.esm 00071E6A InvisibleRace -> humanoid (keywords)
+[14:31:41] race dump: ccbgssse018-shadowrend.esl FE010828 BGSSSE018_KhajiitRaceDoppelganger -> humanoid (keywords)
+[14:31:41] race dump: Skyrim.esm 00013745 KhajiitRace -> humanoid (race)
+[14:31:41] race dump: Skyrim.esm 00088845 KhajiitRaceVampire -> humanoid (race)
+[14:31:41] race dump: Dragonborn.esm 04014495 DLC2LurkerRace -> beast_humanoid (race_form)
+[14:31:41] race dump: Skyrim.esm 000131FF MammothRace -> quadruped (race_form)
+[14:31:41] race dump: ccbgssse001-fish.esm 060FEC48 ccBGSSSE001_MudcrabRaceFlamingPot -> crustacean (contains mudcrab)
+[14:31:41] race dump: ccbgssse001-fish.esm 0600081B ccBGSSSE001_MudcrabRaceFrenzied -> crustacean (contains mudcrab)
+[14:31:41] race dump: Dragonborn.esm 0401B647 DLC2MudcrabSolstheimRace -> crustacean (contains mudcrab)
+[14:31:41] race dump: Skyrim.esm 000BA545 MudcrabRace -> crustacean (race_form)
+[14:31:41] race dump: ccbgssse001-fish.esm 06033A4F ccBGSSSE001_ViriyaMudcrabPetRace -> crustacean (contains mudcrab)
+[14:31:41] race dump: Dragonborn.esm 04028580 DLC2NetchCalfRace -> tentacled (contains netch)
+[14:31:41] race dump: Dragonborn.esm 0401FEB8 DLC2NetchRace -> tentacled (race_form)
+[14:31:41] race dump: Update.esm 01002F74 ccBGSSSE035_NixHoundCompanionRace -> quadruped (contains hound)
+[14:31:41] race dump: ccbgssse035-petnhound.esl FE011861 ccBGSSSE035_NixHoundEnemyRace -> quadruped (contains hound)
+[14:31:41] race dump: ccbgssse018-shadowrend.esl FE010829 BGSSSE018_NordRaceDoppelganger -> humanoid (keywords)
+[14:31:41] race dump: Dawnguard.esm 02004D31 TestRace -> humanoid (keywords)
+[14:31:41] race dump: Skyrim.esm 00013746 NordRace -> humanoid (race)
+[14:31:41] race dump: Skyrim.esm 0007EAF3 NordRaceAstrid -> humanoid (keywords)
+[14:31:41] race dump: SkadiFollower.esp FE04C85F SkadiRace -> humanoid (keywords)
+[14:31:41] race dump: Skyrim.esm 00088794 NordRaceVampire -> humanoid (race)
+[14:31:41] race dump: Skyrim.esm 0010760A ManakinRace -> humanoid (keywords)
+[14:31:41] race dump: Dawnguard.esm 0200E88A DLC1NordRace -> humanoid (keywords)
+[14:31:41] race dump: Dragonborn.esm 0403CA97 DLC2MiraakRace -> humanoid (default)
+[14:31:41] race dump: Skyrim.esm 0002C65B NordRaceChild -> humanoid (keywords)
+[14:31:41] race dump: Skyrim.esm 000A82BA ElderRaceVampire -> humanoid (race)
+[14:31:41] race dump: Skyrim.esm 00067CD8 ElderRace -> humanoid (race)
+[14:31:41] race dump: ccbgssse018-shadowrend.esl FE01082A BGSSSE018_OrcRaceDoppelganger -> humanoid (keywords)
+[14:31:41] race dump: Skyrim.esm 000A82B9 OrcRaceVampire -> humanoid (race)
+[14:31:41] race dump: Skyrim.esm 00013747 OrcRace -> humanoid (race)
+[14:31:41] race dump: ccvsvsse002-pets.esl FE01580F ccVSVSSE002_RabbitRace -> quadruped (contains rabbit)
+[14:31:41] race dump: Skyrim.esm 0006DC99 HareRace -> quadruped (race_form)
+[14:31:41] race dump: Skyrim.esm 000A919D ChickenRace -> bird (race_form)
+[14:31:41] race dump: Skyrim.esm 00013748 RedguardRace -> humanoid (race)
+[14:31:41] race dump: Skyrim.esm 00088846 RedguardRaceVampire -> humanoid (race)
+[14:31:41] race dump: Skyrim.esm 0002C65A RedguardRaceChild -> humanoid (keywords)
+[14:31:41] race dump: Dawnguard.esm 0200D0B6 DLC1SabreCatGlowRace -> quadruped (race_form)
+[14:31:41] race dump: Skyrim.esm 00013200 SabreCatRace -> quadruped (contains sabrecat)
+[14:31:41] race dump: Dragonborn.esm 0401B658 DLC2AshHopperRace -> insectoid (race_form)
+[14:31:41] race dump: ccvsvsse002-pets.esl FE015810 ccVSVSSE002_SkeeverRace -> quadruped (contains skeever)
+[14:31:41] race dump: Skyrim.esm 00013201 SkeeverRace -> quadruped (contains skeever)
+[14:31:41] race dump: Skyrim.esm 000C3EDF SkeeverWhiteRace -> quadruped (race_form)
+[14:31:41] race dump: Dawnguard.esm 02006AFA DLC1SoulCairnSkeletonNecroRace -> humanoid_undead (contains skeleton)
+[14:31:41] race dump: Dragonborn.esm 0403CECB DLC2RigidSkeletonRace -> humanoid_undead (contains skeleton)
+[14:31:41] race dump: ccvsvsse003-necroarts.esl FE03780D ccVSVSSE003_TorturedShadeRace -> humanoid (default)
+[14:31:41] race dump: Dawnguard.esm 02019FD3 DLC1BlackSkeletonRace -> humanoid_undead (contains skeleton)
+[14:31:41] race dump: Skyrim.esm 000B9FD7 RigidSkeletonRace -> humanoid_undead (contains skeleton)
+[14:31:41] race dump: Skyrim.esm 000B7998 skeletonRace -> humanoid_undead (race)
+[14:31:41] race dump: Skyrim.esm 000EB872 SkeletonNecroRace -> humanoid_undead (race)
+[14:31:41] race dump: Dawnguard.esm 0200A94B DLC01SoulCairnBonemanRace -> humanoid_undead (contains boneman)
+[14:31:41] race dump: Skyrim.esm 00013203 SlaughterfishRace -> fish (race_form)
+[14:31:41] race dump: Skyrim.esm 000131E9 BearSnowRace -> quadruped (race_form)
+[14:31:41] race dump: Dawnguard.esm 020117F4 DLC1TrollFrostRaceArmored -> beast_humanoid (race_form)
+[14:31:41] race dump: Skyrim.esm 00013206 TrollFrostRace -> beast_humanoid (contains troll)
+[14:31:41] race dump: Skyrim.esm 00013202 SabreCatSnowyRace -> quadruped (race_form)
+[14:31:41] race dump: Dragonborn.esm 0401F98F dlc2SpectralDragonRace -> spectral_dragon (race_form)
+[14:31:41] race dump: Dragonborn.esm 0401B644 DLC2SprigganBurntRace -> plant (contains spriggan)
+[14:31:41] race dump: Dawnguard.esm 02013B77 SprigganEarthMotherRace -> plant (contains spriggan)
+[14:31:41] race dump: Skyrim.esm 00013204 SprigganRace -> plant (contains spriggan)
+[14:31:41] race dump: Skyrim.esm 000F3903 SprigganMatronRace -> plant (race_form)
+[14:31:41] race dump: Dragonborn.esm 04027BFC dlc2AshGuardianRace -> elemental (race_form)
+[14:31:41] race dump: Skyrim.esm 000131F7 AtronachStormRace -> elemental (contains atronach)
+[14:31:41] race dump: Dawnguard.esm 02015C34 DLC1LD_ForgemasterRace -> construct (race_form)
+[14:31:41] race dump: Dawnguard.esm 020117F5 DLC1TrollRaceArmored -> beast_humanoid (race_form)
+[14:31:41] race dump: Skyrim.esm 00013205 TrollRace -> beast_humanoid (contains troll)
+[14:31:41] race dump: Dawnguard.esm 0200283A DLC1VampireBeastRace -> humanoid_vampire (race)
+[14:31:41] race dump: ccbgssse069-contest.esl FE036829 ccBGSSSE069_FrostbiteSpiderRaceGiant -> insectoid (contains spider)
+[14:31:41] race dump: Skyrim.esm 000CDD84 WerewolfBeastRace -> humanoid_werewolf (race)
+[14:31:41] race dump: Dragonborn.esm 0401E17B DLC2WerebearBeastRace -> humanoid_werewolf (race)
+[14:31:41] race dump: ccbgssse067-daedinv.esm 0B1DB955 ccBGSSSE067_WightRace -> humanoid_undead (contains wight)
+[14:31:41] race dump: Skyrim.esm 000F1182 WispShadeRace -> spirit (contains wisp)
+[14:31:41] race dump: Skyrim.esm 00013208 WispRace -> spirit (race_form)
+[14:31:41] race dump: ccvsvsse003-necroarts.esl FE03780F ccVSVSSE003_WailingWraithRace -> spirit (contains wraith)
+[14:31:41] race dump: Dragonborn.esm 04029EFC DLC2dunInstrumentsRace -> humanoid (default)
+[14:31:41] race dump: Dawnguard.esm 02002AE0 DLC1SoulCairnSoulWispRace -> spirit (race_form)
+[14:31:41] race dump: Skyrim.esm 00013209 WitchlightRace -> spirit (contains witchlight)
+[14:31:41] race dump: Skyrim.esm 0009AA3C SwarmRace -> humanoid (default)
+[14:31:41] race dump: Skyrim.esm 0009AA44 SprigganSwarmRace -> plant (contains spriggan)
+[14:31:41] race dump: Skyrim.esm 0001320A WolfRace -> quadruped (race_form)
+[14:31:41] race dump: Skyrim.esm 00106C10 C06WolfSpiritRace -> quadruped (contains wolf)
+[14:31:41] race dump: ccbgssse018-shadowrend.esl FE01082B BGSSSE018_WoodElfRaceDoppelganger -> humanoid (keywords)
+[14:31:41] race dump: Skyrim.esm 00088884 WoodElfRaceVampire -> humanoid (race)
+[14:31:41] race dump: Skyrim.esm 00013749 WoodElfRace -> humanoid (race)
+[14:31:41] race dump: ccbgssse003-zombies.esl FE001D6B ccBGSSSE003ZombieRace -> humanoid_undead (contains zombie)
+[14:31:41] race dump: 207 races
+[14:31:41] Classifier: weapon DiaryOfMine.esm 0x404724 -> 16404724 (slapping)
+[14:31:41] Classifier: torture MGEF Injury_Engine.esp 0x813 -> FE05C813 (fire)
+[14:31:41] Classifier: torture MGEF Injury_Engine.esp 0x814 -> FE05C814 (frost)
+[14:31:41] Classifier: torture MGEF Injury_Engine.esp 0x815 -> FE05C815 (shock)
+[14:31:41] Classifier: hit, combat and active effect event sinks registered
+[14:31:41] InjuryEngine: death and object load event sinks registered
+[14:31:41] InjuryEngine: scene factions SexLab:found OStim:found
+[14:31:41] truce: SkyrimNet API found (version 19), decisions available
+[14:31:41] decorators: registered injury_engine_torture_methods
+[14:31:41] decorators: registered injury_engine_torture_hints
+[14:31:41] decorators: registered injury_engine_strike_methods
+[14:31:41] decorators: registered injury_engine_strike_hints
+[14:31:41] decorators: registered injury_engine_torture_methods_any
+[14:31:41] decorators: registered injury_engine_torture_hints_any
+[14:31:41] Overlay: view created
+[14:31:41] precision: API V4 found, pre-hit callback registered
+[14:31:41] precision: Projectile::AddImpact hooks installed (projectile body parts need Accurate Projectile Collision)
+[14:32:59] co-save loaded 1 actors (record version 8)
+[14:33:00] Overlay: DomReady
+[14:33:02] Overlay: enabled
+[14:33:02] verbose logging on
+[14:33:03] [hook] AddTarget victim:00000014 effect:1C00182C item:1C00182E caster:00000014 added:true torture source:-1
+[14:33:03] [hook] AddTarget victim:00000014 effect:1C000D63 item:1C000D64 caster:00000014 added:true torture source:-1
+[14:33:04] [hook] AddTarget victim:24005902 effect:1C000D65 item:1C00182B caster:00000014 added:true torture source:-1
+[14:33:04] [hook] AddTarget victim:29000D95 effect:1C000D65 item:1C00182B caster:00000014 added:true torture source:-1
+[14:33:04] [hook] AddTarget victim:24005902 effect:1C00182C item:1C00182E caster:24005902 added:true torture source:-1
+[14:33:04] [hook] AddTarget victim:29000D95 effect:1C00182C item:1C00182E caster:29000D95 added:true torture source:-1
+[14:33:05] [hook] AddTarget victim:00000014 effect:290CC298 item:290CC299 caster:00000014 added:true torture source:-1
+[14:33:05] [hook] AddTarget victim:00000014 effect:290A8B7E item:290A8B7F caster:00000014 added:true torture source:-1
+[14:33:05] [hook] AddTarget victim:29000D95 effect:290A8B7E item:290A8B7F caster:29000D95 added:true torture source:-1
+[14:33:13] [hook] AddTarget victim:00000014 effect:11038058 item:11038059 caster:00000014 added:true torture source:-1
+[14:33:13] [hook] AddTarget victim:00000014 effect:1103FC37 item:11038059 caster:00000014 added:true torture source:-1
+[14:33:13] [hook] AddTarget victim:00000014 effect:1103FC38 item:11038059 caster:00000014 added:true torture source:-1
+[14:33:13] [hook] AddTarget victim:00000014 effect:1107E075 item:11038059 caster:00000014 added:true torture source:-1
+[14:33:13] [hook] AddTarget victim:00000014 effect:1107F09D item:11038059 caster:00000014 added:true torture source:-1
+[14:33:13] [hook] AddTarget victim:00000014 effect:1107E073 item:11038059 caster:00000014 added:true torture source:-1
+[14:33:31] IsDowned Nina (FE04F894): life state 0 graph IsBleedingOut false health 100.0/100.0, not down
+[14:33:33] race 00013744 ImperialRace -> humanoid (race)
+[14:33:33] torture:Short:Start Bob orders Sven to punch Nina.
+[14:33:34] torture:direct:Begin Sven clenches both fists and begins punching Nina.
+[14:33:38] strike chain 00013491: start whip:false spell:00000000 reach:80 max swings:0
+[14:33:38] strike chain 00013491: drifted to 75 (first), stepping in to 55
+[14:33:38] strike chain 00013491: graph weaponDraw (swing open:false, 0.08s since attackStart)
+[14:33:38] strike chain 00013491: stepped in to 55
+[14:33:38] strike chain 00013491: victim FE04F894 is low, aiming down (chest at 0.43 of its height)
+[14:33:38] strike chain 00013491: pitch -> -38 deg (was 0)
+[14:33:38] strike chain: swing 1 00013491 -> FE04F894 gap:0.18s (in reach)
+[14:33:38] strike chain 00013491: graph WeapEquip_Out (swing open:true, 0.25s since attackStart)
+[14:33:38] strike chain 00013491: swing 1 ended after 0.25s, no HitFrame
+[14:33:38] strike chain: swing 2 00013491 -> FE04F894 gap:0.25s (next)
+[14:33:39] race 00013746 NordRace -> humanoid (race)
+[14:33:39] precision hit 0001348A by 00013491: node 'NPC Spine2 [Spn2]' -> part back via 'NPC Spine2 [Spn2]' (front)
+[14:33:39] [hook] ProcessHitData seq:1 victim:0001348A attacker:00013491 weapon:000001F4 damage:4.00
+[14:33:39] classify 0001348A: melee hit weapon 000001F4 attacker 00013491 -> punching
+[14:33:39] take health 0001348A points:1 health:108.0 -> 107.3 (max 108.0, floor 10.8)
+[14:33:39] torture: Sven (00013491) ➤ Hod (0001348A) | punching back point:0+1 level:undamaged amount:4.0 health:99.4% actual:108.0/108.0 skipped:0
+[14:33:39] hit 0001348A punching part:back level:0 types:punching:1 fresh:true deficit:0 -> 1
+[14:33:39] take health 0001348A points:1 health:107.3 -> 106.7 (max 108.0, floor 10.8)
+[14:33:39] hit 0001348A punching part:back level:1 types:punching:2 fresh:false deficit:1 -> 2
+[14:33:39] take health 0001348A points:1 health:106.7 -> 106.0 (max 108.0, floor 10.8)
+[14:33:39] hit 0001348A punching part:back level:1 types:punching:3 fresh:false deficit:2 -> 3
+[14:33:39] take health 0001348A points:1 health:106.0 -> 105.4 (max 108.0, floor 10.8)
+[14:33:39] hit 0001348A punching part:back level:1 types:punching:4 fresh:false deficit:3 -> 4
+[14:33:39] [hook] ModActorValue victim:0001348A damage:-0.66 skipped (in HandleHealthDamage:false internal:true)
+[14:33:39] [hook] HandleHealthDamage victim:0001348A damage:-0.66 internal, passed
+[14:33:39] [hook] ModActorValue victim:0001348A damage:-0.66 skipped (in HandleHealthDamage:false internal:true)
+[14:33:39] [hook] HandleHealthDamage victim:0001348A damage:-0.66 internal, passed
+[14:33:39] [hook] ModActorValue victim:0001348A damage:-0.66 skipped (in HandleHealthDamage:false internal:true)
+[14:33:39] [hook] HandleHealthDamage victim:0001348A damage:-0.66 internal, passed
+[14:33:39] [hook] ModActorValue victim:0001348A damage:-0.66 skipped (in HandleHealthDamage:false internal:true)
+[14:33:39] [hook] HandleHealthDamage victim:0001348A damage:-0.66 internal, passed
+[14:33:39] [hook] ProcessHitData torture victim:0001348A attacker:00013491 source:punching damage:4.00 -> 0
+[14:33:39] hit event target:0001348A source:000001F4 cause:00013491 projectile:00000000 bash:false torture:none whip:false torture weapon:false
+[14:33:39] [hook] AddTarget victim:0001348A effect:FE05C819 item:FE05C81A caster:0001348A added:true torture source:-1
+[14:33:39] quiet marker: victim 0001348A
+[14:33:39] calm: victim 0001348A stops fighting torture attacker 00013491
+[14:33:39] take hits: 0001348A punching mask:8 level:1 fresh:true count:1
+[14:33:39] Overlay: push 1056 bytes
+[14:33:39] hit event target:0009DCF9 source:000001F4 cause:00013491 projectile:00000000 bash:false torture:none whip:false torture weapon:false
+[14:33:39] precision hit FE04F894 by 00013491: node 'NPC R Hand [RHnd]' -> part right arm via 'NPC R Hand [RHnd]' (front)
+[14:33:39] [hook] ProcessHitData seq:2 victim:FE04F894 attacker:00013491 weapon:000001F4 damage:3.26
+[14:33:39] classify FE04F894: melee hit weapon 000001F4 attacker 00013491 -> punching
+[14:33:39] take health FE04F894 points:1 health:100.0 -> 99.4 (max 100.0, floor 10.0)
+[14:33:39] torture: Sven (00013491) ➤ Nina (FE04F894) | punching right arm point:0+1 level:undamaged amount:3.3 health:99.4% actual:100.0/100.0 skipped:0
+[14:33:39] hit FE04F894 punching part:right arm level:0 types:punching:1 fresh:true deficit:0 -> 1
+[14:33:39] take health FE04F894 points:1 health:99.4 -> 98.8 (max 100.0, floor 10.0)
+[14:33:39] hit FE04F894 punching part:right arm level:1 types:punching:2 fresh:false deficit:1 -> 2
+[14:33:39] take health FE04F894 points:1 health:98.8 -> 98.2 (max 100.0, floor 10.0)
+[14:33:39] hit FE04F894 punching part:right arm level:1 types:punching:3 fresh:false deficit:2 -> 3
+[14:33:39] take health FE04F894 points:1 health:98.2 -> 97.6 (max 100.0, floor 10.0)
+[14:33:39] hit FE04F894 punching part:right arm level:1 types:punching:4 fresh:false deficit:3 -> 4
+[14:33:39] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:33:39] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:33:39] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:33:39] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:33:39] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:33:39] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:33:39] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:33:39] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:33:39] [hook] ProcessHitData torture victim:FE04F894 attacker:00013491 source:punching damage:3.26 -> 0
+[14:33:39] hit event target:FE04F894 source:000001F4 cause:00013491 projectile:00000000 bash:false torture:none whip:false torture weapon:false
+[14:33:39] strike chain 00013491: first strike landed
+[14:33:39] [hook] AddTarget victim:FE04F894 effect:FE05C819 item:FE05C81A caster:FE04F894 added:true torture source:-1
+[14:33:39] quiet marker: victim FE04F894
+[14:33:39] calm: victim FE04F894 stops fighting torture attacker 00013491
+[14:33:40] torture:Short:Start Sven hits Hod with heavy clenched fists hitting Hod's back where a bruise is already rising. The fist lands on tender, swollen flesh and the ache bursts into a deep, sick throb that knocks the breath out of Hod.
+[14:33:40] strike chain 00013491: swing 2 ended after 1.22s, HitFrame
+[14:33:40] strike chain: swing 3 00013491 -> FE04F894 gap:1.22s (next)
+[14:33:40] take hits: FE04F894 punching mask:4 level:1 fresh:true count:1
+[14:33:40] Overlay: push 1231 bytes
+[14:33:40] precision hit 0001348A by 00013491: node 'NPC Spine2 [Spn2]' -> part back via 'NPC Spine2 [Spn2]' (back)
+[14:33:40] [hook] ProcessHitData seq:3 victim:0001348A attacker:00013491 weapon:000001F4 damage:4.00
+[14:33:40] classify 0001348A: melee hit weapon 000001F4 attacker 00013491 -> punching
+[14:33:40] take health 0001348A points:1 health:105.4 -> 104.7 (max 108.0, floor 10.8)
+[14:33:40] torture: Sven (00013491) ➤ Hod (0001348A) | punching back point:4+1 level:medium amount:4.0 health:97% actual:105.4/108.0 skipped:3
+[14:33:40] hit 0001348A punching part:back level:2 types:punching:5 fresh:false deficit:4 -> 5
+[14:33:40] take health 0001348A points:1 health:104.7 -> 104.1 (max 108.0, floor 10.8)
+[14:33:40] hit 0001348A punching part:back level:2 types:punching:6 fresh:false deficit:5 -> 6
+[14:33:40] take health 0001348A points:1 health:104.1 -> 103.4 (max 108.0, floor 10.8)
+[14:33:40] hit 0001348A punching part:back level:2 types:punching:7 fresh:false deficit:6 -> 7
+[14:33:40] take health 0001348A points:1 health:103.4 -> 102.7 (max 108.0, floor 10.8)
+[14:33:40] hit 0001348A punching part:back level:2 types:punching:8 fresh:false deficit:7 -> 8
+[14:33:40] [hook] ModActorValue victim:0001348A damage:-0.66 skipped (in HandleHealthDamage:false internal:true)
+[14:33:40] [hook] HandleHealthDamage victim:0001348A damage:-0.66 internal, passed
+[14:33:40] [hook] ModActorValue victim:0001348A damage:-0.66 skipped (in HandleHealthDamage:false internal:true)
+[14:33:40] [hook] HandleHealthDamage victim:0001348A damage:-0.66 internal, passed
+[14:33:40] [hook] ModActorValue victim:0001348A damage:-0.66 skipped (in HandleHealthDamage:false internal:true)
+[14:33:40] [hook] HandleHealthDamage victim:0001348A damage:-0.66 internal, passed
+[14:33:40] [hook] ModActorValue victim:0001348A damage:-0.66 skipped (in HandleHealthDamage:false internal:true)
+[14:33:40] [hook] HandleHealthDamage victim:0001348A damage:-0.66 internal, passed
+[14:33:40] [hook] ProcessHitData torture victim:0001348A attacker:00013491 source:punching damage:4.00 -> 0
+[14:33:40] hit event target:0001348A source:000001F4 cause:00013491 projectile:00000000 bash:false torture:none whip:false torture weapon:false
+[14:33:40] [hook] AddTarget victim:0001348A effect:FE05C819 item:FE05C81A caster:0001348A added:true torture source:-1
+[14:33:40] quiet marker: victim 0001348A
+[14:33:40] calm: victim 0001348A stops fighting torture attacker 00013491
+[14:33:40] hit event target:0009DCF9 source:000001F4 cause:00013491 projectile:00000000 bash:false torture:none whip:false torture weapon:false
+[14:33:40] precision hit FE04F894 by 00013491: node 'NPC Head [Head]' -> part face via 'NPC Head [Head]' (front)
+[14:33:40] [hook] ProcessHitData seq:4 victim:FE04F894 attacker:00013491 weapon:000001F4 damage:3.26
+[14:33:40] classify FE04F894: melee hit weapon 000001F4 attacker 00013491 -> punching
+[14:33:40] take health FE04F894 points:1 health:100.0 -> 99.4 (max 100.0, floor 10.0)
+[14:33:40] torture: Sven (00013491) ➤ Nina (FE04F894) | punching face point:0+1 level:undamaged amount:3.3 health:99.4% actual:100.0/100.0 skipped:3
+[14:33:40] hit FE04F894 punching part:face level:0 types:punching:1 fresh:false deficit:4 -> 5
+[14:33:40] take health FE04F894 points:1 health:99.4 -> 98.8 (max 100.0, floor 10.0)
+[14:33:40] hit FE04F894 punching part:face level:1 types:punching:2 fresh:false deficit:5 -> 6
+[14:33:40] take health FE04F894 points:1 health:98.8 -> 98.2 (max 100.0, floor 10.0)
+[14:33:40] hit FE04F894 punching part:face level:1 types:punching:3 fresh:false deficit:6 -> 7
+[14:33:40] take health FE04F894 points:1 health:98.2 -> 97.6 (max 100.0, floor 10.0)
+[14:33:40] hit FE04F894 punching part:face level:1 types:punching:4 fresh:false deficit:7 -> 8
+[14:33:40] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:33:40] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:33:40] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:33:40] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:33:40] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:33:40] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:33:40] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:33:40] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:33:40] [hook] ProcessHitData torture victim:FE04F894 attacker:00013491 source:punching damage:3.26 -> 0
+[14:33:40] hit event target:FE04F894 source:000001F4 cause:00013491 projectile:00000000 bash:false torture:none whip:false torture weapon:false
+[14:33:40] [hook] AddTarget victim:FE04F894 effect:FE05C819 item:FE05C81A caster:FE04F894 added:true torture source:-1
+[14:33:40] quiet marker: victim FE04F894
+[14:33:40] calm: victim FE04F894 stops fighting torture attacker 00013491
+[14:33:41] torture:Short:Start Sven hits Nina with heavy clenched fists hitting Nina's right arm where a bruise is already rising. The fist lands on tender, swollen flesh and the ache bursts into a deep, sick throb that knocks the breath out of Nina.
+[14:33:41] strike chain 00013491: swing 3 ended after 1.17s, HitFrame
+[14:33:41] strike chain 00013491: victim FE04F894 stands, aiming level (chest at 0.49 of its height)
+[14:33:41] strike chain 00013491: pitch -> -26 deg (was -38)
+[14:33:41] strike chain: swing 4 00013491 -> FE04F894 gap:1.17s (next)
+[14:33:41] take hits: 0001348A punching mask:8 level:2 fresh:false count:1
+[14:33:41] Overlay: push 1231 bytes
+[14:33:41] convert FE04F894 excess:4.86 budget:3.65 credit:0.00 spent:3.65 source:false full_speed:false points left:2
+[14:33:41] [hook] ModActorValue victim:FE04F894 damage:-1.22 skipped (in HandleHealthDamage:false internal:true)
+[14:33:41] [hook] HandleHealthDamage victim:FE04F894 damage:-1.22 internal, passed
+[14:33:41] Overlay: push 1231 bytes
+[14:33:41] scan effects 0001348A
+[14:33:41] scan effects FE04F894
+[14:33:41] precision hit 0001348A by 00013491: node 'NPC Head [Head]' -> part face via 'NPC Head [Head]' (front)
+[14:33:41] [hook] ProcessHitData seq:5 victim:0001348A attacker:00013491 weapon:000001F4 damage:4.00
+[14:33:41] classify 0001348A: melee hit weapon 000001F4 attacker 00013491 -> punching
+[14:33:41] take health 0001348A points:1 health:102.7 -> 102.1 (max 108.0, floor 10.8)
+[14:33:41] torture: Sven (00013491) ➤ Hod (0001348A) | punching face point:0+1 level:undamaged amount:4.0 health:94.5% actual:102.7/108.0 skipped:3
+[14:33:41] hit 0001348A punching part:face level:0 types:punching:1 fresh:false deficit:8 -> 9
+[14:33:41] take health 0001348A points:1 health:102.1 -> 101.4 (max 108.0, floor 10.8)
+[14:33:41] hit 0001348A punching part:face level:1 types:punching:2 fresh:false deficit:9 -> 10
+[14:33:41] take health 0001348A points:1 health:101.4 -> 100.8 (max 108.0, floor 10.8)
+[14:33:41] hit 0001348A punching part:face level:1 types:punching:3 fresh:false deficit:10 -> 11
+[14:33:41] take health 0001348A points:1 health:100.8 -> 100.1 (max 108.0, floor 10.8)
+[14:33:41] hit 0001348A punching part:face level:1 types:punching:4 fresh:false deficit:11 -> 12
+[14:33:41] [hook] ModActorValue victim:0001348A damage:-0.66 skipped (in HandleHealthDamage:false internal:true)
+[14:33:41] [hook] HandleHealthDamage victim:0001348A damage:-0.66 internal, passed
+[14:33:41] [hook] ModActorValue victim:0001348A damage:-0.66 skipped (in HandleHealthDamage:false internal:true)
+[14:33:41] [hook] HandleHealthDamage victim:0001348A damage:-0.66 internal, passed
+[14:33:41] [hook] ModActorValue victim:0001348A damage:-0.66 skipped (in HandleHealthDamage:false internal:true)
+[14:33:41] [hook] HandleHealthDamage victim:0001348A damage:-0.66 internal, passed
+[14:33:41] [hook] ModActorValue victim:0001348A damage:-0.66 skipped (in HandleHealthDamage:false internal:true)
+[14:33:41] [hook] HandleHealthDamage victim:0001348A damage:-0.66 internal, passed
+[14:33:41] [hook] ProcessHitData torture victim:0001348A attacker:00013491 source:punching damage:4.00 -> 0
+[14:33:41] hit event target:0001348A source:000001F4 cause:00013491 projectile:00000000 bash:false torture:none whip:false torture weapon:false
+[14:33:41] [hook] AddTarget victim:0001348A effect:FE05C819 item:FE05C81A caster:0001348A added:true torture source:-1
+[14:33:41] quiet marker: victim 0001348A
+[14:33:41] calm: victim 0001348A stops fighting torture attacker 00013491
+[14:33:41] hit event target:0009DCF9 source:000001F4 cause:00013491 projectile:00000000 bash:false torture:none whip:false torture weapon:false
+[14:33:42] torture:Short:Update Sven hits Hod with heavy clenched fists hitting Hod's back, and knuckles drive into flesh that is already black and swollen. Something gives under the blow; the pain is huge and nauseating, Hod's knees sag and a groan is forced out of Hod. The smell of sweat and blood rises from Hod.
+[14:33:42] take hits: FE04F894 punching mask:1 level:1 fresh:false count:1
+[14:33:42] take hits: 0001348A punching mask:1 level:1 fresh:false count:1
+[14:33:42] Overlay: push 1231 bytes
+[14:33:42] strike chain 00013491: swing 4 ended after 1.18s, HitFrame
+[14:33:42] strike chain 00013491: pitch -> -6 deg (was -26)
+[14:33:42] strike chain: swing 5 00013491 -> FE04F894 gap:1.18s (next)
+[14:33:42] convert FE04F894 excess:1.22 budget:0.91 credit:0.00 spent:0.61 source:false full_speed:false points left:1
+[14:33:42] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:33:42] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:33:42] Overlay: push 1231 bytes
+[14:33:42] scan effects 0001348A
+[14:33:42] scan effects FE04F894
+[14:33:42] precision hit FE04F894 by 00013491: node 'NPC Head [Head]' -> part face via 'NPC Head [Head]' (front)
+[14:33:42] [hook] ProcessHitData seq:6 victim:FE04F894 attacker:00013491 weapon:000001F4 damage:3.26
+[14:33:42] classify FE04F894: melee hit weapon 000001F4 attacker 00013491 -> punching
+[14:33:42] take health FE04F894 points:1 health:99.4 -> 98.8 (max 100.0, floor 10.0)
+[14:33:42] torture: Sven (00013491) ➤ Nina (FE04F894) | punching face point:0+1 level:undamaged amount:3.3 health:98.8% actual:99.4/100.0 skipped:3
+[14:33:42] hit FE04F894 punching part:face level:0 types:punching:1 fresh:false deficit:1 -> 2
+[14:33:42] take health FE04F894 points:1 health:98.8 -> 98.2 (max 100.0, floor 10.0)
+[14:33:42] hit FE04F894 punching part:face level:1 types:punching:2 fresh:false deficit:2 -> 3
+[14:33:42] take health FE04F894 points:1 health:98.2 -> 97.6 (max 100.0, floor 10.0)
+[14:33:42] hit FE04F894 punching part:face level:1 types:punching:3 fresh:false deficit:3 -> 4
+[14:33:42] take health FE04F894 points:1 health:97.6 -> 97.0 (max 100.0, floor 10.0)
+[14:33:42] hit FE04F894 punching part:face level:1 types:punching:4 fresh:false deficit:4 -> 5
+[14:33:42] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:33:42] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:33:42] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:33:42] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:33:42] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:33:42] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:33:42] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:33:42] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:33:42] [hook] ProcessHitData torture victim:FE04F894 attacker:00013491 source:punching damage:3.26 -> 0
+[14:33:42] hit event target:FE04F894 source:000001F4 cause:00013491 projectile:00000000 bash:false torture:none whip:false torture weapon:false
+[14:33:43] [hook] AddTarget victim:FE04F894 effect:FE05C819 item:FE05C81A caster:FE04F894 added:true torture source:-1
+[14:33:43] quiet marker: victim FE04F894
+[14:33:43] calm: victim FE04F894 stops fighting torture attacker 00013491
+[14:33:43] precision hit 0001348A by 00013491: node 'NPC Spine2 [Spn2]' -> part back via 'NPC Spine2 [Spn2]' (front)
+[14:33:43] [hook] ProcessHitData seq:7 victim:0001348A attacker:00013491 weapon:000001F4 damage:4.00
+[14:33:43] classify 0001348A: melee hit weapon 000001F4 attacker 00013491 -> punching
+[14:33:43] take health 0001348A points:1 health:100.1 -> 99.5 (max 108.0, floor 10.8)
+[14:33:43] torture: Sven (00013491) ➤ Hod (0001348A) | punching back point:8+1 level:medium amount:4.0 health:92.1% actual:100.1/108.0 skipped:3
+[14:33:43] hit 0001348A punching part:back level:2 types:punching:9 fresh:false deficit:12 -> 13
+[14:33:43] take health 0001348A points:1 health:99.5 -> 98.8 (max 108.0, floor 10.8)
+[14:33:43] hit 0001348A punching part:back level:2 types:punching:10 fresh:false deficit:13 -> 14
+[14:33:43] take health 0001348A points:1 health:98.8 -> 98.1 (max 108.0, floor 10.8)
+[14:33:43] hit 0001348A punching part:back level:2 types:punching:11 fresh:false deficit:14 -> 15
+[14:33:43] take health 0001348A points:1 health:98.1 -> 97.5 (max 108.0, floor 10.8)
+[14:33:43] hit 0001348A punching part:back level:3 types:punching:12 fresh:false deficit:15 -> 16
+[14:33:43] [hook] ModActorValue victim:0001348A damage:-0.66 skipped (in HandleHealthDamage:false internal:true)
+[14:33:43] [hook] HandleHealthDamage victim:0001348A damage:-0.66 internal, passed
+[14:33:43] [hook] ModActorValue victim:0001348A damage:-0.66 skipped (in HandleHealthDamage:false internal:true)
+[14:33:43] [hook] HandleHealthDamage victim:0001348A damage:-0.66 internal, passed
+[14:33:43] [hook] ModActorValue victim:0001348A damage:-0.66 skipped (in HandleHealthDamage:false internal:true)
+[14:33:43] [hook] HandleHealthDamage victim:0001348A damage:-0.66 internal, passed
+[14:33:43] [hook] ModActorValue victim:0001348A damage:-0.66 skipped (in HandleHealthDamage:false internal:true)
+[14:33:43] [hook] HandleHealthDamage victim:0001348A damage:-0.66 internal, passed
+[14:33:43] [hook] ProcessHitData torture victim:0001348A attacker:00013491 source:punching damage:4.00 -> 0
+[14:33:43] hit event target:0001348A source:000001F4 cause:00013491 projectile:00000000 bash:false torture:none whip:false torture weapon:false
+[14:33:43] [hook] AddTarget victim:0001348A effect:FE05C819 item:FE05C81A caster:0001348A added:true torture source:-1
+[14:33:43] quiet marker: victim 0001348A
+[14:33:43] calm: victim 0001348A stops fighting torture attacker 00013491
+[14:33:43] IsDowned Nina (FE04F894): life state 0 graph IsBleedingOut false health 100.0/100.0, not down
+[14:33:43] torture:Short:Start Sven hits Nina with heavy clenched fists hitting Nina's face where a bruise is already rising. The fist lands on tender, swollen flesh and the ache bursts into a deep, sick throb that knocks the breath out of Nina.
+[14:33:43] strike chain 00013491: swing 5 ended after 1.15s, HitFrame
+[14:33:43] strike chain 00013491: pitch -> -7 deg (was -6)
+[14:33:43] strike chain: swing 6 00013491 -> FE04F894 gap:1.15s (next)
+[14:33:43] convert FE04F894 excess:3.04 budget:2.58 credit:0.00 spent:2.43 source:false full_speed:false points left:1
+[14:33:43] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:33:43] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:33:43] Overlay: push 1232 bytes
+[14:33:44] precision hit FE04F894 by 00013491: node 'NPC Head [Head]' -> part face via 'NPC Head [Head]' (front)
+[14:33:44] [hook] ProcessHitData seq:8 victim:FE04F894 attacker:00013491 weapon:000001F4 damage:3.26
+[14:33:44] classify FE04F894: melee hit weapon 000001F4 attacker 00013491 -> punching
+[14:33:44] take health FE04F894 points:1 health:99.4 -> 98.8 (max 100.0, floor 10.0)
+[14:33:44] torture: Sven (00013491) ➤ Nina (FE04F894) | punching face point:1+1 level:light amount:3.3 health:98.8% actual:99.4/100.0 skipped:3
+[14:33:44] hit FE04F894 punching part:face level:1 types:punching:2 fresh:false deficit:1 -> 2
+[14:33:44] take health FE04F894 points:1 health:98.8 -> 98.2 (max 100.0, floor 10.0)
+[14:33:44] hit FE04F894 punching part:face level:1 types:punching:3 fresh:false deficit:2 -> 3
+[14:33:44] take health FE04F894 points:1 health:98.2 -> 97.6 (max 100.0, floor 10.0)
+[14:33:44] hit FE04F894 punching part:face level:1 types:punching:4 fresh:false deficit:3 -> 4
+[14:33:44] take health FE04F894 points:1 health:97.6 -> 97.0 (max 100.0, floor 10.0)
+[14:33:44] hit FE04F894 punching part:face level:2 types:punching:5 fresh:false deficit:4 -> 5
+[14:33:44] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:33:44] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:33:44] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:33:44] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:33:44] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:33:44] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:33:44] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:33:44] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:33:44] [hook] ProcessHitData torture victim:FE04F894 attacker:00013491 source:punching damage:3.26 -> 0
+[14:33:44] hit event target:FE04F894 source:000001F4 cause:00013491 projectile:00000000 bash:false torture:none whip:false torture weapon:false
+[14:33:44] [hook] AddTarget victim:FE04F894 effect:FE05C819 item:FE05C81A caster:FE04F894 added:true torture source:-1
+[14:33:44] quiet marker: victim FE04F894
+[14:33:44] calm: victim FE04F894 stops fighting torture attacker 00013491
+[14:33:44] precision hit 0001348A by 00013491: node 'NPC L UpperArm [LUar]' -> part left arm via 'NPC L UpperArm [LUar]' (back)
+[14:33:44] [hook] ProcessHitData seq:9 victim:0001348A attacker:00013491 weapon:000001F4 damage:4.00
+[14:33:44] classify 0001348A: melee hit weapon 000001F4 attacker 00013491 -> punching
+[14:33:44] take health 0001348A points:1 health:97.5 -> 96.8 (max 108.0, floor 10.8)
+[14:33:44] torture: Sven (00013491) ➤ Hod (0001348A) | punching left arm point:0+1 level:undamaged amount:4.0 health:89.7% actual:97.5/108.0 skipped:3
+[14:33:44] hit 0001348A punching part:left arm level:0 types:punching:1 fresh:false deficit:16 -> 17
+[14:33:44] take health 0001348A points:1 health:96.8 -> 96.2 (max 108.0, floor 10.8)
+[14:33:44] hit 0001348A punching part:left arm level:1 types:punching:2 fresh:false deficit:17 -> 18
+[14:33:44] take health 0001348A points:1 health:96.2 -> 95.5 (max 108.0, floor 10.8)
+[14:33:44] hit 0001348A punching part:left arm level:1 types:punching:3 fresh:false deficit:18 -> 19
+[14:33:44] take health 0001348A points:1 health:95.5 -> 94.9 (max 108.0, floor 10.8)
+[14:33:44] hit 0001348A punching part:left arm level:1 types:punching:4 fresh:false deficit:19 -> 20
+[14:33:44] [hook] ModActorValue victim:0001348A damage:-0.66 skipped (in HandleHealthDamage:false internal:true)
+[14:33:44] [hook] HandleHealthDamage victim:0001348A damage:-0.66 internal, passed
+[14:33:44] [hook] ModActorValue victim:0001348A damage:-0.66 skipped (in HandleHealthDamage:false internal:true)
+[14:33:44] [hook] HandleHealthDamage victim:0001348A damage:-0.66 internal, passed
+[14:33:44] [hook] ModActorValue victim:0001348A damage:-0.66 skipped (in HandleHealthDamage:false internal:true)
+[14:33:44] [hook] HandleHealthDamage victim:0001348A damage:-0.66 internal, passed
+[14:33:44] [hook] ModActorValue victim:0001348A damage:-0.66 skipped (in HandleHealthDamage:false internal:true)
+[14:33:44] [hook] HandleHealthDamage victim:0001348A damage:-0.66 internal, passed
+[14:33:44] [hook] ProcessHitData torture victim:0001348A attacker:00013491 source:punching damage:4.00 -> 0
+[14:33:44] hit event target:0001348A source:000001F4 cause:00013491 projectile:00000000 bash:false torture:none whip:false torture weapon:false
+[14:33:44] [hook] AddTarget victim:0001348A effect:FE05C819 item:FE05C81A caster:0001348A added:true torture source:-1
+[14:33:44] quiet marker: victim 0001348A
+[14:33:44] calm: victim 0001348A stops fighting torture attacker 00013491
+[14:33:44] convert FE04F894 excess:3.04 budget:2.43 credit:0.00 spent:2.43 source:false full_speed:false points left:1
+[14:33:44] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:33:44] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:33:44] Overlay: push 1232 bytes
+[14:33:44] scan effects 0001348A
+[14:33:44] scan effects FE04F894
+[14:33:44] torture:Short:Update Sven hits Hod with heavy clenched fists hitting Hod's face where a bruise is already rising. The fist lands on tender, swollen flesh and the ache bursts into a deep, sick throb that knocks the breath out of Hod.
+[14:33:44] strike chain 00013491: swing 6 ended after 1.17s, HitFrame
+[14:33:44] strike chain 00013491: pitch -> -16 deg (was -7)
+[14:33:44] strike chain: swing 7 00013491 -> FE04F894 gap:1.17s (next)
+[14:33:45] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:33:45] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:33:45] take hits: FE04F894 punching mask:1 level:2 fresh:false count:2
+[14:33:45] take hits: 0001348A punching mask:2 level:1 fresh:false count:2
+[14:33:45] strike chain 00013491: swing 7 ended after 1.04s, HitFrame
+[14:33:45] strike chain 00013491: victim FE04F894 is low, aiming down (chest at 0.43 of its height)
+[14:33:45] strike chain 00013491: pitch -> -45 deg (was -16)
+[14:33:45] strike chain: swing 8 00013491 -> FE04F894 gap:1.04s (next)
+[14:33:45] convert FE04F894 excess:0.61 budget:0.91 credit:0.00 spent:0.61 source:false full_speed:false points left:0
+[14:33:45] forget FE04F894 (healed)
+[14:33:45] sync event FE04F894 kind:2 source:0 percent:100 caster:00000000
+[14:33:45] [hook] ModActorValue victim:FE04F894 damage:-0.00 skipped (in HandleHealthDamage:false internal:true)
+[14:33:45] [hook] HandleHealthDamage victim:FE04F894 damage:-0.00 internal, passed
+[14:33:45] Overlay: push 1057 bytes
+[14:33:45] scan effects 0001348A
+[14:33:45] scan effects FE04F894
+[14:33:46] heal:Short:Start Nina's bruises from the beating are now fully healed, leaving Nina without pain or blemish.
+[14:33:46] precision hit 0001348A by 00013491: node 'NPC Head [Head]' -> part lips via 'NPC Head [Head]' (front)
+[14:33:46] [hook] ProcessHitData seq:10 victim:0001348A attacker:00013491 weapon:000001F4 damage:4.00
+[14:33:46] classify 0001348A: melee hit weapon 000001F4 attacker 00013491 -> punching
+[14:33:46] take health 0001348A points:1 health:94.9 -> 94.2 (max 108.0, floor 10.8)
+[14:33:46] torture: Sven (00013491) ➤ Hod (0001348A) | punching lips point:0+1 level:undamaged amount:4.0 health:87.2% actual:94.9/108.0 skipped:3
+[14:33:46] hit 0001348A punching part:lips level:0 types:punching:1 fresh:false deficit:20 -> 21
+[14:33:46] take health 0001348A points:1 health:94.2 -> 93.6 (max 108.0, floor 10.8)
+[14:33:46] hit 0001348A punching part:lips level:1 types:punching:2 fresh:false deficit:21 -> 22
+[14:33:46] take health 0001348A points:1 health:93.6 -> 92.9 (max 108.0, floor 10.8)
+[14:33:46] hit 0001348A punching part:lips level:2 types:punching:3 fresh:false deficit:22 -> 23
+[14:33:46] take health 0001348A points:1 health:92.9 -> 92.2 (max 108.0, floor 10.8)
+[14:33:46] hit 0001348A punching part:lips level:3 types:punching:4 fresh:false deficit:23 -> 24
+[14:33:46] [hook] ModActorValue victim:0001348A damage:-0.66 skipped (in HandleHealthDamage:false internal:true)
+[14:33:46] [hook] HandleHealthDamage victim:0001348A damage:-0.66 internal, passed
+[14:33:46] [hook] ModActorValue victim:0001348A damage:-0.66 skipped (in HandleHealthDamage:false internal:true)
+[14:33:46] [hook] HandleHealthDamage victim:0001348A damage:-0.66 internal, passed
+[14:33:46] [hook] ModActorValue victim:0001348A damage:-0.66 skipped (in HandleHealthDamage:false internal:true)
+[14:33:46] [hook] HandleHealthDamage victim:0001348A damage:-0.66 internal, passed
+[14:33:46] [hook] ModActorValue victim:0001348A damage:-0.66 skipped (in HandleHealthDamage:false internal:true)
+[14:33:46] [hook] HandleHealthDamage victim:0001348A damage:-0.66 internal, passed
+[14:33:46] [hook] ProcessHitData torture victim:0001348A attacker:00013491 source:punching damage:4.00 -> 0
+[14:33:46] hit event target:0001348A source:000001F4 cause:00013491 projectile:00000000 bash:false torture:none whip:false torture weapon:false
+[14:33:46] [hook] AddTarget victim:0001348A effect:FE05C819 item:FE05C81A caster:0001348A added:true torture source:-1
+[14:33:46] quiet marker: victim 0001348A
+[14:33:46] calm: victim 0001348A stops fighting torture attacker 00013491
+[14:33:46] precision hit FE04F894 by 00013491: node 'NPC R Hand [RHnd]' -> part right arm via 'NPC R Hand [RHnd]' (back)
+[14:33:46] [hook] ProcessHitData seq:11 victim:FE04F894 attacker:00013491 weapon:000001F4 damage:3.26
+[14:33:46] classify FE04F894: melee hit weapon 000001F4 attacker 00013491 -> punching
+[14:33:46] take health FE04F894 points:1 health:100.0 -> 99.4 (max 100.0, floor 10.0)
+[14:33:46] torture: Sven (00013491) ➤ Nina (FE04F894) | punching right arm point:0+1 level:undamaged amount:3.3 health:99.4% actual:100.0/100.0 skipped:3
+[14:33:46] hit FE04F894 punching part:right arm level:0 types:punching:1 fresh:true deficit:0 -> 1
+[14:33:46] take health FE04F894 points:1 health:99.4 -> 98.8 (max 100.0, floor 10.0)
+[14:33:46] hit FE04F894 punching part:right arm level:1 types:punching:2 fresh:false deficit:1 -> 2
+[14:33:46] take health FE04F894 points:1 health:98.8 -> 98.2 (max 100.0, floor 10.0)
+[14:33:46] hit FE04F894 punching part:right arm level:1 types:punching:3 fresh:false deficit:2 -> 3
+[14:33:46] take health FE04F894 points:1 health:98.2 -> 97.6 (max 100.0, floor 10.0)
+[14:33:46] hit FE04F894 punching part:right arm level:1 types:punching:4 fresh:false deficit:3 -> 4
+[14:33:46] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:33:46] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:33:46] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:33:46] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:33:46] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:33:46] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:33:46] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:33:46] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:33:46] [hook] ProcessHitData torture victim:FE04F894 attacker:00013491 source:punching damage:3.26 -> 0
+[14:33:46] hit event target:FE04F894 source:000001F4 cause:00013491 projectile:00000000 bash:false torture:none whip:false torture weapon:false
+[14:33:46] hit event target:0009DCF9 source:000001F4 cause:00013491 projectile:00000000 bash:false torture:none whip:false torture weapon:false
+[14:33:46] [hook] AddTarget victim:FE04F894 effect:FE05C819 item:FE05C81A caster:FE04F894 added:true torture source:-1
+[14:33:46] quiet marker: victim FE04F894
+[14:33:46] calm: victim FE04F894 stops fighting torture attacker 00013491
+[14:33:46] torture:Short:Update Sven hits Nina again and again with heavy clenched fists, the last one hitting Nina's face, and knuckles drive into flesh that is already black and swollen. Something gives under the blow; the pain is huge and nauseating, Nina's knees sag and a groan is forced out of Nina. The smell of sweat and blood rises from Nina.
+[14:33:47] strike chain 00013491: swing 8 ended after 1.18s, HitFrame
+[14:33:47] strike chain 00013491: drifted to 68 (next), stepping in to 45
+[14:33:47] convert FE04F894 excess:2.43 budget:1.82 credit:0.00 spent:1.82 source:false full_speed:false points left:1
+[14:33:47] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:33:47] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:33:47] Overlay: push 1232 bytes
+[14:33:47] scan effects 0001348A
+[14:33:47] scan effects FE04F894
+[14:33:47] strike chain 00013491: stepped in to 45
+[14:33:47] strike chain 00013491: victim FE04F894 stands, aiming level (chest at 0.47 of its height)
+[14:33:47] strike chain 00013491: pitch -> -42 deg (was -45)
+[14:33:47] strike chain: swing 9 00013491 -> FE04F894 gap:1.40s (in reach)
+[14:33:47] strike chain 00013491: swing 9 ended after 0.00s, no HitFrame
+[14:33:47] strike chain: swing 10 00013491 -> FE04F894 gap:0.00s (next)
+[14:33:47] torture:Short:Start Sven hits Hod again and again with heavy clenched fists, the last one hitting Hod's left arm where a bruise is already rising. The fist lands on tender, swollen flesh and the ache bursts into a deep, sick throb that knocks the breath out of Hod.
+[14:33:47] precision hit 0001348A by 00013491: node 'NPC Spine1 [Spn1]' -> part back via 'NPC Spine1 [Spn1]' (front)
+[14:33:47] [hook] ProcessHitData seq:12 victim:0001348A attacker:00013491 weapon:000001F4 damage:4.00
+[14:33:47] classify 0001348A: melee hit weapon 000001F4 attacker 00013491 -> punching
+[14:33:47] take health 0001348A points:1 health:92.2 -> 91.6 (max 108.0, floor 10.8)
+[14:33:47] torture: Sven (00013491) ➤ Hod (0001348A) | punching back point:12+1 level:severe amount:4.0 health:84.8% actual:92.2/108.0 skipped:3
+[14:33:47] hit 0001348A punching part:back level:3 types:punching:13 fresh:false deficit:24 -> 25
+[14:33:47] take health 0001348A points:1 health:91.6 -> 90.9 (max 108.0, floor 10.8)
+[14:33:47] hit 0001348A punching part:back level:3 types:punching:14 fresh:false deficit:25 -> 26
+[14:33:47] take health 0001348A points:1 health:90.9 -> 90.3 (max 108.0, floor 10.8)
+[14:33:47] hit 0001348A punching part:back level:3 types:punching:15 fresh:false deficit:26 -> 27
+[14:33:47] take health 0001348A points:1 health:90.3 -> 89.6 (max 108.0, floor 10.8)
+[14:33:47] hit 0001348A punching part:back level:3 types:punching:16 fresh:false deficit:27 -> 28
+[14:33:47] [hook] ModActorValue victim:0001348A damage:-0.66 skipped (in HandleHealthDamage:false internal:true)
+[14:33:47] [hook] HandleHealthDamage victim:0001348A damage:-0.66 internal, passed
+[14:33:47] [hook] ModActorValue victim:0001348A damage:-0.66 skipped (in HandleHealthDamage:false internal:true)
+[14:33:47] [hook] HandleHealthDamage victim:0001348A damage:-0.66 internal, passed
+[14:33:47] [hook] ModActorValue victim:0001348A damage:-0.66 skipped (in HandleHealthDamage:false internal:true)
+[14:33:47] [hook] HandleHealthDamage victim:0001348A damage:-0.66 internal, passed
+[14:33:47] [hook] ModActorValue victim:0001348A damage:-0.66 skipped (in HandleHealthDamage:false internal:true)
+[14:33:47] [hook] HandleHealthDamage victim:0001348A damage:-0.66 internal, passed
+[14:33:47] [hook] ProcessHitData torture victim:0001348A attacker:00013491 source:punching damage:4.00 -> 0
+[14:33:47] hit event target:0001348A source:000001F4 cause:00013491 projectile:00000000 bash:false torture:none whip:false torture weapon:false
+[14:33:47] [hook] AddTarget victim:0001348A effect:FE05C819 item:FE05C81A caster:0001348A added:true torture source:-1
+[14:33:47] quiet marker: victim 0001348A
+[14:33:47] calm: victim 0001348A stops fighting torture attacker 00013491
+[14:33:47] precision hit FE04F894 by 00013491: node 'NPC Head [Head]' -> part face via 'NPC Head [Head]' (back)
+[14:33:47] [hook] ProcessHitData seq:13 victim:FE04F894 attacker:00013491 weapon:000001F4 damage:3.26
+[14:33:47] classify FE04F894: melee hit weapon 000001F4 attacker 00013491 -> punching
+[14:33:47] take health FE04F894 points:1 health:100.0 -> 99.4 (max 100.0, floor 10.0)
+[14:33:47] torture: Sven (00013491) ➤ Nina (FE04F894) | punching face point:0+1 level:undamaged amount:3.3 health:99.4% actual:100.0/100.0 skipped:3
+[14:33:47] hit FE04F894 punching part:face level:0 types:punching:1 fresh:false deficit:1 -> 2
+[14:33:47] take health FE04F894 points:1 health:99.4 -> 98.8 (max 100.0, floor 10.0)
+[14:33:47] hit FE04F894 punching part:face level:1 types:punching:2 fresh:false deficit:2 -> 3
+[14:33:47] take health FE04F894 points:1 health:98.8 -> 98.2 (max 100.0, floor 10.0)
+[14:33:47] hit FE04F894 punching part:face level:1 types:punching:3 fresh:false deficit:3 -> 4
+[14:33:47] take health FE04F894 points:1 health:98.2 -> 97.6 (max 100.0, floor 10.0)
+[14:33:47] hit FE04F894 punching part:face level:1 types:punching:4 fresh:false deficit:4 -> 5
+[14:33:47] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:33:47] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:33:47] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:33:47] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:33:47] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:33:47] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:33:47] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:33:47] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:33:47] [hook] ProcessHitData torture victim:FE04F894 attacker:00013491 source:punching damage:3.26 -> 0
+[14:33:47] hit event target:FE04F894 source:000001F4 cause:00013491 projectile:00000000 bash:false torture:none whip:false torture weapon:false
+[14:33:47] [hook] AddTarget victim:FE04F894 effect:FE05C819 item:FE05C81A caster:FE04F894 added:true torture source:-1
+[14:33:47] quiet marker: victim FE04F894
+[14:33:47] calm: victim FE04F894 stops fighting torture attacker 00013491
+[14:33:47] hit event target:0009DCF9 source:000001F4 cause:00013491 projectile:00000000 bash:false torture:none whip:false torture weapon:false
+[14:33:47] convert FE04F894 excess:3.04 budget:2.28 credit:0.00 spent:1.82 source:false full_speed:false points left:2
+[14:33:47] [hook] ModActorValue victim:FE04F894 damage:-1.22 skipped (in HandleHealthDamage:false internal:true)
+[14:33:47] [hook] HandleHealthDamage victim:FE04F894 damage:-1.22 internal, passed
+[14:33:47] Overlay: push 1232 bytes
+[14:33:48] take hits: 0001348A punching mask:8 level:3 fresh:false count:2
+[14:33:48] take hits: FE04F894 punching mask:1 level:1 fresh:true count:2
+[14:33:48] strike chain 00013491: swing 10 ended after 1.15s, HitFrame
+[14:33:48] strike chain 00013491: pitch -> -31 deg (was -42)
+[14:33:48] strike chain: swing 11 00013491 -> FE04F894 gap:1.15s (next)
+[14:33:48] [hook] ModActorValue victim:FE04F894 damage:-0.19 skipped (in HandleHealthDamage:false internal:true)
+[14:33:48] [hook] HandleHealthDamage victim:FE04F894 damage:-0.19 internal, passed
+[14:33:48] scan effects 0001348A
+[14:33:48] scan effects FE04F894
+[14:33:48] torture:Short:Update Sven hits Hod again and again with heavy clenched fists, the last one hitting Hod's back, and it is too much. The blow lands on battered, broken flesh and Hod's body simply gives up: Hod's legs fold, Hod's vision goes grey, blood fills Hod's mouth and Hod curls up, no longer able to shield any part of Hod's body.
+[14:33:48] precision hit 0001348A by 00013491: node 'NPC Spine2 [Spn2]' -> part back via 'NPC Spine2 [Spn2]' (front)
+[14:33:48] [hook] ProcessHitData seq:14 victim:0001348A attacker:00013491 weapon:000001F4 damage:4.00
+[14:33:48] classify 0001348A: melee hit weapon 000001F4 attacker 00013491 -> punching
+[14:33:48] take health 0001348A points:1 health:89.6 -> 89.0 (max 108.0, floor 10.8)
+[14:33:48] torture: Sven (00013491) ➤ Hod (0001348A) | punching back point:16+1 level:severe amount:4.0 health:82.4% actual:89.6/108.0 skipped:3
+[14:33:48] hit 0001348A punching part:back level:3 types:punching:17 fresh:false deficit:28 -> 29
+[14:33:48] take health 0001348A points:1 health:89.0 -> 88.3 (max 108.0, floor 10.8)
+[14:33:48] hit 0001348A punching part:back level:3 types:punching:18 fresh:false deficit:29 -> 30
+[14:33:48] take health 0001348A points:1 health:88.3 -> 87.6 (max 108.0, floor 10.8)
+[14:33:48] hit 0001348A punching part:back level:3 types:punching:19 fresh:false deficit:30 -> 31
+[14:33:48] take health 0001348A points:1 health:87.6 -> 87.0 (max 108.0, floor 10.8)
+[14:33:48] hit 0001348A punching part:back level:3 types:punching:20 fresh:false deficit:31 -> 32
+[14:33:48] [hook] ModActorValue victim:0001348A damage:-0.66 skipped (in HandleHealthDamage:false internal:true)
+[14:33:48] [hook] HandleHealthDamage victim:0001348A damage:-0.66 internal, passed
+[14:33:48] [hook] ModActorValue victim:0001348A damage:-0.66 skipped (in HandleHealthDamage:false internal:true)
+[14:33:48] [hook] HandleHealthDamage victim:0001348A damage:-0.66 internal, passed
+[14:33:48] [hook] ModActorValue victim:0001348A damage:-0.66 skipped (in HandleHealthDamage:false internal:true)
+[14:33:48] [hook] HandleHealthDamage victim:0001348A damage:-0.66 internal, passed
+[14:33:48] [hook] ModActorValue victim:0001348A damage:-0.66 skipped (in HandleHealthDamage:false internal:true)
+[14:33:48] [hook] HandleHealthDamage victim:0001348A damage:-0.66 internal, passed
+[14:33:48] [hook] ProcessHitData torture victim:0001348A attacker:00013491 source:punching damage:4.00 -> 0
+[14:33:48] hit event target:0001348A source:000001F4 cause:00013491 projectile:00000000 bash:false torture:none whip:false torture weapon:false
+[14:33:48] [hook] AddTarget victim:0001348A effect:FE05C819 item:FE05C81A caster:0001348A added:true torture source:-1
+[14:33:48] quiet marker: victim 0001348A
+[14:33:48] calm: victim 0001348A stops fighting torture attacker 00013491
+[14:33:49] precision hit FE04F894 by 00013491: node 'NPC R UpperArm [RUar]' -> part right arm via 'NPC R UpperArm [RUar]' (back)
+[14:33:49] [hook] ProcessHitData seq:15 victim:FE04F894 attacker:00013491 weapon:000001F4 damage:3.26
+[14:33:49] classify FE04F894: melee hit weapon 000001F4 attacker 00013491 -> punching
+[14:33:49] take health FE04F894 points:1 health:98.8 -> 98.2 (max 100.0, floor 10.0)
+[14:33:49] torture: Sven (00013491) ➤ Nina (FE04F894) | punching right arm point:0+1 level:undamaged amount:3.3 health:98.2% actual:98.8/100.0 skipped:3
+[14:33:49] hit FE04F894 punching part:right arm level:0 types:punching:1 fresh:false deficit:2 -> 3
+[14:33:49] take health FE04F894 points:1 health:98.2 -> 97.6 (max 100.0, floor 10.0)
+[14:33:49] hit FE04F894 punching part:right arm level:1 types:punching:2 fresh:false deficit:3 -> 4
+[14:33:49] take health FE04F894 points:1 health:97.6 -> 97.0 (max 100.0, floor 10.0)
+[14:33:49] hit FE04F894 punching part:right arm level:1 types:punching:3 fresh:false deficit:4 -> 5
+[14:33:49] take health FE04F894 points:1 health:97.0 -> 96.4 (max 100.0, floor 10.0)
+[14:33:49] hit FE04F894 punching part:right arm level:1 types:punching:4 fresh:false deficit:5 -> 6
+[14:33:49] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:33:49] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:33:49] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:33:49] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:33:49] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:33:49] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:33:49] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:33:49] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:33:49] [hook] ProcessHitData torture victim:FE04F894 attacker:00013491 source:punching damage:3.26 -> 0
+[14:33:49] hit event target:FE04F894 source:000001F4 cause:00013491 projectile:00000000 bash:false torture:none whip:false torture weapon:false
+[14:33:49] [hook] AddTarget victim:FE04F894 effect:FE05C819 item:FE05C81A caster:FE04F894 added:true torture source:-1
+[14:33:49] quiet marker: victim FE04F894
+[14:33:49] calm: victim FE04F894 stops fighting torture attacker 00013491
+[14:33:49] hit event target:0009DCF9 source:000001F4 cause:00013491 projectile:00000000 bash:false torture:none whip:false torture weapon:false
+[14:33:49] convert FE04F894 excess:3.65 budget:3.34 credit:0.00 spent:3.04 source:false full_speed:false points left:1
+[14:33:49] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:33:49] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:33:49] Overlay: push 1232 bytes
+[14:33:49] strike chain 00013491: swing 11 ended after 1.18s, HitFrame
+[14:33:49] strike chain 00013491: pitch -> -8 deg (was -31)
+[14:33:49] strike chain: swing 12 00013491 -> FE04F894 gap:1.18s (next)
+[14:33:49] scan effects 0001348A
+[14:33:49] scan effects FE04F894
+[14:33:49] torture:Short:Start Sven hits Nina again and again with heavy clenched fists, the last one hitting Nina's face where a bruise is already rising. The fist lands on tender, swollen flesh and the ache bursts into a deep, sick throb that knocks the breath out of Nina.
+[14:33:50] precision hit 0001348A by 00013491: node 'NPC L UpperArm [LUar]' -> part left arm via 'NPC L UpperArm [LUar]' (front)
+[14:33:50] [hook] ProcessHitData seq:16 victim:0001348A attacker:00013491 weapon:000001F4 damage:4.00
+[14:33:50] classify 0001348A: melee hit weapon 000001F4 attacker 00013491 -> punching
+[14:33:50] take health 0001348A points:1 health:87.0 -> 86.3 (max 108.0, floor 10.8)
+[14:33:50] torture: Sven (00013491) ➤ Hod (0001348A) | punching left arm point:4+1 level:medium amount:4.0 health:79.9% actual:87.0/108.0 skipped:3
+[14:33:50] hit 0001348A punching part:left arm level:2 types:punching:5 fresh:false deficit:32 -> 33
+[14:33:50] take health 0001348A points:1 health:86.3 -> 85.7 (max 108.0, floor 10.8)
+[14:33:50] hit 0001348A punching part:left arm level:2 types:punching:6 fresh:false deficit:33 -> 34
+[14:33:50] take health 0001348A points:1 health:85.7 -> 85.0 (max 108.0, floor 10.8)
+[14:33:50] hit 0001348A punching part:left arm level:2 types:punching:7 fresh:false deficit:34 -> 35
+[14:33:50] take health 0001348A points:1 health:85.0 -> 84.4 (max 108.0, floor 10.8)
+[14:33:50] hit 0001348A punching part:left arm level:2 types:punching:8 fresh:false deficit:35 -> 36
+[14:33:50] [hook] ModActorValue victim:0001348A damage:-0.66 skipped (in HandleHealthDamage:false internal:true)
+[14:33:50] [hook] HandleHealthDamage victim:0001348A damage:-0.66 internal, passed
+[14:33:50] [hook] ModActorValue victim:0001348A damage:-0.66 skipped (in HandleHealthDamage:false internal:true)
+[14:33:50] [hook] HandleHealthDamage victim:0001348A damage:-0.66 internal, passed
+[14:33:50] [hook] ModActorValue victim:0001348A damage:-0.66 skipped (in HandleHealthDamage:false internal:true)
+[14:33:50] [hook] HandleHealthDamage victim:0001348A damage:-0.66 internal, passed
+[14:33:50] [hook] ModActorValue victim:0001348A damage:-0.66 skipped (in HandleHealthDamage:false internal:true)
+[14:33:50] [hook] HandleHealthDamage victim:0001348A damage:-0.66 internal, passed
+[14:33:50] [hook] ProcessHitData torture victim:0001348A attacker:00013491 source:punching damage:4.00 -> 0
+[14:33:50] hit event target:0001348A source:000001F4 cause:00013491 projectile:00000000 bash:false torture:none whip:false torture weapon:false
+[14:33:50] [hook] AddTarget victim:0001348A effect:FE05C819 item:FE05C81A caster:0001348A added:true torture source:-1
+[14:33:50] quiet marker: victim 0001348A
+[14:33:50] calm: victim 0001348A stops fighting torture attacker 00013491
+[14:33:50] precision hit FE04F894 by 00013491: node 'NPC Head [Head]' -> part face via 'NPC Head [Head]' (back)
+[14:33:50] [hook] ProcessHitData seq:17 victim:FE04F894 attacker:00013491 weapon:000001F4 damage:3.26
+[14:33:50] classify FE04F894: melee hit weapon 000001F4 attacker 00013491 -> punching
+[14:33:50] take health FE04F894 points:1 health:100.0 -> 99.4 (max 100.0, floor 10.0)
+[14:33:50] torture: Sven (00013491) ➤ Nina (FE04F894) | punching face point:1+1 level:light amount:3.3 health:99.4% actual:100.0/100.0 skipped:3
+[14:33:50] hit FE04F894 punching part:face level:1 types:punching:2 fresh:false deficit:1 -> 2
+[14:33:50] take health FE04F894 points:1 health:99.4 -> 98.8 (max 100.0, floor 10.0)
+[14:33:50] hit FE04F894 punching part:face level:1 types:punching:3 fresh:false deficit:2 -> 3
+[14:33:50] take health FE04F894 points:1 health:98.8 -> 98.2 (max 100.0, floor 10.0)
+[14:33:50] hit FE04F894 punching part:face level:1 types:punching:4 fresh:false deficit:3 -> 4
+[14:33:50] take health FE04F894 points:1 health:98.2 -> 97.6 (max 100.0, floor 10.0)
+[14:33:50] hit FE04F894 punching part:face level:2 types:punching:5 fresh:false deficit:4 -> 5
+[14:33:50] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:33:50] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:33:50] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:33:50] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:33:50] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:33:50] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:33:50] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:33:50] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:33:50] [hook] ProcessHitData torture victim:FE04F894 attacker:00013491 source:punching damage:3.26 -> 0
+[14:33:50] hit event target:FE04F894 source:000001F4 cause:00013491 projectile:00000000 bash:false torture:none whip:false torture weapon:false
+[14:33:50] [hook] AddTarget victim:FE04F894 effect:FE05C819 item:FE05C81A caster:FE04F894 added:true torture source:-1
+[14:33:50] quiet marker: victim FE04F894
+[14:33:50] calm: victim FE04F894 stops fighting torture attacker 00013491
+[14:33:50] hit event target:0009DCF9 source:000001F4 cause:00013491 projectile:00000000 bash:false torture:none whip:false torture weapon:false
+[14:33:50] torture:direct:Start Sven hits Nina with heavy clenched fists hitting Nina's face. The fist lands on tender, swollen flesh and the ache bursts into a deep, sick throb that knocks the breath out of Nina.
+[14:33:50] take hits: 0001348A punching mask:2 level:2 fresh:false count:2
+[14:33:50] take hits: FE04F894 punching mask:1 level:2 fresh:false count:2
+[14:33:50] Overlay: push 1232 bytes
+[14:33:50] convert FE04F894 excess:3.04 budget:2.58 credit:0.00 spent:2.43 source:false full_speed:false points left:1
+[14:33:50] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:33:50] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:33:50] Overlay: push 1232 bytes
+[14:33:50] strike chain 00013491: swing 12 ended after 1.16s, HitFrame
+[14:33:50] strike chain: swing 13 00013491 -> FE04F894 gap:1.16s (next)
+[14:33:50] scan effects 0001348A
+[14:33:50] scan effects FE04F894
+[14:33:51] precision hit 0001348A by 00013491: node 'NPC L UpperArm [LUar]' -> part left arm via 'NPC L UpperArm [LUar]' (front)
+[14:33:51] [hook] ProcessHitData seq:18 victim:0001348A attacker:00013491 weapon:000001F4 damage:4.00
+[14:33:51] classify 0001348A: melee hit weapon 000001F4 attacker 00013491 -> punching
+[14:33:51] take health 0001348A points:1 health:84.4 -> 83.7 (max 108.0, floor 10.8)
+[14:33:51] torture: Sven (00013491) ➤ Hod (0001348A) | punching left arm point:8+1 level:medium amount:4.0 health:77.5% actual:84.4/108.0 skipped:3
+[14:33:51] hit 0001348A punching part:left arm level:2 types:punching:9 fresh:false deficit:36 -> 37
+[14:33:51] take health 0001348A points:1 health:83.7 -> 83.0 (max 108.0, floor 10.8)
+[14:33:51] hit 0001348A punching part:left arm level:2 types:punching:10 fresh:false deficit:37 -> 38
+[14:33:51] take health 0001348A points:1 health:83.0 -> 82.4 (max 108.0, floor 10.8)
+[14:33:51] hit 0001348A punching part:left arm level:2 types:punching:11 fresh:false deficit:38 -> 39
+[14:33:51] take health 0001348A points:1 health:82.4 -> 81.7 (max 108.0, floor 10.8)
+[14:33:51] hit 0001348A punching part:left arm level:3 types:punching:12 fresh:false deficit:39 -> 40
+[14:33:51] [hook] ModActorValue victim:0001348A damage:-0.66 skipped (in HandleHealthDamage:false internal:true)
+[14:33:51] [hook] HandleHealthDamage victim:0001348A damage:-0.66 internal, passed
+[14:33:51] [hook] ModActorValue victim:0001348A damage:-0.66 skipped (in HandleHealthDamage:false internal:true)
+[14:33:51] [hook] HandleHealthDamage victim:0001348A damage:-0.66 internal, passed
+[14:33:51] [hook] ModActorValue victim:0001348A damage:-0.66 skipped (in HandleHealthDamage:false internal:true)
+[14:33:51] [hook] HandleHealthDamage victim:0001348A damage:-0.66 internal, passed
+[14:33:51] [hook] ModActorValue victim:0001348A damage:-0.66 skipped (in HandleHealthDamage:false internal:true)
+[14:33:51] [hook] HandleHealthDamage victim:0001348A damage:-0.66 internal, passed
+[14:33:51] [hook] ProcessHitData torture victim:0001348A attacker:00013491 source:punching damage:4.00 -> 0
+[14:33:51] hit event target:0001348A source:000001F4 cause:00013491 projectile:00000000 bash:false torture:none whip:false torture weapon:false
+[14:33:51] [hook] AddTarget victim:0001348A effect:FE05C819 item:FE05C81A caster:0001348A added:true torture source:-1
+[14:33:51] quiet marker: victim 0001348A
+[14:33:51] calm: victim 0001348A stops fighting torture attacker 00013491
+[14:33:51] precision hit FE04F894 by 00013491: node 'NPC Spine2 [Spn2]' -> part back via 'NPC Spine2 [Spn2]' (back)
+[14:33:51] [hook] ProcessHitData seq:19 victim:FE04F894 attacker:00013491 weapon:000001F4 damage:3.26
+[14:33:51] classify FE04F894: melee hit weapon 000001F4 attacker 00013491 -> punching
+[14:33:51] take health FE04F894 points:1 health:100.0 -> 99.4 (max 100.0, floor 10.0)
+[14:33:51] torture: Sven (00013491) ➤ Nina (FE04F894) | punching back point:0+1 level:undamaged amount:3.3 health:99.4% actual:100.0/100.0 skipped:3
+[14:33:51] hit FE04F894 punching part:back level:0 types:punching:1 fresh:false deficit:1 -> 2
+[14:33:51] take health FE04F894 points:1 health:99.4 -> 98.8 (max 100.0, floor 10.0)
+[14:33:51] hit FE04F894 punching part:back level:1 types:punching:2 fresh:false deficit:2 -> 3
+[14:33:51] take health FE04F894 points:1 health:98.8 -> 98.2 (max 100.0, floor 10.0)
+[14:33:51] hit FE04F894 punching part:back level:1 types:punching:3 fresh:false deficit:3 -> 4
+[14:33:51] take health FE04F894 points:1 health:98.2 -> 97.6 (max 100.0, floor 10.0)
+[14:33:51] hit FE04F894 punching part:back level:1 types:punching:4 fresh:false deficit:4 -> 5
+[14:33:51] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:33:51] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:33:51] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:33:51] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:33:51] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:33:51] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:33:51] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:33:51] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:33:51] [hook] ProcessHitData torture victim:FE04F894 attacker:00013491 source:punching damage:3.26 -> 0
+[14:33:51] hit event target:FE04F894 source:000001F4 cause:00013491 projectile:00000000 bash:false torture:none whip:false torture weapon:false
+[14:33:51] [hook] AddTarget victim:FE04F894 effect:FE05C819 item:FE05C81A caster:FE04F894 added:true torture source:-1
+[14:33:51] quiet marker: victim FE04F894
+[14:33:51] calm: victim FE04F894 stops fighting torture attacker 00013491
+[14:33:51] convert FE04F894 excess:3.04 budget:2.43 credit:0.00 spent:1.82 source:false full_speed:false points left:2
+[14:33:51] [hook] ModActorValue victim:FE04F894 damage:-1.22 skipped (in HandleHealthDamage:false internal:true)
+[14:33:51] [hook] HandleHealthDamage victim:FE04F894 damage:-1.22 internal, passed
+[14:33:51] Overlay: push 1233 bytes
+[14:33:51] hit event target:0009DCF9 source:000001F4 cause:00013491 projectile:00000000 bash:false torture:none whip:false torture weapon:false
+[14:33:51] torture:Short:Start Sven hits Hod again and again with heavy clenched fists, the last one hitting Hod's left arm, and knuckles drive into flesh that is already black and swollen. Something gives under the blow; the pain is huge and nauseating, Hod's knees sag and a groan is forced out of Hod. The smell of sweat and blood rises from Hod.
+[14:33:51] strike chain 00013491: swing 13 ended after 1.15s, HitFrame
+[14:33:51] strike chain: swing 14 00013491 -> FE04F894 gap:1.15s (next)
+[14:33:52] convert FE04F894 excess:0.95 budget:1.32 credit:0.00 spent:1.22 source:false full_speed:false points left:0
+[14:33:52] forget FE04F894 (healed)
+[14:33:52] sync event FE04F894 kind:2 source:0 percent:100 caster:00000000
+[14:33:52] Overlay: push 1058 bytes
+[14:33:52] scan effects 0001348A
+[14:33:52] scan effects FE04F894
+[14:33:52] heal:Short:Start Nina's bruises from the beating are now fully healed, leaving Nina without pain or blemish.
+[14:33:52] precision hit 0001348A by 00013491: node 'NPC Spine2 [Spn2]' -> part back via 'NPC Spine2 [Spn2]' (front)
+[14:33:52] [hook] ProcessHitData seq:20 victim:0001348A attacker:00013491 weapon:000001F4 damage:4.00
+[14:33:52] classify 0001348A: melee hit weapon 000001F4 attacker 00013491 -> punching
+[14:33:52] spill 0001348A punching: back full -> penis (dist 1, subpart)
+[14:33:52] take health 0001348A points:1 health:81.7 -> 81.1 (max 108.0, floor 10.8)
+[14:33:52] torture: Sven (00013491) ➤ Hod (0001348A) | punching penis point:0+1 level:undamaged amount:4.0 health:75.1% actual:81.7/108.0 skipped:3
+[14:33:52] hit 0001348A punching part:penis level:0 types:punching:1 fresh:false deficit:40 -> 41
+[14:33:52] take health 0001348A points:1 health:81.1 -> 80.4 (max 108.0, floor 10.8)
+[14:33:52] hit 0001348A punching part:penis level:1 types:punching:2 fresh:false deficit:41 -> 42
+[14:33:52] take health 0001348A points:1 health:80.4 -> 79.8 (max 108.0, floor 10.8)
+[14:33:52] hit 0001348A punching part:penis level:2 types:punching:3 fresh:false deficit:42 -> 43
+[14:33:52] take health 0001348A points:1 health:79.8 -> 79.1 (max 108.0, floor 10.8)
+[14:33:52] hit 0001348A punching part:penis level:2 types:punching:4 fresh:false deficit:43 -> 44
+[14:33:52] [hook] ModActorValue victim:0001348A damage:-0.66 skipped (in HandleHealthDamage:false internal:true)
+[14:33:52] [hook] HandleHealthDamage victim:0001348A damage:-0.66 internal, passed
+[14:33:52] [hook] ModActorValue victim:0001348A damage:-0.66 skipped (in HandleHealthDamage:false internal:true)
+[14:33:52] [hook] HandleHealthDamage victim:0001348A damage:-0.66 internal, passed
+[14:33:52] [hook] ModActorValue victim:0001348A damage:-0.66 skipped (in HandleHealthDamage:false internal:true)
+[14:33:52] [hook] HandleHealthDamage victim:0001348A damage:-0.66 internal, passed
+[14:33:52] [hook] ModActorValue victim:0001348A damage:-0.66 skipped (in HandleHealthDamage:false internal:true)
+[14:33:52] [hook] HandleHealthDamage victim:0001348A damage:-0.66 internal, passed
+[14:33:52] [hook] ProcessHitData torture victim:0001348A attacker:00013491 source:punching damage:4.00 -> 0
+[14:33:52] hit event target:0001348A source:000001F4 cause:00013491 projectile:00000000 bash:false torture:none whip:false torture weapon:false
+[14:33:52] [hook] AddTarget victim:0001348A effect:FE05C819 item:FE05C81A caster:0001348A added:true torture source:-1
+[14:33:52] quiet marker: victim 0001348A
+[14:33:52] calm: victim 0001348A stops fighting torture attacker 00013491
+[14:33:52] Overlay: push 1058 bytes
+[14:33:52] precision hit FE04F894 by 00013491: node 'NPC Head [Head]' -> part face via 'NPC Head [Head]' (back)
+[14:33:52] [hook] ProcessHitData seq:21 victim:FE04F894 attacker:00013491 weapon:000001F4 damage:3.26
+[14:33:52] classify FE04F894: melee hit weapon 000001F4 attacker 00013491 -> punching
+[14:33:52] take health FE04F894 points:1 health:100.0 -> 99.4 (max 100.0, floor 10.0)
+[14:33:52] torture: Sven (00013491) ➤ Nina (FE04F894) | punching face point:0+1 level:undamaged amount:3.3 health:99.4% actual:100.0/100.0 skipped:3
+[14:33:52] hit FE04F894 punching part:face level:0 types:punching:1 fresh:true deficit:0 -> 1
+[14:33:52] take health FE04F894 points:1 health:99.4 -> 98.8 (max 100.0, floor 10.0)
+[14:33:52] hit FE04F894 punching part:face level:1 types:punching:2 fresh:false deficit:1 -> 2
+[14:33:52] take health FE04F894 points:1 health:98.8 -> 98.2 (max 100.0, floor 10.0)
+[14:33:52] hit FE04F894 punching part:face level:1 types:punching:3 fresh:false deficit:2 -> 3
+[14:33:52] take health FE04F894 points:1 health:98.2 -> 97.6 (max 100.0, floor 10.0)
+[14:33:52] hit FE04F894 punching part:face level:1 types:punching:4 fresh:false deficit:3 -> 4
+[14:33:52] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:33:52] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:33:52] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:33:52] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:33:52] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:33:52] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:33:52] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:33:52] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:33:52] [hook] ProcessHitData torture victim:FE04F894 attacker:00013491 source:punching damage:3.26 -> 0
+[14:33:52] hit event target:FE04F894 source:000001F4 cause:00013491 projectile:00000000 bash:false torture:none whip:false torture weapon:false
+[14:33:52] [hook] AddTarget victim:FE04F894 effect:FE05C819 item:FE05C81A caster:FE04F894 added:true torture source:-1
+[14:33:52] quiet marker: victim FE04F894
+[14:33:52] calm: victim FE04F894 stops fighting torture attacker 00013491
+[14:33:52] hit event target:0009DCF9 source:000001F4 cause:00013491 projectile:00000000 bash:false torture:none whip:false torture weapon:false
+[14:33:53] strike chain 00013491: swing 14 ended after 1.20s, HitFrame
+[14:33:53] strike chain 00013491: drifted to 74 (next), stepping in to 55
+[14:33:53] torture:Short:Update Sven hits Nina again and again with heavy clenched fists, the last one hitting Nina's face, and knuckles drive into flesh that is already black and swollen. Something gives under the blow; the pain is huge and nauseating, Nina's knees sag and a groan is forced out of Nina. The smell of sweat and blood rises from Nina.
+[14:33:53] take hits: 0001348A punching mask:256 level:2 fresh:false count:2
+[14:33:53] take hits: FE04F894 punching mask:1 level:1 fresh:true count:2
+[14:33:53] Overlay: push 1233 bytes
+[14:33:54] convert FE04F894 excess:2.43 budget:1.82 credit:0.00 spent:1.82 source:false full_speed:false points left:1
+[14:33:54] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:33:54] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:33:54] Overlay: push 1233 bytes
+[14:33:54] scan effects 0001348A
+[14:33:54] scan effects FE04F894
+[14:33:54] torture:Short:Start Sven hits Hod again and again with heavy clenched fists, the last one hitting Hod's penis, and knuckles drive into flesh that is already black and swollen. Something gives under the blow; the pain is huge and nauseating, Hod's knees sag and a groan is forced out of Hod. The smell of sweat and blood rises from Hod.
+[14:33:54] torture:Short:Update Sven hits Nina again and again with heavy clenched fists, the last one hitting Nina's face where a bruise is already rising. The fist lands on tender, swollen flesh and the ache bursts into a deep, sick throb that knocks the breath out of Nina.
+[14:34:02] strike chain 00013491: step in ended at 74 (timeout, stop 55)
+[14:34:02] strike chain 00013491: pitch -> -27 deg (was -7)
+[14:34:02] strike chain: swing 15 00013491 -> FE04F894 gap:10.81s (in reach)
+[14:34:02] IsDowned Nina (FE04F894): life state 0 graph IsBleedingOut false health 99.4/100.0, not down
+[14:34:03] strike chain 00013491: stop after 15 swings
+[14:34:03] hit event target:0009DCF9 source:000001F4 cause:00013491 projectile:00000000 bash:false torture:none whip:false torture weapon:false
+[14:34:03] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:34:03] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:34:03] scan effects 0001348A
+[14:34:03] scan effects FE04F894
+[14:34:03] convert FE04F894 excess:0.38 budget:0.74 credit:0.00 spent:0.61 source:false full_speed:false points left:0
+[14:34:03] forget FE04F894 (healed)
+[14:34:03] sync event FE04F894 kind:2 source:0 percent:100 caster:00000000
+[14:34:03] Overlay: push 1058 bytes
+[14:34:04] heal:Short:Start Nina's bruises from the beating are now fully healed, leaving Nina without pain or blemish.
+[14:34:04] scan effects 0001348A
+[14:34:04] torture:Short:Start Bob orders Sven to whip Nina with the padded whip.
+[14:34:06] scan effects 0001348A
+[14:34:06] strike chain 00013491: start whip:true spell:00000000 reach:95 max swings:0
+[14:34:06] strike chain 00013491: drifted to 91 (first), stepping in to 55
+[14:34:06] strike chain 00013491: graph weaponSheathe (swing open:false, 0.08s since attackStart)
+[14:34:07] strike chain 00013491: stepped in to 57
+[14:34:07] strike chain 00013491: draw (in reach) package:FE05C827
+[14:34:07] torture:direct:Start Sven hits Hod with heavy clenched fists hitting Hod's penis. Something gives under the blow; the pain is huge and nauseating, Hod's knees sag and a groan is forced out of Hod. The smell of sweat and blood rises from Hod.
+[14:34:07] scan effects 0001348A
+[14:34:07] strike chain 00013491: graph weaponDraw (swing open:false, 0.38s since attackStart)
+[14:34:08] strike chain 00013491: out of reach 139 > 95 (first) torturer 4,81 victim 20,219
+[14:34:08] strike chain 00013491: stepping in 147 -> 55
+[14:34:08] strike chain 00013491: graph WeapEquip_Out (swing open:false, 1.25s since attackStart)
+[14:34:08] scan effects 0001348A
+[14:34:08] strike chain 00013491: stepped in to 57
+[14:34:08] strike chain 00013491: victim FE04F894 is low, aiming down (chest at 0.43 of its height)
+[14:34:08] strike chain 00013491: pitch -> -47 deg (was 0)
+[14:34:08] strike chain: swing 1 00013491 -> FE04F894 gap:1.78s (in reach)
+[14:34:09] scan effects 0001348A
+[14:34:11] strike chain: swing 2 00013491 -> FE04F894 gap:2.03s (stall)
+[14:34:11] scan effects 0001348A
+[14:34:12] scan effects 0001348A
+[14:34:12] strike chain 00013491: swing 2 ended after 1.62s, no HitFrame
+[14:34:12] strike chain: swing 3 00013491 -> FE04F894 gap:1.62s (next)
+[14:34:12] strike chain 00013491: first strike landed
+[14:34:12] precision hit FE04F894 by 00013491: node 'NPC Head [Head]' -> part face via 'NPC Head [Head]' (front)
+[14:34:12] [hook] AddTarget victim:FE04F894 effect:FE05C810 item:FE05C811 caster:00013491 added:true torture source:-1
+[14:34:12] [hook] AddTarget victim:FE04F894 effect:FE05C819 item:FE05C811 caster:00013491 added:true torture source:-1
+[14:34:12] [hook] ProcessHitData seq:22 victim:FE04F894 attacker:00013491 weapon:FE05C803 damage:0.81
+[14:34:12] classify FE04F894: melee hit weapon FE05C803 attacker 00013491 -> ignore
+[14:34:12] [hook] ProcessHitData padded whip victim:FE04F894 attacker:00013491 damage:0.81 -> 0
+[14:34:12] hit event target:FE04F894 source:FE05C803 cause:00013491 projectile:00000000 bash:false torture:none whip:true torture weapon:false
+[14:34:12] hit event target:0009DCF9 source:FE05C803 cause:00013491 projectile:00000000 bash:false torture:none whip:true torture weapon:false
+[14:34:12] IsDowned Nina (FE04F894): life state 0 graph IsBleedingOut false health 100.0/100.0, not down
+[14:34:13] take health FE04F894 points:1 health:100.0 -> 99.4 (max 100.0, floor 10.0)
+[14:34:13] torture: Sven (00013491) ➤ Nina (FE04F894) | whipping face point:0+1 level:undamaged amount:0.0 health:99.4% actual:100.0/100.0 skipped:0
+[14:34:13] hit FE04F894 whipping part:face level:0 types:whipping:1 fresh:true deficit:0 -> 1
+[14:34:13] take health FE04F894 points:1 health:99.4 -> 98.8 (max 100.0, floor 10.0)
+[14:34:13] hit FE04F894 whipping part:face level:1 types:whipping:2 fresh:false deficit:1 -> 2
+[14:34:13] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:34:13] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:34:13] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:34:13] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:34:13] Overlay: push 1233 bytes
+[14:34:13] scan effects 0001348A
+[14:34:13] scan effects FE04F894
+[14:34:13] strike chain 00013491: swing 3 ended after 0.85s, HitFrame
+[14:34:13] strike chain 00013491: drifted to 63 (next), stepping in to 45
+[14:34:13] take hits: FE04F894 whipping mask:1 level:0 fresh:true count:1
+[14:34:13] strike chain 00013491: stepped in to 45
+[14:34:13] strike chain 00013491: pitch -> -52 deg (was -47)
+[14:34:13] strike chain: swing 4 00013491 -> FE04F894 gap:1.02s (in reach)
+[14:34:13] precision hit FE04F894 by 00013491: node 'NPC L Hand [LHnd]' -> part left arm via 'NPC L Hand [LHnd]' (front)
+[14:34:13] [hook] AddTarget victim:FE04F894 effect:FE05C810 item:FE05C811 caster:00013491 added:true torture source:-1
+[14:34:13] [hook] AddTarget victim:FE04F894 effect:FE05C819 item:FE05C811 caster:00013491 added:true torture source:-1
+[14:34:13] [hook] ProcessHitData seq:23 victim:FE04F894 attacker:00013491 weapon:FE05C803 damage:0.81
+[14:34:13] classify FE04F894: melee hit weapon FE05C803 attacker 00013491 -> ignore
+[14:34:13] [hook] ProcessHitData padded whip victim:FE04F894 attacker:00013491 damage:0.81 -> 0
+[14:34:13] hit event target:FE04F894 source:FE05C803 cause:00013491 projectile:00000000 bash:false torture:none whip:true torture weapon:false
+[14:34:13] [hook] ModActorValue victim:FE04F894 damage:-0.38 skipped (in HandleHealthDamage:false internal:true)
+[14:34:13] [hook] HandleHealthDamage victim:FE04F894 damage:-0.38 internal, passed
+[14:34:13] hit event target:0009DCF9 source:FE05C803 cause:00013491 projectile:00000000 bash:false torture:none whip:true torture weapon:false
+[14:34:14] take health FE04F894 points:1 health:98.8 -> 98.2 (max 100.0, floor 10.0)
+[14:34:14] hit FE04F894 whipping part:left arm level:0 types:whipping:1 fresh:false deficit:2 -> 3
+[14:34:14] take health FE04F894 points:1 health:98.2 -> 97.6 (max 100.0, floor 10.0)
+[14:34:14] hit FE04F894 whipping part:left arm level:1 types:whipping:2 fresh:false deficit:3 -> 4
+[14:34:14] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:34:14] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:34:14] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:34:14] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:34:14] Overlay: push 1233 bytes
+[14:34:14] strike chain 00013491: swing 4 ended after 0.63s, HitFrame
+[14:34:14] strike chain 00013491: pitch -> -51 deg (was -52)
+[14:34:14] strike chain: swing 5 00013491 -> FE04F894 gap:0.63s (next)
+[14:34:14] torture:Short:Start Sven hits Nina with a biting leather lash hitting Nina's face, a sudden, sharp slap of raw shock. The bite is clean and hot, an electric burst that rattles Nina's nerves and makes Nina flinch, leaving a pulsing throb behind as Nina's body scrambles to react.
+[14:34:14] precision hit FE04F894 by 00013491: node 'NPC R Hand [RHnd]' -> part right arm via 'NPC R Hand [RHnd]' (front)
+[14:34:14] [hook] AddTarget victim:FE04F894 effect:FE05C810 item:FE05C811 caster:00013491 added:true torture source:-1
+[14:34:14] [hook] AddTarget victim:FE04F894 effect:FE05C819 item:FE05C811 caster:00013491 added:true torture source:-1
+[14:34:14] [hook] ProcessHitData seq:24 victim:FE04F894 attacker:00013491 weapon:FE05C803 damage:0.81
+[14:34:14] classify FE04F894: melee hit weapon FE05C803 attacker 00013491 -> ignore
+[14:34:14] [hook] ProcessHitData padded whip victim:FE04F894 attacker:00013491 damage:0.81 -> 0
+[14:34:14] hit event target:FE04F894 source:FE05C803 cause:00013491 projectile:00000000 bash:false torture:none whip:true torture weapon:false
+[14:34:14] hit event target:0009DCF9 source:FE05C803 cause:00013491 projectile:00000000 bash:false torture:none whip:true torture weapon:false
+[14:34:14] take health FE04F894 points:1 health:99.2 -> 98.6 (max 100.0, floor 10.0)
+[14:34:14] torture: Sven (00013491) ➤ Nina (FE04F894) | whipping right arm point:0+1 level:undamaged amount:0.0 health:98.6% actual:99.2/100.0 skipped:3
+[14:34:14] hit FE04F894 whipping part:right arm level:0 types:whipping:1 fresh:false deficit:4 -> 5
+[14:34:14] take health FE04F894 points:1 health:98.6 -> 98.0 (max 100.0, floor 10.0)
+[14:34:14] hit FE04F894 whipping part:right arm level:1 types:whipping:2 fresh:false deficit:5 -> 6
+[14:34:14] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:34:14] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:34:14] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:34:14] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:34:14] Overlay: push 1233 bytes
+[14:34:15] strike chain 00013491: swing 5 ended after 0.82s, HitFrame
+[14:34:15] strike chain: swing 6 00013491 -> FE04F894 gap:0.82s (next)
+[14:34:15] convert FE04F894 excess:1.63 budget:1.51 credit:0.00 spent:1.22 source:false full_speed:false points left:4
+[14:34:15] [hook] ModActorValue victim:FE04F894 damage:-0.42 skipped (in HandleHealthDamage:false internal:true)
+[14:34:15] [hook] HandleHealthDamage victim:FE04F894 damage:-0.42 internal, passed
+[14:34:15] Overlay: push 1233 bytes
+[14:34:15] scan effects 0001348A
+[14:34:15] scan effects FE04F894
+[14:34:15] hit event target:0009DCF9 source:FE05C803 cause:00013491 projectile:00000000 bash:false torture:none whip:true torture weapon:false
+[14:34:15] take hits: FE04F894 whipping mask:4 level:0 fresh:false count:2
+[14:34:15] take health FE04F894 points:1 health:97.6 -> 97.0 (max 100.0, floor 10.0)
+[14:34:15] hit FE04F894 whipping part:face level:1 types:whipping:3 fresh:false deficit:4 -> 5
+[14:34:15] take health FE04F894 points:1 health:97.0 -> 96.4 (max 100.0, floor 10.0)
+[14:34:15] hit FE04F894 whipping part:face level:1 types:whipping:4 fresh:false deficit:5 -> 6
+[14:34:15] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:34:15] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:34:15] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:34:15] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:34:15] Overlay: push 1233 bytes
+[14:34:15] strike chain 00013491: swing 6 ended after 0.75s, HitFrame
+[14:34:15] strike chain: swing 7 00013491 -> FE04F894 gap:0.75s (next)
+[14:34:16] precision hit FE04F894 by 00013491: node 'NPC R Hand [RHnd]' -> part right arm via 'NPC R Hand [RHnd]' (front)
+[14:34:16] [hook] AddTarget victim:FE04F894 effect:FE05C810 item:FE05C811 caster:00013491 added:true torture source:-1
+[14:34:16] [hook] AddTarget victim:FE04F894 effect:FE05C819 item:FE05C811 caster:00013491 added:true torture source:-1
+[14:34:16] [hook] ProcessHitData seq:25 victim:FE04F894 attacker:00013491 weapon:FE05C803 damage:0.81
+[14:34:16] classify FE04F894: melee hit weapon FE05C803 attacker 00013491 -> ignore
+[14:34:16] [hook] ProcessHitData padded whip victim:FE04F894 attacker:00013491 damage:0.81 -> 0
+[14:34:16] hit event target:FE04F894 source:FE05C803 cause:00013491 projectile:00000000 bash:false torture:none whip:true torture weapon:false
+[14:34:16] hit event target:0009DCF9 source:FE05C803 cause:00013491 projectile:00000000 bash:false torture:none whip:true torture weapon:false
+[14:34:16] take health FE04F894 points:1 health:98.1 -> 97.5 (max 100.0, floor 10.0)
+[14:34:16] torture: Sven (00013491) ➤ Nina (FE04F894) | whipping right arm point:1+1 level:light amount:0.0 health:97.5% actual:98.1/100.0 skipped:3
+[14:34:16] hit FE04F894 whipping part:right arm level:1 types:whipping:2 fresh:false deficit:6 -> 7
+[14:34:16] take health FE04F894 points:1 health:97.5 -> 96.9 (max 100.0, floor 10.0)
+[14:34:16] hit FE04F894 whipping part:right arm level:1 types:whipping:3 fresh:false deficit:7 -> 8
+[14:34:16] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:34:16] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:34:16] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:34:16] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:34:16] Overlay: push 1233 bytes
+[14:34:16] strike chain 00013491: swing 7 ended after 0.80s, HitFrame
+[14:34:16] strike chain: swing 8 00013491 -> FE04F894 gap:0.80s (next)
+[14:34:16] precision hit FE04F894 by 00013491: node 'NPC Head [Head]' -> part lips via 'NPC Head [Head]' (front)
+[14:34:16] [hook] AddTarget victim:FE04F894 effect:FE05C810 item:FE05C811 caster:00013491 added:true torture source:-1
+[14:34:16] [hook] AddTarget victim:FE04F894 effect:FE05C819 item:FE05C811 caster:00013491 added:true torture source:-1
+[14:34:16] [hook] ProcessHitData seq:26 victim:FE04F894 attacker:00013491 weapon:FE05C803 damage:0.81
+[14:34:16] classify FE04F894: melee hit weapon FE05C803 attacker 00013491 -> ignore
+[14:34:16] [hook] ProcessHitData padded whip victim:FE04F894 attacker:00013491 damage:0.81 -> 0
+[14:34:16] hit event target:FE04F894 source:FE05C803 cause:00013491 projectile:00000000 bash:false torture:none whip:true torture weapon:false
+[14:34:17] hit event target:0009DCF9 source:FE05C803 cause:00013491 projectile:00000000 bash:false torture:none whip:true torture weapon:false
+[14:34:17] take health FE04F894 points:1 health:97.9 -> 97.3 (max 100.0, floor 10.0)
+[14:34:17] hit FE04F894 whipping part:lips level:0 types:whipping:1 fresh:false deficit:8 -> 9
+[14:34:17] take health FE04F894 points:1 health:97.3 -> 96.7 (max 100.0, floor 10.0)
+[14:34:17] hit FE04F894 whipping part:lips level:1 types:whipping:2 fresh:false deficit:9 -> 10
+[14:34:17] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:34:17] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:34:17] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:34:17] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:34:17] Overlay: push 1233 bytes
+[14:34:17] strike chain 00013491: swing 8 ended after 0.83s, HitFrame
+[14:34:17] strike chain: swing 9 00013491 -> FE04F894 gap:0.83s (next)
+[14:34:17] convert FE04F894 excess:2.81 budget:2.40 credit:0.00 spent:1.82 source:false full_speed:false points left:7
+[14:34:17] [hook] ModActorValue victim:FE04F894 damage:-0.98 skipped (in HandleHealthDamage:false internal:true)
+[14:34:17] [hook] HandleHealthDamage victim:FE04F894 damage:-0.98 internal, passed
+[14:34:17] Overlay: push 1233 bytes
+[14:34:17] scan effects 0001348A
+[14:34:17] scan effects FE04F894
+[14:34:17] torture:Short:Update Sven hits Nina again and again with a biting leather lash, the last one hitting Nina's right arm, a sudden, sharp slap of raw shock. The bite is clean and hot, an electric burst that rattles Nina's nerves and makes Nina flinch, leaving a pulsing throb behind as Nina's body scrambles to react.
+[14:34:17] precision hit FE04F894 by 00013491: node 'NPC R Hand [RHnd]' -> part right arm via 'NPC R Hand [RHnd]' (front)
+[14:34:17] [hook] AddTarget victim:FE04F894 effect:FE05C810 item:FE05C811 caster:00013491 added:true torture source:-1
+[14:34:17] [hook] AddTarget victim:FE04F894 effect:FE05C819 item:FE05C811 caster:00013491 added:true torture source:-1
+[14:34:17] [hook] ProcessHitData seq:27 victim:FE04F894 attacker:00013491 weapon:FE05C803 damage:0.81
+[14:34:17] classify FE04F894: melee hit weapon FE05C803 attacker 00013491 -> ignore
+[14:34:17] [hook] ProcessHitData padded whip victim:FE04F894 attacker:00013491 damage:0.81 -> 0
+[14:34:17] hit event target:FE04F894 source:FE05C803 cause:00013491 projectile:00000000 bash:false torture:none whip:true torture weapon:false
+[14:34:17] hit event target:0009DCF9 source:FE05C803 cause:00013491 projectile:00000000 bash:false torture:none whip:true torture weapon:false
+[14:34:18] take hits: FE04F894 whipping mask:512 level:0 fresh:false count:3
+[14:34:18] convert FE04F894 excess:1.49 budget:1.69 credit:0.00 spent:1.22 source:false full_speed:false points left:5
+[14:34:18] [hook] ModActorValue victim:FE04F894 damage:-0.27 skipped (in HandleHealthDamage:false internal:true)
+[14:34:18] [hook] HandleHealthDamage victim:FE04F894 damage:-0.27 internal, passed
+[14:34:18] Overlay: push 1233 bytes
+[14:34:18] strike chain 00013491: swing 9 ended after 0.81s, HitFrame
+[14:34:18] strike chain: swing 10 00013491 -> FE04F894 gap:0.81s (next)
+[14:34:18] take health FE04F894 points:1 health:97.0 -> 96.4 (max 100.0, floor 10.0)
+[14:34:18] torture: Sven (00013491) ➤ Nina (FE04F894) | whipping left leg point:0+1 level:undamaged amount:0.0 health:96.4% actual:97.0/100.0 skipped:3
+[14:34:18] hit FE04F894 whipping part:left leg level:0 types:whipping:1 fresh:false deficit:5 -> 6
+[14:34:18] take health FE04F894 points:1 health:96.4 -> 95.7 (max 100.0, floor 10.0)
+[14:34:18] hit FE04F894 whipping part:left leg level:1 types:whipping:2 fresh:false deficit:6 -> 7
+[14:34:18] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:34:18] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:34:18] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:34:18] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:34:18] Overlay: push 1233 bytes
+[14:34:18] hit event target:0009DCF9 source:FE05C803 cause:00013491 projectile:00000000 bash:false torture:none whip:true torture weapon:false
+[14:34:19] strike chain 00013491: swing 10 ended after 0.76s, HitFrame
+[14:34:19] strike chain: swing 11 00013491 -> FE04F894 gap:0.76s (next)
+[14:34:19] take health FE04F894 points:1 health:95.7 -> 95.1 (max 100.0, floor 10.0)
+[14:34:19] hit FE04F894 whipping part:back level:0 types:whipping:1 fresh:false deficit:7 -> 8
+[14:34:19] take health FE04F894 points:1 health:95.1 -> 94.5 (max 100.0, floor 10.0)
+[14:34:19] hit FE04F894 whipping part:back level:1 types:whipping:2 fresh:false deficit:8 -> 9
+[14:34:19] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:34:19] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:34:19] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:34:19] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:34:19] Overlay: push 1233 bytes
+[14:34:19] scan effects 0001348A
+[14:34:19] scan effects FE04F894
+[14:34:19] torture:Short:Start Sven hits Nina again and again with a biting leather lash, the last one hitting Nina's lips, a sudden, sharp slap of raw shock. The bite is clean and hot, an electric burst that rattles Nina's nerves and makes Nina flinch, leaving a pulsing throb behind as Nina's body scrambles to react.
+[14:34:20] take hits: FE04F894 whipping mask:8 level:0 fresh:false count:2
+[14:34:20] torture:Short:Update Sven hits Nina again and again with a biting leather lash, the last one hitting Nina's back, a sudden, sharp slap of raw shock. The bite is clean and hot, an electric burst that rattles Nina's nerves and makes Nina flinch, leaving a pulsing throb behind as Nina's body scrambles to react.
+[14:34:26] strike chain 00013491: pitch -> -47 deg (was -50)
+[14:34:26] strike chain: swing 12 00013491 -> FE04F894 gap:7.09s (stall)
+[14:34:26] strike chain 00013491: stop after 12 swings
+[14:34:26] hit event target:0009DCF9 source:000001F4 cause:00013491 projectile:00000000 bash:false torture:none whip:false torture weapon:false
+[14:34:26] take health FE04F894 points:1 health:94.8 -> 94.2 (max 100.0, floor 10.0)
+[14:34:26] torture: Sven (00013491) ➤ Nina (FE04F894) | whipping face point:3+1 level:light amount:0.0 health:94.2% actual:94.8/100.0 skipped:3
+[14:34:26] hit FE04F894 whipping part:face level:1 types:whipping:4 fresh:false deficit:9 -> 10
+[14:34:26] take health FE04F894 points:1 health:94.2 -> 93.6 (max 100.0, floor 10.0)
+[14:34:26] hit FE04F894 whipping part:face level:2 types:whipping:5 fresh:false deficit:10 -> 11
+[14:34:26] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:34:26] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:34:26] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:34:26] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:34:26] Overlay: push 1233 bytes
+[14:34:26] IsDowned Nina (FE04F894): life state 0 graph IsBleedingOut false health 93.6/100.0, not down
+[14:34:27] take hits: FE04F894 whipping mask:1 level:1 fresh:false count:1
+[14:34:27] convert FE04F894 excess:0.70 budget:1.00 credit:0.00 spent:0.61 source:false full_speed:false points left:10
+[14:34:27] [hook] ModActorValue victim:FE04F894 damage:-0.10 skipped (in HandleHealthDamage:false internal:true)
+[14:34:27] [hook] HandleHealthDamage victim:FE04F894 damage:-0.10 internal, passed
+[14:34:27] Overlay: push 1233 bytes
+[14:34:27] scan effects 0001348A
+[14:34:27] scan effects FE04F894
+[14:34:27] torture:direct:End Sven lowers the padded whip and stops whipping Nina.
+[14:34:27] torture:Short:Start Bob orders Sven to stop whipping Nina.
+[14:34:27] convert FE04F894 excess:0.48 budget:0.76 credit:0.00 spent:0.61 source:false full_speed:false points left:9
+[14:34:27] Overlay: push 1233 bytes
+[14:34:27] torture:Short:Update Sven hits Nina with a biting leather lash hitting Nina's face across skin that is already tender. The dull ache spikes into a searing, white-hot flash as the lash digs into swollen, inflamed flesh, driving the breath from Nina's lungs and turning a sore spot into radiating fire.
+[14:34:28] convert FE04F894 excess:4.54 budget:3.55 credit:0.00 spent:3.04 source:false full_speed:false points left:4
+[14:34:28] [hook] ModActorValue victim:FE04F894 damage:-1.50 skipped (in HandleHealthDamage:false internal:true)
+[14:34:28] [hook] HandleHealthDamage victim:FE04F894 damage:-1.50 internal, passed
+[14:34:28] Overlay: push 1233 bytes
+[14:34:28] scan effects 0001348A
+[14:34:28] scan effects FE04F894
+[14:34:29] convert FE04F894 excess:0.58 budget:0.95 credit:0.00 spent:0.61 source:false full_speed:false points left:3
+[14:34:29] Overlay: push 1233 bytes
+[14:34:29] convert FE04F894 excess:1.82 budget:1.71 credit:0.00 spent:1.22 source:false full_speed:false points left:1
+[14:34:29] [hook] ModActorValue victim:FE04F894 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[14:34:29] [hook] HandleHealthDamage victim:FE04F894 damage:-0.61 internal, passed
+[14:34:29] Overlay: push 1233 bytes
+[14:34:29] scan effects 0001348A
+[14:34:29] scan effects FE04F894
+[14:34:30] convert FE04F894 excess:0.61 budget:0.95 credit:0.00 spent:0.61 source:false full_speed:false points left:0
+[14:34:30] forget FE04F894 (healed)
+[14:34:30] sync event FE04F894 kind:2 source:0 percent:100 caster:00000000
+[14:34:30] [hook] ModActorValue victim:FE04F894 damage:-0.00 skipped (in HandleHealthDamage:false internal:true)
+[14:34:30] [hook] HandleHealthDamage victim:FE04F894 damage:-0.00 internal, passed
+[14:34:30] Overlay: push 1058 bytes
+[14:34:30] heal:Short:Start Nina's whip wounds are now fully healed, leaving Nina without pain or blemish.

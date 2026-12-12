@@ -460,6 +460,15 @@ The MO2 profile `SkyrimNet SexLab` (`C:\Skyrim\dev\profiles\SkyrimNet SexLab\mod
   `DOMIdleFemaleCovering` / `DOMIdleMaleCovering` in `SKSE/Plugins/StorageUtilData/Diary Of Mine/Animations.json`);
   the defaults `DOMZaZCoverSelfF` / `DOMZaZCoverSelfM` exist whenever DOM is installed. Send them only when
   DiaryOfMine.esm is loaded.
+- 2026-12-12 (checkpoints/2026-12-12-never-started/logs/2026-12-12-14-16-40): the drift came back with the pitch fix
+  in place. Whip contact (`hit event ... whip:true`) came at 0.75–1.17 m. Sven drifted to 1.265 m (under the 95-unit
+  reach) and 11 swings in a row passed over the ducking Nina. Counting a HitFrame as a hit had disabled the miss
+  step in for the whip. Now only contact counts, and `kDriftSlack` (15) glides the torturer back in before a
+  swing. Pitch is not the lever here; distance is.
+- The whip ENCH lands on whoever the whip touches. During a slot torture, `LashEffect` now ignores it
+  (`Torture.IsTorturing(caster)`), and the HitFrame lash covers the victim. Before that, a stale `in_action` stamp
+  (the Papyrus slot tick lags several seconds under load) made `LashEffect` *unset* the flag. `OnLashQueue` then
+  dropped every later HitFrame lash, and bystanders got wounds from contact.
 
 ## Precision decides melee hits (2026-11-29)
 
@@ -546,3 +555,21 @@ Notes: [notes/SkyrimSE_AccurateProjectileCollision/README.md](notes/SkyrimSE_Acc
 ## Torture bleedout recovers through regen; real points count toward the line (2026-12-12)
 
 Log-proven (checkpoint `2026-12-07-bleed-out`, logs `2026-12-12-0728`): health regen keeps running during the graph-only torture bleedout, and `ConvertHealth` turns the regen excess into healed torture points, so a torture-only collapse stands up once health passes `bleedout_below` (15%): 46 s at the old 10% `regen_rate`. Real points also hold health down (`WoundedLevel`) and never heal by game time, so torture 36 + real 65 put an actor back under the line; only healing magic / potions / food raise it then. `regen_rate` now defaults to 75 (torture heals at three quarters of the game's own passive speed; at 10 a full collapse took ~20 real minutes to clear, at 100 a whipping cleared in ~4 minutes, which was too fast (2026-12-12), and `hours_per_point` went 1.0 → 1.33 at the same time). A saved dashboard value overrides the default. The overlay's red segment is all real damage (`real`), not only real damage that replaced torture: a mace on an untortured part (Precision head hits) replaced almost nothing, so the old segment stayed a sliver.
+
+## A scene's package beats ActorUtil package overrides (2026-12-12)
+
+Log-proven (checkpoint `2026-12-12-never-started`, logs `2026-12-12-09-26-08`): Sven (Riverwood) ordered to whip Coralyn kept running package `000FB904` of scene `SF_BardSongsInstrumentalDrum_00107512`, even with the torture hold 0x827 added at priority 100 and `EvaluatePackage` called again. Symptoms: the torturer sheathes between swings (`weaponSheathe` / `WeapEquip_Out` graph events), every swing ends 0.2–0.6 s after `attackStart` with no `HitFrame`, and he walks off. Re-applying the override does nothing while the scene runs. Fix: `Scene.Stop()` on the actor's `GetCurrentScene()`, then `EvaluatePackage` (`TortureSlot.StopScenes`, every tick, since the bard quest restarts its songs). Followers are rarely in scenes, which is why tortures by Nia worked.
+
+Stopping a bard's scene is not enough (logs `2026-12-12-13-49-18`): every bard song scene's end fragment calls `BardSongsScript.PlaySong(Bard, ChangeSettings = False)`, which starts the next song unless `StopSong` is True. A stop therefore starts another song (lute, flute, drum, drinking song every 2–3 s). Each one sheathed Sven, and each redraw with empty hands for punching auto-equipped his knife, which `EnsureArmed` took away again: a visible knife / fists loop. The switch is `BardSongsScript.StopAllSongs()` (sets `StopSong`; vanilla's "stop playing" dialogue `TIF__0005585A` uses it): `StopScene` calls it when the actor is in one of the BardSongs quest's bard aliases (`Quest.GetQuest("BardSongs")`), and `Finish` resumes with `PlaySongRequest(bard)`. Not on a `restart` (method switch, logs `2026-12-12-13-57-33`): resuming there made Sven start a drinking song and a flute song before the new `Begin` stopped them, sheathing in between; the slot carries the bard to its next `Begin` (`restart_bard`), which calls `StopAllSongs` at once.
+
+### A glide toward a 3D distance never arrives
+
+Log-proven (logs `2026-12-12-13-57-33`): the strike chain's step in glided Sven x / y only by `d - stepTo`, where `d` is the 3D distance. With any height difference (or float rounding) the distance only creeps toward the stop and never reaches it, so `closing` never cleared and the worker, which does not re-swing while closing, froze the chain after one lash (Papyrus `swings:5 distance:0.571429m` for 20 s). `Close` now counts as arrived within `kArriveSlack` (3 units) and gives up after `kGlideMax` (1.5 s). The step in was triggered because whip swings never counted as hits (only `NoteMeleeHit` set `swingHit`); a whip `HitFrame` now counts.
+
+## A slot tick outlives a Finish on another thread (2026-12-12)
+
+Log-proven (logs `2026-12-12-14-11-11`): the panel switched Sven from punch to whip (`Finish("restart")` then `Begin` on the same slot, on the panel's Papyrus thread) while the slot's own `OnUpdate` tick had yielded inside a native call. The tick then went on with its locals (`target` = Nina, `src` = punching) and called `StartStrikes` one second after `stop after 14 swings` ([Injury_Engine.log:769](checkpoints/2026-12-12-never-started/logs/2026-12-12-14-11-11/Injury_Engine.log#L769)). The new Begin had just lent the whip, so that chain whipped Nina 4 times until the new run's first in-reach tick replaced the chain with Coralyn. An `active` check alone is not enough, since `Begin` sets `active` again: `run_id` counts `Begin` calls and `Tick` stops (`Stale`) before walking or striking when it changed or `active` dropped.
+
+## Disarm mid-swing: the open attack lands with the restored weapon (2026-12-12)
+
+Log-proven (14:28 session; its live logs were overwritten by the 14:31 restart before a snapshot, see checkpoints/2026-12-12-never-started/checkpoint-07.md; the 14:34 snapshot `2026-12-12-14-37-13` shows the same swing sent in the same second as the stop, Injury_Engine.log 1237-1239): the strike chain sent swing 32 and `StopStrikes` ran in the same second; `TortureSlot.Finish` then took the lent whip back and re-equipped Sven's Iron Dagger (0x1397E) while that swing was still in the air. `SheatheWeapon` does nothing mid-attack. The swing landed twice: unarmed on bystander Alvor (classified torture `punching`) and with the dagger on Nina (real `piercing`, hostile, no torture calm), and the game's combat AI kept stabbing Nina for 11 s with no chain running. Never swap an actor's weapons while `ActorState::GetAttackState()` is not `kNone`: `Finish` waits on native `IsSwinging` (up to 2 s) before `DisarmTorture`, and stops a torturer / victim fight afterwards.

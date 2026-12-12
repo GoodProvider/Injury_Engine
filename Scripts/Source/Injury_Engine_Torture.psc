@@ -106,7 +106,7 @@ Int Function FreeSlot()
     int i = 0
     while i < SLOT_COUNT
         Injury_Engine_TortureSlot s = Slot(i)
-        if s != None && !s.active
+        if s != None && !s.active && !s.finishing
             return i
         endif
         i += 1

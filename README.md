@@ -50,6 +50,7 @@ The whip, its welt decal, and its sounds come from **PAH Diary Of Mine**. This m
 | `injury_engine.action.give_to_player` | Add gear to player | on | Give the player the padded whip and the three torture spells |
 | `injury_engine.action.few_strikes` | Strikes in a short torture | 3 | Only for an older prompt that asks for "few" hits: the torture ends after this many strikes (fire / frost / shock: this many seconds of casting). The actions now ask for 3, 9 or many |
 | `injury_engine.action.torture_max_seconds` | Torture time limit (seconds) | 180 | A torture until stopped also ends after this long (0 = no limit) |
+| `injury_engine.action.torture_start_seconds` | Give up if the torture never starts (seconds) | 15 | A torturer who lands no strike within this long of the order (walk included) gives up: the whip is taken back and both are let go (0 = never) |
 | `injury_engine.healing.hours_per_point` | Game hours per heal point | 1.33 | Game hours per torture point healed |
 | `injury_engine.healing.regen_rate` | Natural regen vs. torture wounds (%) | 75 | How fast natural regeneration heals torture wounds (100 = the game's own passive healing speed) |
 | `injury_engine.healing.give_healing_hands` | Add Healing Hands to player | on | Teach the player Healing Hands |

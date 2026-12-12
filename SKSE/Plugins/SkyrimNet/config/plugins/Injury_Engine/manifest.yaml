@@ -201,6 +201,15 @@ schema:
       defaultValue: 180
       category: "Action"
 
+    - name: "Give up if the torture never starts (seconds)"
+      path: "injury_engine.action.torture_start_seconds"
+      type: "float"
+      description: "When the torturer lands no strike at all within this many real seconds of being told to start (walk included), the torture ends: the whip is taken back and both actors are let go. 0 = never give up."
+      min: 0
+      max: 120
+      defaultValue: 15
+      category: "Action"
+
     - name: "Game hours per heal point"
       path: "injury_engine.healing.hours_per_point"
       type: "float"

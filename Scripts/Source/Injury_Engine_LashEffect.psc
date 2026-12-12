@@ -8,6 +8,13 @@ Event OnEffectStart(Actor akTarget, Actor akCaster)
     if main == None
         return
     endif
+    ; A running torture (a slot knows the victim): the strike chain lashes the victim on every HitFrame, so the
+    ; whip's own contact adds nothing, on the victim or on a bystander the swing grazed (2026-12-12: Sven's swings
+    ; at Nina whipped Embry). Never touch in_action here: the slot owns it.
+    Injury_Engine_Torture t = Injury_Engine_Torture.Get()
+    if akCaster != None && t != None && t.IsTorturing(akCaster)
+        return
+    endif
     ; Scripted strikes from the LLM action already called OnLash; don't count them twice.
     if akCaster != None && StorageUtil.GetIntValue(akCaster, main.KEY_IN_ACTION, 0) > 0
         float now = Utility.GetCurrentRealTime()

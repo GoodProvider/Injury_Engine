@@ -215,6 +215,13 @@ Function Forget(Actor akActor) global native
 Function StartStrikes(Actor attacker, Actor victim, Bool whip, Spell cast, Float reach, Int maxSwings = 0) global native
 Function StopStrikes(Actor attacker) global native
 Bool Function IsStriking(Actor attacker) global native
+; True while the actor's attack (swing, bash) is not over (attack state not None). TortureSlot.Finish waits for it before
+; giving the torturer's own weapons back: an open swing would land with them, a real hostile hit that starts combat.
+Bool Function IsSwinging(Actor akActor) global native
 Int Function SwingCount(Actor attacker) global native
+; Whether attacker's strikes reached the victim since ResetLanded (a whip HitFrame, a real melee hit, a missed punch / slap
+; landed directly, a spell tick); kept when the chain stops. The torture slot gives up when nothing lands in time.
+Function ResetLanded(Actor attacker) global native
+Bool Function HasLanded(Actor attacker) global native
 ; Queued whip lashes as [attacker, victim, attacker, victim, ...]; empties the queue.
 Actor[] Function TakeLashes() global native

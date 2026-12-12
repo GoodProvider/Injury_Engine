@@ -90,6 +90,8 @@ Bool Property give_gear = True Auto Hidden
 Int Property few_strikes = 3 Auto Hidden
 ; Torture panel / TortureBegins: a running torture ends after this many real seconds (0 = only when stopped)
 Float Property torture_max_seconds = 180.0 Auto Hidden
+; a running torture whose torturer landed no strike within this many real seconds of Begin gives up (0 = never)
+Float Property torture_start_seconds = 15.0 Auto Hidden
 Float Property hours_per_point = 1.33 Auto Hidden
 Bool Property give_healing_hands = True Auto Hidden
 Float Property regen_rate = 75.0 Auto Hidden
@@ -449,6 +451,7 @@ Function ApplyPluginConfig()
     give_gear = SkyrimNetApi.GetConfigBool(PLUGIN_CONFIG, "injury_engine.action.give_to_player", DefaultBool("give_to_player"))
     few_strikes = SkyrimNetApi.GetConfigInt(PLUGIN_CONFIG, "injury_engine.action.few_strikes", DefaultNumber("few_strikes", 3.0) as int)
     torture_max_seconds = SkyrimNetApi.GetConfigFloat(PLUGIN_CONFIG, "injury_engine.action.torture_max_seconds", DefaultNumber("torture_max_seconds", 180.0))
+    torture_start_seconds = SkyrimNetApi.GetConfigFloat(PLUGIN_CONFIG, "injury_engine.action.torture_start_seconds", DefaultNumber("torture_start_seconds", 15.0))
     hours_per_point = SkyrimNetApi.GetConfigFloat(PLUGIN_CONFIG, "injury_engine.healing.hours_per_point", DefaultNumber("hours_per_point", 1.33))
     give_healing_hands = SkyrimNetApi.GetConfigBool(PLUGIN_CONFIG, "injury_engine.healing.give_healing_hands", DefaultBool("give_healing_hands"))
     regen_rate = SkyrimNetApi.GetConfigFloat(PLUGIN_CONFIG, "injury_engine.healing.regen_rate", DefaultNumber("regen_rate", 75.0))
@@ -489,7 +492,7 @@ Function ApplyPluginConfig()
     if require_whip_global
         require_whip_global.SetValue(require_whip as Float)
     endif
-    Trace("ApplyPluginConfig", "require_whip:" + require_whip + " give_gear:" + give_gear + " few_strikes:" + few_strikes + " torture_max_seconds:" + torture_max_seconds + " hours_per_point:" + hours_per_point \
+    Trace("ApplyPluginConfig", "require_whip:" + require_whip + " give_gear:" + give_gear + " few_strikes:" + few_strikes + " torture_max_seconds:" + torture_max_seconds + " torture_start_seconds:" + torture_start_seconds + " hours_per_point:" + hours_per_point \
         + " give_healing_hands:" + give_healing_hands + " regen_rate:" + regen_rate \
         + " narration:" + narration_enabled + " modes injury/heal/death/torture:" + injury_mode + "/" + healing_mode + "/" + death_mode + "/" + torture_mode + " torture begin/end:" + torture_begin_mode + "/" + torture_end_mode + " break:" + torture_maximum_break + " gap:" + torture_direct_narration_gap + " reply_timeout:" + reply_timeout + " max_distance:" + narration_max_distance + " event_ttl:" + event_ttl + " sexual_parts:" + include_sexual_parts + " soil:" + soil_chance + " overlay:" + show_overlay + " verbose:" + verbose_logging)
 EndFunction
@@ -1667,6 +1670,12 @@ Function DrainInjuryQueues()
     ProcessSyncEventBatch()
 EndFunction
 
+; A torture slot runs this torturer (its in_action flag may have been lost; the slot is the truth).
+Bool Function IsSlotTorturer(Actor a)
+    Injury_Engine_Torture t = Injury_Engine_Torture.Get()
+    return t != None && t.IsTorturing(a)
+EndFunction
+
 ; Whip lashes of running tortures: the DLL strike chain queues one on each swing's HitFrame (Engine.StartStrikes).
 ; A lash whose attacker is no longer in its torture (Stop during the swing) is dropped.
 Event OnLashQueue(string eventName, string strArg, float numArg, Form sender)
@@ -1675,7 +1684,7 @@ Event OnLashQueue(string eventName, string strArg, float numArg, Form sender)
     while i + 1 < pairs.Length
         Actor attacker = pairs[i]
         Actor victim = pairs[i + 1]
-        if attacker != None && victim != None && StorageUtil.GetIntValue(attacker, KEY_IN_ACTION) == 1
+        if attacker != None && victim != None && (StorageUtil.GetIntValue(attacker, KEY_IN_ACTION) == 1 || IsSlotTorturer(attacker))
             StorageUtil.SetFloatValue(attacker, KEY_IN_ACTION_TIME, Utility.GetCurrentRealTime())
             Lash(attacker, victim)
         endif

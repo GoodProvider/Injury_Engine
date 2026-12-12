@@ -22,6 +22,8 @@ Float Property DRIFT_FACTOR = 2.0 AutoReadOnly ; while striking, up to StrikeRea
 Float Property FEW_CAST_SECONDS = 1.0 AutoReadOnly ; a short spell torture casts this long (in reach) per strike
 
 Bool Property active = False Auto Hidden
+; Finish is still running (it waits for the last swing): FreeSlot does not hand the slot out yet.
+Bool Property finishing = False Auto Hidden
 Actor Property victim = None Auto Hidden
 Actor Property initiator = None Auto Hidden
 String Property source = "" Auto Hidden
@@ -39,6 +41,21 @@ Int Property swings_done = 0 Auto Hidden ; swings of earlier chains (a walk-away
 Float Property cast_time = 0.0 Auto Hidden ; spells: casting time in reach (the chain counts no swings for spells)
 Bool Property chain_seen = False Auto Hidden ; the current chain has been seen striking
 Int Property chain_swings = 0 Auto Hidden ; the current chain's last seen SwingCount (it reads 0 once the chain is gone)
+; a strike reached the victim (Engine.HasLanded, latched); none within Main.torture_start_seconds of Begin: "gave_up"
+Bool Property landed = False Auto Hidden
+Package Property last_foreign_package = None Auto Hidden ; another package last seen running on the torturer (traced once)
+Scene Property last_scene = None Auto Hidden ; the torturer's scene last stopped (traced once)
+Scene Property last_victim_scene = None Auto Hidden ; the victim's scene last stopped (traced once)
+; the torturer or the victim was a bard: BardSongs.StopAllSongs was called (traced once); Finish lets the bard play again
+Actor Property stopped_bard = None Auto Hidden
+; Finish("restart") (a method / victim switch) hands its stopped bard to the Begin that follows on this slot, so the
+; songs stay stopped (2026-12-12: ResumeBard on the switch made Sven play again; he sheathed and the new Begin had to
+; stop two more songs)
+Actor Property restart_bard = None Auto Hidden
+; counts Begin calls: a Tick that yielded across a Finish / Begin (another thread) sees a new run and stops before it
+; walks or strikes (2026-12-12: a tick running during Finish("restart") started a punch chain on the old victim, Nina,
+; and Sven swung the newly lent whip at her for 4 s before the new run's chain turned him to Coralyn)
+Int Property run_id = 0 Auto Hidden
 
 Injury_Engine_Torture Function Owner()
     return GetOwningQuest() as Injury_Engine_Torture
@@ -57,9 +74,26 @@ EndFunction
 Bool Function Begin(Actor akInitiator, Actor torturer, Actor akVictim, String akSource, Int akMaxSwings = 0)
     Injury_Engine_Main m = GetMain()
     Injury_Engine_Torture t = Owner()
+    Actor carried = restart_bard
+    restart_bard = None
+    stopped_bard = None
     if m == None || t == None || torturer == None || akVictim == None || torturer == akVictim
+        stopped_bard = carried
+        ResumeBard()
         return False
     endif
+    if carried != None && (carried == torturer || carried == akVictim)
+        BardSongsScript bards = BardQuest()
+        if bards != None && IsBard(bards, carried)
+            stopped_bard = carried
+            bards.StopAllSongs() ; before anything can end a scene: its fragment would start the next song
+            Injury_Engine_Torture.Trace("scene", carried.GetDisplayName() + " is a bard, songs stay stopped (restart)")
+        endif
+    elseif carried != None ; the bard is not in the new torture: it plays again
+        stopped_bard = carried
+        ResumeBard()
+    endif
+    run_id += 1
     ForceRefTo(torturer)
     victim = akVictim
     initiator = akInitiator
@@ -75,8 +109,14 @@ Bool Function Begin(Actor akInitiator, Actor torturer, Actor akVictim, String ak
     cast_time = 0.0
     chain_seen = False
     chain_swings = 0
+    landed = False
+    last_foreign_package = None
+    last_scene = None
+    last_victim_scene = None
+    Injury_Engine_Engine.ResetLanded(torturer)
 
     if !GetActions().ArmTorture(torturer, victim, source)
+        ResumeBard()
         Clear()
         victim = None
         initiator = None
@@ -91,6 +131,7 @@ Bool Function Begin(Actor akInitiator, Actor torturer, Actor akVictim, String ak
     approach_start = 0.0
     combat_since = 0.0
     RegisterForModEvent("Injury_Engine_Close", "OnTortureClose")
+    StopScenes(torturer) ; a scene's package beats the hold override
     ActorUtil.AddPackageOverride(torturer, t.HoldPackage(), 100, 1) ; WeaponDrawn: out until Finish, on the walk too
     torturer.EvaluatePackage()
     GetActions().HoldVictim(victim) ; holds still and cowers until Finish (NPC victims)
@@ -114,15 +155,25 @@ Event OnUpdate()
     endif
 EndEvent
 
+; A Finish (or a Finish and the next Begin) ran on another thread while this tick yielded.
+Bool Function Stale(Int run)
+    return !active || run != run_id
+EndFunction
+
 ; One step of the torture; returns the delay until the next one.
 Float Function Tick()
     Injury_Engine_Main m = GetMain()
+    Int run = run_id
     Actor torturer = GetActorReference()
+    if !landed && torturer != None && Injury_Engine_Engine.HasLanded(torturer)
+        landed = True
+    endif
     String why = StopReason(m, torturer)
     if why != ""
         Finish(why)
         return APPROACH_POLL
     endif
+    KeepHold(torturer)
     Float now = Utility.GetCurrentRealTime()
     Float step = now - last_tick
     if step < 0.0 || step > MAX_STEP
@@ -143,6 +194,9 @@ Float Function Tick()
     acts.KeepCowering(target) ; a stagger or getting up breaks the loop; nothing while downed
     Float reach = acts.StrikeReach(src)
     Float distance = torturer.GetDistance(target)
+    if Stale(run)
+        return APPROACH_POLL
+    endif
     if distance > reach
         ; striking and only pushed back a little (the victim's flinch): the DLL chain pauses itself above reach and
         ; sent Injury_Engine_Close (OnTortureClose); keep the chain and the stance, step in
@@ -194,6 +248,9 @@ Float Function Tick()
             left = 1
         endif
     endif
+    if Stale(run)
+        return APPROACH_POLL
+    endif
     Injury_Engine_Engine.StartStrikes(torturer, target, src == m.SOURCE_WHIP, torture_spell, reach, left) ; no-op when running
     if m.verbose_logging
         String count = " swings:" + Injury_Engine_Engine.SwingCount(torturer)
@@ -203,9 +260,111 @@ Float Function Tick()
             count = " swings:" + (swings_done + chain_swings) + "/" + max_swings
         endif
         m.Verbose("TortureSlot", "[v] " + torturer.GetDisplayName() + " -> " + target.GetDisplayName() + " " + src \
-            + count + " distance:" + (distance / m.UNITS_PER_METER) + "m elapsed:" + elapsed)
+            + count + " distance:" + (distance / m.UNITS_PER_METER) + "m elapsed:" + elapsed + " drawn:" + torturer.IsWeaponDrawn() \
+            + " landed:" + landed + " package:" + torturer.GetCurrentPackage())
     endif
     return CHAIN_POLL
+EndFunction
+
+; The hold package (Wait + WeaponDrawn) must be the one running: 2026-12-12 Sven (Riverwood) drummed in the bard scene
+; SF_BardSongsInstrumentalDrum, whose package beats any ActorUtil override; he sheathed the lent whip between swings,
+; cut every swing short (no HitFrame) and walked off. Scenes of the torturer and the victim are stopped every tick (the
+; bard quest restarts its songs); when another package still runs, the override is added again and re-evaluated once
+; per package change.
+Function KeepHold(Actor torturer)
+    if torturer == None
+        return
+    endif
+    StopScenes(torturer)
+    Package hold = Owner().HoldPackage()
+    Package running = torturer.GetCurrentPackage()
+    if running == hold || hold == None
+        return
+    endif
+    if running == last_foreign_package
+        return ; re-applied for this package already; a re-evaluation every tick could cut the swings short itself
+    endif
+    last_foreign_package = running
+    Injury_Engine_Torture.Trace("KeepHold", torturer.GetDisplayName() + " runs " + running + " scene:" \
+        + torturer.GetCurrentScene() + ", hold re-applied")
+    ActorUtil.AddPackageOverride(torturer, hold, 100, 1)
+    torturer.EvaluatePackage()
+EndFunction
+
+; Stops the scene the torturer or the victim is in (a scene's package beats the hold / still overrides).
+Function StopScenes(Actor torturer)
+    Scene s = torturer.GetCurrentScene()
+    if s != None && s != last_scene
+        last_scene = s
+        StopScene(torturer, s, "torturer")
+    elseif s != None
+        StopScene(torturer, s, "")
+    endif
+    if victim == None
+        return
+    endif
+    s = victim.GetCurrentScene()
+    if s != None && s != last_victim_scene
+        last_victim_scene = s
+        StopScene(victim, s, "victim")
+    elseif s != None
+        StopScene(victim, s, "")
+    endif
+EndFunction
+
+; role "": the same scene again, stopped without a trace. A bard's song scene restarts itself: its end fragment calls
+; BardSongsScript.PlaySong(ChangeSettings = False), which starts the next song unless StopSong is set (2026-12-12 Sven
+; went through lute, flute, drum and drinking songs every 2-3 s, sheathing between swings; each draw with empty hands
+; equipped his knife). StopAllSongs sets StopSong, as vanilla's "stop playing" dialogue does.
+Function StopScene(Actor a, Scene s, String role)
+    if role != ""
+        Injury_Engine_Torture.Trace("scene", a.GetDisplayName() + " (" + role + ") was in " + s + ", stopped")
+    endif
+    BardSongsScript bards = BardQuest()
+    if bards != None && IsBard(bards, a)
+        if stopped_bard != a
+            Injury_Engine_Torture.Trace("scene", a.GetDisplayName() + " is a bard, bard songs stopped")
+        endif
+        stopped_bard = a
+        bards.StopAllSongs()
+    endif
+    if s.IsPlaying()
+        s.Stop()
+    endif
+    a.EvaluatePackage()
+EndFunction
+
+; Skyrim.esm quest BardSongs (script BardSongsScript): plays the songs of every bard; None if absent.
+BardSongsScript Function BardQuest() global
+    return Quest.GetQuest("BardSongs") as BardSongsScript
+EndFunction
+
+; True when a plays in BardSongs (bard or second bard, song or instrumental alias).
+Bool Function IsBard(BardSongsScript bards, Actor a) global
+    if a == None
+        return False
+    endif
+    return IsAliasRef(bards.BardSongs_Bard, a) || IsAliasRef(bards.BardSongsInstrumental_Bard, a) \
+        || IsAliasRef(bards.BardSongs_Bard2, a) || IsAliasRef(bards.BardSongsInstrumental_Bard2, a)
+EndFunction
+
+Bool Function IsAliasRef(ReferenceAlias ra, Actor a) global
+    return ra != None && ra.GetReference() == a
+EndFunction
+
+; Finish: the bard whose songs this torture stopped plays again (vanilla's PlaySongRequest; it aborts for a follower or
+; an actor without 3D).
+Function ResumeBard()
+    Actor bard = stopped_bard
+    stopped_bard = None
+    if bard == None || bard.IsDead() || !bard.Is3DLoaded()
+        return
+    endif
+    BardSongsScript bards = BardQuest()
+    if bards != None && IsBard(bards, bard)
+        Injury_Engine_Torture.Trace("scene", bard.GetDisplayName() + " plays again")
+        bards.PlaySongRequest(bard)
+    endif
 EndFunction
 
 ; One step of a walk (or a step in): re-aims the approach, or teleports when the walk is stuck, slow or too far.
@@ -300,6 +459,8 @@ String Function StopReason(Injury_Engine_Main m, Actor torturer)
         return "unloaded"
     elseif m.torture_max_seconds > 0.0 && elapsed >= m.torture_max_seconds
         return "time"
+    elseif !landed && m.torture_start_seconds > 0.0 && elapsed >= m.torture_start_seconds
+        return "gave_up" ; no strike reached the victim since Begin (walk included)
     endif
     return ""
 EndFunction
@@ -310,6 +471,7 @@ Function Finish(String reason)
         return
     endif
     active = False
+    finishing = True
     UnregisterForUpdate()
     Injury_Engine_Main m = GetMain()
     Injury_Engine_Torture t = Owner()
@@ -327,11 +489,29 @@ Function Finish(String reason)
             StorageUtil.UnsetIntValue(torturer, m.KEY_IN_ACTION)
             StorageUtil.UnsetFloatValue(torturer, m.KEY_IN_ACTION_TIME)
         endif
+        ; the last swing may still be in the air (StopStrikes is an SKSE task, the chain may have sent one more
+        ; attackStart): swapping the hands now makes it land with the torturer's own weapon, a real hit that starts a fight
+        Utility.Wait(0.2)
+        Float waited = 0.2
+        while waited < 2.0 && Injury_Engine_Engine.IsSwinging(torturer)
+            Utility.Wait(0.1)
+            waited += 0.1
+        endwhile
+        if waited > 0.25
+            Injury_Engine_Torture.Trace("Finish", Injury_Engine_Main.NameOf(torturer) + " swing ended after " + waited + "s")
+        endif
         Injury_Engine_Actions acts = GetActions()
         if acts != None
             acts.DisarmTorture(torturer)
         endif
         torturer.EvaluatePackage()
+        ; a late hit the wait missed: the pair does not fight over it
+        if victim != None && (torturer.GetCombatTarget() == victim || victim.GetCombatTarget() == torturer)
+            Injury_Engine_Torture.Trace("Finish", Injury_Engine_Main.NameOf(torturer) + " and " + Injury_Engine_Main.NameOf(victim) \
+                + " were fighting after the torture: stopped")
+            Injury_Engine_Engine.StopFighting(torturer)
+            Injury_Engine_Engine.StopFighting(victim)
+        endif
     endif
     if victim != None
         victim.RemoveFromFaction(t.TorturedFaction())
@@ -341,12 +521,22 @@ Function Finish(String reason)
         endif
     endif
     UnregisterForModEvent("Injury_Engine_Close")
+    if reason == "restart" ; the Begin that follows keeps the songs stopped
+        restart_bard = stopped_bard
+        stopped_bard = None
+    else
+        ResumeBard() ; after the hold / still overrides are gone
+    endif
+    if reason == "gave_up" && initiator == Game.GetPlayer() && torturer != None && victim != None
+        Debug.Notification(torturer.GetDisplayName() + " could not start torturing " + victim.GetDisplayName() + ".")
+    endif
     Actor endedVictim = victim
     String endedSource = source
     victim = None
     initiator = None
     source = ""
     Clear()
+    finishing = False
     Injury_Engine_Actions narrator = GetActions()
     if narrator != None
         narrator.NarrateTorture("end", torturer, endedVictim, endedSource, reason) ; stop / time only
@@ -356,8 +546,14 @@ EndFunction
 ; On load: a torture whose actors are gone ends; a live one gets its update back if it was lost.
 Function Validate()
     if !active
+        finishing = False ; saved mid-Finish: the load cut it short
         if GetActorReference() != None
             Clear()
+        endif
+        if restart_bard != None ; saved between a restart's Finish and its Begin: the bard plays again
+            stopped_bard = restart_bard
+            restart_bard = None
+            ResumeBard()
         endif
         return
     endif
@@ -382,6 +578,10 @@ Function Validate()
     endif
     RegisterForModEvent("Injury_Engine_Close", "OnTortureClose") ; mod event registrations are not saved
     EndChain() ; the chain is gone: its swings count, the next one swings what is left
+    last_foreign_package = None ; trace the running package again after a load
+    last_scene = None
+    last_victim_scene = None
+    ; landed stays (saved); the DLL's landed record is gone after a load (StrikeChain::Reset), the next strike sets it
     holding = False
     approach_start = 0.0
     combat_since = 0.0

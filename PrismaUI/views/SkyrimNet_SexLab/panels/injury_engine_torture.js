@@ -127,9 +127,11 @@
         return '';
     }
 
-    // Applies a status for the chosen torturer: its methods, plus "stop" while it is torturing. keepTortured: the
-    // tortured was chosen already (the menu's own actor): "stop" is offered but not selected and the tortured stays;
-    // otherwise the running pair is kept: tortured = its victim, "stop" selected.
+    // Applies a status for the chosen torturer: its methods, plus "stop" (selected) while it is torturing. A torturing
+    // torturer keeps its running pair: tortured = its victim, so picking a method switches the method on that victim
+    // (2026-12-12: the menu opened on Coralyn kept Coralyn as tortured; switching Sven from punch to whip moved him off
+    // Nina onto Coralyn). keepTortured (weapons button only): the tortured stays as picked. (2026-12-12 earlier: the
+    // menu on Coralyn defaulted Nina, who was torturing Sven, as torturer and offered "stop" without selecting it.)
     function applyTorturerStatus(st, keepTortured) {
         tUi.torturing = !!st && st.role === 'torturer';
         tUi.methods = st ? st.methods.slice() : BASE_METHODS.slice();
@@ -137,9 +139,9 @@
         tUi.reasons = st && st.reasons ? new Map(st.reasons) : new Map();
         tUi.dom = st && st.dom ? st.dom : '';
         if (tUi.torturing) tUi.methods.unshift('stop');
-        if (tUi.torturing && (!keepTortured || formIdU32(st.victim) === formIdU32(tUi.tortured))) {
+        if (tUi.torturing) {
             tUi.method = 'stop';
-            if (st.victim) tUi.tortured = st.victim;
+            if (st.victim && !keepTortured) tUi.tortured = st.victim;
         } else if (!tUi.methods.includes(tUi.method) || tUi.disabled.has(tUi.method) || tUi.method === 'stop') {
             tUi.method = firstEnabled();
         }
@@ -190,7 +192,7 @@
         if (!fid || typeof papyrusQuery !== 'function') {
             tUi.pendingFid = 0;
             choosePlainPair();
-            queryTorturer(tUi.torturer, true);
+            queryTorturer(tUi.torturer, false);
             return;
         }
         tUi.pendingFid = fid;
@@ -209,7 +211,7 @@
                 applyTorturerStatus({ methods: st.methods, disabled: st.disabled, reasons: st.reasons, dom: st.dom, role: 'torturer', torturer: st.torturer, victim: fid, method: st.method });
             } else {
                 choosePlainPair();
-                queryTorturer(tUi.torturer, true);
+                queryTorturer(tUi.torturer, false);
                 if (isOpen()) renderPapyrusPanel();
                 return;
             }
@@ -392,7 +394,7 @@
             const pick = torturerPool.find(a => formIdU32(a.formId) !== formIdU32(tUi.tortured)
                 && !busyReason(a.formId, 'torturer')) || null;
             tUi.torturer = pick ? formIdU32(pick.formId) : 0;
-            if (tUi.torturer) queryTorturer(tUi.torturer, true);
+            if (tUi.torturer) queryTorturer(tUi.torturer, false);
         }
         const torturedPool = pool.filter(a => formIdU32(a.formId) !== formIdU32(tUi.torturer));
         if (!tUi.pendingFid && !outfitFindActor(torturedPool, tUi.tortured)) {

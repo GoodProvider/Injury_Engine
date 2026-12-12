@@ -8,6 +8,7 @@
 #include <atomic>
 #include <chrono>
 #include <cmath>
+#include <cstring>
 #include <mutex>
 #include <thread>
 #include <unordered_map>
@@ -30,7 +31,10 @@ namespace StrikeChain
         constexpr float kStepShare = 0.85f;   // a glide ends at reach * this ...
         constexpr float kStepMax = 55.0f;     // ... but no farther than this (units; 70 drifted out of the whip's hit
                                               // range in ~5 swings, 2026-11-29: hits stopped at 1.26 m)
-        constexpr int kMissesToClose = 2;     // this many swings in a row without a real hit: step in closer
+        constexpr float kDriftSlack = 15.0f;  // a melee torturer pushed back past its stop by this much glides in again
+                                              // before the next swing (2026-12-12: whip swings drifted Sven from 56 to
+                                              // 89 units, under the 95 reach, and every swing there missed Nina)
+        constexpr int kMissesToClose = 2;    // this many swings in a row without a real hit: step in closer
         constexpr float kTightenStep = 10.0f; // each step in after misses ends this much closer (units) ...
         constexpr float kStepMin = 40.0f;     // ... but never closer than this (centers; the capsules touch below it)
         constexpr float kLowShare = 0.45f;    // victim's chest node below this share of its standing height: it is low
@@ -39,6 +43,10 @@ namespace StrikeChain
         constexpr float kMaxPitch = 1.0f;     // radians, the steepest downward aim
         constexpr float kGlideSpeed = 140.0f; // units per second (about a walk)
         constexpr double kGlideMaxStep = 0.1; // longest glide step (a hitch must not jump the torturer)
+        constexpr float kArriveSlack = 3.0f;  // a glide counts as arrived this close to its stop: Distance is 3D but the
+                                              // glide moves x / y only, so it creeps toward the stop and never reaches
+                                              // it (2026-12-12: Sven froze at 40 units after one lash, no more swings)
+        constexpr double kGlideMax = 1.5;     // a glide still short of its stop after this long swings anyway
         constexpr double kLastSwingWait = 1.5; // a capped chain ends this long after its last swing without attackStop
         constexpr auto kWorkerPeriod = std::chrono::milliseconds(100);
         constexpr auto kGlidePeriod = std::chrono::milliseconds(16);  // while a torturer glides: every frame
@@ -64,6 +72,7 @@ namespace StrikeChain
             bool gliding = false;      // closing within kDriftFactor x reach: the chain moves the torturer in
             bool farSent = false;      // closing beyond the glide range: Injury_Engine_Close sent
             double lastGlide = 0.0;
+            double glideStart = 0.0;   // real time the current glide began (kGlideMax)
             double castStart = 0.0;    // real time the current cast began
             double lastTick = 0.0;     // real time of the last real spell tick from this torturer (NoteSpellTick)
             double lastShader = 0.0;
@@ -77,6 +86,7 @@ namespace StrikeChain
             std::int32_t missStreak = 0; // swings in a row without a real hit (a step in does not reset it)
             float pitchDeg = 0.0f;      // Collision_PitchMult written for the current swing
             bool hasPitch = false;      // the torturer's graph has Collision_PitchMult (Precision's behavior patch)
+            bool hitFrame = false;      // a HitFrame came since the last attackStart (diagnostics)
         };
 
         // Work found under g_lock and done after it: mod events and torture damage call into Papyrus and the engine.
@@ -101,6 +111,26 @@ namespace StrikeChain
         std::vector<std::pair<RE::ActorHandle, RE::ActorHandle>> g_lashes;
         std::atomic<bool> g_taskQueued{ false };
         std::atomic<bool> g_gliding{ false };  // some torturer glides: the worker runs every frame
+        // Torturers whose strikes reached the victim at least once since ResetLanded (a lash on HitFrame, a real melee
+        // hit, a missed punch landed directly, a spell tick). Outlives the chain: a walk-away StopStrikes keeps it.
+        std::unordered_map<RE::FormID, bool> g_landed;
+
+        // g_lock held.
+        void MarkLanded(RE::FormID id)
+        {
+            auto& landed = g_landed[id];
+            if (!landed) {
+                landed = true;
+                SKSE::log::debug("strike chain {:08X}: first strike landed", id);
+            }
+        }
+
+        // Form ID of the actor's running package, 0 = none (diagnostics).
+        RE::FormID PackageOf(RE::Actor* a)
+        {
+            auto* pkg = a ? a->GetCurrentPackage() : nullptr;
+            return pkg ? pkg->GetFormID() : 0;
+        }
 
         double Now()
         {
@@ -246,11 +276,24 @@ namespace StrikeChain
                 c.nextAttack = 0.0;
                 return true;
             }
+            // in reach, but pushed back from the stop (each whip swing moves the torturer back): step in first; not right
+            // after a glide ("in reach" from Close), which may have timed out short of its stop (blocked)
+            if (const float d = Distance(a, victim); !c.spell && c.reach > 0.0f && std::strcmp(why, "in reach") != 0 &&
+                                                     d > StepTo(c) + kDriftSlack) {
+                c.closing = true;
+                c.gliding = true;
+                c.farSent = false;
+                c.lastGlide = now;
+                c.glideStart = now;
+                c.nextAttack = 0.0;
+                SKSE::log::debug("strike chain {:08X}: drifted to {:.0f} ({}), stepping in to {:.0f}", id, d, why, StepTo(c));
+                return true;
+            }
             if (!Drawn(a)) {
                 a->DrawWeaponMagicHands(true);
                 c.nextAttack = now + kDrawWait;
                 c.lastSwing = now;  // the stall clock waits for the draw too
-                SKSE::log::debug("strike chain {:08X}: draw ({})", id, why);
+                SKSE::log::debug("strike chain {:08X}: draw ({}) package:{:08X}", id, why, PackageOf(a));
                 return true;
             }
             Face(a, victim);
@@ -259,6 +302,7 @@ namespace StrikeChain
             c.swings += 1;
             c.swingHit = false;
             c.swingOpen = true;
+            c.hitFrame = false;
             const double gap = c.lastSwing > 0.0 ? now - c.lastSwing : 0.0;
             c.lastSwing = now;
             c.nextAttack = 0.0;
@@ -273,9 +317,14 @@ namespace StrikeChain
         {
             const float d = Distance(a, victim);
             const float stepTo = StepTo(c);
-            if (d <= stepTo || (!c.gliding && d <= c.reach)) {
+            const bool timedOut = c.gliding && now - c.glideStart >= kGlideMax;
+            if (d <= stepTo + kArriveSlack || (!c.gliding && d <= c.reach) || timedOut) {
                 if (c.gliding) {
-                    SKSE::log::debug("strike chain {:08X}: stepped in to {:.0f}", id, d);
+                    if (timedOut && d > stepTo + kArriveSlack) {
+                        SKSE::log::debug("strike chain {:08X}: step in ended at {:.0f} (timeout, stop {:.0f})", id, d, stepTo);
+                    } else {
+                        SKSE::log::debug("strike chain {:08X}: stepped in to {:.0f}", id, d);
+                    }
                 }
                 c.closing = false;
                 c.gliding = false;
@@ -288,6 +337,7 @@ namespace StrikeChain
                     c.gliding = true;
                     c.farSent = false;
                     c.lastGlide = now;
+                    c.glideStart = now;
                     SKSE::log::debug("strike chain {:08X}: stepping in {:.0f} -> {:.0f}", id, d, stepTo);
                 }
                 const float dt = static_cast<float>(std::clamp(now - c.lastGlide, 0.0, kGlideMaxStep));
@@ -471,6 +521,10 @@ namespace StrikeChain
                 }
                 Classifier::MarkQuiet(victim);
                 Classifier::NoteCalm(victim, a);
+                {
+                    std::lock_guard lock(g_lock);
+                    MarkLanded(a->GetFormID());
+                }
                 if (d.melee) {
                     // a missed punch / slap: one melee torture hit (hook.points_per_hit points), like a real one
                     InjuryEngine::OnDamage(victim, a, 1.0f, d.source, true);
@@ -503,6 +557,8 @@ namespace StrikeChain
         // (the whip lands on HitFrame without contact) that missed kMissesToClose or more times in a row within reach.
         // Precision decides melee contact by the fist capsule touching the ragdoll, which a cowering or kneeling pose
         // can dodge whatever the pitch, and its teammate filter drops every follower <-> follower / player contact.
+        // A whip swing counts as a hit only on real contact with the victim: its HitFrame lash lands either way, but a
+        // HitFrame is no contact (2026-12-12: the whip swung over a ducking Nina and the step in never came).
         bool NoteSwingEnd(RE::FormID id, Chain& c)
         {
             if (c.swingHit) {
@@ -535,6 +591,7 @@ namespace StrikeChain
                 c.gliding = true;
                 c.farSent = false;
                 c.lastGlide = Now();
+                c.glideStart = c.lastGlide;
             }
             return land;
         }
@@ -681,10 +738,20 @@ namespace StrikeChain
                 const char* tag = a_event->tag.c_str();
                 const bool stop = _stricmp(tag, "attackStop") == 0;
                 const bool hit = !stop && _stricmp(tag, "HitFrame") == 0;
+                const RE::FormID id = a_event->holder->GetFormID();
                 if (!stop && !hit) {
+                    // diagnostics (2026-12-12: a townsperson sheathed the lent whip between swings): who puts the
+                    // weapon away, and when against the open swing
+                    if (_stricmp(tag, "weaponSheathe") == 0 || _stricmp(tag, "WeapEquip_Out") == 0 ||
+                        _stricmp(tag, "Unequip") == 0 || _stricmp(tag, "weaponDraw") == 0) {
+                        std::lock_guard lock(g_lock);
+                        if (auto it = g_chains.find(id); it != g_chains.end() && !it->second.spell) {
+                            SKSE::log::debug("strike chain {:08X}: graph {} (swing open:{}, {:.2f}s since attackStart)", id,
+                                tag, it->second.swingOpen, Now() - it->second.lastSwing);
+                        }
+                    }
                     return RE::BSEventNotifyControl::kContinue;
                 }
-                const RE::FormID id = a_event->holder->GetFormID();
                 // graph events can come off the main thread: only touch the game on a task
                 if (auto* tasks = SKSE::GetTaskInterface()) {
                     tasks->AddTask([id, stop]() {
@@ -702,6 +769,8 @@ namespace StrikeChain
                             Chain& c = it->second;
                             if (stop) {
                                 if (c.swingOpen) {
+                                    SKSE::log::debug("strike chain {:08X}: swing {} ended after {:.2f}s, {}", id, c.swings,
+                                        Now() - c.lastSwing, c.hitFrame ? "HitFrame" : "no HitFrame");
                                     c.swingOpen = false;
                                     land = NoteSwingEnd(id, c);
                                     landVictim = c.victim;
@@ -712,7 +781,11 @@ namespace StrikeChain
                                 if (c.maxSwings > 0 && c.swings >= c.maxSwings) {
                                     c.lastStopped = true;  // the walk ends a capped chain
                                 }
-                            } else if (c.whip) {
+                            } else {
+                                c.hitFrame = true;
+                            }
+                            if (!stop && c.whip) {
+                                MarkLanded(id);
                                 auto* a = ActorOf(id);
                                 if (a) {
                                     g_lashes.emplace_back(a->GetHandle(), c.victim);
@@ -760,6 +833,7 @@ namespace StrikeChain
         }
         g_chains.clear();
         g_lashes.clear();
+        g_landed.clear();
         g_gliding = false;
     }
 
@@ -847,6 +921,7 @@ namespace StrikeChain
         }
         auto v = it->second.victim.get();
         if (v && v->GetFormID() == victim) {
+            MarkLanded(attacker);
             it->second.swingHit = true;
             it->second.misses = 0;
             it->second.missStreak = 0;
@@ -860,8 +935,28 @@ namespace StrikeChain
         }
         std::lock_guard lock(g_lock);
         if (auto it = g_chains.find(caster->GetFormID()); it != g_chains.end() && it->second.spell) {
+            MarkLanded(caster->GetFormID());
             it->second.lastTick = Now();
         }
+    }
+
+    void ResetLanded(RE::Actor* attacker)
+    {
+        if (!attacker) {
+            return;
+        }
+        std::lock_guard lock(g_lock);
+        g_landed.erase(attacker->GetFormID());
+    }
+
+    bool HasLanded(RE::Actor* attacker)
+    {
+        if (!attacker) {
+            return false;
+        }
+        std::lock_guard lock(g_lock);
+        auto it = g_landed.find(attacker->GetFormID());
+        return it != g_landed.end() && it->second;
     }
 
     bool IsStriking(RE::Actor* attacker)

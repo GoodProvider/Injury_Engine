@@ -1,0 +1,1371 @@
+[13:46:32] Injury_Engine loading
+[13:46:32] MagicTarget::AddTarget hooks installed
+[13:46:32] ActorValueOwner::ModActorValue hooks installed
+[13:46:32] ValueModifierEffect::ModifyActorValue hooks installed (plain, dual and absorb)
+[13:46:32] GetFactionFightReaction hook installed
+[13:46:32] ProcessHitData hook installed
+[13:46:32] Actor::HandleHealthDamage hooks installed
+[13:46:32] Papyrus functions registered
+[13:47:01] injuries: loading from C:\Skyrim\dev\skyrim\data\SKSE\Plugins\Injury_Engine\injuries
+[13:47:01] injuries: loaded whipping.json (whipping, model torture)
+[13:47:01] injuries: loaded arrow.json (arrow, model health)
+[13:47:01] injuries: loaded blood_magic.json (blood_magic, model health)
+[13:47:01] injuries: loaded bludgeoning.json (bludgeoning, model health)
+[13:47:01] injuries: loaded burning.json (burning, model health)
+[13:47:01] injuries: loaded clawing.json (clawing, model health)
+[13:47:01] injuries: loaded draining.json (draining, model health)
+[13:47:01] injuries: loaded drowning.json (drowning, model health)
+[13:47:01] injuries: loaded falling.json (falling, model torture)
+[13:47:01] injuries: loaded falling.json (falling_real, model health)
+[13:47:01] injuries: loaded fire.json (fire, model torture)
+[13:47:01] injuries: loaded freezing.json (freezing, model health)
+[13:47:01] injuries: loaded frost.json (frost, model torture)
+[13:47:01] injuries: loaded generic.json (generic, model health)
+[13:47:01] injuries: loaded mauling.json (mauling, model health)
+[13:47:01] injuries: loaded piercing.json (piercing, model health)
+[13:47:01] injuries: loaded pinching.json (pinching, model torture)
+[13:47:01] injuries: loaded poisoning.json (poisoning, model health)
+[13:47:01] injuries: loaded pulling.json (pulling, model torture)
+[13:47:01] injuries: loaded punching.json (punching, model torture)
+[13:47:01] injuries: loaded shock.json (shock, model torture)
+[13:47:02] injuries: loaded shocking.json (shocking, model health)
+[13:47:02] injuries: loaded slapping.json (slapping, model torture)
+[13:47:02] injuries: loaded slashing.json (slashing, model health)
+[13:47:02] injuries: group humanoid part graph: 10 links
+[13:47:02] injuries: 26 classify rules
+[13:47:02] injuries: group beast_humanoid part graph: 5 links
+[13:47:02] injuries: group beast_humanoid loaded (7 parts: 6 core, 0 sexual, lungs yes; 5 own files; disabled 0)
+[13:47:02] injuries: group bird part graph: 4 links
+[13:47:02] injuries: group bird loaded (6 parts: 5 core, 0 sexual, lungs yes; 5 own files; disabled 0)
+[13:47:02] injuries: group construct part graph: 5 links
+[13:47:02] injuries: group construct loaded (6 parts: 6 core, 0 sexual, lungs no; 5 own files; disabled 0)
+[13:47:02] injuries: group crustacean part graph: 4 links
+[13:47:02] injuries: group crustacean loaded (5 parts: 5 core, 0 sexual, lungs no; 5 own files; disabled 0)
+[13:47:02] injuries: group dragon part graph: 11 links
+[13:47:02] injuries: group dragon loaded (12 parts: 11 core, 0 sexual, lungs yes; 5 own files; disabled 0)
+[13:47:02] injuries: group dragon_skeletal part graph: 11 links
+[13:47:02] injuries: group dragon_skeletal loaded (11 parts: 11 core, 0 sexual, lungs no; 5 own files; disabled 0)
+[13:47:02] injuries: group dragon_undead part graph: 11 links
+[13:47:02] injuries: group dragon_undead loaded (11 parts: 11 core, 0 sexual, lungs no; 5 own files; disabled 0)
+[13:47:02] injuries: group elemental part graph: 4 links
+[13:47:02] injuries: group elemental loaded (5 parts: 5 core, 0 sexual, lungs no; 5 own files; disabled 0)
+[13:47:02] injuries: group fish part graph: 3 links
+[13:47:02] injuries: group fish loaded (4 parts: 4 core, 0 sexual, lungs no; 5 own files; disabled 0)
+[13:47:02] injuries: group humanoid_undead part graph: 10 links
+[13:47:02] injuries: group humanoid_undead loaded (11 parts: 6 core, 5 sexual, lungs no; 5 own files; disabled 0)
+[13:47:02] injuries: group humanoid_vampire part graph: 11 links
+[13:47:02] injuries: group humanoid_vampire loaded (13 parts: 7 core, 5 sexual, lungs yes; 5 own files; disabled 0)
+[13:47:02] injuries: group humanoid_werewolf part graph: 11 links
+[13:47:02] injuries: group humanoid_werewolf loaded (13 parts: 7 core, 5 sexual, lungs yes; 11 own files; disabled 0)
+[13:47:02] injuries: group insectoid part graph: 11 links
+[13:47:02] injuries: group insectoid loaded (12 parts: 7 core, 5 sexual, lungs no; 11 own files; disabled 0)
+[13:47:02] injuries: group plant part graph: 5 links
+[13:47:02] injuries: group plant loaded (6 parts: 6 core, 0 sexual, lungs no; 5 own files; disabled 0)
+[13:47:02] injuries: group quadruped part graph: 6 links
+[13:47:02] injuries: group quadruped loaded (8 parts: 7 core, 0 sexual, lungs yes; 7 own files; disabled 0)
+[13:47:02] injuries: group spectral_dragon part graph: 11 links
+[13:47:02] injuries: group spectral_dragon loaded (11 parts: 11 core, 0 sexual, lungs no; 5 own files; disabled 0)
+[13:47:02] injuries: group spirit part graph: 3 links
+[13:47:02] injuries: group spirit loaded (4 parts: 4 core, 0 sexual, lungs no; 5 own files; disabled 0)
+[13:47:02] injuries: group tentacled part graph: 2 links
+[13:47:02] injuries: group tentacled loaded (3 parts: 3 core, 0 sexual, lungs no; 5 own files; disabled 0)
+[13:47:02] injuries: races.json: 46 races, 1 strip prefixes, 52 race forms, 72 contains rules, 7 keyword rules, 2 actors, default humanoid
+[13:47:02] race dump: Dragonborn.esm 04024038 DLC2BoarRace -> quadruped (contains boar)
+[13:47:02] race dump: Dragonborn.esm 0401A50A DLC2ThirskRieklingRace -> humanoid (default)
+[13:47:02] race dump: Dragonborn.esm 04017F44 DLC2RieklingRace -> humanoid (race)
+[13:47:02] race dump: Dragonborn.esm 040179CF DLC2MountedRieklingRace -> humanoid (default)
+[13:47:02] race dump: Skyrim.esm 000B214B dunMiddenEmptyRace -> humanoid (default)
+[13:47:02] race dump: ccbgssse040-advobgobs.esl FE021800 ccBGSSSE040_GoblinRace -> humanoid (default)
+[13:47:02] race dump: ccbgssse040-advobgobs.esl FE021807 ccBGSSSE040_GoblinRaceDuplicate -> humanoid (default)
+[13:47:02] race dump: Dragonborn.esm 0403C35F DLC2FakeCoffinRace -> humanoid (default)
+[13:47:02] race dump: ccbgssse018-shadowrend.esl FE010824 BGSSSE018_ArgonianRaceDoppelganger -> humanoid (keywords)
+[13:47:02] race dump: Skyrim.esm 00013740 ArgonianRace -> humanoid (race)
+[13:47:02] race dump: Skyrim.esm 0008883A ArgonianRaceVampire -> humanoid (race)
+[13:47:02] race dump: Skyrim.esm 000131E7 BearBrownRace -> quadruped (race_form)
+[13:47:02] race dump: Skyrim.esm 0008883C BretonRaceVampire -> humanoid (race)
+[13:47:02] race dump: Skyrim.esm 00108272 BretonRaceChildVampire -> humanoid (race)
+[13:47:02] race dump: Skyrim.esm 0002C65C BretonRaceChild -> humanoid (keywords)
+[13:47:02] race dump: Skyrim.esm 00097A3D DA13AfflictedRace -> humanoid (keywords)
+[13:47:02] race dump: Skyrim.esm 00013741 BretonRace -> humanoid (race)
+[13:47:02] race dump: Skyrim.esm 000131E8 BearBlackRace -> quadruped (race_form)
+[13:47:02] race dump: Dawnguard.esm 02015136 DLC1_BF_ChaurusRace -> insectoid (contains chaurus)
+[13:47:02] race dump: Skyrim.esm 000A5601 ChaurusReaperRace -> insectoid (race)
+[13:47:02] race dump: Skyrim.esm 000131EB ChaurusRace -> insectoid (race)
+[13:47:02] race dump: Dawnguard.esm 020051FB DLC1ChaurusHunterRace -> insectoid (race_form)
+[13:47:02] race dump: nwsFollowerFramework.esp 2341F943 nwsFollowerContainerRace -> humanoid (default)
+[13:47:02] race dump: ccbgssse025-advdsgs.esm 0C1B6918 ccBGSSSE025_CorruptedSprigganRaceMania -> plant (contains spriggan)
+[13:47:02] race dump: ccbgssse025-advdsgs.esm 0C1B691F ccBGSSSE025_CorruptedSprigganRaceDementia -> plant (contains spriggan)
+[13:47:02] race dump: KuroneFollowers.esp FE04F87F UUU_WoodElfRace_Coco -> humanoid (keywords)
+[13:47:02] race dump: KuroneFollowers.esp FE04F880 GGG_RedguardRace_Ela -> humanoid (keywords)
+[13:47:02] race dump: KuroneFollowers.esp FE04F87C QQQ_HighElfRace_Ina -> humanoid (keywords)
+[13:47:02] race dump: KuroneFollowers.esp FE04F87D VVV_NordRace_Kyrie -> humanoid (keywords)
+[13:47:02] race dump: KuroneFollowers.esp FE04FD61 KKK_DarkElfRace_Lamia -> humanoid (keywords)
+[13:47:02] race dump: KuroneFollowers.esp FE04F881 TTT_NordRace_Lili -> humanoid (keywords)
+[13:47:02] race dump: KuroneFollowers.esp FE04F87B NNN_ImperialRace_Nina -> humanoid (keywords)
+[13:47:02] race dump: KuroneFollowers.esp FE04F87A JJJ_ImperialRace_sasha -> humanoid (keywords)
+[13:47:02] race dump: KuroneFollowers.esp FE04F879 MMM_ImperialRace_saya -> humanoid (keywords)
+[13:47:02] race dump: KuroneFollowers.esp FE04F87E YYY_BretonRace_Yumi -> humanoid (keywords)
+[13:47:02] race dump: Skyrim.esm 00013742 DarkElfRace -> humanoid (race)
+[13:47:02] race dump: Skyrim.esm 0008883D DarkElfRaceVampire -> humanoid (race)
+[13:47:02] race dump: ccbgssse025-advdsgs.esm 0C000817 ccBGSSSE025_DarkSeducerRace -> humanoid (keywords)
+[13:47:02] race dump: Dawnguard.esm 02003D02 DLC1DeathHoundCompanionRace -> quadruped (race_form)
+[13:47:02] race dump: Skyrim.esm 00104F45 WhiteStagRace -> quadruped (race_form)
+[13:47:02] race dump: Dawnguard.esm 0200D0B2 DLC1DeerGlowRace -> quadruped (contains deer)
+[13:47:02] race dump: Skyrim.esm 000CF89B DeerRace -> quadruped (contains deer)
+[13:47:02] race dump: Skyrim.esm 000131ED ElkRace -> quadruped (contains elk)
+[13:47:02] race dump: Skyrim.esm 00000019 DefaultRace -> humanoid (default)
+[13:47:02] race dump: Skyrim.esm 000F905F MG07DogRace -> quadruped (contains dog)
+[13:47:02] race dump: Skyrim.esm 000CD657 DA03BarbasDogRace -> quadruped (contains dog)
+[13:47:02] race dump: Dawnguard.esm 0200C5F0 DLC1DeathHoundRace -> quadruped (contains deathhound)
+[13:47:02] race dump: Dawnguard.esm 02018B36 DLC1HuskyBareRace -> quadruped (contains husky)
+[13:47:02] race dump: Dawnguard.esm 02018B33 DLC1HuskyArmoredRace -> quadruped (race_form)
+[13:47:02] race dump: Skyrim.esm 000F1AC4 DogCompanionRace -> quadruped (contains dog)
+[13:47:02] race dump: Skyrim.esm 000131EE DogRace -> quadruped (contains dog)
+[13:47:02] race dump: Dawnguard.esm 02003D01 DLC1HuskyArmoredCompanionRace -> quadruped (contains husky)
+[13:47:02] race dump: Dawnguard.esm 020122B7 DLC1HuskyBareCompanionRace -> quadruped (contains husky)
+[13:47:02] race dump: Update.esm 01002F93 ccBGSSSE036_BoneWolfCompanionRace -> quadruped (contains wolf)
+[13:47:02] race dump: Skyrim.esm 000EBE18 SkeletonNecroPriestRace -> humanoid_undead (contains skeleton)
+[13:47:02] race dump: Skyrim.esm 000131EF DragonPriestRace -> humanoid_undead (race)
+[13:47:02] race dump: ccvsvsse003-necroarts.esl FE03780C ccVSVSSE003_LichRace -> humanoid_undead (contains lich)
+[13:47:02] race dump: Dragonborn.esm 0403911A DLC2AcolyteDragonPriestRace -> humanoid_undead (race_form)
+[13:47:02] race dump: Skyrim.esm 001052A3 UndeadDragonRace -> dragon_skeletal (race_form)
+[13:47:02] race dump: Dragonborn.esm 0402C88C DLC2DragonBlackRace -> dragon (contains dragon)
+[13:47:02] race dump: Dragonborn.esm 0402C88B DragonBlackRace -> dragon (contains dragon)
+[13:47:02] race dump: Skyrim.esm 00012E82 DragonRace -> dragon (race)
+[13:47:02] race dump: Dawnguard.esm 020117DE DLC1UndeadDragonRace -> dragon_skeletal (race)
+[13:47:02] race dump: Skyrim.esm 000E7713 AlduinRace -> dragon (keywords)
+[13:47:02] race dump: Dragonborn.esm 0402A6FD DLC2HulkingDraugrRace -> humanoid_undead (contains draugr)
+[13:47:02] race dump: Skyrim.esm 00000D53 DraugrRace -> humanoid_undead (race)
+[13:47:02] race dump: Dawnguard.esm 0200894D DLC1SoulCairnSkeletonArmorRace -> humanoid_undead (contains skeleton)
+[13:47:02] race dump: Dragonborn.esm 0401B637 DLC2AshSpawnRace -> humanoid_undead (race_form)
+[13:47:02] race dump: Dawnguard.esm 0200483B testDraugrRace -> humanoid_undead (contains draugr)
+[13:47:02] race dump: Dawnguard.esm 020023E2 SkeletonArmorRace -> humanoid_undead (contains skeleton)
+[13:47:02] race dump: Skyrim.esm 000F71DC DraugrMagicRace -> humanoid_undead (race)
+[13:47:02] race dump: Dawnguard.esm 02007AF3 DLC1SoulCairnKeeperRace -> humanoid (default)
+[13:47:02] race dump: Dragonborn.esm 04035538 DLC2DremoraRace -> humanoid (keywords)
+[13:47:02] race dump: Skyrim.esm 000131F0 DremoraRace -> humanoid (race)
+[13:47:02] race dump: Skyrim.esm 000131F1 DwarvenCenturionRace -> construct (race)
+[13:47:02] race dump: ccbgssse010-petdwarvenarmoredmudcrab.esl FE006800 ccBGSSSE010_PetDwarvenMudcrabRace -> construct (contains dwarven)
+[13:47:02] race dump: Dragonborn.esm 0402B014 DLC2DwarvenBallistaRace -> construct (contains dwarven)
+[13:47:02] race dump: Skyrim.esm 000131F2 DwarvenSphereRace -> construct (race)
+[13:47:02] race dump: ccafdsse001-dwesanctuary.esm 0E000800 ccAARSSE001DwarvenSpherePetRace -> construct (contains dwarven)
+[13:47:02] race dump: ccafdsse001-dwesanctuary.esm 0E000802 ccAARSSE001DwarvenSpiderPetRace -> construct (contains dwarven)
+[13:47:02] race dump: Skyrim.esm 000131F3 DwarvenSpiderRace -> construct (race)
+[13:47:02] race dump: ccbgssse025-advdsgs.esm 0C000A76 ccBGSSSE025_ElytraRace -> insectoid (contains elytra)
+[13:47:02] race dump: ccbgssse025-advdsgs.esm 0C000A52 ccBGSSSE025_ElytraRace_PET -> insectoid (contains elytra)
+[13:47:02] race dump: Skyrim.esm 000B6F95 MagicAnomalyRace -> humanoid (default)
+[13:47:02] race dump: Skyrim.esm 000131F4 FalmerRace -> humanoid (race)
+[13:47:02] race dump: Dawnguard.esm 0201AACC FalmerFrozenVampRace -> humanoid (default)
+[13:47:02] race dump: Skyrim.esm 000131F5 AtronachFlameRace -> elemental (race_form)
+[13:47:02] race dump: ccvsvsse002-pets.esl FE01580E ccVSVSSE002_FoxRace -> quadruped (contains fox)
+[13:47:02] race dump: Skyrim.esm 00109C7C FoxRace -> quadruped (race_form)
+[13:47:02] race dump: Skyrim.esm 000131F6 AtronachFrostRace -> elemental (race_form)
+[13:47:02] race dump: Skyrim.esm 000131F8 FrostbiteSpiderRace -> insectoid (race)
+[13:47:02] race dump: Skyrim.esm 0004E507 FrostbiteSpiderRaceGiant -> insectoid (race)
+[13:47:02] race dump: Dragonborn.esm 04027483 DLC2ExpSpiderPackmuleRace -> insectoid (contains spider)
+[13:47:02] race dump: Skyrim.esm 00053477 FrostbiteSpiderRaceLarge -> insectoid (race)
+[13:47:02] race dump: Dragonborn.esm 04014449 DLC2ExpSpiderBaseRace -> insectoid (contains spider)
+[13:47:02] race dump: ccvsvsse002-pets.esl FE015811 ccVSVSSE002_SpiderRace -> insectoid (contains spider)
+[13:47:02] race dump: Dawnguard.esm 02019D86 DLC1GargoyleVariantGreenRace -> elemental (contains gargoyle)
+[13:47:02] race dump: Dawnguard.esm 02010D00 DLC1GargoyleVariantBossRace -> elemental (race_form)
+[13:47:02] race dump: Dawnguard.esm 0200A2C6 DLC1GargoyleRace -> elemental (contains gargoyle)
+[13:47:02] race dump: Dragonborn.esm 0401CAD8 DLC2GhostFrostGiantRace -> spirit (contains ghost)
+[13:47:02] race dump: ccvsvsse003-necroarts.esl FE03780E ccVSVSSE003_BoneColossusRace -> humanoid_undead (contains bonecolossus)
+[13:47:02] race dump: Skyrim.esm 000CAE13 C00GiantOutsideWhiterunRace -> humanoid (default)
+[13:47:02] race dump: Skyrim.esm 000131F9 GiantRace -> humanoid (race)
+[13:47:02] race dump: ccvsvsse002-pets.esl FE015812 ccVSVSSE002_GoatRace -> quadruped (contains goat)
+[13:47:02] race dump: Skyrim.esm 0006FC4A GoatDomesticsRace -> quadruped (contains goat)
+[13:47:02] race dump: Skyrim.esm 000131FA GoatRace -> quadruped (race_form)
+[13:47:02] race dump: ccbgssse025-advdsgs.esm 0C000816 ccBGSSSE025_GoldenSaintRace -> humanoid (keywords)
+[13:47:02] race dump: Skyrim.esm 000131FB HagravenRace -> humanoid (race)
+[13:47:02] race dump: Skyrim.esm 00013743 HighElfRace -> humanoid (race)
+[13:47:02] race dump: Dawnguard.esm 0200377D SnowElfRace -> humanoid (keywords)
+[13:47:02] race dump: Skyrim.esm 00088840 HighElfRaceVampire -> humanoid (race)
+[13:47:02] race dump: Skyrim.esm 0004E785 CowRace -> quadruped (race_form)
+[13:47:02] race dump: Dragonborn.esm 0401DCB9 DLC2SeekerRace -> tentacled (race_form)
+[13:47:02] race dump: Skyrim.esm 000131FC HorkerRace -> quadruped (race_form)
+[13:47:02] race dump: ccbgssse001-fish.esm 06000BFC ccBGSSSE001_HorkerRaceVampire -> quadruped (contains horker)
+[13:47:02] race dump: Skyrim.esm 000DE505 CartHorseRace -> quadruped (contains horse)
+[13:47:02] race dump: ccvsvsse001-winter.esl FE01ED61 ccVSVSSE001_ReindeerRace -> quadruped (contains deer)
+[13:47:02] race dump: Skyrim.esm 000131FD HorseRace -> quadruped (race_form)
+[13:47:02] race dump: Skyrim.esm 000131FE IceWraithRace -> spirit (race_form)
+[13:47:02] race dump: Dragonborn.esm 04029EE7 DLC2dunKarstaagIceWraithRace -> spirit (contains icewraith)
+[13:47:02] race dump: Skyrim.esm 0002C659 ImperialRaceChild -> humanoid (keywords)
+[13:47:02] race dump: Skyrim.esm 00013744 ImperialRace -> humanoid (race)
+[13:47:02] race dump: Skyrim.esm 00088844 ImperialRaceVampire -> humanoid (race)
+[13:47:02] race dump: Skyrim.esm 00071E6A InvisibleRace -> humanoid (keywords)
+[13:47:02] race dump: ccbgssse018-shadowrend.esl FE010828 BGSSSE018_KhajiitRaceDoppelganger -> humanoid (keywords)
+[13:47:02] race dump: Skyrim.esm 00013745 KhajiitRace -> humanoid (race)
+[13:47:02] race dump: Skyrim.esm 00088845 KhajiitRaceVampire -> humanoid (race)
+[13:47:02] race dump: Dragonborn.esm 04014495 DLC2LurkerRace -> beast_humanoid (race_form)
+[13:47:02] race dump: Skyrim.esm 000131FF MammothRace -> quadruped (race_form)
+[13:47:02] race dump: ccbgssse001-fish.esm 060FEC48 ccBGSSSE001_MudcrabRaceFlamingPot -> crustacean (contains mudcrab)
+[13:47:02] race dump: ccbgssse001-fish.esm 0600081B ccBGSSSE001_MudcrabRaceFrenzied -> crustacean (contains mudcrab)
+[13:47:02] race dump: Dragonborn.esm 0401B647 DLC2MudcrabSolstheimRace -> crustacean (contains mudcrab)
+[13:47:02] race dump: Skyrim.esm 000BA545 MudcrabRace -> crustacean (race_form)
+[13:47:02] race dump: ccbgssse001-fish.esm 06033A4F ccBGSSSE001_ViriyaMudcrabPetRace -> crustacean (contains mudcrab)
+[13:47:02] race dump: Dragonborn.esm 04028580 DLC2NetchCalfRace -> tentacled (contains netch)
+[13:47:02] race dump: Dragonborn.esm 0401FEB8 DLC2NetchRace -> tentacled (race_form)
+[13:47:02] race dump: Update.esm 01002F74 ccBGSSSE035_NixHoundCompanionRace -> quadruped (contains hound)
+[13:47:02] race dump: ccbgssse035-petnhound.esl FE011861 ccBGSSSE035_NixHoundEnemyRace -> quadruped (contains hound)
+[13:47:02] race dump: ccbgssse018-shadowrend.esl FE010829 BGSSSE018_NordRaceDoppelganger -> humanoid (keywords)
+[13:47:02] race dump: Dawnguard.esm 02004D31 TestRace -> humanoid (keywords)
+[13:47:02] race dump: Skyrim.esm 00013746 NordRace -> humanoid (race)
+[13:47:02] race dump: Skyrim.esm 0007EAF3 NordRaceAstrid -> humanoid (keywords)
+[13:47:02] race dump: SkadiFollower.esp FE04C85F SkadiRace -> humanoid (keywords)
+[13:47:02] race dump: Skyrim.esm 00088794 NordRaceVampire -> humanoid (race)
+[13:47:02] race dump: Skyrim.esm 0010760A ManakinRace -> humanoid (keywords)
+[13:47:02] race dump: Dawnguard.esm 0200E88A DLC1NordRace -> humanoid (keywords)
+[13:47:02] race dump: Dragonborn.esm 0403CA97 DLC2MiraakRace -> humanoid (default)
+[13:47:02] race dump: Skyrim.esm 0002C65B NordRaceChild -> humanoid (keywords)
+[13:47:02] race dump: Skyrim.esm 000A82BA ElderRaceVampire -> humanoid (race)
+[13:47:02] race dump: Skyrim.esm 00067CD8 ElderRace -> humanoid (race)
+[13:47:02] race dump: ccbgssse018-shadowrend.esl FE01082A BGSSSE018_OrcRaceDoppelganger -> humanoid (keywords)
+[13:47:02] race dump: Skyrim.esm 000A82B9 OrcRaceVampire -> humanoid (race)
+[13:47:02] race dump: Skyrim.esm 00013747 OrcRace -> humanoid (race)
+[13:47:02] race dump: ccvsvsse002-pets.esl FE01580F ccVSVSSE002_RabbitRace -> quadruped (contains rabbit)
+[13:47:02] race dump: Skyrim.esm 0006DC99 HareRace -> quadruped (race_form)
+[13:47:02] race dump: Skyrim.esm 000A919D ChickenRace -> bird (race_form)
+[13:47:02] race dump: Skyrim.esm 00013748 RedguardRace -> humanoid (race)
+[13:47:02] race dump: Skyrim.esm 00088846 RedguardRaceVampire -> humanoid (race)
+[13:47:02] race dump: Skyrim.esm 0002C65A RedguardRaceChild -> humanoid (keywords)
+[13:47:02] race dump: Dawnguard.esm 0200D0B6 DLC1SabreCatGlowRace -> quadruped (race_form)
+[13:47:02] race dump: Skyrim.esm 00013200 SabreCatRace -> quadruped (contains sabrecat)
+[13:47:02] race dump: Dragonborn.esm 0401B658 DLC2AshHopperRace -> insectoid (race_form)
+[13:47:02] race dump: ccvsvsse002-pets.esl FE015810 ccVSVSSE002_SkeeverRace -> quadruped (contains skeever)
+[13:47:02] race dump: Skyrim.esm 00013201 SkeeverRace -> quadruped (contains skeever)
+[13:47:02] race dump: Skyrim.esm 000C3EDF SkeeverWhiteRace -> quadruped (race_form)
+[13:47:02] race dump: Dawnguard.esm 02006AFA DLC1SoulCairnSkeletonNecroRace -> humanoid_undead (contains skeleton)
+[13:47:02] race dump: Dragonborn.esm 0403CECB DLC2RigidSkeletonRace -> humanoid_undead (contains skeleton)
+[13:47:02] race dump: ccvsvsse003-necroarts.esl FE03780D ccVSVSSE003_TorturedShadeRace -> humanoid (default)
+[13:47:02] race dump: Dawnguard.esm 02019FD3 DLC1BlackSkeletonRace -> humanoid_undead (contains skeleton)
+[13:47:02] race dump: Skyrim.esm 000B9FD7 RigidSkeletonRace -> humanoid_undead (contains skeleton)
+[13:47:02] race dump: Skyrim.esm 000B7998 skeletonRace -> humanoid_undead (race)
+[13:47:02] race dump: Skyrim.esm 000EB872 SkeletonNecroRace -> humanoid_undead (race)
+[13:47:02] race dump: Dawnguard.esm 0200A94B DLC01SoulCairnBonemanRace -> humanoid_undead (contains boneman)
+[13:47:02] race dump: Skyrim.esm 00013203 SlaughterfishRace -> fish (race_form)
+[13:47:02] race dump: Skyrim.esm 000131E9 BearSnowRace -> quadruped (race_form)
+[13:47:02] race dump: Dawnguard.esm 020117F4 DLC1TrollFrostRaceArmored -> beast_humanoid (race_form)
+[13:47:02] race dump: Skyrim.esm 00013206 TrollFrostRace -> beast_humanoid (contains troll)
+[13:47:02] race dump: Skyrim.esm 00013202 SabreCatSnowyRace -> quadruped (race_form)
+[13:47:02] race dump: Dragonborn.esm 0401F98F dlc2SpectralDragonRace -> spectral_dragon (race_form)
+[13:47:02] race dump: Dragonborn.esm 0401B644 DLC2SprigganBurntRace -> plant (contains spriggan)
+[13:47:02] race dump: Dawnguard.esm 02013B77 SprigganEarthMotherRace -> plant (contains spriggan)
+[13:47:02] race dump: Skyrim.esm 00013204 SprigganRace -> plant (contains spriggan)
+[13:47:02] race dump: Skyrim.esm 000F3903 SprigganMatronRace -> plant (race_form)
+[13:47:02] race dump: Dragonborn.esm 04027BFC dlc2AshGuardianRace -> elemental (race_form)
+[13:47:02] race dump: Skyrim.esm 000131F7 AtronachStormRace -> elemental (contains atronach)
+[13:47:02] race dump: Dawnguard.esm 02015C34 DLC1LD_ForgemasterRace -> construct (race_form)
+[13:47:02] race dump: Dawnguard.esm 020117F5 DLC1TrollRaceArmored -> beast_humanoid (race_form)
+[13:47:02] race dump: Skyrim.esm 00013205 TrollRace -> beast_humanoid (contains troll)
+[13:47:02] race dump: Dawnguard.esm 0200283A DLC1VampireBeastRace -> humanoid_vampire (race)
+[13:47:02] race dump: ccbgssse069-contest.esl FE036829 ccBGSSSE069_FrostbiteSpiderRaceGiant -> insectoid (contains spider)
+[13:47:02] race dump: Skyrim.esm 000CDD84 WerewolfBeastRace -> humanoid_werewolf (race)
+[13:47:02] race dump: Dragonborn.esm 0401E17B DLC2WerebearBeastRace -> humanoid_werewolf (race)
+[13:47:02] race dump: ccbgssse067-daedinv.esm 0B1DB955 ccBGSSSE067_WightRace -> humanoid_undead (contains wight)
+[13:47:02] race dump: Skyrim.esm 000F1182 WispShadeRace -> spirit (contains wisp)
+[13:47:02] race dump: Skyrim.esm 00013208 WispRace -> spirit (race_form)
+[13:47:02] race dump: ccvsvsse003-necroarts.esl FE03780F ccVSVSSE003_WailingWraithRace -> spirit (contains wraith)
+[13:47:02] race dump: Dragonborn.esm 04029EFC DLC2dunInstrumentsRace -> humanoid (default)
+[13:47:02] race dump: Dawnguard.esm 02002AE0 DLC1SoulCairnSoulWispRace -> spirit (race_form)
+[13:47:02] race dump: Skyrim.esm 00013209 WitchlightRace -> spirit (contains witchlight)
+[13:47:02] race dump: Skyrim.esm 0009AA3C SwarmRace -> humanoid (default)
+[13:47:02] race dump: Skyrim.esm 0009AA44 SprigganSwarmRace -> plant (contains spriggan)
+[13:47:02] race dump: Skyrim.esm 0001320A WolfRace -> quadruped (race_form)
+[13:47:02] race dump: Skyrim.esm 00106C10 C06WolfSpiritRace -> quadruped (contains wolf)
+[13:47:02] race dump: ccbgssse018-shadowrend.esl FE01082B BGSSSE018_WoodElfRaceDoppelganger -> humanoid (keywords)
+[13:47:02] race dump: Skyrim.esm 00088884 WoodElfRaceVampire -> humanoid (race)
+[13:47:02] race dump: Skyrim.esm 00013749 WoodElfRace -> humanoid (race)
+[13:47:02] race dump: ccbgssse003-zombies.esl FE001D6B ccBGSSSE003ZombieRace -> humanoid_undead (contains zombie)
+[13:47:02] race dump: 207 races
+[13:47:02] Classifier: weapon DiaryOfMine.esm 0x404724 -> 16404724 (slapping)
+[13:47:02] Classifier: torture MGEF Injury_Engine.esp 0x813 -> FE05C813 (fire)
+[13:47:02] Classifier: torture MGEF Injury_Engine.esp 0x814 -> FE05C814 (frost)
+[13:47:02] Classifier: torture MGEF Injury_Engine.esp 0x815 -> FE05C815 (shock)
+[13:47:02] Classifier: hit, combat and active effect event sinks registered
+[13:47:02] InjuryEngine: death and object load event sinks registered
+[13:47:02] InjuryEngine: scene factions SexLab:found OStim:found
+[13:47:02] truce: SkyrimNet API found (version 19), decisions available
+[13:47:02] decorators: registered injury_engine_torture_methods
+[13:47:02] decorators: registered injury_engine_torture_hints
+[13:47:02] decorators: registered injury_engine_strike_methods
+[13:47:02] decorators: registered injury_engine_strike_hints
+[13:47:02] decorators: registered injury_engine_torture_methods_any
+[13:47:02] decorators: registered injury_engine_torture_hints_any
+[13:47:02] Overlay: view created
+[13:47:02] precision: API V4 found, pre-hit callback registered
+[13:47:02] precision: Projectile::AddImpact hooks installed (projectile body parts need Accurate Projectile Collision)
+[13:47:20] co-save loaded 1 actors (record version 8)
+[13:47:20] Overlay: DomReady
+[13:47:22] Overlay: enabled
+[13:47:22] verbose logging on
+[13:47:23] [hook] AddTarget victim:00000014 effect:1C00182C item:1C00182E caster:00000014 added:true torture source:-1
+[13:47:23] [hook] AddTarget victim:00000014 effect:1C000D63 item:1C000D64 caster:00000014 added:true torture source:-1
+[13:47:23] [hook] AddTarget victim:00000014 effect:290CC298 item:290CC299 caster:00000014 added:true torture source:-1
+[13:47:23] [hook] AddTarget victim:00000014 effect:290A8B7E item:290A8B7F caster:00000014 added:true torture source:-1
+[13:47:24] [hook] AddTarget victim:29000D95 effect:290A8B7E item:290A8B7F caster:29000D95 added:true torture source:-1
+[13:47:36] [hook] AddTarget victim:24005902 effect:FE04781B item:FE047807 caster:24005902 added:true torture source:-1
+[13:47:36] [hook] AddTarget victim:00013482 effect:FE047822 item:FE04780E caster:00013482 added:true torture source:-1
+[13:47:36] [hook] AddTarget victim:00013486 effect:FE047822 item:FE04780E caster:00013486 added:true torture source:-1
+[13:47:36] [hook] AddTarget victim:29000D95 effect:FE047819 item:FE047805 caster:29000D95 added:true torture source:-1
+[13:47:37] co-save loaded 1 actors (record version 8)
+[13:47:38] hours per point 1.33
+[13:47:38] regen rate 75.0%
+[13:47:38] include sexual parts true
+[13:47:39] uncaused min percent 5.0%
+[13:47:39] soil chance 100.0%
+[13:47:39] injury ranges minor 9% major 75% severe 90%
+[13:47:40] [hook] AddTarget victim:00000014 effect:1C00182C item:1C00182E caster:00000014 added:true torture source:-1
+[13:47:40] [hook] AddTarget victim:00000014 effect:1C000D63 item:1C000D64 caster:00000014 added:true torture source:-1
+[13:47:42] [hook] AddTarget victim:24005902 effect:1C000D65 item:1C00182B caster:00000014 added:true torture source:-1
+[13:47:42] [hook] AddTarget victim:29000D95 effect:1C000D65 item:1C00182B caster:00000014 added:true torture source:-1
+[13:47:42] [hook] AddTarget victim:29000D95 effect:1C00182C item:1C00182E caster:29000D95 added:true torture source:-1
+[13:47:42] [hook] AddTarget victim:24005902 effect:1C00182C item:1C00182E caster:24005902 added:true torture source:-1
+[13:47:44] [hook] AddTarget victim:00000014 effect:290CC298 item:290CC299 caster:00000014 added:true torture source:-1
+[13:47:44] [hook] AddTarget victim:00000014 effect:290A8B7E item:290A8B7F caster:00000014 added:true torture source:-1
+[13:47:44] [hook] AddTarget victim:29000D95 effect:290A8B7E item:290A8B7F caster:29000D95 added:true torture source:-1
+[13:47:52] [hook] AddTarget victim:00000014 effect:11038058 item:11038059 caster:00000014 added:true torture source:-1
+[13:47:52] [hook] AddTarget victim:00000014 effect:1103FC37 item:11038059 caster:00000014 added:true torture source:-1
+[13:47:52] [hook] AddTarget victim:00000014 effect:1103FC38 item:11038059 caster:00000014 added:true torture source:-1
+[13:47:52] [hook] AddTarget victim:00000014 effect:1107E075 item:11038059 caster:00000014 added:true torture source:-1
+[13:47:52] [hook] AddTarget victim:00000014 effect:1107F09D item:11038059 caster:00000014 added:true torture source:-1
+[13:47:52] [hook] AddTarget victim:00000014 effect:1107E073 item:11038059 caster:00000014 added:true torture source:-1
+[13:48:11] IsDowned Nia The Nerd (24005902): life state 0 graph IsBleedingOut false health 163.0/163.0, not down
+[13:48:13] race 00013741 BretonRace -> humanoid (race)
+[13:48:13] torture:Short:Start Bob orders Sven to punch Nia The Nerd.
+[13:48:13] torture:direct:Begin Sven clenches both fists and begins punching Nia The Nerd.
+[13:48:16] strike chain 00013491: start whip:false spell:00000000 reach:80 max swings:0
+[13:48:16] strike chain 00013491: draw (first) package:000FB904
+[13:48:16] strike chain 00013491: graph weaponDraw (swing open:false, 0.01s since attackStart)
+[13:48:17] strike chain 00013491: graph WeapEquip_Out (swing open:false, 0.33s since attackStart)
+[13:48:17] strike chain 00013491: out of reach 97 > 80 (first) torturer -100,39 victim -185,-7
+[13:48:17] strike chain 00013491: graph weaponSheathe (swing open:false, 0.35s since attackStart)
+[13:48:17] strike chain 00013491: stepping in 98 -> 55
+[13:48:19] strike chain 00013491: stepped in to 55
+[13:48:19] strike chain 00013491: draw (in reach) package:FE05C827
+[13:48:19] strike chain 00013491: graph weaponDraw (swing open:false, 0.40s since attackStart)
+[13:48:20] strike chain 00013491: graph WeapEquip_Out (swing open:false, 0.85s since attackStart)
+[13:48:20] strike chain 00013491: victim 24005902 is low, aiming down (chest at 0.43 of its height)
+[13:48:20] strike chain 00013491: pitch -> -48 deg (was 0)
+[13:48:20] strike chain: swing 1 00013491 -> 24005902 gap:0.85s (first)
+[13:48:20] strike chain 00013491: swing 1 ended after 0.20s, no HitFrame
+[13:48:20] strike chain 00013491: pitch -> -46 deg (was -48)
+[13:48:20] strike chain: swing 2 00013491 -> 24005902 gap:0.20s (next)
+[13:48:20] strike chain 00013491: graph weaponDraw (swing open:true, 0.01s since attackStart)
+[13:48:20] strike chain 00013491: graph WeapEquip_Out (swing open:true, 0.33s since attackStart)
+[13:48:20] strike chain 00013491: swing 2 ended after 0.33s, no HitFrame
+[13:48:20] strike chain 00013491: 2 swings missed at 41, stepping in to 40
+[13:48:20] classify 24005902: melee hit weapon 00000000 attacker 00013491 -> punching
+[13:48:20] strike chain 00013491: swing 2 missed (streak 2), landing punching directly on 24005902
+[13:48:20] strike chain 00013491: first strike landed
+[13:48:20] take health 24005902 points:1 health:163.0 -> 162.0 (max 163.0, floor 16.3)
+[13:48:20] torture: Sven (00013491) ➤ Nia The Nerd (24005902) | punching face point:0+1 level:undamaged amount:1.0 health:99.4% actual:163.0/163.0 skipped:0
+[13:48:20] hit 24005902 punching part:face level:0 types:punching:1 fresh:true deficit:0 -> 1
+[13:48:20] take health 24005902 points:1 health:162.0 -> 161.0 (max 163.0, floor 16.3)
+[13:48:20] hit 24005902 punching part:face level:1 types:punching:2 fresh:false deficit:1 -> 2
+[13:48:20] take health 24005902 points:1 health:161.0 -> 160.0 (max 163.0, floor 16.3)
+[13:48:20] hit 24005902 punching part:face level:1 types:punching:3 fresh:false deficit:2 -> 3
+[13:48:20] take health 24005902 points:1 health:160.0 -> 159.0 (max 163.0, floor 16.3)
+[13:48:20] hit 24005902 punching part:face level:1 types:punching:4 fresh:false deficit:3 -> 4
+[13:48:20] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:20] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:20] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:20] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:20] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:20] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:20] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:20] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:20] [hook] AddTarget victim:24005902 effect:FE05C819 item:FE05C81A caster:24005902 added:true torture source:-1
+[13:48:20] quiet marker: victim 24005902
+[13:48:20] strike chain 00013491: graph weaponSheathe (swing open:false, 0.35s since attackStart)
+[13:48:20] take hits: 24005902 punching mask:1 level:1 fresh:true count:1
+[13:48:20] Overlay: push 1069 bytes
+[13:48:21] torture:Short:Start Sven hits Nia The Nerd with heavy clenched fists hitting Nia The Nerd's face where a bruise is already rising. The fist lands on tender, swollen flesh and the ache bursts into a deep, sick throb that knocks the breath out of Nia The Nerd.
+[13:48:22] convert 24005902 excess:3.39 budget:2.54 credit:0.00 spent:1.98 source:false full_speed:false points left:2
+[13:48:22] [hook] ModActorValue victim:24005902 damage:-1.41 skipped (in HandleHealthDamage:false internal:true)
+[13:48:22] [hook] HandleHealthDamage victim:24005902 damage:-1.41 internal, passed
+[13:48:22] Overlay: push 1069 bytes
+[13:48:22] scan effects 24005902
+[13:48:22] [hook] ModActorValue victim:24005902 damage:-0.00 skipped (in HandleHealthDamage:false internal:true)
+[13:48:22] [hook] HandleHealthDamage victim:24005902 damage:-0.00 internal, passed
+[13:48:22] torture:direct:Start Sven hits Nia The Nerd with heavy clenched fists hitting Nia The Nerd's face. The fist lands on tender, swollen flesh and the ache bursts into a deep, sick throb that knocks the breath out of Nia The Nerd.
+[13:48:22] strike chain 00013491: graph weaponDraw (swing open:false, 1.91s since attackStart)
+[13:48:22] IsDowned Nia The Nerd (24005902): life state 0 graph IsBleedingOut false health 161.0/163.0, not down
+[13:48:22] convert 24005902 excess:0.72 budget:1.10 credit:0.00 spent:0.99 source:false full_speed:false points left:1
+[13:48:22] Overlay: push 1069 bytes
+[13:48:23] strike chain 00013491: graph WeapEquip_Out (swing open:false, 2.40s since attackStart)
+[13:48:23] strike chain 00013491: graph weaponDraw (swing open:false, 2.65s since attackStart)
+[13:48:23] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:23] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:23] scan effects 24005902
+[13:48:23] strike chain 00013491: graph WeapEquip_Out (swing open:false, 3.00s since attackStart)
+[13:48:23] strike chain 00013491: graph weaponSheathe (swing open:false, 3.01s since attackStart)
+[13:48:24] convert 24005902 excess:0.99 budget:1.59 credit:0.00 spent:0.99 source:false full_speed:false points left:0
+[13:48:24] forget 24005902 (healed)
+[13:48:24] sync event 24005902 kind:2 source:0 percent:100 caster:00000000
+[13:48:24] Overlay: push 888 bytes
+[13:48:24] scan effects 24005902
+[13:48:24] heal:Short:Start Nia The Nerd's bruises from the beating are now fully healed, leaving Nia The Nerd without pain or blemish.
+[13:48:25] strike chain 00013491: graph weaponDraw (swing open:false, 4.60s since attackStart)
+[13:48:25] strike chain 00013491: graph WeapEquip_Out (swing open:false, 5.03s since attackStart)
+[13:48:25] strike chain 00013491: graph weaponDraw (swing open:false, 5.25s since attackStart)
+[13:48:26] strike chain 00013491: graph WeapEquip_Out (swing open:false, 5.57s since attackStart)
+[13:48:26] strike chain 00013491: graph weaponSheathe (swing open:false, 5.58s since attackStart)
+[13:48:27] strike chain 00013491: graph weaponDraw (swing open:false, 7.28s since attackStart)
+[13:48:28] strike chain 00013491: graph WeapEquip_Out (swing open:false, 7.72s since attackStart)
+[13:48:28] strike chain 00013491: graph weaponDraw (swing open:false, 7.85s since attackStart)
+[13:48:28] strike chain 00013491: graph WeapEquip_Out (swing open:false, 8.17s since attackStart)
+[13:48:28] strike chain 00013491: graph weaponSheathe (swing open:false, 8.18s since attackStart)
+[13:48:30] strike chain 00013491: graph weaponDraw (swing open:false, 9.65s since attackStart)
+[13:48:30] strike chain 00013491: graph WeapEquip_Out (swing open:false, 10.08s since attackStart)
+[13:48:30] strike chain 00013491: graph weaponDraw (swing open:false, 10.22s since attackStart)
+[13:48:31] strike chain 00013491: graph WeapEquip_Out (swing open:false, 10.55s since attackStart)
+[13:48:31] strike chain 00013491: graph weaponSheathe (swing open:false, 10.57s since attackStart)
+[13:48:32] strike chain 00013491: stepped in to 40
+[13:48:32] strike chain 00013491: draw (in reach) package:FE05C827
+[13:48:32] strike chain 00013491: graph weaponDraw (swing open:false, 0.55s since attackStart)
+[13:48:32] IsDowned Nia The Nerd (24005902): life state 0 graph IsBleedingOut false health 163.0/163.0, not down
+[13:48:33] strike chain 00013491: graph WeapEquip_Out (swing open:false, 1.00s since attackStart)
+[13:48:33] strike chain 00013491: pitch -> -50 deg (was -46)
+[13:48:33] strike chain: swing 3 00013491 -> 24005902 gap:1.00s (next)
+[13:48:33] strike chain 00013491: graph weaponDraw (swing open:true, 0.05s since attackStart)
+[13:48:33] strike chain 00013491: swing 3 ended after 0.22s, no HitFrame
+[13:48:33] classify 24005902: melee hit weapon 00000000 attacker 00013491 -> punching
+[13:48:33] strike chain 00013491: swing 3 missed (streak 3), landing punching directly on 24005902
+[13:48:33] take health 24005902 points:1 health:163.0 -> 162.0 (max 163.0, floor 16.3)
+[13:48:33] torture: Sven (00013491) ➤ Nia The Nerd (24005902) | punching back point:0+1 level:undamaged amount:1.0 health:99.4% actual:163.0/163.0 skipped:3
+[13:48:33] hit 24005902 punching part:back level:0 types:punching:1 fresh:true deficit:0 -> 1
+[13:48:33] take health 24005902 points:1 health:162.0 -> 161.0 (max 163.0, floor 16.3)
+[13:48:33] hit 24005902 punching part:back level:1 types:punching:2 fresh:false deficit:1 -> 2
+[13:48:33] take health 24005902 points:1 health:161.0 -> 160.0 (max 163.0, floor 16.3)
+[13:48:33] hit 24005902 punching part:back level:1 types:punching:3 fresh:false deficit:2 -> 3
+[13:48:33] take health 24005902 points:1 health:160.0 -> 159.0 (max 163.0, floor 16.3)
+[13:48:33] hit 24005902 punching part:back level:1 types:punching:4 fresh:false deficit:3 -> 4
+[13:48:33] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:33] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:33] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:33] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:33] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:33] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:33] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:33] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:33] strike chain 00013491: pitch -> -48 deg (was -50)
+[13:48:33] strike chain: swing 4 00013491 -> 24005902 gap:0.22s (next)
+[13:48:33] [hook] AddTarget victim:24005902 effect:FE05C819 item:FE05C81A caster:24005902 added:true torture source:-1
+[13:48:33] quiet marker: victim 24005902
+[13:48:33] take hits: 24005902 punching mask:8 level:1 fresh:true count:1
+[13:48:33] Overlay: push 1069 bytes
+[13:48:33] strike chain 00013491: graph WeapEquip_Out (swing open:true, 0.16s since attackStart)
+[13:48:33] strike chain 00013491: swing 4 ended after 0.17s, no HitFrame
+[13:48:33] strike chain 00013491: 2 swings missed at 51, stepping in to 40
+[13:48:33] classify 24005902: melee hit weapon 00000000 attacker 00013491 -> punching
+[13:48:33] strike chain 00013491: swing 4 missed (streak 4), landing punching directly on 24005902
+[13:48:33] take health 24005902 points:1 health:159.0 -> 158.0 (max 163.0, floor 16.3)
+[13:48:33] hit 24005902 punching part:left arm level:0 types:punching:1 fresh:false deficit:4 -> 5
+[13:48:33] take health 24005902 points:1 health:158.0 -> 157.1 (max 163.0, floor 16.3)
+[13:48:33] hit 24005902 punching part:left arm level:1 types:punching:2 fresh:false deficit:5 -> 6
+[13:48:33] take health 24005902 points:1 health:157.1 -> 156.1 (max 163.0, floor 16.3)
+[13:48:33] hit 24005902 punching part:left arm level:1 types:punching:3 fresh:false deficit:6 -> 7
+[13:48:33] take health 24005902 points:1 health:156.1 -> 155.1 (max 163.0, floor 16.3)
+[13:48:33] hit 24005902 punching part:left arm level:1 types:punching:4 fresh:false deficit:7 -> 8
+[13:48:33] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:33] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:33] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:33] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:33] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:33] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:33] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:33] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:33] strike chain 00013491: graph weaponSheathe (swing open:false, 0.18s since attackStart)
+[13:48:33] strike chain 00013491: stepped in to 40
+[13:48:33] strike chain 00013491: draw (in reach) package:000FB904
+[13:48:33] strike chain 00013491: graph weaponDraw (swing open:false, 0.01s since attackStart)
+[13:48:33] torture:Short:Start Sven hits Nia The Nerd with heavy clenched fists hitting Nia The Nerd's back where a bruise is already rising. The fist lands on tender, swollen flesh and the ache bursts into a deep, sick throb that knocks the breath out of Nia The Nerd.
+[13:48:33] strike chain 00013491: graph WeapEquip_Out (swing open:false, 0.33s since attackStart)
+[13:48:33] strike chain 00013491: pitch -> -50 deg (was -48)
+[13:48:33] strike chain: swing 5 00013491 -> 24005902 gap:0.33s (next)
+[13:48:33] strike chain 00013491: graph weaponSheathe (swing open:true, 0.01s since attackStart)
+[13:48:34] strike chain 00013491: swing 5 ended after 0.20s, no HitFrame
+[13:48:34] classify 24005902: melee hit weapon 00000000 attacker 00013491 -> punching
+[13:48:34] strike chain 00013491: swing 5 missed (streak 5), landing punching directly on 24005902
+[13:48:34] take health 24005902 points:1 health:156.0 -> 155.0 (max 163.0, floor 16.3)
+[13:48:34] hit 24005902 punching part:lips level:0 types:punching:1 fresh:false deficit:8 -> 9
+[13:48:34] take health 24005902 points:1 health:155.0 -> 154.0 (max 163.0, floor 16.3)
+[13:48:34] hit 24005902 punching part:lips level:1 types:punching:2 fresh:false deficit:9 -> 10
+[13:48:34] take health 24005902 points:1 health:154.0 -> 153.0 (max 163.0, floor 16.3)
+[13:48:34] hit 24005902 punching part:lips level:2 types:punching:3 fresh:false deficit:10 -> 11
+[13:48:34] take health 24005902 points:1 health:153.0 -> 152.0 (max 163.0, floor 16.3)
+[13:48:34] hit 24005902 punching part:lips level:3 types:punching:4 fresh:false deficit:11 -> 12
+[13:48:34] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:34] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:34] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:34] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:34] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:34] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:34] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:34] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:34] strike chain 00013491: draw (next) package:000FB904
+[13:48:34] strike chain 00013491: graph weaponDraw (swing open:false, 0.01s since attackStart)
+[13:48:34] torture:direct:Start Sven hits Nia The Nerd with heavy clenched fists hitting Nia The Nerd's back. The fist lands on tender, swollen flesh and the ache bursts into a deep, sick throb that knocks the breath out of Nia The Nerd.
+[13:48:34] take hits: 24005902 punching mask:512 level:3 fresh:false count:2
+[13:48:34] Overlay: push 1069 bytes
+[13:48:34] strike chain 00013491: graph WeapEquip_Out (swing open:false, 0.38s since attackStart)
+[13:48:34] strike chain 00013491: pitch -> -47 deg (was -50)
+[13:48:34] strike chain: swing 6 00013491 -> 24005902 gap:0.38s (next)
+[13:48:34] strike chain 00013491: graph weaponSheathe (swing open:true, 0.02s since attackStart)
+[13:48:34] [hook] ModActorValue victim:24005902 damage:-0.92 skipped (in HandleHealthDamage:false internal:true)
+[13:48:34] [hook] HandleHealthDamage victim:24005902 damage:-0.92 internal, passed
+[13:48:34] scan effects 24005902
+[13:48:34] strike chain 00013491: swing 6 ended after 0.20s, no HitFrame
+[13:48:34] strike chain 00013491: 2 swings missed at 37, stepping in to 40
+[13:48:34] classify 24005902: melee hit weapon 0001397E attacker 00013491 -> piercing
+[13:48:34] strike chain 00013491: swing 6 missed (streak 6), no torture source to land (15)
+[13:48:34] strike chain 00013491: draw (next) package:FE05C827
+[13:48:35] torture:Short:Update Sven hits Nia The Nerd again and again with heavy clenched fists, the last one hitting Nia The Nerd's lips, and it is too much. The blow lands on battered, broken flesh and Nia The Nerd's body simply gives up: Nia The Nerd's legs fold, Nia The Nerd's vision goes grey, blood fills Nia The Nerd's mouth and Nia The Nerd curls up, no longer able to shield any part of Nia The Nerd's body.
+[13:48:35] convert 24005902 excess:1.03 budget:1.46 credit:0.00 spent:0.99 source:false full_speed:false points left:11
+[13:48:35] [hook] ModActorValue victim:24005902 damage:-0.04 skipped (in HandleHealthDamage:false internal:true)
+[13:48:35] [hook] HandleHealthDamage victim:24005902 damage:-0.04 internal, passed
+[13:48:35] Overlay: push 1069 bytes
+[13:48:35] strike chain 00013491: graph weaponDraw (swing open:false, 0.58s since attackStart)
+[13:48:35] strike chain 00013491: graph WeapEquip_Out (swing open:false, 1.00s since attackStart)
+[13:48:35] strike chain 00013491: pitch -> -35 deg (was -47)
+[13:48:35] strike chain: swing 7 00013491 -> 24005902 gap:1.00s (next)
+[13:48:35] strike chain 00013491: swing 7 ended after 0.00s, no HitFrame
+[13:48:35] classify 24005902: melee hit weapon 0001397E attacker 00013491 -> piercing
+[13:48:35] strike chain 00013491: swing 7 missed (streak 7), no torture source to land (15)
+[13:48:35] strike chain: swing 8 00013491 -> 24005902 gap:0.00s (next)
+[13:48:35] scan effects 24005902
+[13:48:35] strike chain 00013491: graph weaponDraw (swing open:true, 0.14s since attackStart)
+[13:48:35] strike chain 00013491: swing 8 ended after 0.21s, no HitFrame
+[13:48:35] strike chain 00013491: 2 swings missed at 69, stepping in to 40
+[13:48:35] classify 24005902: melee hit weapon 00000000 attacker 00013491 -> punching
+[13:48:35] strike chain 00013491: swing 8 missed (streak 8), landing punching directly on 24005902
+[13:48:35] take health 24005902 points:1 health:153.1 -> 152.1 (max 163.0, floor 16.3)
+[13:48:35] torture: Sven (00013491) ➤ Nia The Nerd (24005902) | punching left arm point:4+1 level:medium amount:1.0 health:93.3% actual:153.1/163.0 skipped:11
+[13:48:35] hit 24005902 punching part:left arm level:2 types:punching:5 fresh:false deficit:11 -> 12
+[13:48:35] take health 24005902 points:1 health:152.1 -> 151.1 (max 163.0, floor 16.3)
+[13:48:35] hit 24005902 punching part:left arm level:2 types:punching:6 fresh:false deficit:12 -> 13
+[13:48:35] take health 24005902 points:1 health:151.1 -> 150.2 (max 163.0, floor 16.3)
+[13:48:35] hit 24005902 punching part:left arm level:2 types:punching:7 fresh:false deficit:13 -> 14
+[13:48:35] take health 24005902 points:1 health:150.2 -> 149.2 (max 163.0, floor 16.3)
+[13:48:35] hit 24005902 punching part:left arm level:2 types:punching:8 fresh:false deficit:14 -> 15
+[13:48:35] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:35] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:35] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:35] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:35] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:35] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:35] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:35] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:35] [hook] AddTarget victim:24005902 effect:FE05C819 item:FE05C81A caster:24005902 added:true torture source:-1
+[13:48:35] quiet marker: victim 24005902
+[13:48:36] take hits: 24005902 punching mask:2 level:2 fresh:false count:1
+[13:48:36] Overlay: push 1069 bytes
+[13:48:36] strike chain 00013491: graph WeapEquip_Out (swing open:false, 0.46s since attackStart)
+[13:48:36] strike chain 00013491: graph weaponSheathe (swing open:false, 0.48s since attackStart)
+[13:48:36] convert 24005902 excess:1.03 budget:1.25 credit:0.00 spent:0.99 source:false full_speed:false points left:14
+[13:48:36] [hook] ModActorValue victim:24005902 damage:-0.04 skipped (in HandleHealthDamage:false internal:true)
+[13:48:36] [hook] HandleHealthDamage victim:24005902 damage:-0.04 internal, passed
+[13:48:36] Overlay: push 1069 bytes
+[13:48:36] torture:Short:Update Sven hits Nia The Nerd with heavy clenched fists hitting Nia The Nerd's left arm, and knuckles drive into flesh that is already black and swollen. Something gives under the blow; the pain is huge and nauseating, Nia The Nerd's knees sag and a groan is forced out of Nia The Nerd. The smell of sweat and blood rises from Nia The Nerd.
+[13:48:37] convert 24005902 excess:2.36 budget:2.03 credit:0.00 spent:1.98 source:false full_speed:false points left:12
+[13:48:37] [hook] ModActorValue victim:24005902 damage:-0.38 skipped (in HandleHealthDamage:false internal:true)
+[13:48:37] [hook] HandleHealthDamage victim:24005902 damage:-0.38 internal, passed
+[13:48:37] Overlay: push 1069 bytes
+[13:48:37] scan effects 24005902
+[13:48:37] strike chain 00013491: graph weaponDraw (swing open:false, 1.91s since attackStart)
+[13:48:37] strike chain 00013491: stepped in to 40
+[13:48:37] strike chain 00013491: pitch -> -45 deg (was -35)
+[13:48:37] strike chain: swing 9 00013491 -> 24005902 gap:1.93s (in reach)
+[13:48:37] [hook] ModActorValue victim:24005902 damage:-0.93 skipped (in HandleHealthDamage:false internal:true)
+[13:48:37] [hook] HandleHealthDamage victim:24005902 damage:-0.93 internal, passed
+[13:48:38] strike chain 00013491: graph WeapEquip_Out (swing open:true, 0.42s since attackStart)
+[13:48:38] strike chain 00013491: swing 9 ended after 0.42s, no HitFrame
+[13:48:38] classify 24005902: melee hit weapon 0001397E attacker 00013491 -> piercing
+[13:48:38] strike chain 00013491: swing 9 missed (streak 9), no torture source to land (15)
+[13:48:38] strike chain: swing 10 00013491 -> 24005902 gap:0.42s (next)
+[13:48:38] strike chain 00013491: swing 10 ended after 0.20s, no HitFrame
+[13:48:38] strike chain 00013491: 2 swings missed at 37, stepping in to 40
+[13:48:38] classify 24005902: melee hit weapon 0001397E attacker 00013491 -> piercing
+[13:48:38] strike chain 00013491: swing 10 missed (streak 10), no torture source to land (15)
+[13:48:38] strike chain: swing 11 00013491 -> 24005902 gap:0.20s (next)
+[13:48:38] scan effects 24005902
+[13:48:38] strike chain 00013491: graph weaponDraw (swing open:true, 0.08s since attackStart)
+[13:48:38] strike chain 00013491: graph WeapEquip_Out (swing open:true, 0.41s since attackStart)
+[13:48:38] strike chain 00013491: swing 11 ended after 0.42s, no HitFrame
+[13:48:38] classify 24005902: melee hit weapon 00000000 attacker 00013491 -> punching
+[13:48:38] strike chain 00013491: swing 11 missed (streak 11), landing punching directly on 24005902
+[13:48:38] take health 24005902 points:1 health:153.7 -> 152.7 (max 163.0, floor 16.3)
+[13:48:38] torture: Sven (00013491) ➤ Nia The Nerd (24005902) | punching right leg point:0+1 level:undamaged amount:1.0 health:93.7% actual:153.7/163.0 skipped:3
+[13:48:38] hit 24005902 punching part:right leg level:0 types:punching:1 fresh:false deficit:12 -> 13
+[13:48:38] take health 24005902 points:1 health:152.7 -> 151.7 (max 163.0, floor 16.3)
+[13:48:38] hit 24005902 punching part:right leg level:1 types:punching:2 fresh:false deficit:13 -> 14
+[13:48:38] take health 24005902 points:1 health:151.7 -> 150.7 (max 163.0, floor 16.3)
+[13:48:38] hit 24005902 punching part:right leg level:1 types:punching:3 fresh:false deficit:14 -> 15
+[13:48:38] take health 24005902 points:1 health:150.7 -> 149.7 (max 163.0, floor 16.3)
+[13:48:38] hit 24005902 punching part:right leg level:1 types:punching:4 fresh:false deficit:15 -> 16
+[13:48:38] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:38] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:38] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:38] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:38] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:38] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:38] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:38] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:38] strike chain 00013491: pitch -> -42 deg (was -46)
+[13:48:38] strike chain: swing 12 00013491 -> 24005902 gap:0.42s (next)
+[13:48:38] [hook] AddTarget victim:24005902 effect:FE05C819 item:FE05C81A caster:24005902 added:true torture source:-1
+[13:48:38] quiet marker: victim 24005902
+[13:48:38] strike chain 00013491: graph weaponSheathe (swing open:true, 0.01s since attackStart)
+[13:48:38] convert 24005902 excess:2.57 budget:2.67 credit:0.00 spent:1.98 source:false full_speed:false points left:14
+[13:48:38] [hook] ModActorValue victim:24005902 damage:-0.58 skipped (in HandleHealthDamage:false internal:true)
+[13:48:38] [hook] HandleHealthDamage victim:24005902 damage:-0.58 internal, passed
+[13:48:38] Overlay: push 1069 bytes
+[13:48:38] take hits: 24005902 punching mask:32 level:1 fresh:false count:1
+[13:48:38] strike chain 00013491: swing 12 ended after 0.20s, no HitFrame
+[13:48:38] strike chain 00013491: 2 swings missed at 45, stepping in to 40
+[13:48:38] classify 24005902: melee hit weapon 00000000 attacker 00013491 -> punching
+[13:48:38] strike chain 00013491: swing 12 missed (streak 12), landing punching directly on 24005902
+[13:48:38] take health 24005902 points:1 health:149.1 -> 148.1 (max 163.0, floor 16.3)
+[13:48:38] hit 24005902 punching part:face level:0 types:punching:1 fresh:false deficit:14 -> 15
+[13:48:38] take health 24005902 points:1 health:148.1 -> 147.1 (max 163.0, floor 16.3)
+[13:48:38] hit 24005902 punching part:face level:1 types:punching:2 fresh:false deficit:15 -> 16
+[13:48:38] take health 24005902 points:1 health:147.1 -> 146.1 (max 163.0, floor 16.3)
+[13:48:38] hit 24005902 punching part:face level:1 types:punching:3 fresh:false deficit:16 -> 17
+[13:48:38] take health 24005902 points:1 health:146.1 -> 145.2 (max 163.0, floor 16.3)
+[13:48:38] hit 24005902 punching part:face level:1 types:punching:4 fresh:false deficit:17 -> 18
+[13:48:38] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:38] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:38] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:38] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:38] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:38] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:38] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:38] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:39] strike chain 00013491: stepped in to 40
+[13:48:39] strike chain 00013491: draw (in reach) package:000FB904
+[13:48:39] strike chain 00013491: graph weaponDraw (swing open:false, 0.02s since attackStart)
+[13:48:39] Overlay: push 1069 bytes
+[13:48:39] scan effects 24005902
+[13:48:39] strike chain 00013491: graph WeapEquip_Out (swing open:false, 0.35s since attackStart)
+[13:48:39] strike chain 00013491: pitch -> -37 deg (was -42)
+[13:48:39] strike chain: swing 13 00013491 -> 24005902 gap:0.35s (next)
+[13:48:39] strike chain 00013491: graph weaponSheathe (swing open:true, 0.01s since attackStart)
+[13:48:39] torture:Short:Update Sven hits Nia The Nerd with heavy clenched fists hitting Nia The Nerd's right leg where a bruise is already rising. The fist lands on tender, swollen flesh and the ache bursts into a deep, sick throb that knocks the breath out of Nia The Nerd.
+[13:48:39] strike chain 00013491: swing 13 ended after 0.20s, no HitFrame
+[13:48:39] classify 24005902: melee hit weapon 0001397E attacker 00013491 -> piercing
+[13:48:39] strike chain 00013491: swing 13 missed (streak 13), no torture source to land (15)
+[13:48:39] strike chain 00013491: draw (next) package:FE05C827
+[13:48:39] convert 24005902 excess:3.09 budget:3.01 credit:0.00 spent:2.97 source:false full_speed:false points left:15
+[13:48:39] [hook] ModActorValue victim:24005902 damage:-0.12 skipped (in HandleHealthDamage:false internal:true)
+[13:48:39] [hook] HandleHealthDamage victim:24005902 damage:-0.12 internal, passed
+[13:48:39] Overlay: push 1069 bytes
+[13:48:40] take hits: 24005902 punching mask:1 level:1 fresh:false count:1
+[13:48:40] strike chain 00013491: graph weaponDraw (swing open:false, 0.58s since attackStart)
+[13:48:40] [hook] ModActorValue victim:24005902 damage:-0.22 skipped (in HandleHealthDamage:false internal:true)
+[13:48:40] [hook] HandleHealthDamage victim:24005902 damage:-0.22 internal, passed
+[13:48:40] scan effects 24005902
+[13:48:40] strike chain 00013491: graph WeapEquip_Out (swing open:false, 1.03s since attackStart)
+[13:48:40] strike chain 00013491: out of reach 117 > 80 (next) torturer -213,108 victim -197,-8
+[13:48:40] strike chain 00013491: stepping in 118 -> 40
+[13:48:40] torture:Short:Update Sven hits Nia The Nerd with heavy clenched fists hitting Nia The Nerd's face where a bruise is already rising. The fist lands on tender, swollen flesh and the ache bursts into a deep, sick throb that knocks the breath out of Nia The Nerd.
+[13:48:41] [hook] ModActorValue victim:24005902 damage:-0.72 skipped (in HandleHealthDamage:false internal:true)
+[13:48:41] [hook] HandleHealthDamage victim:24005902 damage:-0.72 internal, passed
+[13:48:41] strike chain 00013491: stepped in to 40
+[13:48:41] strike chain 00013491: pitch -> -46 deg (was -37)
+[13:48:41] strike chain: swing 14 00013491 -> 24005902 gap:1.58s (in reach)
+[13:48:41] strike chain 00013491: graph weaponDraw (swing open:true, 0.10s since attackStart)
+[13:48:41] strike chain 00013491: graph WeapEquip_Out (swing open:true, 0.42s since attackStart)
+[13:48:41] strike chain 00013491: swing 14 ended after 0.42s, no HitFrame
+[13:48:41] strike chain 00013491: 2 swings missed at 39, stepping in to 40
+[13:48:41] classify 24005902: melee hit weapon 00000000 attacker 00013491 -> punching
+[13:48:41] strike chain 00013491: swing 14 missed (streak 14), landing punching directly on 24005902
+[13:48:41] take health 24005902 points:1 health:148.9 -> 147.9 (max 163.0, floor 16.3)
+[13:48:41] torture: Sven (00013491) ➤ Nia The Nerd (24005902) | punching back point:2+1 level:light amount:1.0 health:90.7% actual:148.9/163.0 skipped:7
+[13:48:41] hit 24005902 punching part:back level:1 types:punching:3 fresh:false deficit:15 -> 16
+[13:48:41] take health 24005902 points:1 health:147.9 -> 146.9 (max 163.0, floor 16.3)
+[13:48:41] hit 24005902 punching part:back level:1 types:punching:4 fresh:false deficit:16 -> 17
+[13:48:41] take health 24005902 points:1 health:146.9 -> 145.9 (max 163.0, floor 16.3)
+[13:48:41] hit 24005902 punching part:back level:2 types:punching:5 fresh:false deficit:17 -> 18
+[13:48:41] take health 24005902 points:1 health:145.9 -> 144.9 (max 163.0, floor 16.3)
+[13:48:41] hit 24005902 punching part:back level:2 types:punching:6 fresh:false deficit:18 -> 19
+[13:48:41] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:41] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:41] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:41] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:41] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:41] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:41] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:41] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:41] strike chain 00013491: pitch -> -42 deg (was -46)
+[13:48:41] strike chain: swing 15 00013491 -> 24005902 gap:0.42s (next)
+[13:48:41] [hook] AddTarget victim:24005902 effect:FE05C819 item:FE05C81A caster:24005902 added:true torture source:-1
+[13:48:41] quiet marker: victim 24005902
+[13:48:41] strike chain 00013491: graph weaponSheathe (swing open:true, 0.01s since attackStart)
+[13:48:41] convert 24005902 excess:0.72 budget:1.28 credit:0.00 spent:0.99 source:false full_speed:false points left:18
+[13:48:41] Overlay: push 1069 bytes
+[13:48:41] scan effects 24005902
+[13:48:41] take hits: 24005902 punching mask:8 level:2 fresh:false count:1
+[13:48:41] strike chain 00013491: swing 15 ended after 0.22s, no HitFrame
+[13:48:41] classify 24005902: melee hit weapon 00000000 attacker 00013491 -> punching
+[13:48:41] strike chain 00013491: swing 15 missed (streak 15), landing punching directly on 24005902
+[13:48:41] take health 24005902 points:1 health:144.9 -> 143.9 (max 163.0, floor 16.3)
+[13:48:41] hit 24005902 punching part:left leg level:0 types:punching:1 fresh:false deficit:18 -> 19
+[13:48:41] take health 24005902 points:1 health:143.9 -> 142.9 (max 163.0, floor 16.3)
+[13:48:41] hit 24005902 punching part:left leg level:1 types:punching:2 fresh:false deficit:19 -> 20
+[13:48:41] take health 24005902 points:1 health:142.9 -> 141.9 (max 163.0, floor 16.3)
+[13:48:41] hit 24005902 punching part:left leg level:1 types:punching:3 fresh:false deficit:20 -> 21
+[13:48:41] take health 24005902 points:1 health:141.9 -> 140.9 (max 163.0, floor 16.3)
+[13:48:41] hit 24005902 punching part:left leg level:1 types:punching:4 fresh:false deficit:21 -> 22
+[13:48:41] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:41] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:41] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:41] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:41] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:41] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:41] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:41] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:41] strike chain 00013491: draw (next) package:FF0008AD
+[13:48:41] strike chain 00013491: graph weaponDraw (swing open:false, 0.01s since attackStart)
+[13:48:42] strike chain 00013491: graph WeapEquip_Out (swing open:false, 0.38s since attackStart)
+[13:48:42] strike chain: swing 16 00013491 -> 24005902 gap:0.38s (next)
+[13:48:42] strike chain 00013491: graph weaponSheathe (swing open:true, 0.01s since attackStart)
+[13:48:42] torture:Short:Update Sven hits Nia The Nerd with heavy clenched fists hitting Nia The Nerd's back, and knuckles drive into flesh that is already black and swollen. Something gives under the blow; the pain is huge and nauseating, Nia The Nerd's knees sag and a groan is forced out of Nia The Nerd. The smell of sweat and blood rises from Nia The Nerd.
+[13:48:42] strike chain 00013491: swing 16 ended after 0.20s, no HitFrame
+[13:48:42] strike chain 00013491: 2 swings missed at 39, stepping in to 40
+[13:48:42] classify 24005902: melee hit weapon 00000000 attacker 00013491 -> punching
+[13:48:42] strike chain 00013491: swing 16 missed (streak 16), landing punching directly on 24005902
+[13:48:42] take health 24005902 points:1 health:141.3 -> 140.3 (max 163.0, floor 16.3)
+[13:48:42] hit 24005902 punching part:face level:1 types:punching:2 fresh:false deficit:22 -> 23
+[13:48:42] take health 24005902 points:1 health:140.3 -> 139.3 (max 163.0, floor 16.3)
+[13:48:42] hit 24005902 punching part:face level:1 types:punching:3 fresh:false deficit:23 -> 24
+[13:48:42] take health 24005902 points:1 health:139.3 -> 138.4 (max 163.0, floor 16.3)
+[13:48:42] hit 24005902 punching part:face level:1 types:punching:4 fresh:false deficit:24 -> 25
+[13:48:42] take health 24005902 points:1 health:138.4 -> 137.4 (max 163.0, floor 16.3)
+[13:48:42] hit 24005902 punching part:face level:2 types:punching:5 fresh:false deficit:25 -> 26
+[13:48:42] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:42] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:42] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:42] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:42] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:42] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:42] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:42] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:42] strike chain 00013491: draw (next) package:000FB904
+[13:48:42] strike chain 00013491: graph weaponDraw (swing open:false, 0.01s since attackStart)
+[13:48:42] [hook] ModActorValue victim:24005902 damage:-0.14 skipped (in HandleHealthDamage:false internal:true)
+[13:48:42] [hook] HandleHealthDamage victim:24005902 damage:-0.14 internal, passed
+[13:48:42] Overlay: push 1069 bytes
+[13:48:42] strike chain 00013491: graph WeapEquip_Out (swing open:false, 0.33s since attackStart)
+[13:48:42] strike chain 00013491: pitch -> -44 deg (was -43)
+[13:48:42] strike chain: swing 17 00013491 -> 24005902 gap:0.33s (next)
+[13:48:42] strike chain 00013491: graph weaponSheathe (swing open:true, 0.02s since attackStart)
+[13:48:42] scan effects 24005902
+[13:48:42] take hits: 24005902 punching mask:1 level:2 fresh:false count:2
+[13:48:42] strike chain 00013491: swing 17 ended after 0.20s, no HitFrame
+[13:48:42] classify 24005902: melee hit weapon 0001397E attacker 00013491 -> piercing
+[13:48:42] strike chain 00013491: swing 17 missed (streak 17), no torture source to land (15)
+[13:48:42] strike chain 00013491: draw (next) package:FE05C827
+[13:48:43] IsDowned Nia The Nerd (24005902): life state 0 graph IsBleedingOut false health 138.5/163.0, not down
+[13:48:43] strike chain 00013491: graph weaponDraw (swing open:false, 0.44s since attackStart)
+[13:48:43] torture:Short:Start Sven hits Nia The Nerd again and again with heavy clenched fists, the last one hitting Nia The Nerd's face, and knuckles drive into flesh that is already black and swollen. Something gives under the blow; the pain is huge and nauseating, Nia The Nerd's knees sag and a groan is forced out of Nia The Nerd. The smell of sweat and blood rises from Nia The Nerd.
+[13:48:43] convert 24005902 excess:3.50 budget:3.02 credit:0.00 spent:2.97 source:false full_speed:false points left:23
+[13:48:43] [hook] ModActorValue victim:24005902 damage:-0.53 skipped (in HandleHealthDamage:false internal:true)
+[13:48:43] [hook] HandleHealthDamage victim:24005902 damage:-0.53 internal, passed
+[13:48:43] Overlay: push 1069 bytes
+[13:48:43] strike chain 00013491: graph WeapEquip_Out (swing open:false, 0.90s since attackStart)
+[13:48:43] strike chain 00013491: pitch -> -45 deg (was -44)
+[13:48:43] strike chain: swing 18 00013491 -> 24005902 gap:0.90s (next)
+[13:48:44] strike chain 00013491: graph weaponDraw (swing open:true, 0.16s since attackStart)
+[13:48:44] strike chain 00013491: swing 18 ended after 0.23s, no HitFrame
+[13:48:44] strike chain 00013491: 2 swings missed at 49, stepping in to 40
+[13:48:44] classify 24005902: melee hit weapon 00000000 attacker 00013491 -> punching
+[13:48:44] strike chain 00013491: swing 18 missed (streak 18), landing punching directly on 24005902
+[13:48:44] take health 24005902 points:1 health:140.2 -> 139.2 (max 163.0, floor 16.3)
+[13:48:44] torture: Sven (00013491) ➤ Nia The Nerd (24005902) | punching right arm point:0+1 level:undamaged amount:1.0 health:85.4% actual:140.2/163.0 skipped:11
+[13:48:44] hit 24005902 punching part:right arm level:0 types:punching:1 fresh:false deficit:23 -> 24
+[13:48:44] take health 24005902 points:1 health:139.2 -> 138.2 (max 163.0, floor 16.3)
+[13:48:44] hit 24005902 punching part:right arm level:1 types:punching:2 fresh:false deficit:24 -> 25
+[13:48:44] take health 24005902 points:1 health:138.2 -> 137.2 (max 163.0, floor 16.3)
+[13:48:44] hit 24005902 punching part:right arm level:1 types:punching:3 fresh:false deficit:25 -> 26
+[13:48:44] take health 24005902 points:1 health:137.2 -> 136.2 (max 163.0, floor 16.3)
+[13:48:44] hit 24005902 punching part:right arm level:1 types:punching:4 fresh:false deficit:26 -> 27
+[13:48:44] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:44] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:44] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:44] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:44] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:44] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:44] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:44] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:44] [hook] AddTarget victim:24005902 effect:FE05C819 item:FE05C81A caster:24005902 added:true torture source:-1
+[13:48:44] quiet marker: victim 24005902
+[13:48:44] take hits: 24005902 punching mask:4 level:1 fresh:false count:1
+[13:48:44] Overlay: push 1069 bytes
+[13:48:44] strike chain 00013491: graph WeapEquip_Out (swing open:false, 0.50s since attackStart)
+[13:48:44] strike chain 00013491: graph weaponSheathe (swing open:false, 0.52s since attackStart)
+[13:48:44] strike chain 00013491: stepped in to 40
+[13:48:44] strike chain 00013491: draw (in reach) package:FF000B7F
+[13:48:44] strike chain 00013491: graph weaponDraw (swing open:false, 0.00s since attackStart)
+[13:48:44] [hook] ModActorValue victim:24005902 damage:-0.54 skipped (in HandleHealthDamage:false internal:true)
+[13:48:44] [hook] HandleHealthDamage victim:24005902 damage:-0.54 internal, passed
+[13:48:44] scan effects 24005902
+[13:48:44] strike chain 00013491: graph WeapEquip_Out (swing open:false, 0.24s since attackStart)
+[13:48:44] strike chain 00013491: pitch -> -42 deg (was -45)
+[13:48:44] strike chain: swing 19 00013491 -> 24005902 gap:0.24s (next)
+[13:48:45] strike chain 00013491: graph weaponSheathe (swing open:true, 0.02s since attackStart)
+[13:48:45] strike chain 00013491: swing 19 ended after 0.20s, no HitFrame
+[13:48:45] classify 24005902: melee hit weapon 00000000 attacker 00013491 -> punching
+[13:48:45] strike chain 00013491: swing 19 missed (streak 19), landing punching directly on 24005902
+[13:48:45] take health 24005902 points:1 health:136.2 -> 135.2 (max 163.0, floor 16.3)
+[13:48:45] torture: Sven (00013491) ➤ Nia The Nerd (24005902) | punching back point:5+1 level:medium amount:1.0 health:83% actual:136.2/163.0 skipped:3
+[13:48:45] hit 24005902 punching part:back level:2 types:punching:6 fresh:false deficit:27 -> 28
+[13:48:45] take health 24005902 points:1 health:135.2 -> 134.3 (max 163.0, floor 16.3)
+[13:48:45] hit 24005902 punching part:back level:2 types:punching:7 fresh:false deficit:28 -> 29
+[13:48:45] take health 24005902 points:1 health:134.3 -> 133.3 (max 163.0, floor 16.3)
+[13:48:45] hit 24005902 punching part:back level:2 types:punching:8 fresh:false deficit:29 -> 30
+[13:48:45] take health 24005902 points:1 health:133.3 -> 132.3 (max 163.0, floor 16.3)
+[13:48:45] hit 24005902 punching part:back level:2 types:punching:9 fresh:false deficit:30 -> 31
+[13:48:45] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:45] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:45] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:45] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:45] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:45] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:45] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:45] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:45] strike chain 00013491: draw (next) package:000FB904
+[13:48:45] [hook] AddTarget victim:24005902 effect:FE05C819 item:FE05C81A caster:24005902 added:true torture source:-1
+[13:48:45] quiet marker: victim 24005902
+[13:48:45] strike chain 00013491: graph weaponDraw (swing open:false, 0.01s since attackStart)
+[13:48:45] torture:Short:Update Sven hits Nia The Nerd with heavy clenched fists hitting Nia The Nerd's right arm where a bruise is already rising. The fist lands on tender, swollen flesh and the ache bursts into a deep, sick throb that knocks the breath out of Nia The Nerd.
+[13:48:45] Overlay: push 1069 bytes
+[13:48:45] strike chain 00013491: graph WeapEquip_Out (swing open:false, 0.37s since attackStart)
+[13:48:45] strike chain 00013491: pitch -> -46 deg (was -42)
+[13:48:45] strike chain: swing 20 00013491 -> 24005902 gap:0.37s (next)
+[13:48:45] strike chain 00013491: graph weaponSheathe (swing open:true, 0.02s since attackStart)
+[13:48:45] strike chain 00013491: swing 20 ended after 0.22s, no HitFrame
+[13:48:45] strike chain 00013491: 2 swings missed at 38, stepping in to 40
+[13:48:45] classify 24005902: melee hit weapon 0001397E attacker 00013491 -> piercing
+[13:48:45] strike chain 00013491: swing 20 missed (streak 20), no torture source to land (15)
+[13:48:45] strike chain 00013491: draw (next) package:000FB904
+[13:48:45] convert 24005902 excess:1.05 budget:1.23 credit:0.00 spent:0.99 source:false full_speed:false points left:30
+[13:48:45] [hook] ModActorValue victim:24005902 damage:-0.06 skipped (in HandleHealthDamage:false internal:true)
+[13:48:45] [hook] HandleHealthDamage victim:24005902 damage:-0.06 internal, passed
+[13:48:45] Overlay: push 1069 bytes
+[13:48:45] scan effects 24005902
+[13:48:46] take hits: 24005902 punching mask:8 level:2 fresh:false count:1
+[13:48:46] strike chain 00013491: graph weaponDraw (swing open:false, 0.46s since attackStart)
+[13:48:46] strike chain 00013491: graph WeapEquip_Out (swing open:false, 0.90s since attackStart)
+[13:48:46] strike chain 00013491: pitch -> -38 deg (was -46)
+[13:48:46] strike chain: swing 21 00013491 -> 24005902 gap:0.90s (next)
+[13:48:46] strike chain 00013491: graph weaponDraw (swing open:true, 0.11s since attackStart)
+[13:48:46] torture:Short:Start Sven hits Nia The Nerd with heavy clenched fists hitting Nia The Nerd's back, and knuckles drive into flesh that is already black and swollen. Something gives under the blow; the pain is huge and nauseating, Nia The Nerd's knees sag and a groan is forced out of Nia The Nerd. The smell of sweat and blood rises from Nia The Nerd.
+[13:48:46] strike chain 00013491: swing 21 ended after 0.20s, no HitFrame
+[13:48:46] classify 24005902: melee hit weapon 00000000 attacker 00013491 -> punching
+[13:48:46] strike chain 00013491: swing 21 missed (streak 21), landing punching directly on 24005902
+[13:48:46] take health 24005902 points:1 health:136.1 -> 135.1 (max 163.0, floor 16.3)
+[13:48:46] torture: Sven (00013491) ➤ Nia The Nerd (24005902) | punching face point:4+1 level:medium amount:1.0 health:82.9% actual:136.1/163.0 skipped:3
+[13:48:46] hit 24005902 punching part:face level:2 types:punching:5 fresh:false deficit:30 -> 31
+[13:48:46] take health 24005902 points:1 health:135.1 -> 134.2 (max 163.0, floor 16.3)
+[13:48:46] hit 24005902 punching part:face level:2 types:punching:6 fresh:false deficit:31 -> 32
+[13:48:46] take health 24005902 points:1 health:134.2 -> 133.2 (max 163.0, floor 16.3)
+[13:48:46] hit 24005902 punching part:face level:2 types:punching:7 fresh:false deficit:32 -> 33
+[13:48:46] take health 24005902 points:1 health:133.2 -> 132.2 (max 163.0, floor 16.3)
+[13:48:46] hit 24005902 punching part:face level:2 types:punching:8 fresh:false deficit:33 -> 34
+[13:48:46] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:46] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:46] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:46] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:46] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:46] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:46] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:46] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:46] strike chain: swing 22 00013491 -> 24005902 gap:0.20s (next)
+[13:48:46] [hook] AddTarget victim:24005902 effect:FE05C819 item:FE05C81A caster:24005902 added:true torture source:-1
+[13:48:46] quiet marker: victim 24005902
+[13:48:47] strike chain 00013491: graph WeapEquip_Out (swing open:true, 0.25s since attackStart)
+[13:48:47] strike chain 00013491: swing 22 ended after 0.25s, no HitFrame
+[13:48:47] strike chain 00013491: 2 swings missed at 55, stepping in to 40
+[13:48:47] classify 24005902: melee hit weapon 00000000 attacker 00013491 -> punching
+[13:48:47] strike chain 00013491: swing 22 missed (streak 22), landing punching directly on 24005902
+[13:48:47] take health 24005902 points:1 health:132.2 -> 131.2 (max 163.0, floor 16.3)
+[13:48:47] hit 24005902 punching part:back level:2 types:punching:10 fresh:false deficit:34 -> 35
+[13:48:47] take health 24005902 points:1 health:131.2 -> 130.2 (max 163.0, floor 16.3)
+[13:48:47] hit 24005902 punching part:back level:2 types:punching:11 fresh:false deficit:35 -> 36
+[13:48:47] take health 24005902 points:1 health:130.2 -> 129.2 (max 163.0, floor 16.3)
+[13:48:47] hit 24005902 punching part:back level:3 types:punching:12 fresh:false deficit:36 -> 37
+[13:48:47] take health 24005902 points:1 health:129.2 -> 128.2 (max 163.0, floor 16.3)
+[13:48:47] hit 24005902 punching part:back level:3 types:punching:13 fresh:false deficit:37 -> 38
+[13:48:47] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:47] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:47] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:47] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:47] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:47] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:47] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:47] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:47] strike chain 00013491: graph weaponSheathe (swing open:false, 0.26s since attackStart)
+[13:48:47] convert 24005902 excess:2.87 budget:2.40 credit:0.00 spent:1.98 source:false full_speed:false points left:36
+[13:48:47] [hook] ModActorValue victim:24005902 damage:-0.89 skipped (in HandleHealthDamage:false internal:true)
+[13:48:47] [hook] HandleHealthDamage victim:24005902 damage:-0.89 internal, passed
+[13:48:47] Overlay: push 1070 bytes
+[13:48:47] scan effects 24005902
+[13:48:47] take hits: 24005902 punching mask:8 level:3 fresh:false count:2
+[13:48:47] strike chain 00013491: stepped in to 40
+[13:48:47] strike chain 00013491: draw (in reach) package:000FB904
+[13:48:47] strike chain 00013491: graph weaponDraw (swing open:false, 0.01s since attackStart)
+[13:48:47] convert 24005902 excess:1.75 budget:1.73 credit:0.00 spent:0.99 source:false full_speed:false points left:35
+[13:48:47] [hook] ModActorValue victim:24005902 damage:-0.76 skipped (in HandleHealthDamage:false internal:true)
+[13:48:47] [hook] HandleHealthDamage victim:24005902 damage:-0.76 internal, passed
+[13:48:47] Overlay: push 1070 bytes
+[13:48:48] strike chain 00013491: graph WeapEquip_Out (swing open:false, 0.33s since attackStart)
+[13:48:48] strike chain 00013491: pitch -> -43 deg (was -38)
+[13:48:48] strike chain: swing 23 00013491 -> 24005902 gap:0.33s (next)
+[13:48:48] strike chain 00013491: graph weaponSheathe (swing open:true, 0.03s since attackStart)
+[13:48:48] strike chain 00013491: swing 23 ended after 0.23s, no HitFrame
+[13:48:48] classify 24005902: melee hit weapon 0001397E attacker 00013491 -> piercing
+[13:48:48] strike chain 00013491: swing 23 missed (streak 23), no torture source to land (15)
+[13:48:48] strike chain 00013491: draw (next) package:FE05C827
+[13:48:48] torture:Short:Update Sven hits Nia The Nerd again and again with heavy clenched fists, the last one hitting Nia The Nerd's back, and it is too much. The blow lands on battered, broken flesh and Nia The Nerd's body simply gives up: Nia The Nerd's legs fold, Nia The Nerd's vision goes grey, blood fills Nia The Nerd's mouth and Nia The Nerd curls up, no longer able to shield any part of Nia The Nerd's body.
+[13:48:48] strike chain 00013491: graph weaponDraw (swing open:false, 0.50s since attackStart)
+[13:48:48] convert 24005902 excess:1.95 budget:2.20 credit:0.00 spent:1.98 source:false full_speed:false points left:33
+[13:48:48] Overlay: push 1070 bytes
+[13:48:48] scan effects 24005902
+[13:48:48] [hook] ModActorValue victim:24005902 damage:-0.48 skipped (in HandleHealthDamage:false internal:true)
+[13:48:48] [hook] HandleHealthDamage victim:24005902 damage:-0.48 internal, passed
+[13:48:49] strike chain 00013491: graph WeapEquip_Out (swing open:false, 0.95s since attackStart)
+[13:48:49] strike chain 00013491: pitch -> -32 deg (was -43)
+[13:48:49] strike chain: swing 24 00013491 -> 24005902 gap:0.95s (next)
+[13:48:49] strike chain 00013491: swing 24 ended after 0.23s, no HitFrame
+[13:48:49] strike chain 00013491: 2 swings missed at 72, stepping in to 40
+[13:48:49] classify 24005902: melee hit weapon 0001397E attacker 00013491 -> piercing
+[13:48:49] strike chain 00013491: swing 24 missed (streak 24), no torture source to land (15)
+[13:48:49] strike chain 00013491: stepped in to 40
+[13:48:49] strike chain 00013491: pitch -> -40 deg (was -32)
+[13:48:49] strike chain: swing 25 00013491 -> 24005902 gap:0.50s (in reach)
+[13:48:49] convert 24005902 excess:1.89 budget:1.99 credit:0.00 spent:1.98 source:false full_speed:false points left:31
+[13:48:49] Overlay: push 1070 bytes
+[13:48:50] strike chain 00013491: graph weaponDraw (swing open:true, 0.43s since attackStart)
+[13:48:50] convert 24005902 excess:1.80 budget:1.36 credit:0.00 spent:0.99 source:false full_speed:false points left:30
+[13:48:50] [hook] ModActorValue victim:24005902 damage:-0.81 skipped (in HandleHealthDamage:false internal:true)
+[13:48:50] [hook] HandleHealthDamage victim:24005902 damage:-0.81 internal, passed
+[13:48:50] Overlay: push 1070 bytes
+[13:48:50] scan effects 24005902
+[13:48:50] strike chain 00013491: graph WeapEquip_Out (swing open:true, 0.75s since attackStart)
+[13:48:50] strike chain 00013491: swing 25 ended after 0.75s, no HitFrame
+[13:48:50] classify 24005902: melee hit weapon 00000000 attacker 00013491 -> punching
+[13:48:50] strike chain 00013491: swing 25 missed (streak 25), landing punching directly on 24005902
+[13:48:50] take health 24005902 points:1 health:133.3 -> 132.3 (max 163.0, floor 16.3)
+[13:48:50] torture: Sven (00013491) ➤ Nia The Nerd (24005902) | punching back point:12+1 level:severe amount:1.0 health:81.1% actual:133.3/163.0 skipped:7
+[13:48:50] hit 24005902 punching part:back level:3 types:punching:13 fresh:false deficit:30 -> 31
+[13:48:50] take health 24005902 points:1 health:132.3 -> 131.3 (max 163.0, floor 16.3)
+[13:48:50] hit 24005902 punching part:back level:3 types:punching:14 fresh:false deficit:31 -> 32
+[13:48:50] take health 24005902 points:1 health:131.3 -> 130.3 (max 163.0, floor 16.3)
+[13:48:50] hit 24005902 punching part:back level:3 types:punching:15 fresh:false deficit:32 -> 33
+[13:48:50] take health 24005902 points:1 health:130.3 -> 129.3 (max 163.0, floor 16.3)
+[13:48:50] hit 24005902 punching part:back level:3 types:punching:16 fresh:false deficit:33 -> 34
+[13:48:50] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:50] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:50] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:50] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:50] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:50] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:50] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:50] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:50] strike chain 00013491: pitch -> -47 deg (was -40)
+[13:48:50] strike chain: swing 26 00013491 -> 24005902 gap:0.75s (next)
+[13:48:50] [hook] AddTarget victim:24005902 effect:FE05C819 item:FE05C81A caster:24005902 added:true torture source:-1
+[13:48:50] quiet marker: victim 24005902
+[13:48:50] strike chain 00013491: graph weaponSheathe (swing open:true, 0.01s since attackStart)
+[13:48:50] take hits: 24005902 punching mask:8 level:3 fresh:false count:1
+[13:48:50] Overlay: push 1070 bytes
+[13:48:50] strike chain 00013491: swing 26 ended after 0.23s, no HitFrame
+[13:48:50] strike chain 00013491: 2 swings missed at 49, stepping in to 40
+[13:48:50] classify 24005902: melee hit weapon 00000000 attacker 00013491 -> punching
+[13:48:50] strike chain 00013491: swing 26 missed (streak 26), landing punching directly on 24005902
+[13:48:50] take health 24005902 points:1 health:129.3 -> 128.3 (max 163.0, floor 16.3)
+[13:48:50] hit 24005902 punching part:face level:2 types:punching:7 fresh:false deficit:34 -> 35
+[13:48:50] take health 24005902 points:1 health:128.3 -> 127.3 (max 163.0, floor 16.3)
+[13:48:50] hit 24005902 punching part:face level:2 types:punching:8 fresh:false deficit:35 -> 36
+[13:48:50] take health 24005902 points:1 health:127.3 -> 126.3 (max 163.0, floor 16.3)
+[13:48:50] hit 24005902 punching part:face level:2 types:punching:9 fresh:false deficit:36 -> 37
+[13:48:50] take health 24005902 points:1 health:126.3 -> 125.3 (max 163.0, floor 16.3)
+[13:48:50] hit 24005902 punching part:face level:2 types:punching:10 fresh:false deficit:37 -> 38
+[13:48:50] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:50] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:50] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:50] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:50] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:50] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:50] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:50] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:50] [hook] ModActorValue victim:24005902 damage:-0.00 skipped (in HandleHealthDamage:false internal:true)
+[13:48:50] [hook] HandleHealthDamage victim:24005902 damage:-0.00 internal, passed
+[13:48:50] Overlay: push 1071 bytes
+[13:48:51] torture:Short:Start Sven hits Nia The Nerd with heavy clenched fists hitting Nia The Nerd's back, and it is too much. The blow lands on battered, broken flesh and Nia The Nerd's body simply gives up: Nia The Nerd's legs fold, Nia The Nerd's vision goes grey, blood fills Nia The Nerd's mouth and Nia The Nerd curls up, no longer able to shield any part of Nia The Nerd's body.
+[13:48:51] torture:direct:Start Sven hits Nia The Nerd with heavy clenched fists hitting Nia The Nerd's back. The blow lands on battered, broken flesh and Nia The Nerd's body simply gives up: Nia The Nerd's legs fold, Nia The Nerd's vision goes grey, blood fills Nia The Nerd's mouth and Nia The Nerd curls up, no longer able to shield any part of Nia The Nerd's body.
+[13:48:51] convert 24005902 excess:2.25 budget:2.06 credit:0.00 spent:1.98 source:false full_speed:false points left:36
+[13:48:51] [hook] ModActorValue victim:24005902 damage:-0.27 skipped (in HandleHealthDamage:false internal:true)
+[13:48:51] [hook] HandleHealthDamage victim:24005902 damage:-0.27 internal, passed
+[13:48:51] Overlay: push 1071 bytes
+[13:48:51] scan effects 24005902
+[13:48:51] take hits: 24005902 punching mask:1 level:2 fresh:false count:1
+[13:48:51] strike chain 00013491: graph weaponDraw (swing open:false, 1.55s since attackStart)
+[13:48:52] torture:Short:Update Sven hits Nia The Nerd with heavy clenched fists hitting Nia The Nerd's face, and knuckles drive into flesh that is already black and swollen. Something gives under the blow; the pain is huge and nauseating, Nia The Nerd's knees sag and a groan is forced out of Nia The Nerd. The smell of sweat and blood rises from Nia The Nerd.
+[13:48:52] strike chain 00013491: graph WeapEquip_Out (swing open:false, 2.01s since attackStart)
+[13:48:52] strike chain 00013491: stepped in to 40
+[13:48:52] strike chain 00013491: pitch -> -49 deg (was -47)
+[13:48:52] strike chain: swing 27 00013491 -> 24005902 gap:2.01s (in reach)
+[13:48:52] convert 24005902 excess:3.03 budget:2.35 credit:0.00 spent:1.98 source:false full_speed:false points left:34
+[13:48:52] [hook] ModActorValue victim:24005902 damage:-1.05 skipped (in HandleHealthDamage:false internal:true)
+[13:48:52] [hook] HandleHealthDamage victim:24005902 damage:-1.05 internal, passed
+[13:48:52] Overlay: push 1071 bytes
+[13:48:52] scan effects 24005902
+[13:48:52] strike chain 00013491: swing 27 ended after 0.22s, no HitFrame
+[13:48:52] classify 24005902: melee hit weapon 0001397E attacker 00013491 -> piercing
+[13:48:52] strike chain 00013491: swing 27 missed (streak 27), no torture source to land (15)
+[13:48:52] strike chain 00013491: pitch -> -43 deg (was -49)
+[13:48:52] strike chain: swing 28 00013491 -> 24005902 gap:0.22s (next)
+[13:48:52] strike chain 00013491: graph weaponDraw (swing open:true, 0.23s since attackStart)
+[13:48:53] [hook] ModActorValue victim:24005902 damage:-0.12 skipped (in HandleHealthDamage:false internal:true)
+[13:48:53] [hook] HandleHealthDamage victim:24005902 damage:-0.12 internal, passed
+[13:48:53] strike chain 00013491: graph WeapEquip_Out (swing open:true, 0.61s since attackStart)
+[13:48:53] strike chain 00013491: swing 28 ended after 0.62s, no HitFrame
+[13:48:53] strike chain 00013491: 2 swings missed at 96, stepping in to 40
+[13:48:53] strike chain 00013491: graph weaponSheathe (swing open:false, 0.65s since attackStart)
+[13:48:53] IsDowned Nia The Nerd (24005902): life state 0 graph IsBleedingOut false health 129.4/163.0, not down
+[13:48:53] [hook] ModActorValue victim:24005902 damage:-0.10 skipped (in HandleHealthDamage:false internal:true)
+[13:48:53] [hook] HandleHealthDamage victim:24005902 damage:-0.10 internal, passed
+[13:48:53] scan effects 24005902
+[13:48:54] [hook] ModActorValue victim:24005902 damage:-0.10 skipped (in HandleHealthDamage:false internal:true)
+[13:48:54] [hook] HandleHealthDamage victim:24005902 damage:-0.10 internal, passed
+[13:48:54] strike chain 00013491: graph weaponDraw (swing open:false, 2.10s since attackStart)
+[13:48:54] [hook] ModActorValue victim:24005902 damage:-0.31 skipped (in HandleHealthDamage:false internal:true)
+[13:48:54] [hook] HandleHealthDamage victim:24005902 damage:-0.31 internal, passed
+[13:48:54] scan effects 24005902
+[13:48:55] strike chain 00013491: graph WeapEquip_Out (swing open:false, 2.53s since attackStart)
+[13:48:55] strike chain 00013491: graph weaponDraw (swing open:false, 2.73s since attackStart)
+[13:48:55] convert 24005902 excess:0.82 budget:1.46 credit:0.00 spent:0.99 source:false full_speed:false points left:33
+[13:48:55] Overlay: push 1071 bytes
+[13:48:55] strike chain 00013491: graph WeapEquip_Out (swing open:false, 3.10s since attackStart)
+[13:48:55] strike chain 00013491: stepped in to 40
+[13:48:55] strike chain 00013491: pitch -> -49 deg (was -43)
+[13:48:55] strike chain: swing 29 00013491 -> 24005902 gap:3.10s (in reach)
+[13:48:55] strike chain 00013491: graph weaponSheathe (swing open:true, 0.02s since attackStart)
+[13:48:55] convert 24005902 excess:2.81 budget:2.58 credit:0.00 spent:1.98 source:false full_speed:false points left:31
+[13:48:55] [hook] ModActorValue victim:24005902 damage:-0.82 skipped (in HandleHealthDamage:false internal:true)
+[13:48:55] [hook] HandleHealthDamage victim:24005902 damage:-0.82 internal, passed
+[13:48:55] Overlay: push 1070 bytes
+[13:48:55] scan effects 24005902
+[13:48:56] strike chain 00013491: swing 29 ended after 0.23s, no HitFrame
+[13:48:56] classify 24005902: melee hit weapon 00000000 attacker 00013491 -> punching
+[13:48:56] strike chain 00013491: swing 29 missed (streak 29), landing punching directly on 24005902
+[13:48:56] take health 24005902 points:1 health:132.3 -> 131.3 (max 163.0, floor 16.3)
+[13:48:56] torture: Sven (00013491) ➤ Nia The Nerd (24005902) | punching left leg point:1+1 level:light amount:1.0 health:80.5% actual:132.3/163.0 skipped:7
+[13:48:56] hit 24005902 punching part:left leg level:1 types:punching:2 fresh:false deficit:31 -> 32
+[13:48:56] take health 24005902 points:1 health:131.3 -> 130.3 (max 163.0, floor 16.3)
+[13:48:56] hit 24005902 punching part:left leg level:1 types:punching:3 fresh:false deficit:32 -> 33
+[13:48:56] take health 24005902 points:1 health:130.3 -> 129.3 (max 163.0, floor 16.3)
+[13:48:56] hit 24005902 punching part:left leg level:1 types:punching:4 fresh:false deficit:33 -> 34
+[13:48:56] take health 24005902 points:1 health:129.3 -> 128.3 (max 163.0, floor 16.3)
+[13:48:56] hit 24005902 punching part:left leg level:2 types:punching:5 fresh:false deficit:34 -> 35
+[13:48:56] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:56] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:56] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:56] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:56] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:56] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:56] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:56] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:56] strike chain 00013491: draw (next) package:FF000814
+[13:48:56] [hook] AddTarget victim:24005902 effect:FE05C819 item:FE05C81A caster:24005902 added:true torture source:-1
+[13:48:56] quiet marker: victim 24005902
+[13:48:56] strike chain 00013491: graph weaponDraw (swing open:false, 0.01s since attackStart)
+[13:48:56] take hits: 24005902 punching mask:16 level:2 fresh:false count:1
+[13:48:56] Overlay: push 1070 bytes
+[13:48:56] strike chain 00013491: graph WeapEquip_Out (swing open:false, 0.38s since attackStart)
+[13:48:56] strike chain 00013491: pitch -> -45 deg (was -49)
+[13:48:56] strike chain: swing 30 00013491 -> 24005902 gap:0.38s (next)
+[13:48:56] strike chain 00013491: graph weaponSheathe (swing open:true, 0.01s since attackStart)
+[13:48:56] strike chain 00013491: swing 30 ended after 0.22s, no HitFrame
+[13:48:56] strike chain 00013491: 2 swings missed at 47, stepping in to 40
+[13:48:56] classify 24005902: melee hit weapon 00000000 attacker 00013491 -> punching
+[13:48:56] strike chain 00013491: swing 30 missed (streak 30), landing punching directly on 24005902
+[13:48:56] take health 24005902 points:1 health:128.7 -> 127.7 (max 163.0, floor 16.3)
+[13:48:56] hit 24005902 punching part:left leg level:2 types:punching:6 fresh:false deficit:35 -> 36
+[13:48:56] take health 24005902 points:1 health:127.7 -> 126.8 (max 163.0, floor 16.3)
+[13:48:56] hit 24005902 punching part:left leg level:2 types:punching:7 fresh:false deficit:36 -> 37
+[13:48:56] take health 24005902 points:1 health:126.8 -> 125.8 (max 163.0, floor 16.3)
+[13:48:56] hit 24005902 punching part:left leg level:2 types:punching:8 fresh:false deficit:37 -> 38
+[13:48:56] take health 24005902 points:1 health:125.8 -> 124.8 (max 163.0, floor 16.3)
+[13:48:56] hit 24005902 punching part:left leg level:2 types:punching:9 fresh:false deficit:38 -> 39
+[13:48:56] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:56] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:56] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:56] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:56] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:56] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:56] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:48:56] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:48:56] torture:Short:Start Sven hits Nia The Nerd with heavy clenched fists hitting Nia The Nerd's left leg, and knuckles drive into flesh that is already black and swollen. Something gives under the blow; the pain is huge and nauseating, Nia The Nerd's knees sag and a groan is forced out of Nia The Nerd. The smell of sweat and blood rises from Nia The Nerd.
+[13:48:56] [hook] AddTarget victim:FE04F894 effect:FE04781F item:FE04780B caster:FE04F894 added:true torture source:-1
+[13:48:57] convert 24005902 excess:0.95 budget:1.30 credit:0.00 spent:0.99 source:false full_speed:false points left:38
+[13:48:57] Overlay: push 1070 bytes
+[13:48:57] scan effects 24005902
+[13:48:57] take hits: 24005902 punching mask:16 level:2 fresh:false count:1
+[13:48:57] strike chain 00013491: graph weaponDraw (swing open:false, 1.03s since attackStart)
+[13:48:57] convert 24005902 excess:3.89 budget:3.23 credit:0.00 spent:2.97 source:false full_speed:false points left:35
+[13:48:57] [hook] ModActorValue victim:24005902 damage:-0.92 skipped (in HandleHealthDamage:false internal:true)
+[13:48:57] [hook] HandleHealthDamage victim:24005902 damage:-0.92 internal, passed
+[13:48:57] Overlay: push 1070 bytes
+[13:48:57] strike chain 00013491: graph WeapEquip_Out (swing open:false, 1.50s since attackStart)
+[13:48:57] strike chain 00013491: stepped in to 40
+[13:48:57] strike chain 00013491: pitch -> -49 deg (was -45)
+[13:48:57] strike chain: swing 31 00013491 -> 24005902 gap:1.50s (in reach)
+[13:48:58] strike chain 00013491: swing 31 ended after 0.23s, no HitFrame
+[13:48:58] classify 24005902: melee hit weapon 0001397E attacker 00013491 -> piercing
+[13:48:58] strike chain 00013491: swing 31 missed (streak 31), no torture source to land (15)
+[13:48:58] strike chain 00013491: pitch -> -41 deg (was -49)
+[13:48:58] strike chain: swing 32 00013491 -> 24005902 gap:0.23s (next)
+[13:48:58] strike chain 00013491: graph weaponDraw (swing open:true, 0.13s since attackStart)
+[13:48:58] torture:Short:Update Sven hits Nia The Nerd with heavy clenched fists hitting Nia The Nerd's left leg, and knuckles drive into flesh that is already black and swollen. Something gives under the blow; the pain is huge and nauseating, Nia The Nerd's knees sag and a groan is forced out of Nia The Nerd. The smell of sweat and blood rises from Nia The Nerd.
+[13:48:58] [hook] ModActorValue victim:24005902 damage:-0.10 skipped (in HandleHealthDamage:false internal:true)
+[13:48:58] [hook] HandleHealthDamage victim:24005902 damage:-0.10 internal, passed
+[13:48:58] scan effects 24005902
+[13:49:07] strike chain 00013491: pitch -> -37 deg (was -41)
+[13:49:07] strike chain: swing 33 00013491 -> 24005902 gap:8.93s (stall)
+[13:49:07] strike chain 00013491: graph WeapEquip_Out (swing open:true, 0.16s since attackStart)
+[13:49:07] strike chain 00013491: swing 33 ended after 0.17s, no HitFrame
+[13:49:07] strike chain 00013491: 2 swings missed at 61, stepping in to 40
+[13:49:07] classify 24005902: melee hit weapon 00000000 attacker 00013491 -> punching
+[13:49:07] strike chain 00013491: swing 33 missed (streak 32), landing punching directly on 24005902
+[13:49:07] take health 24005902 points:1 health:128.3 -> 127.3 (max 163.0, floor 16.3)
+[13:49:07] torture: Sven (00013491) ➤ Nia The Nerd (24005902) | punching right leg point:0+1 level:undamaged amount:1.0 health:78.1% actual:128.3/163.0 skipped:7
+[13:49:07] hit 24005902 punching part:right leg level:0 types:punching:1 fresh:false deficit:35 -> 36
+[13:49:07] take health 24005902 points:1 health:127.3 -> 126.3 (max 163.0, floor 16.3)
+[13:49:07] hit 24005902 punching part:right leg level:1 types:punching:2 fresh:false deficit:36 -> 37
+[13:49:07] take health 24005902 points:1 health:126.3 -> 125.3 (max 163.0, floor 16.3)
+[13:49:07] hit 24005902 punching part:right leg level:1 types:punching:3 fresh:false deficit:37 -> 38
+[13:49:07] take health 24005902 points:1 health:125.3 -> 124.3 (max 163.0, floor 16.3)
+[13:49:07] hit 24005902 punching part:right leg level:1 types:punching:4 fresh:false deficit:38 -> 39
+[13:49:07] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:49:07] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:49:07] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:49:07] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:49:07] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:49:07] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:49:07] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:49:07] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:49:07] [hook] AddTarget victim:24005902 effect:FE05C819 item:FE05C81A caster:24005902 added:true torture source:-1
+[13:49:07] quiet marker: victim 24005902
+[13:49:07] strike chain 00013491: graph weaponSheathe (swing open:false, 0.18s since attackStart)
+[13:49:07] take hits: 24005902 punching mask:32 level:1 fresh:false count:1
+[13:49:07] Overlay: push 1070 bytes
+[13:49:07] strike chain 00013491: stepped in to 40
+[13:49:07] strike chain 00013491: draw (in reach) package:FF000814
+[13:49:07] strike chain 00013491: graph weaponDraw (swing open:false, 0.02s since attackStart)
+[13:49:07] IsDowned Nia The Nerd (24005902): life state 0 graph IsBleedingOut false health 124.3/163.0, not down
+[13:49:07] strike chain 00013491: graph WeapEquip_Out (swing open:false, 0.36s since attackStart)
+[13:49:07] strike chain 00013491: pitch -> -46 deg (was -37)
+[13:49:07] strike chain: swing 34 00013491 -> 24005902 gap:0.37s (next)
+[13:49:07] strike chain 00013491: graph weaponSheathe (swing open:true, 0.01s since attackStart)
+[13:49:07] strike chain 00013491: swing 34 ended after 0.20s, no HitFrame
+[13:49:07] classify 24005902: melee hit weapon 00000000 attacker 00013491 -> punching
+[13:49:07] strike chain 00013491: swing 34 missed (streak 33), landing punching directly on 24005902
+[13:49:07] take health 24005902 points:1 health:125.7 -> 124.7 (max 163.0, floor 16.3)
+[13:49:07] hit 24005902 punching part:face level:2 types:punching:9 fresh:false deficit:39 -> 40
+[13:49:07] take health 24005902 points:1 health:124.7 -> 123.7 (max 163.0, floor 16.3)
+[13:49:07] hit 24005902 punching part:face level:2 types:punching:10 fresh:false deficit:40 -> 41
+[13:49:07] take health 24005902 points:1 health:123.7 -> 122.7 (max 163.0, floor 16.3)
+[13:49:07] hit 24005902 punching part:face level:2 types:punching:11 fresh:false deficit:41 -> 42
+[13:49:07] take health 24005902 points:1 health:122.7 -> 121.7 (max 163.0, floor 16.3)
+[13:49:07] hit 24005902 punching part:face level:3 types:punching:12 fresh:false deficit:42 -> 43
+[13:49:07] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:49:07] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:49:07] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:49:07] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:49:07] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:49:07] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:49:07] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:49:07] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:49:07] strike chain 00013491: draw (next) package:000FB904
+[13:49:07] strike chain 00013491: graph weaponDraw (swing open:false, 0.01s since attackStart)
+[13:49:08] torture:direct:Start Sven hits Nia The Nerd with heavy clenched fists hitting Nia The Nerd's left leg. Something gives under the blow; the pain is huge and nauseating, Nia The Nerd's knees sag and a groan is forced out of Nia The Nerd. The smell of sweat and blood rises from Nia The Nerd.
+[13:49:08] torture:Short:Update Sven hits Nia The Nerd with heavy clenched fists hitting Nia The Nerd's right leg where a bruise is already rising. The fist lands on tender, swollen flesh and the ache bursts into a deep, sick throb that knocks the breath out of Nia The Nerd.
+[13:49:08] convert 24005902 excess:1.35 budget:1.34 credit:0.00 spent:0.99 source:false full_speed:false points left:42
+[13:49:08] [hook] ModActorValue victim:24005902 damage:-0.35 skipped (in HandleHealthDamage:false internal:true)
+[13:49:08] [hook] HandleHealthDamage victim:24005902 damage:-0.35 internal, passed
+[13:49:08] Overlay: push 1071 bytes
+[13:49:08] scan effects 24005902
+[13:49:08] strike chain 00013491: graph WeapEquip_Out (swing open:false, 0.37s since attackStart)
+[13:49:08] strike chain 00013491: pitch -> -39 deg (was -46)
+[13:49:08] strike chain: swing 35 00013491 -> 24005902 gap:0.37s (next)
+[13:49:08] strike chain 00013491: graph weaponSheathe (swing open:true, 0.02s since attackStart)
+[13:49:08] strike chain 00013491: swing 35 ended after 0.22s, no HitFrame
+[13:49:08] strike chain 00013491: 2 swings missed at 60, stepping in to 40
+[13:49:08] classify 24005902: melee hit weapon 0001397E attacker 00013491 -> piercing
+[13:49:08] strike chain 00013491: swing 35 missed (streak 34), no torture source to land (15)
+[13:49:08] take hits: 24005902 punching mask:1 level:3 fresh:false count:1
+[13:49:08] strike chain 00013491: stepped in to 40
+[13:49:08] strike chain 00013491: draw (in reach) package:FE05C827
+[13:49:08] convert 24005902 excess:1.36 budget:1.37 credit:0.00 spent:0.99 source:false full_speed:false points left:41
+[13:49:08] [hook] ModActorValue victim:24005902 damage:-0.36 skipped (in HandleHealthDamage:false internal:true)
+[13:49:08] [hook] HandleHealthDamage victim:24005902 damage:-0.36 internal, passed
+[13:49:08] Overlay: push 1071 bytes
+[13:49:09] strike chain 00013491: graph weaponDraw (swing open:false, 0.35s since attackStart)
+[13:49:09] torture:Short:Start Sven hits Nia The Nerd with heavy clenched fists hitting Nia The Nerd's face, and it is too much. The blow lands on battered, broken flesh and Nia The Nerd's body simply gives up: Nia The Nerd's legs fold, Nia The Nerd's vision goes grey, blood fills Nia The Nerd's mouth and Nia The Nerd curls up, no longer able to shield any part of Nia The Nerd's body.
+[13:49:09] strike chain 00013491: graph WeapEquip_Out (swing open:false, 0.77s since attackStart)
+[13:49:09] strike chain 00013491: pitch -> -37 deg (was -39)
+[13:49:09] strike chain: swing 36 00013491 -> 24005902 gap:0.77s (next)
+[13:49:09] strike chain 00013491: swing 36 ended after 0.22s, no HitFrame
+[13:49:09] classify 24005902: melee hit weapon 0001397E attacker 00013491 -> piercing
+[13:49:09] strike chain 00013491: swing 36 missed (streak 35), no torture source to land (15)
+[13:49:09] strike chain 00013491: pitch -> -35 deg (was -37)
+[13:49:09] strike chain: swing 37 00013491 -> 24005902 gap:0.22s (next)
+[13:49:09] convert 24005902 excess:2.85 budget:2.52 credit:0.00 spent:1.98 source:false full_speed:false points left:39
+[13:49:09] [hook] ModActorValue victim:24005902 damage:-0.87 skipped (in HandleHealthDamage:false internal:true)
+[13:49:09] [hook] HandleHealthDamage victim:24005902 damage:-0.87 internal, passed
+[13:49:09] Overlay: push 1071 bytes
+[13:49:09] scan effects 24005902
+[13:49:09] strike chain 00013491: graph weaponDraw (swing open:true, 0.30s since attackStart)
+[13:49:10] [hook] ModActorValue victim:24005902 damage:-0.00 skipped (in HandleHealthDamage:false internal:true)
+[13:49:10] [hook] HandleHealthDamage victim:24005902 damage:-0.00 internal, passed
+[13:49:10] strike chain 00013491: graph WeapEquip_Out (swing open:true, 0.66s since attackStart)
+[13:49:10] strike chain 00013491: swing 37 ended after 0.67s, no HitFrame
+[13:49:10] strike chain 00013491: 2 swings missed at 63, stepping in to 40
+[13:49:10] classify 24005902: melee hit weapon 00000000 attacker 00013491 -> punching
+[13:49:10] strike chain 00013491: swing 37 missed (streak 36), landing punching directly on 24005902
+[13:49:10] take health 24005902 points:1 health:124.3 -> 123.4 (max 163.0, floor 16.3)
+[13:49:10] torture: Sven (00013491) ➤ Nia The Nerd (24005902) | punching right leg point:4+1 level:medium amount:1.0 health:75.7% actual:124.3/163.0 skipped:7
+[13:49:10] hit 24005902 punching part:right leg level:2 types:punching:5 fresh:false deficit:39 -> 40
+[13:49:10] take health 24005902 points:1 health:123.4 -> 122.4 (max 163.0, floor 16.3)
+[13:49:10] hit 24005902 punching part:right leg level:2 types:punching:6 fresh:false deficit:40 -> 41
+[13:49:10] take health 24005902 points:1 health:122.4 -> 121.4 (max 163.0, floor 16.3)
+[13:49:10] hit 24005902 punching part:right leg level:2 types:punching:7 fresh:false deficit:41 -> 42
+[13:49:10] take health 24005902 points:1 health:121.4 -> 120.4 (max 163.0, floor 16.3)
+[13:49:10] hit 24005902 punching part:right leg level:2 types:punching:8 fresh:false deficit:42 -> 43
+[13:49:10] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:49:10] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:49:10] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:49:10] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:49:10] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:49:10] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:49:10] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:49:10] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:49:10] [hook] AddTarget victim:24005902 effect:FE05C819 item:FE05C81A caster:24005902 added:true torture source:-1
+[13:49:10] quiet marker: victim 24005902
+[13:49:10] strike chain 00013491: graph weaponSheathe (swing open:false, 0.68s since attackStart)
+[13:49:10] take hits: 24005902 punching mask:32 level:2 fresh:false count:1
+[13:49:10] Overlay: push 1071 bytes
+[13:49:10] strike chain 00013491: stepped in to 40
+[13:49:10] strike chain 00013491: draw (in reach) package:FF000814
+[13:49:10] strike chain 00013491: graph weaponDraw (swing open:false, 0.02s since attackStart)
+[13:49:10] strike chain 00013491: graph WeapEquip_Out (swing open:false, 0.32s since attackStart)
+[13:49:10] strike chain 00013491: pitch -> -44 deg (was -35)
+[13:49:10] strike chain: swing 38 00013491 -> 24005902 gap:0.32s (next)
+[13:49:10] strike chain 00013491: graph weaponSheathe (swing open:true, 0.02s since attackStart)
+[13:49:10] convert 24005902 excess:0.73 budget:1.08 credit:0.00 spent:0.99 source:false full_speed:false points left:42
+[13:49:10] Overlay: push 1071 bytes
+[13:49:10] scan effects 24005902
+[13:49:11] strike chain 00013491: swing 38 ended after 0.25s, no HitFrame
+[13:49:11] classify 24005902: melee hit weapon 00000000 attacker 00013491 -> punching
+[13:49:11] strike chain 00013491: swing 38 missed (streak 37), landing punching directly on 24005902
+[13:49:11] take health 24005902 points:1 health:121.9 -> 120.9 (max 163.0, floor 16.3)
+[13:49:11] hit 24005902 punching part:face level:2 types:punching:11 fresh:false deficit:42 -> 43
+[13:49:11] take health 24005902 points:1 health:120.9 -> 119.9 (max 163.0, floor 16.3)
+[13:49:11] hit 24005902 punching part:face level:3 types:punching:12 fresh:false deficit:43 -> 44
+[13:49:11] take health 24005902 points:1 health:119.9 -> 118.9 (max 163.0, floor 16.3)
+[13:49:11] hit 24005902 punching part:face level:3 types:punching:13 fresh:false deficit:44 -> 45
+[13:49:11] take health 24005902 points:1 health:118.9 -> 117.9 (max 163.0, floor 16.3)
+[13:49:11] hit 24005902 punching part:face level:3 types:punching:14 fresh:false deficit:45 -> 46
+[13:49:11] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:49:11] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:49:11] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:49:11] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:49:11] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:49:11] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:49:11] [hook] ModActorValue victim:24005902 damage:-0.99 skipped (in HandleHealthDamage:false internal:true)
+[13:49:11] [hook] HandleHealthDamage victim:24005902 damage:-0.99 internal, passed
+[13:49:11] strike chain 00013491: draw (next) package:FF000814
+[13:49:11] strike chain 00013491: graph weaponDraw (swing open:false, 0.01s since attackStart)
+[13:49:11] torture:Short:Update Sven hits Nia The Nerd with heavy clenched fists hitting Nia The Nerd's right leg, and knuckles drive into flesh that is already black and swollen. Something gives under the blow; the pain is huge and nauseating, Nia The Nerd's knees sag and a groan is forced out of Nia The Nerd. The smell of sweat and blood rises from Nia The Nerd.
+[13:49:11] strike chain 00013491: graph WeapEquip_Out (swing open:false, 0.35s since attackStart)
+[13:49:11] strike chain 00013491: pitch -> -42 deg (was -44)
+[13:49:11] strike chain: swing 39 00013491 -> 24005902 gap:0.35s (next)
+[13:49:11] strike chain 00013491: graph weaponSheathe (swing open:true, 0.03s since attackStart)
+[13:49:11] strike chain 00013491: swing 39 ended after 0.20s, no HitFrame
+[13:49:11] strike chain 00013491: 2 swings missed at 59, stepping in to 40
+[13:49:11] classify 24005902: melee hit weapon 0001397E attacker 00013491 -> piercing
+[13:49:11] strike chain 00013491: swing 39 missed (streak 38), no torture source to land (15)
+[13:49:11] take hits: 24005902 punching mask:1 level:3 fresh:false count:1
+[13:49:11] Overlay: push 1071 bytes
+[13:49:12] strike chain 00013491: graph weaponDraw (swing open:false, 0.67s since attackStart)
+[13:49:12] torture:Short:Update Sven hits Nia The Nerd with heavy clenched fists hitting Nia The Nerd's face, and it is too much. The blow lands on battered, broken flesh and Nia The Nerd's body simply gives up: Nia The Nerd's legs fold, Nia The Nerd's vision goes grey, blood fills Nia The Nerd's mouth and Nia The Nerd curls up, no longer able to shield any part of Nia The Nerd's body.
+[13:49:12] convert 24005902 excess:4.27 budget:3.30 credit:0.00 spent:2.97 source:false full_speed:false points left:43
+[13:49:12] [hook] ModActorValue victim:24005902 damage:-1.30 skipped (in HandleHealthDamage:false internal:true)
+[13:49:12] [hook] HandleHealthDamage victim:24005902 damage:-1.30 internal, passed
+[13:49:12] Overlay: push 1071 bytes
+[13:49:12] scan effects 24005902
+[13:49:12] strike chain 00013491: graph WeapEquip_Out (swing open:false, 1.13s since attackStart)
+[13:49:12] strike chain 00013491: stepped in to 40
+[13:49:12] strike chain 00013491: pitch -> -46 deg (was -42)
+[13:49:12] strike chain: swing 40 00013491 -> 24005902 gap:1.13s (in reach)
+[13:49:12] strike chain 00013491: swing 40 ended after 0.22s, no HitFrame
+[13:49:12] strike chain 00013491: out of reach 167 > 80 (next) torturer -65,-42 victim -232,-50
+[13:49:12] strike chain 00013491: too far to step in 167 > 160, the slot walks over
+[13:49:13] strike chain 00013491: stop after 40 swings
+[13:49:13] convert 24005902 excess:1.44 budget:1.41 credit:0.00 spent:0.99 source:false full_speed:false points left:42
+[13:49:13] [hook] ModActorValue victim:24005902 damage:-0.45 skipped (in HandleHealthDamage:false internal:true)
+[13:49:13] [hook] HandleHealthDamage victim:24005902 damage:-0.45 internal, passed
+[13:49:13] Overlay: push 1071 bytes
+[13:49:13] scan effects 24005902
+[13:49:13] [hook] ModActorValue victim:24005902 damage:-0.51 skipped (in HandleHealthDamage:false internal:true)
+[13:49:13] [hook] HandleHealthDamage victim:24005902 damage:-0.51 internal, passed
+[13:49:14] convert 24005902 excess:0.68 budget:1.31 credit:0.00 spent:0.99 source:false full_speed:false points left:41
+[13:49:14] Overlay: push 1071 bytes
+[13:49:14] convert 24005902 excess:1.48 budget:1.43 credit:0.00 spent:0.99 source:false full_speed:false points left:40
+[13:49:14] [hook] ModActorValue victim:24005902 damage:-0.49 skipped (in HandleHealthDamage:false internal:true)
+[13:49:14] [hook] HandleHealthDamage victim:24005902 damage:-0.49 internal, passed
+[13:49:14] Overlay: push 1071 bytes
+[13:49:14] scan effects 24005902
+[13:49:14] [hook] ModActorValue victim:24005902 damage:-0.00 skipped (in HandleHealthDamage:false internal:true)
+[13:49:14] [hook] HandleHealthDamage victim:24005902 damage:-0.00 internal, passed
+[13:49:15] convert 24005902 excess:0.82 budget:1.06 credit:0.00 spent:0.99 source:false full_speed:false points left:39
+[13:49:15] Overlay: push 1071 bytes
+[13:49:15] strike chain 00013491: start whip:false spell:00000000 reach:80 max swings:0
+[13:49:15] strike chain 00013491: out of reach 92 > 80 (first) torturer -141,-32 victim -232,-50
+[13:49:15] strike chain 00013491: stepping in 98 -> 55
+[13:49:15] convert 24005902 excess:1.70 budget:1.34 credit:0.00 spent:0.99 source:false full_speed:false points left:38
+[13:49:15] [hook] ModActorValue victim:24005902 damage:-0.71 skipped (in HandleHealthDamage:false internal:true)
+[13:49:15] [hook] HandleHealthDamage victim:24005902 damage:-0.71 internal, passed
+[13:49:15] Overlay: push 1071 bytes
+[13:49:15] scan effects 24005902
+[13:49:15] strike chain 00013491: graph WeapEquip_Out (swing open:false, 0.30s since attackStart)
+[13:49:15] strike chain 00013491: graph weaponSheathe (swing open:false, 0.32s since attackStart)
+[13:49:16] [hook] ModActorValue victim:24005902 damage:-0.52 skipped (in HandleHealthDamage:false internal:true)
+[13:49:16] [hook] HandleHealthDamage victim:24005902 damage:-0.52 internal, passed
+[13:49:17] convert 24005902 excess:0.82 budget:1.35 credit:0.00 spent:0.99 source:false full_speed:false points left:37
+[13:49:17] Overlay: push 1071 bytes
+[13:49:17] strike chain 00013491: stepped in to 55
+[13:49:17] strike chain 00013491: draw (in reach) package:FE05C827
+[13:49:17] scan effects 24005902
+[13:49:17] strike chain 00013491: graph weaponDraw (swing open:false, 0.27s since attackStart)
+[13:49:17] convert 24005902 excess:1.60 budget:1.56 credit:0.00 spent:0.99 source:false full_speed:false points left:36
+[13:49:17] [hook] ModActorValue victim:24005902 damage:-0.61 skipped (in HandleHealthDamage:false internal:true)
+[13:49:17] [hook] HandleHealthDamage victim:24005902 damage:-0.61 internal, passed
+[13:49:17] Overlay: push 1071 bytes
+[13:49:17] strike chain 00013491: graph WeapEquip_Out (swing open:false, 0.71s since attackStart)
+[13:49:17] strike chain 00013491: victim 24005902 is low, aiming down (chest at 0.43 of its height)
+[13:49:17] strike chain 00013491: pitch -> -41 deg (was 0)
+[13:49:17] strike chain: swing 1 00013491 -> 24005902 gap:0.71s (first)
+[13:49:17] convert 24005902 excess:0.56 budget:0.99 credit:0.00 spent:0.99 source:false full_speed:false points left:35
+[13:49:17] Overlay: push 1071 bytes
+[13:49:17] strike chain 00013491: swing 1 ended after 0.24s, no HitFrame
+[13:49:17] strike chain: swing 2 00013491 -> 24005902 gap:0.24s (next)
+[13:49:18] strike chain 00013491: graph weaponDraw (swing open:true, 0.13s since attackStart)
+[13:49:18] convert 24005902 excess:1.61 budget:1.21 credit:0.00 spent:0.99 source:false full_speed:false points left:34
+[13:49:18] [hook] ModActorValue victim:24005902 damage:-0.62 skipped (in HandleHealthDamage:false internal:true)
+[13:49:18] [hook] HandleHealthDamage victim:24005902 damage:-0.62 internal, passed
+[13:49:18] Overlay: push 1071 bytes
+[13:49:18] scan effects 24005902

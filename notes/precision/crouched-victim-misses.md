@@ -77,6 +77,12 @@ Only fix 2 covers it. Do not change Precision's settings from our plugin. Mentio
 It looks like it would give the victim back to vanilla detection. Instead it makes the victim unhittable by any
 Precision swing ([api.md](api.md#the-toggledisableactor-trap)).
 
+### 5. Whip drift (2026-12-12)
+
+With the pitch written, the whip still missed a ducking victim once the torturer drifted back to about 1.25 m. Only a
+whip swing with real contact counts as a hit now, so the miss step in works for the whip. A drift guard (`kDriftSlack`)
+steps in again before a swing. See KNOWLEDGEBASE "Whip drift and missed swings".
+
 ## To verify in game (when implemented)
 
 - Precision debug draw (`bDebug`, `bDisplayWeaponCapsule`, `bDisplayHitNodeCollisions` in the MCM) shows the fist
