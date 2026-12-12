@@ -7,7 +7,7 @@
     <!--
         Whip damage overlay (C++ Overlay.cpp). Shown without Focus: no cursor, no input, game keeps running.
         C++ pushes injuryEngineUpdate({title, max, part_max, medium, severe, colors, source_colors,
-                               actors:[{id, name, source, max, replaced, healing, parts:[points x6 or x11]}]})
+                               actors:[{id, name, source, max, replaced, real, healing, parts:[points x6 or x11]}]})
         whenever the engine state changes (numbers from injuries/whipping.json, bar colors per torture type from each
         injuries/<type>.json overlay_colors); parts are head, body, right arm, left arm, right leg, left leg, then
         (with "include sexual parts") nipples, pussy, penis, lips, ass hole; part_max is each part's damage points in
@@ -19,8 +19,9 @@
         width = that type's points out of the actor's `max` (the parts the type reaches). Colored in the type's own
         hue (source_colors[source]) by the average points of its wounded parts (light / medium / severe), or light
         blue while a healing source works on the actor (`healing`: its heal session); a hit brings the type's color
-        back. Real damage replaces torture damage: `replaced` points grow as a red segment from the left
-        while the fill shrinks. Bars show only the actor's name.
+        back. The actor's real damage grows a red segment from the left: `real` is the share of max health its real
+        wounds take (0..1; an older DLL sends only `replaced`, torture points real damage replaced), and the torture
+        fill follows it, the two never past the bar's end. Bars show only the actor's name.
         An actor whose whip damage is fully replaced (or healed, dead, unloaded) is dropped; with no bars the panel is
         hidden. The whole overlay fades IDLE_MS after the last change and comes back on the next one.
     -->
@@ -155,7 +156,8 @@
 
         function paint(a, sum) {
             // The replaced segment sits at the left, the torture fill follows it; together they stay within the bar.
-            const replaced = sum.state === 'hurting' ? Math.min(a.replaced / (a.max || cfg.max) * 100, 100 - sum.width) : 0;
+            const share = a.real !== null ? a.real : a.replaced / (a.max || cfg.max);
+            const replaced = sum.state === 'hurting' ? Math.min(share * 100, 100 - sum.width) : 0;
             a.replacedBar.style.width = replaced + '%';
             a.fill.className = 'fill ' + sum.cls;
             // The type's own hue; healing (and a type without colors) falls back to the CSS class color.
@@ -182,16 +184,17 @@
             const parts = noParts();
             const a = {
                 bar, fill, replacedBar, label, name: '',
-                source: '', max: cfg.max, parts, replaced: 0, healing: false, sum: summarize(parts, false, cfg.max),
+                source: '', max: cfg.max, parts, replaced: 0, real: null, healing: false, sum: summarize(parts, false, cfg.max),
                 lastHit: 0, gone: 0,
             };
             actors.set(id, a);
             return a;
         }
 
-        // Returns true when the shown type, its parts, the replaced count or the heal session changed.
-        function apply(a, source, max, parts, replaced, healing, now, partMax) {
-            if (source === a.source && max === a.max && replaced === a.replaced && healing === a.healing &&
+        // Returns true when the shown type, its parts, the real / replaced damage or the heal session changed.
+        // `real`: share of max health in real wounds (0..1), null when the DLL does not send it.
+        function apply(a, source, max, parts, replaced, real, healing, now, partMax) {
+            if (source === a.source && max === a.max && replaced === a.replaced && real === a.real && healing === a.healing &&
                 JSON.stringify(parts) === JSON.stringify(a.parts)) return false;
             const prev = a.sum;
             const switched = source !== a.source && source !== '';
@@ -200,6 +203,7 @@
             a.max = max;
             a.parts = parts.slice();
             a.replaced = replaced;
+            a.real = real;
             a.healing = healing;
             a.sum = sum;
             if (sum.damage > prev.damage || (switched && sum.damage > 0)) a.lastHit = now;
@@ -264,13 +268,14 @@
                 a.name = s.name || '';
                 const max = typeof s.max === 'number' && s.max > 0 ? s.max : cfg.max;
                 const partMax = Array.isArray(s.part_max) && s.part_max.length ? s.part_max : null;
-                if (apply(a, s.source || '', max, s.parts || noParts(), s.replaced || 0, !!s.healing, now, partMax)) lastChange = now;
+                const real = typeof s.real === 'number' ? s.real : null;
+                if (apply(a, s.source || '', max, s.parts || noParts(), s.replaced || 0, real, !!s.healing, now, partMax)) lastChange = now;
                 if (a.sum.state === 'healed') retire(id, a, now, false);
             }
             for (const [id, a] of actors) {
                 if (seen.has(id) || a.gone) continue;
-                const replacedAway = a.sum.state === 'hurting' && a.replaced > 0;
-                if (apply(a, a.source, a.max, noParts(), 0, false, now)) lastChange = now;
+                const replacedAway = a.sum.state === 'hurting' && (a.replaced > 0 || a.real > 0);
+                if (apply(a, a.source, a.max, noParts(), 0, a.real, false, now)) lastChange = now;
                 retire(id, a, now, replacedAway);
             }
             render();

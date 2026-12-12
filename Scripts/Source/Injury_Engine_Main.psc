@@ -90,9 +90,9 @@ Bool Property give_gear = True Auto Hidden
 Int Property few_strikes = 3 Auto Hidden
 ; Torture panel / TortureBegins: a running torture ends after this many real seconds (0 = only when stopped)
 Float Property torture_max_seconds = 180.0 Auto Hidden
-Float Property hours_per_point = 1.0 Auto Hidden
+Float Property hours_per_point = 1.33 Auto Hidden
 Bool Property give_healing_hands = True Auto Hidden
-Float Property regen_rate = 10.0 Auto Hidden
+Float Property regen_rate = 75.0 Auto Hidden
 Bool Property narration_enabled = True Auto Hidden
 ; Health (real damage) hits: one DirectNarration at most this often, hits in between are short-lived events
 Float Property health_narration_cooloff = 6.0 Auto Hidden
@@ -449,9 +449,9 @@ Function ApplyPluginConfig()
     give_gear = SkyrimNetApi.GetConfigBool(PLUGIN_CONFIG, "injury_engine.action.give_to_player", DefaultBool("give_to_player"))
     few_strikes = SkyrimNetApi.GetConfigInt(PLUGIN_CONFIG, "injury_engine.action.few_strikes", DefaultNumber("few_strikes", 3.0) as int)
     torture_max_seconds = SkyrimNetApi.GetConfigFloat(PLUGIN_CONFIG, "injury_engine.action.torture_max_seconds", DefaultNumber("torture_max_seconds", 180.0))
-    hours_per_point = SkyrimNetApi.GetConfigFloat(PLUGIN_CONFIG, "injury_engine.healing.hours_per_point", DefaultNumber("hours_per_point", 1.0))
+    hours_per_point = SkyrimNetApi.GetConfigFloat(PLUGIN_CONFIG, "injury_engine.healing.hours_per_point", DefaultNumber("hours_per_point", 1.33))
     give_healing_hands = SkyrimNetApi.GetConfigBool(PLUGIN_CONFIG, "injury_engine.healing.give_healing_hands", DefaultBool("give_healing_hands"))
-    regen_rate = SkyrimNetApi.GetConfigFloat(PLUGIN_CONFIG, "injury_engine.healing.regen_rate", DefaultNumber("regen_rate", 10.0))
+    regen_rate = SkyrimNetApi.GetConfigFloat(PLUGIN_CONFIG, "injury_engine.healing.regen_rate", DefaultNumber("regen_rate", 75.0))
     narration_enabled = SkyrimNetApi.GetConfigBool(PLUGIN_CONFIG, "injury_engine.narration.enabled", DefaultBool("narration_enabled"))
     health_narration_cooloff = SkyrimNetApi.GetConfigFloat(PLUGIN_CONFIG, "injury_engine.narration.health_narration_cooloff", DefaultNumber("health_narration_cooloff", 6.0))
     injury_mode = NarrationMode("injury_engine.narration.injury_mode")

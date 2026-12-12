@@ -201,8 +201,8 @@ namespace InjuryEngine
     // actor in the bleedout idle until health is above it again; off lets every downed actor get up.
     void SetTortureBleedout(bool enabled);
     // True while the actor is down: held in torture bleedout by the engine (only the BleedOutStart graph event, so
-    // Papyrus Actor.IsBleedingOut, a life-state test, stays false), in the game's own bleedout, or with graph bool
-    // IsBleedingOut set.
+    // Papyrus Actor.IsBleedingOut, a life-state test, stays false) or in the game's own bleedout: life state and graph bool
+    // IsBleedingOut both bleedout. Either alone is stale (Diary of Mine stands captured slaves up by idle, life state kept).
     bool IsDowned(RE::Actor* actor);
     // How far torture has taken the actor toward the torture bleedout: 0 = full health or no torture, 1 = at or below
     // body.bleedout_below of max health (the collapse line).

@@ -191,7 +191,8 @@ Function SetIncludeSexualParts(Bool enabled) global native
 Function SetTortureBleedout(Bool enabled) global native
 
 ; True while the actor is down: torture bleedout (the DLL only plays the bleedout idle, so Actor.IsBleedingOut, which
-; reads the life state, stays False), the game's own bleedout, or graph bool IsBleedingOut. Use this, not IsBleedingOut.
+; reads the life state, stays False) or the game's own bleedout (life state and graph bool IsBleedingOut both bleedout;
+; either alone is stale, Diary of Mine stands captured slaves up by idle and the life state stays). Use this, not IsBleedingOut.
 Bool Function IsDowned(Actor akActor) global native
 
 ; How far torture has taken the actor toward the collapse: 0.0 = full health or no torture, 1.0 = at the torture

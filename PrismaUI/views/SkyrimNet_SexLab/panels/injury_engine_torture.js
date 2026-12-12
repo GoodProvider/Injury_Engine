@@ -10,14 +10,25 @@
 //   case: Papyrus string interning; parseStatus lowercases); busy = "<formId>:torturing,<formId>:tortured,..." for
 //   every running torture. Busy actors are listed greyed out where BeginTorture would refuse them: a tortured actor
 //   as torturer ("(being tortured)"), a torturing actor as tortured ("(torturing)").
-//   Every method is listed; "!name" = the torturer can't use it now (no padded whip while "NPC must already carry a
-//   whip" is on, or no Flames / Frostbite / Sparks): shown greyed out and not selectable.
+//   Every method is listed; "!name[:reason]" = the torturer can't use it now, shown greyed out with the reason and
+//   not selectable. Reasons: slave (Diary of Mine slave without weapon permission: whip, slap), whip (no padded whip
+//   while "NPC must already carry a whip" is on), dom (no Diary of Mine: slap), spell (no Flames / Frostbite / Sparks).
+//   No reason (older .pex): the method's NEEDS text.
+//   7th field: the torturer's Diary of Mine weapon permission, "allowed" | "forbidden" | "" (not a DOM slave).
+// [Allow weapons] / [Disallow weapons] (beside the method pulldown, DOM slaves only; Disallow not while torturing):
+//   papyrusQuery('Injury_Engine_Actions', 'AllowWeapons' | 'ForbidWeapons', torturer) sets the torturer's Diary of
+//   Mine "Hold weapons" permission and answers with its new status (same format as TortureStatus).
 // Uses SexLab view globals: registerTargetPanel, createPulldownCascade, firePapyrusOption,
 // renderPapyrusPanel, eligibleParamActors, outfitFindActor, formIdU32, tmActorParam, hidePanel, papyrusQuery,
 // targetActor, playerActor, papyrusSelectedOpt.
 (function () {
     const BASE_METHODS = ['whip', 'slap', 'punch', 'fire', 'frost', 'shock'];
-    // Why a method is greyed out (label suffix).
+    // Why a method is greyed out (label suffix): the status reason first, else the method's NEEDS text.
+    const REASONS = {
+        slave: 'DOM slave: no weapon permission',
+        whip: 'needs a padded whip',
+        dom: 'needs Diary of Mine'
+    };
     const NEEDS = {
         whip: 'needs a padded whip',
         slap: 'needs Diary of Mine',
@@ -39,6 +50,8 @@
         hits: 'many',
         methods: BASE_METHODS.slice(),
         disabled: new Set(),  // methods the torturer can't use now
+        reasons: new Map(),   // disabled method -> reason key from the status
+        dom: '',              // torturer's Diary of Mine weapon permission: 'allowed' | 'forbidden' | ''
         busy: new Map(),      // formId -> 'torturing' | 'tortured' (every running torture)
         torturing: false,     // the chosen torturer has a running torture
         pendingFid: 0,        // actor whose status is being queried (nothing is defaulted meanwhile)
@@ -66,16 +79,26 @@
             return null;
         const parts = String(value).split('|');
         const raw = (parts[0] || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
-        const disabled = new Set(raw.filter(s => s.startsWith('!')).map(s => s.slice(1)));
-        const methods = raw.map(s => s.startsWith('!') ? s.slice(1) : s);
+        // "!name:reason": greyed out, with the reason key after the colon (optional)
+        const disabled = new Set();
+        const reasons = new Map();
+        const methods = raw.map(s => {
+            if (!s.startsWith('!')) return s;
+            const [name, reason] = s.slice(1).split(':');
+            disabled.add(name);
+            if (reason) reasons.set(name, reason);
+            return name;
+        });
         return {
             methods: methods.length ? methods : BASE_METHODS.slice(),
             disabled: disabled,
+            reasons: reasons,
             role: (parts[1] || '').trim().toLowerCase(),
             torturer: formIdU32(parts[2] || 0),
             victim: formIdU32(parts[3] || 0),
             method: (parts[4] || '').trim().toLowerCase(),
-            busy: parseBusy(parts[5])
+            busy: parseBusy(parts[5]),
+            dom: (parts[6] || '').trim().toLowerCase()  // 'allowed' | 'forbidden' | '' (DOM slave weapon permission)
         };
     }
 
@@ -111,6 +134,8 @@
         tUi.torturing = !!st && st.role === 'torturer';
         tUi.methods = st ? st.methods.slice() : BASE_METHODS.slice();
         tUi.disabled = st && st.disabled ? new Set(st.disabled) : new Set();
+        tUi.reasons = st && st.reasons ? new Map(st.reasons) : new Map();
+        tUi.dom = st && st.dom ? st.dom : '';
         if (tUi.torturing) tUi.methods.unshift('stop');
         if (tUi.torturing && (!keepTortured || formIdU32(st.victim) === formIdU32(tUi.tortured))) {
             tUi.method = 'stop';
@@ -181,7 +206,7 @@
             } else if (st && st.role === 'tortured' && st.torturer) {
                 tUi.torturer = st.torturer;
                 tUi.tortured = fid;
-                applyTorturerStatus({ methods: st.methods, disabled: st.disabled, role: 'torturer', torturer: st.torturer, victim: fid, method: st.method });
+                applyTorturerStatus({ methods: st.methods, disabled: st.disabled, reasons: st.reasons, dom: st.dom, role: 'torturer', torturer: st.torturer, victim: fid, method: st.method });
             } else {
                 choosePlainPair();
                 queryTorturer(tUi.torturer, true);
@@ -268,7 +293,8 @@
 
     // Method pulldown: methods the torturer can't use are listed greyed out (SexLab's cascade skips disabled leaves).
     function methodLabel(m) {
-        return tUi.disabled.has(m) ? m + ' (' + (NEEDS[m] || 'unavailable') + ')' : m;
+        if (!tUi.disabled.has(m)) return m;
+        return m + ' (' + (REASONS[tUi.reasons.get(m)] || NEEDS[m] || 'unavailable') + ')';
     }
 
     function methodCascade() {
@@ -288,6 +314,49 @@
                 renderPapyrusPanel();
             }
         }, false);
+    }
+
+    // True when whip or slap is greyed out only because the torturer is a Diary of Mine slave without DOM's
+    // "Hold weapons" permission (reason "slave"): the Allow button can lift that.
+    function slaveBlocked() {
+        return tUi.reasons.get('whip') === 'slave' || tUi.reasons.get('slap') === 'slave';
+    }
+
+    // The DOM permission button beside the method pulldown: "Allow weapons" while whip / slap are blocked by it,
+    // "Disallow weapons" for a DOM slave that has it (not while it is torturing: DOM would strip the weapon mid-torture;
+    // ForbidWeapons refuses then too). null = no button.
+    function domButton() {
+        if (slaveBlocked() || tUi.dom === 'forbidden')
+            return weaponsButton('Allow weapons', 'AllowWeapons', 'Diary of Mine: let the torturer hold weapons (whip, slap)');
+        if (tUi.dom === 'allowed' && !tUi.torturing)
+            return weaponsButton('Disallow weapons', 'ForbidWeapons', 'Diary of Mine: the torturer may no longer hold weapons (no whip, no slap)');
+        return null;
+    }
+
+    // Injury_Engine_Actions.AllowWeapons / ForbidWeapons set the torturer's DOM "Hold weapons" permission (as DOM's
+    // own MCM toggle does) and answer with its new TortureStatus, so whip and slap become selectable or greyed out.
+    function weaponsButton(label, fn, tip) {
+        const btn = document.createElement('div');
+        btn.className = 'action-btn';
+        btn.textContent = label;
+        btn.title = tip;
+        btn.onclick = () => {
+            const fid = formIdU32(tUi.torturer);
+            if (!fid || tUi.pendingFid || typeof papyrusQuery !== 'function') return;
+            tUi.pendingFid = fid;
+            renderPapyrusPanel();
+            papyrusQuery('Injury_Engine_Actions', fn, fid).then((value) => {
+                if (formIdU32(tUi.pendingFid) !== fid)
+                    return; // a newer pick
+                tUi.pendingFid = 0;
+                const st = parseStatus(value);
+                noteBusy(st);
+                if (formIdU32(tUi.torturer) === fid)
+                    applyTorturerStatus(st, true);
+                if (isOpen()) renderPapyrusPanel();
+            });
+        };
+        return btn;
     }
 
     function hitsLabel(v) {
@@ -384,7 +453,18 @@
             wait.textContent = '…';
             addField('method', wait);
         } else {
-            addField('method', methodCascade());
+            const domBtn = domButton();
+            if (domBtn) {
+                const row = document.createElement('div');
+                row.style.display = 'flex';
+                row.style.alignItems = 'center';
+                row.style.gap = '6px';
+                row.appendChild(methodCascade());
+                row.appendChild(domBtn);
+                addField('method', row);
+            } else {
+                addField('method', methodCascade());
+            }
         }
         if (tUi.method !== 'stop' && !tUi.pendingFid) addField('hits', hitsCascade());
         if (tUi.method !== 'stop') {

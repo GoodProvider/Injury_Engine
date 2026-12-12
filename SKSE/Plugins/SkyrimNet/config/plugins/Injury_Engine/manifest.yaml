@@ -207,16 +207,16 @@ schema:
       description: "Torture wounds lower health: each body part holds health down by its worst torture type, up to 90% of max health when every part is at maximum damage. Torture never takes health below 10% of max health, so it can't kill. Any healing heals wounds: health restored above the wounded level heals wound points, one at a time on a random wounded part, and each point lowers every torture type on that part. On top of that each body part loses one point of torture damage per this many game hours until it is healed. The visible decal is controlled by the engine and can vanish earlier (cell change or reload)."
       min: 0.1
       max: 24
-      defaultValue: 1.0
+      defaultValue: 1.33
       category: "Healing"
 
     - name: "Natural regen vs. torture wounds (%)"
       path: "injury_engine.healing.regen_rate"
       type: "float"
-      description: "Natural health regeneration heals torture wounds at this percentage of its normal speed, so welts outlast the visible marks. Healing spells, staffs, scrolls and potions work at full speed. 100: regen heals wounds at normal speed."
+      description: "Natural health regeneration heals torture wounds at this percentage of its normal speed. 75 (default): three quarters of the game's own passive healing speed; 100: the same speed. Lower values make welts outlast the visible marks. Healing spells, staffs, scrolls and potions always work at full speed."
       min: 0
       max: 100
-      defaultValue: 10.0
+      defaultValue: 75.0
       category: "Healing"
 
     - name: "Add Healing Hands to player"

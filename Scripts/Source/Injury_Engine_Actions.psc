@@ -231,6 +231,21 @@ Bool Function WeaponsForbidden(Actor a)
     return hold == None || !a.IsInFaction(hold)
 EndFunction
 
+; Diary of Mine weapon permission of a, for the panel's Allow / Disallow button: "allowed" (a DOM slave that may hold
+; weapons), "forbidden" (a DOM slave that may not, WeaponsForbidden), "" (no DOM, not a DOM slave).
+String Function DomWeapons(Actor a)
+    if a == None || Game.GetModByName("DiaryOfMine.esm") == 255
+        return ""
+    endif
+    Faction slave = Game.GetFormFromFile(FORM_DOM_SLAVE_FACTION, "DiaryOfMine.esm") as Faction
+    if slave == None || !a.IsInFaction(slave)
+        return ""
+    elseif WeaponsForbidden(a)
+        return "forbidden"
+    endif
+    return "allowed"
+EndFunction
+
 Bool Function IsSlap(String source)
     return source != "" && source == SourceOfType("slap")
 EndFunction
@@ -264,13 +279,18 @@ Bool Function CanUseSource(Actor a, String source)
 EndFunction
 
 ; Methods a can torture with, comma separated (panel pulldown).
-; Every method is listed; one a can't use now has a "!" prefix (the panel greys it out): "!whip" while require_whip is
-; on and a carries no padded whip (and none is lent), "!slap" without Diary of Mine, "!whip" / "!slap" for a Diary of
-; Mine slave without weapon permission (WeaponsForbidden), "!fire" / "!frost" / "!shock" without the spell.
+; Every method is listed; one a can't use now is "!<method>:<reason>" (the panel greys it out and names the reason):
+; "!whip:slave" / "!slap:slave" for a Diary of Mine slave without weapon permission (WeaponsForbidden), "!whip:whip"
+; while require_whip is on and a carries no padded whip (and none is lent), "!slap:dom" without Diary of Mine,
+; "!fire:spell" / "!frost:spell" / "!shock:spell" without the spell.
 String Function MethodsFor(Actor a)
     String methods = "whip"
     if !CanWhip(a)
-        methods = "!whip"
+        if WeaponsForbidden(a)
+            methods = "!whip:slave"
+        else
+            methods = "!whip:whip"
+        endif
     endif
     methods += "," + MethodFlag(a, "slap")
     methods += ",punch"
@@ -284,8 +304,13 @@ String Function MethodFlag(Actor a, String method)
     String source = SourceOfType(method)
     if source != "" && CanUseSource(a, source)
         return method
+    elseif method == "slap"
+        if SlapWeapon() == None
+            return "!slap:dom"
+        endif
+        return "!slap:slave"
     endif
-    return "!" + method
+    return "!" + method + ":spell"
 EndFunction
 
 ; Can a whip now: require_whip off (a whip is lent), a carries the padded whip, or one is already lent to it.
@@ -891,7 +916,11 @@ Function TM_StartTorture(Actor initiator, Actor torturer, Actor tortured, String
         return
     endif
     if !BeginTorture(initiator, torturer, tortured, method, True, StrikesOfHits(hits))
-        Debug.Notification(Injury_Engine_Main.NameOf(torturer) + " can't start the torture")
+        if tortured != None && Injury_Engine_Engine.IsDowned(tortured)
+            Debug.Notification(Injury_Engine_Main.NameOf(tortured) + " is down and can't be tortured")
+        else
+            Debug.Notification(Injury_Engine_Main.NameOf(torturer) + " can't start the torture")
+        endif
     endif
 EndFunction
 
@@ -902,7 +931,8 @@ EndFunction
 ; SexLab TargetMenu torture panel status (papyrusQuery):
 ; "<methods csv>|<role>|<torturer form id>|<victim form id>|<method>". role: "torturer", "tortured" or "" (methods are
 ; then a's own); for "tortured" the methods are its torturer's. Methods: MethodsFor ("!" = unavailable, greyed out).
-; Form ids are 0 when there is none.
+; Form ids are 0 when there is none. Then "|<busy>" (BusyList) and "|<dom>" (DomWeapons of the methods' actor:
+; allowed / forbidden / "", the panel's Allow / Disallow weapons button).
 String Function TortureStatus(Actor a) global
     Injury_Engine_Actions acts = GetActions()
     Injury_Engine_Torture t = Injury_Engine_Torture.Get()
@@ -946,12 +976,46 @@ String Function TortureStatus(Actor a) global
     if role != ""
         methodsOf = torturer
     endif
-    String status = acts.MethodsFor(methodsOf) + "|" + role + "|" + FormIdOf(torturer) + "|" + FormIdOf(victim) + "|" + acts.MethodOf(source) + "|" + BusyList(t)
+    String status = acts.MethodsFor(methodsOf) + "|" + role + "|" + FormIdOf(torturer) + "|" + FormIdOf(victim) + "|" + acts.MethodOf(source) + "|" + BusyList(t) + "|" + acts.DomWeapons(methodsOf)
     Injury_Engine_Main m = Injury_Engine_Main.Get()
     if m != None && m.verbose_logging
         Trace("TortureStatus", "[v] " + a.GetDisplayName() + " -> " + status)
     endif
     return status
+EndFunction
+
+; SexLab TargetMenu torture panel "Allow weapons" button (papyrusQuery): gives a Diary of Mine slave DOM's "Hold
+; weapons" permission (Injury_Engine_DOM.AllowWeapons, DOM's own setter), so whip and slap can be used, and answers
+; with its new TortureStatus. Not a DOM slave without the permission: nothing changes.
+String Function AllowWeapons(Actor a) global
+    Injury_Engine_Actions acts = GetActions()
+    if acts != None && a != None && acts.WeaponsForbidden(a)
+        if Injury_Engine_DOM.AllowWeapons(a)
+            Trace("AllowWeapons", a.GetDisplayName() + " may hold weapons now")
+        else
+            Trace("AllowWeapons", "Diary of Mine did not give " + a.GetDisplayName() + " the weapon permission", True)
+        endif
+    endif
+    return TortureStatus(a)
+EndFunction
+
+; SexLab TargetMenu torture panel "Disallow weapons" button (papyrusQuery): takes DOM's "Hold weapons" permission back
+; from a Diary of Mine slave (DOM's own setter: its weapons go back to its inventory bag) and answers with its new
+; TortureStatus. Refused while a is torturing: DOM would strip the whip / DOMSlap mid-torture (the equip loop of
+; WeaponsForbidden). Not a DOM slave with the permission: nothing changes.
+String Function ForbidWeapons(Actor a) global
+    Injury_Engine_Actions acts = GetActions()
+    Injury_Engine_Torture t = Injury_Engine_Torture.Get()
+    if acts != None && a != None && acts.DomWeapons(a) == "allowed"
+        if t != None && t.IsTorturing(a)
+            Trace("ForbidWeapons", Injury_Engine_Main.NameOf(a) + " is torturing: stop the torture first", True)
+        elseif Injury_Engine_DOM.ForbidWeapons(a)
+            Trace("ForbidWeapons", a.GetDisplayName() + " may no longer hold weapons")
+        else
+            Trace("ForbidWeapons", "Diary of Mine did not take the weapon permission from " + a.GetDisplayName(), True)
+        endif
+    endif
+    return TortureStatus(a)
 EndFunction
 
 ; Every actor in a running torture, "<form id>:torturing,<form id>:tortured,..." (the panel greys them out where

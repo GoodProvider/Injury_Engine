@@ -201,6 +201,8 @@ namespace InjuryEngine
         // has to mention. Not saved: the next SyncHealth after a load puts them down again.
         std::unordered_set<RE::FormID> g_downed;
         std::unordered_set<RE::FormID> g_collapsePending;
+        // Last verbose "downed ... held" line per downed actor (UpdateBleedout, once per 10 s).
+        std::unordered_map<RE::FormID, std::chrono::steady_clock::time_point> g_downedLog;
         std::atomic<bool> g_bleedoutEnabled{ true };
         // Factions SexLab (SexLabAnimatingFaction) and OStim (OStimActorCountFaction) put scene actors in; resolved
         // once in InitSceneFactions, null when the mod is not installed. A scene actor is never held in our bleedout.
@@ -250,8 +252,8 @@ namespace InjuryEngine
             }
         }
 
-        float g_hoursPerPoint = 1.0f;
-        float g_regenRate = 10.0f;
+        float g_hoursPerPoint = 1.33f;
+        float g_regenRate = 75.0f;
         // Injury Ranges (percent of a part's real max): minor / major / severe start here; below minor no stage.
         int g_rangeMinor = 25;
         int g_rangeMajor = 75;
@@ -1089,6 +1091,7 @@ namespace InjuryEngine
         void ReleaseDowned(RE::FormID id)
         {
             g_collapsePending.erase(id);
+            g_downedLog.erase(id);
             if (g_downed.erase(id)) {
                 SendBleedout(id, false);
             }
@@ -2615,6 +2618,15 @@ namespace InjuryEngine
                 Classifier::OnStoodUp(actor);
                 return;
             }
+            if (spdlog::should_log(spdlog::level::debug)) {
+                const auto tick = std::chrono::steady_clock::now();
+                auto [logIt, first] = g_downedLog.try_emplace(id, tick);
+                if (first || tick - logIt->second >= std::chrono::seconds(10)) {
+                    logIt->second = tick;
+                    SKSE::log::debug("downed {} held: health {:.1f}/{:.1f} line:{:.1f} wounded:{:.1f} torture:{} real:{}", LogActor(actor), health,
+                        maxHealth, threshold, WoundedLevel(st, maxHealth), Deficit(st), RealTotal(st));
+                }
+            }
             if (recheck) {
                 SendBleedout(id, true, true);
             }
@@ -2632,11 +2644,32 @@ namespace InjuryEngine
                 return true;
             }
         }
-        if (actor->IsBleedingOut()) {
+        // The game's own bleedout sets both the life state (kBleedout / kEssentialDown) and the graph bool
+        // IsBleedingOut. Either one alone is stale: Diary of Mine stands captured slaves up with PlayIdle(BleedOutStop),
+        // which leaves the life state at bleedout (saved with the game), and refused panel starts on standing victims.
+        const bool lifeDown = actor->IsBleedingOut();
+        bool graphDown = false;
+        const bool graphRead = actor->GetGraphVariableBool("IsBleedingOut", graphDown);
+        graphDown = graphRead && graphDown;
+        if (lifeDown && graphDown) {
             return true;
         }
-        bool down = false;
-        return actor->GetGraphVariableBool("IsBleedingOut", down) && down;
+        if ((lifeDown || graphDown) && spdlog::should_log(spdlog::level::debug)) {
+            static std::mutex s_logLock;
+            static std::unordered_map<RE::FormID, std::chrono::steady_clock::time_point> s_staleLog;
+            const auto tick = std::chrono::steady_clock::now();
+            std::lock_guard logLock(s_logLock);
+            auto [it, first] = s_staleLog.try_emplace(actor->GetFormID(), tick);
+            if (first || tick - it->second >= std::chrono::seconds(10)) {
+                it->second = tick;
+                auto* av = actor->AsActorValueOwner();
+                const float health = av ? av->GetActorValue(RE::ActorValue::kHealth) : 0.0f;
+                const float maxHealth = av ? av->GetPermanentActorValue(RE::ActorValue::kHealth) : 0.0f;
+                SKSE::log::debug("IsDowned {}: life state {} graph IsBleedingOut {}{} health {:.1f}/{:.1f}, not down", LogActor(actor),
+                    static_cast<int>(actor->AsActorState()->GetLifeState()), graphDown, graphRead ? "" : " (unread)", health, maxHealth);
+            }
+        }
+        return false;
     }
 
     float TortureProgress(RE::Actor* actor)
@@ -3011,9 +3044,13 @@ namespace InjuryEngine
                 }
             }
             const bool healing = ActiveHealer(id, NowSeconds()) != nullptr;
+            // All the actor's real damage, not only what replaced torture: a real point is 1% of max health, so
+            // `real` is the share of max health real wounds take (0..1); the page draws it as the red segment.
+            const double real = std::min(RealTotal(st), 100) / 100.0;
             out["actors"].push_back({ { "id", id }, { "name", NameOf(actor) },
                 { "source", source >= 0 ? InjuryConfig::Find(source)->id : std::string() }, { "max", max > 0 ? max : CapacityTorture() },
-                { "replaced", st.replaced }, { "healing", healing }, { "parts", parts }, { "part_max", actorPartMax } });
+                { "replaced", st.replaced }, { "real", real }, { "healing", healing }, { "parts", parts },
+                { "part_max", actorPartMax } });
         }
         return InjuryConfig::Dump(out);
     }

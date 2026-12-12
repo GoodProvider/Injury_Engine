@@ -6,7 +6,7 @@ RELEASE_FILE=versions/Injury_Engine ${VERSION}.7z
 # Compile Scripts/Source/*.psc into Scripts/*.pex: the VS Code task "compile: papyrus" (.vscode/tasks.json), same
 # header dirs in the same order (on duplicate scripts the last -h wins). Override PAPYRUS / PAPYRUS_HEADERS per machine.
 PAPYRUS=c:/Skyrim/tools/papyrus-compiler/papyrus.exe
-PAPYRUS_HEADERS=-h "C:/Skyrim/dev/skyrim/Data/Source/Scripts" -h "C:/Skyrim/dev/mods/PapyrusUtil SE - Modders Scripting Utility Functions/Scripts/Source" -h "C:/Skyrim/dev/mods/SkyrimNet/Source/Scripts" -h "C:/Skyrim/dev/mods/SKSE64/Scripts/Source"
+PAPYRUS_HEADERS=-h "C:/Skyrim/dev/skyrim/Data/Source/Scripts" -h "C:/Skyrim/dev/mods/PapyrusUtil SE - Modders Scripting Utility Functions/Scripts/Source" -h "C:/Skyrim/dev/mods/SkyrimNet/Source/Scripts" -h "Headers_Source/DOM" -h "C:/Skyrim/dev/mods/SKSE64/Scripts/Source"
 
 papyrus:
 	"${PAPYRUS}" compile -nocache -i Scripts/Source -o Scripts ${PAPYRUS_HEADERS}

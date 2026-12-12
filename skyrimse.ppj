@@ -15,6 +15,7 @@
     <Imports>
         <Import>Scripts\Source</Import>
         <Import>@ModsFolder\SKSE64\Scripts\Source</Import>
+        <Import>Headers_Source\DOM</Import>
         <Import>@ModsFolder\SkyrimNet\Source\Scripts</Import>
         <Import>@ModsFolder\PapyrusUtil SE - Modders Scripting Utility Functions\Scripts\Source</Import>
         <Import>C:\Skyrim\dev\skyrim\Data\Source\Scripts</Import>
